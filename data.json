@@ -202,5 +202,37 @@
         }
       ]
     }
-  }
+  },
+  "partidos_rivales": [
+    {
+      "siglas": "ACD",
+      "nombre": "Alianza Centro Derecha",
+      "ideologia": "Centroderecha, estatal",
+      "pilares": "Sanidad · Empleo · Vivienda",
+      "fundacion": "08-12-2026",
+      "afiliados": 1,
+      "alcaldias": 1,
+      "oposicion": 0,
+      "parlamentos": 0,
+      "congreso": 0,
+      "ranking": 295,
+      "color": "#2563eb",
+      "fecha": "20-12-2026"
+    },
+    {
+      "siglas": "PFES",
+      "nombre": "Partido Federal Español",
+      "ideologia": "Izquierda progresista, autonomista",
+      "pilares": "Vivienda · Educación · Sanidad",
+      "fundacion": "08-12-2026",
+      "afiliados": 10,
+      "alcaldias": 5,
+      "oposicion": 5,
+      "parlamentos": 0,
+      "congreso": 0,
+      "ranking": 49,
+      "color": "#c0392b",
+      "fecha": "20-12-2026"
+    }
+  ]
 }
