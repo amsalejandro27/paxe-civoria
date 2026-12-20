@@ -274,7 +274,7 @@ footer .brand b{color:#fff}
 .mapa-svg-box{background:radial-gradient(circle at 30% 20%,#143d27,#0c2a1a 70%);border:1px solid rgba(184,230,46,.28);
   border-radius:22px;padding:1rem;position:relative;overflow:hidden}
 .mapa-svg-box svg{width:100%;height:auto;display:block}
-.provincia{stroke:rgba(217,245,154,.28);stroke-width:.7;fill:#16402a;cursor:pointer;transition:fill .2s}
+.provincia{stroke:rgba(217,245,154,.45);stroke-width:.8;fill:#1e5236;cursor:pointer;transition:fill .2s}
 .provincia:hover{fill:#1e5236}
 .provincia.con-presencia{fill:var(--lime)}
 .provincia.con-presencia:hover{fill:var(--lime-soft)}
@@ -352,7 +352,7 @@ input[type="range"]{width:100%;accent-color:#4d7c0f;height:28px;cursor:pointer}
 .citas li{display:flex;justify-content:space-between;gap:1rem;padding:.9rem .2rem;border-bottom:1px solid var(--line);flex-wrap:wrap}
 .citas b{font-weight:800}.citas span{color:var(--muted)}
 .resultado-pueblo{margin-top:1.4rem;border:1.5px dashed rgba(10,36,24,.4);border-radius:18px;padding:1.4rem 1.6rem;background:var(--paper)}
-dialog.ficha{border:none;border-radius:24px;padding:0;max-width:min(560px,92vw);width:100%;box-shadow:0 30px 80px rgba(0,0,0,.4)}
+dialog.ficha{margin:auto;border:none;border-radius:24px;padding:0;max-width:min(560px,92vw);width:100%;box-shadow:0 30px 80px rgba(0,0,0,.4)}
 dialog.ficha::backdrop{background:rgba(6,26,16,.65);backdrop-filter:blur(4px)}
 .ficha-in{padding:2.2rem}
 .ficha-in h3{font-family:var(--serif);font-size:2.2rem;font-weight:900;line-height:1.05}
@@ -724,7 +724,7 @@ dialog.ficha::backdrop{background:rgba(6,26,16,.65);backdrop-filter:blur(4px)}
     <div class="panel" id="panelComparar" role="tabpanel">
       <h3>Comparar nuestros pueblos</h3>
       <p class="sub">Datos oficiales de gestión de las alcaldías del PAXE, frente a frente. En los pueblos
-        donde estamos en la oposición aún no hay cifras de gestión: ahí manda el trabajo de oposición.</p>
+        donde estamos en la oposición aún no hay cifras de gestión: ahí manda el trabajo de oposición. Las barras se escalan al valor más alto entre nuestros pueblos.</p>
       <div class="comparar-grid">
         <div>
           <label class="campo" for="compA">Primer pueblo</label>
@@ -992,33 +992,30 @@ function dhondt(partidos, pleno, barrera = 5){
 }
 
 function hemiciclo(svg, reparto, colores, pleno){
-  // reparto: [{nombre, concejales}] en orden; colores: {nombre: color}
   const filas = pleno <= 7 ? 2 : pleno <= 13 ? 3 : pleno <= 21 ? 4 : 5;
-  const porFila = [];
-  let resto = pleno;
-  for (let f = 0; f < filas; f++){
-    const n = Math.round(pleno * (f + 1.6) / (filas * (filas + 1.2) / 2 + filas * 0.1));
-    porFila.push(Math.min(n, resto)); resto -= porFila[f];
-  }
-  porFila[filas - 1] += resto;
-  const secuencia = [];
-  reparto.forEach(p => { for (let i = 0; i < p.concejales; i++) secuencia.push(p.nombre); });
-  let idx = 0, puntos = '';
-  const cx = 200, cy = 200;
+  const radios = Array.from({length:filas}, (_, f) => 58 + f * 32);
+  const totalR = radios.reduce((a, b) => a + b, 0);
+  const porFila = radios.map(r => Math.max(1, Math.round(pleno * r / totalR)));
+  while (porFila.reduce((a, b) => a + b, 0) > pleno) porFila[porFila.indexOf(Math.max(...porFila))]--;
+  while (porFila.reduce((a, b) => a + b, 0) < pleno) porFila[filas - 1]++;
+  const posiciones = [];
   porFila.forEach((n, f) => {
-    const r = 62 + f * 30;
     for (let i = 0; i < n; i++){
       const ang = Math.PI - (n === 1 ? Math.PI / 2 : (i / (n - 1)) * Math.PI);
-      const x = cx + r * Math.cos(ang), y = cy - r * Math.sin(ang);
-      const nombre = secuencia[idx++];
-      puntos += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${pleno > 17 ? 10 : 12}"
-        fill="${colores[nombre] || '#ccc'}" stroke="#fff" stroke-width="2"><title>${esc(nombre)}</title></circle>`;
+      posiciones.push({ang, x:200 + radios[f] * Math.cos(ang), y:196 - radios[f] * Math.sin(ang)});
     }
   });
+  posiciones.sort((a, b) => b.ang - a.ang);
+  const secuencia = [];
+  reparto.forEach(p => { for (let i = 0; i < p.concejales; i++) secuencia.push(p.nombre); });
+  const r = pleno > 17 ? 9 : pleno > 11 ? 11 : 13;
+  const puntos = posiciones.map((pos, i) =>
+    `<circle cx="${pos.x.toFixed(1)}" cy="${pos.y.toFixed(1)}" r="${r}" fill="${colores[secuencia[i]] || '#ccc'}"
+      stroke="#fff" stroke-width="2"><title>${esc(secuencia[i])}</title></circle>`).join('');
   const mayoria = Math.floor(pleno / 2) + 1;
   svg.innerHTML = puntos +
-    `<text x="200" y="196" text-anchor="middle" font-family="Fraunces,serif" font-weight="900" font-size="30" fill="#0a2418">${pleno}</text>
-     <text x="200" y="214" text-anchor="middle" font-size="11" font-weight="700" letter-spacing="2" fill="#5c665c">CONCEJALES · MAYORÍA ${mayoria}</text>`;
+    `<text x="200" y="192" text-anchor="middle" font-family="Fraunces,serif" font-weight="900" font-size="28" fill="#0a2418">${pleno}</text>
+     <text x="200" y="210" text-anchor="middle" font-size="10.5" font-weight="700" letter-spacing="1.6" fill="#5c665c">CONCEJALES · MAYORÍA ${mayoria}</text>`;
 }
 
 function abrirFicha(m){
@@ -1160,8 +1157,11 @@ async function renderMapa(d){
     .attr('fill', m => CARGOS[m.estado]?.color || '#555');
   marcadores.append('text').attr('text-anchor','middle').attr('dy','.36em')
     .attr('font-size', 11).text(m => m.estado === 'alcaldia' ? '★' : '●');
+  const ladoEtiqueta = {'Mironcillo':-1, 'Fontiveros':1, 'Ávila':1, 'Allariz':1};
   const etiquetas = marcadores.append('text').attr('class','etiqueta-pueblo')
-    .attr('x', 15).attr('y', 4).attr('font-size', 14).text(m => m.pueblo);
+    .attr('x', m => 15 * (ladoEtiqueta[m.pueblo] || 1))
+    .attr('text-anchor', m => (ladoEtiqueta[m.pueblo] || 1) < 0 ? 'end' : 'start')
+    .attr('y', 4).attr('font-size', 14).text(m => m.pueblo);
 
   const migaProv = document.getElementById('migaProv');
   function zoomProvincia(f){
@@ -1171,13 +1171,13 @@ async function renderMapa(d){
     svg.transition().duration(650).attr('viewBox', vb.join(' '));
     paths.classed('seleccionada', x => x === f);
     migaProv.textContent = '› ' + nombreProv(f) + ' — pulsa España para volver';
-    etiquetas.attr('font-size', 9);
+    etiquetas.attr('font-size', 8.5); marcadores.selectAll('circle').attr('r', 6.5);
   }
   document.getElementById('migaEspana').onclick = () => {
     svg.transition().duration(650).attr('viewBox', `0 0 ${W} ${H}`);
     paths.classed('seleccionada', false);
     migaProv.textContent = '';
-    etiquetas.attr('font-size', 14);
+    etiquetas.attr('font-size', 14); marcadores.selectAll('circle').attr('r', 11);
   };
 }
 
@@ -1214,7 +1214,7 @@ function initPactometro(d){
       `PAXE: <b>${reparto['PAXE']} de ${pleno}</b> concejales · ` +
       (reparto['PAXE'] >= mayoria
         ? '<span class="ok">mayoría absoluta en solitario ✔</span>'
-        : `<span class="no">faltan ${mayoria - reparto['PAXE']} para la mayoría</span>`);
+        : `<span class="no">${mayoria - reparto['PAXE'] === 1 ? 'falta 1' : 'faltan ' + (mayoria - reparto['PAXE'])} para la mayoría</span>`);
     // Chips de pacto
     const chips = document.getElementById('pactoChips');
     chips.innerHTML = partidos.map(p => `
@@ -1229,7 +1229,7 @@ function initPactometro(d){
     document.getElementById('pactoResultado').innerHTML = estado.pacto.size
       ? `Pacto <b>${[...estado.pacto].join(' + ')}</b>: <b>${suma}/${pleno}</b> — ` +
         (suma >= mayoria ? '<b style="color:#4d7c0f">alcanza la mayoría ✔</b>'
-                         : `<b style="color:#b3541e">no llega, faltan ${mayoria - suma}</b>`)
+                         : `<b style="color:#b3541e">no llega, ${mayoria - suma === 1 ? 'falta 1' : 'faltan ' + (mayoria - suma)}</b>`)
       : 'Pulsa partidos para sumar un pacto.';
     // Mayorías posibles con PAXE (combinaciones mínimas)
     const otros = RIVALES.map(r => r.nombre);
@@ -1263,9 +1263,9 @@ function initPactometro(d){
         <p>${paraGanar == null ? 'Ni con el 90 % se gana otro.' :
           paraGanar <= 1 ? 'Al filo: el próximo escaño está a tiro.' : 'Hay que convencer a más vecinos.'}</p></div>
       <div class="margen"><span>Colchón del PAXE</span>
-        <b>${colchon == null ? '—' : '−' + colchon.toFixed(1).replace('.', ',') + ' pts'}</b>
-        <p>${colchon == null ? 'No se pierde concejal ni bajando a cero.' :
-          colchon <= 1 ? 'Al filo: cualquier bajada cuesta un concejal.' : 'Margen cómodo antes de perder un concejal.'}</p></div>
+        <b>${colchon == null ? '—' : colchon.toFixed(1).replace('.', ',') + ' pts de margen'}</b>
+        <p>${colchon == null ? 'No se pierde concejal ni bajando a cero.' : 'Puedes bajar eso antes de perder un concejal. ' + (
+          colchon <= 1 ? 'Al filo: cualquier bajada cuesta un concejal.' : 'Margen cómodo.') }</p></div>
       <div class="margen"><span>Mayoría absoluta</span>
         <b>${mayoria} de ${pleno}</b>
         <p>En ${esc(m.pueblo)} hacen falta ${mayoria} concejales para gobernar en solitario.</p></div>`;
@@ -1329,10 +1329,10 @@ function initSimulador(){
     document.getElementById('simMayoria').innerHTML =
       `PAXE: <b>${reparto['PAXE']} de ${pleno}</b> · ` +
       (reparto['PAXE'] >= mayoria ? '<span class="ok">mayoría absoluta ✔</span>'
-                                  : `<span class="no">faltan ${mayoria - reparto['PAXE']}</span>`);
+                                  : `<span class="no">${mayoria - reparto['PAXE'] === 1 ? 'falta 1' : 'faltan ' + (mayoria - reparto['PAXE'])}</span>`);
     document.getElementById('simResultado').innerHTML =
       partidos.map(p => `<b style="color:${colores[p.nombre]}">●</b> ${p.nombre}: ` +
-        `${p.voto.toFixed(1).replace('.', ',')} % → <b>${reparto[p.nombre]}</b> concejales`).join('<br>');
+        `${p.voto.toFixed(1).replace('.', ',')} % → <b>${reparto[p.nombre]}</b> ${reparto[p.nombre] === 1 ? 'concejal' : 'concejales'}`).join('<br>');
     // Curva % -> concejales
     const pts = [];
     for (let v = 0; v <= 70; v += 1)
