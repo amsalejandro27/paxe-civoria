@@ -454,6 +454,16 @@ details p{color:var(--muted);line-height:1.6;margin-top:.6rem}
 .titular-auto h3{font-family:var(--serif);font-size:clamp(1.5rem,3vw,2.2rem);font-weight:900;line-height:1.15;margin:.4rem 0 .6rem}
 .titular-auto p{color:var(--muted);line-height:1.6;margin-bottom:1rem}
 @media (prefers-reduced-motion:reduce){.gobierno-card,.paso,.chip.objetivo{transition:none}.gobierno-card:hover,.paso:hover,.chip.objetivo:hover{transform:none}}
+
+/* ---- Tablón ---- */
+.tablon-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.1rem}
+.publicacion{background:#fff;border:1.5px solid var(--line);border-top:8px solid #7fb800;border-radius:22px;padding:1.6rem;transition:transform .2s ease,border-color .2s ease}
+.publicacion:hover{transform:translateY(-3px)}
+.publicacion h3{font-family:var(--serif);font-size:1.45rem;font-weight:900;line-height:1.2;margin:.5rem 0 .7rem}
+.publicacion .meta{font-size:.85rem;font-weight:800;color:#4d7c0f;letter-spacing:.03em}
+.publicacion p{color:var(--muted);line-height:1.65;margin-bottom:.7rem}
+.publicacion a{font-weight:800}
+@media (prefers-reduced-motion:reduce){.publicacion{transition:none}.publicacion:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -1018,6 +1028,23 @@ details p{color:var(--muted);line-height:1.6;margin-top:.6rem}
       <h2>La historia del PAXE, <em>desde el 14 de diciembre.</em></h2>
     </div>
     <div id="cronologiaContenido"></div>
+  </div>
+</section>
+
+
+<!-- TABLÓN DEL PARTIDO -->
+<section id="tablon" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">Tablón del partido</span>
+      <h2>Lo que dice el PAXE, <em>de primera mano.</em></h2>
+      <p class="lead">Publicaciones de la secretaría general y de los cargos del partido.
+      Se escriben en GitHub y aparecen aquí solas.</p>
+    </div>
+    <div id="tablonContenido"><p class="nota">Cargando publicaciones…</p></div>
+    <p style="margin-top:1.6rem"><a class="btn" target="_blank" rel="noopener"
+      href="https://github.com/amsalejandro27/paxe-civoria/issues/new?labels=publicacion&title=Título%20de%20la%20publicación">
+      Escribir una publicación</a></p>
   </div>
 </section>
 
@@ -2384,7 +2411,32 @@ function initNocheElectoral(d){
   };
 }
 
+
+// ---- Tablón de publicaciones (issues de GitHub con etiqueta publicacion) ----
+async function initTablon(){
+  const cont = document.getElementById('tablonContenido');
+  if (!cont) return;
+  try {
+    const r = await fetch('https://api.github.com/repos/amsalejandro27/paxe-civoria/issues?labels=publicacion&state=all&per_page=12');
+    if (!r.ok) throw new Error(r.status);
+    const issues = (await r.json()).filter(i => !i.pull_request);
+    if (!issues.length){ cont.innerHTML = '<p class="nota">Aún no hay publicaciones. La primera puede ser la tuya.</p>'; return; }
+    cont.innerHTML = '<div class="tablon-grid">' + issues.map(i => `
+      <article class="publicacion">
+        <span class="meta">${esc(i.user.login)} · ${new Date(i.created_at).toLocaleDateString('es-ES',
+          {day:'numeric',month:'long',year:'numeric'})}</span>
+        <h3>${esc(i.title)}</h3>
+        ${(i.body || '').split(/\n{2,}/).map(p => `<p>${esc(p.trim())}</p>`).join('')}
+        <a href="${i.html_url}" target="_blank" rel="noopener">Ver en GitHub →</a>
+      </article>`).join('') + '</div>';
+  } catch (e) {
+    cont.innerHTML = '<p class="nota">No se pudo cargar el tablón ahora mismo; las publicaciones están en ' +
+      '<a href="https://github.com/amsalejandro27/paxe-civoria/issues?q=label%3Apublicacion" target="_blank" rel="noopener">GitHub</a>.</p>';
+  }
+}
+
 initSimulador();
+initTablon();
 initCalculadora();
 initCalendario();
 cargarDatos();
