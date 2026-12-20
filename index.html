@@ -517,7 +517,7 @@ details p{color:var(--muted);line-height:1.6;margin-top:.6rem}
 #selectorIdioma svg{width:20px;height:14px;border-radius:3px;display:block}
 .cuenta-atras,.banda-hito{display:none}
 .nav{top:33px}
-#selectorIdioma{top:2.7rem}
+#selectorIdioma{top:.18rem;right:.6rem;padding:.14rem;background:rgba(10,36,24,.92)}
 .hero{background:#0a2418}
 .nav{background:rgba(10,36,24,.88);backdrop-filter:blur(12px)}
 </style>
@@ -2490,7 +2490,7 @@ async function initObjetivos(d){
         data-provincia="${esc(p)}">${esc(p)}</button>`).join('')}
     </div>
     <input type="search" id="buscaObjetivo" list="listaObjetivos"
-      placeholder="Busca un pueblo… (p. ej. Arévalo)" aria-label="Buscar pueblo objetivo">
+      placeholder="Busca un pueblo…" aria-label="Buscar pueblo objetivo">
     <datalist id="listaObjetivos"></datalist>
     <label class="check-comarcas"><input type="checkbox" id="verComarcas"> Ver comarcas</label>
     <p class="nota" id="comarcaInfo"></p>`;
