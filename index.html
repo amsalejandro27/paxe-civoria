@@ -1102,7 +1102,7 @@ async function renderMapa(d){
   try {
     [topo, comarcasGeo] = await Promise.all([
       fetch('https://cdn.jsdelivr.net/npm/es-atlas@0.6.0/es/provinces.json').then(r => r.json()),
-      fetch('assets/comarcas.json').then(r => r.json()).catch(() => null)
+      fetch('assets/comarcas.json?v=3').then(r => r.json()).catch(() => null)
     ]);
   } catch(e){
     cont.innerHTML = '<p style="color:#cfdcc4;padding:2rem">El mapa no ha podido cargar; usa las tarjetas de provincias.</p>';
@@ -1208,7 +1208,8 @@ async function renderMapa(d){
     gComarcas.selectAll('text.comarca-nombre')
       .attr('font-size', Math.max(2.6, 17 * k))
       .attr('stroke-width', Math.max(.6, 4 * k));
-    gComarcas.selectAll('path.comarca').attr('stroke-width', Math.max(.35, 1.6 * k));
+    gComarcas.selectAll('path.comarca').attr('stroke-width', Math.max(.35, 1.6 * k))
+      .attr('stroke-dasharray', `${Math.max(1.2, 7 * k)} ${Math.max(.8, 4.5 * k)}`);
     gMuni.selectAll('path.muni-prov').attr('stroke-width', Math.max(.12, .6 * k));
     gMuni.selectAll('path.muni-nuestro').attr('stroke-width', Math.max(.3, 1.6 * k));
   }
