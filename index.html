@@ -505,11 +505,25 @@ details p{color:var(--muted);line-height:1.6;margin-top:.6rem}
 #btnGallego:hover{border-color:var(--lime);color:var(--lime)}
 #btnGallego[aria-pressed="true"]{background:var(--lime);color:var(--ink);border-color:var(--lime)}
 .nav-links{align-items:center;gap:1.1rem}
+
+/* ---- Marquesina de novedades + selector de idioma ---- */
+.marquee-novedades{background:var(--lime);color:var(--ink);overflow:hidden;font-weight:800;font-size:.88rem;padding:.42rem 0;position:relative;z-index:60}
+.marquee-novedades-track{display:flex;gap:3rem;white-space:nowrap;width:max-content;animation:marqueeNov 36s linear infinite}
+@keyframes marqueeNov{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.marquee-novedades-track{animation:none}}
+#selectorIdioma{position:fixed;top:.55rem;right:.7rem;z-index:80;display:flex;gap:.3rem;background:rgba(10,36,24,.82);border:1px solid rgba(184,230,46,.45);border-radius:999px;padding:.28rem}
+#selectorIdioma button{background:transparent;border:0;border-radius:999px;padding:.22rem .55rem;cursor:pointer;font:inherit;font-weight:800;font-size:.78rem;color:#e8f3da;display:inline-flex;gap:.35rem;align-items:center}
+#selectorIdioma button[aria-pressed="true"]{background:var(--lime);color:var(--ink)}
+#selectorIdioma svg{width:20px;height:14px;border-radius:3px;display:block}
+.cuenta-atras,.banda-hito{display:none}
 </style>
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
 
+<div class="marquee-novedades" id="marqueeNovedades" aria-label="Novedades del partido">
+  <div class="marquee-novedades-track" id="marqueeNovedadesTrack"></div>
+</div>
 <header class="nav" id="nav">
   <div class="wrap nav-in">
     <a class="brand" href="#inicio" aria-label="PAXE, inicio">
@@ -1109,7 +1123,8 @@ details p{color:var(--muted);line-height:1.6;margin-top:.6rem}
       Se escriben en GitHub y aparecen aquí solas.</p>
     </div>
     <div id="tablonContenido"><p class="nota">Cargando publicaciones…</p></div>
-    <p style="margin-top:1.6rem"><a class="btn" target="_blank" rel="noopener"
+    <p style="margin-top:1.6rem"><a class="btn" href="tablon.html">Abrir El Tablón del PAXE</a>
+    <a class="btn ghost" target="_blank" rel="noopener" style="color:var(--ink);border-color:var(--ink)"
       href="https://github.com/amsalejandro27/paxe-civoria/issues/new?labels=publicacion&title=Título%20de%20la%20publicación">
       Escribir una publicación</a></p>
   </div>
@@ -2621,7 +2636,7 @@ async function initTablon(){
           {day:'numeric',month:'long',year:'numeric'})}</span>
         <h3>${esc(i.title)}</h3>
         ${(i.body || '').split(/\n{2,}/).map(p => `<p>${esc(p.trim())}</p>`).join('')}
-        <a href="${i.html_url}" target="_blank" rel="noopener">Ver en GitHub →</a>
+        <a href="tablon.html">Leer en El Tablón →</a>
       </article>`).join('') + '</div>';
   } catch (e) {
     cont.innerHTML = '<p class="nota">No se pudo cargar el tablón ahora mismo; las publicaciones están en ' +
@@ -2646,14 +2661,20 @@ function initPortada(d){
     const chip = document.createElement('p');
     chip.id = 'cuentaAtrasHero'; chip.className = 'cuenta-atras';
     cta.after(chip);
+    const track = document.getElementById('marqueeNovedadesTrack');
     const tick = () => {
       const {ahora, objetivo} = proximoDomingo21();
       const ms = objetivo - ahora;
       const h = Math.floor(ms / 3.6e6), m = Math.floor(ms % 3.6e6 / 6e4),
             s = Math.floor(ms % 6e4 / 1e3);
-      chip.textContent = ahora.getDay() === 0 && ahora.getHours() < 21
+      const texto = ahora.getDay() === 0 && ahora.getHours() < 21
         ? `🔴 Hoy hay municipales · faltan ${h}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`
         : `Municipales cada domingo a las 21:00 · faltan ${Math.floor(h/24)} días y ${h%24} h`;
+      if (track && track.dataset.texto !== texto){
+        track.dataset.texto = texto;
+        const extra = track.dataset.extra || '';
+        track.innerHTML = Array(4).fill(`<span>${texto}</span>${extra}`).join('');
+      }
     };
     tick(); setInterval(tick, 1000);
   }
@@ -2669,6 +2690,8 @@ function initPortada(d){
       const banda = document.createElement('p');
       banda.className = 'banda-hito';
       banda.textContent = '🎉 Hito de la semana: ' + cambios.join(' · ');
+      const tr = document.getElementById('marqueeNovedadesTrack');
+      if (tr) tr.dataset.extra = `<span>🎉 Hito de la semana: ${cambios.join(' · ')}</span>`;
       document.getElementById('cuentaAtrasHero')?.after(banda);
     }
     const ahora = new Date(new Date().toLocaleString('en-US', {timeZone:'Europe/Madrid'}));
@@ -2746,10 +2769,9 @@ function initGallego(){
   nav.appendChild(btn);
   let activo = false;
   const originales = new Map();
-  btn.onclick = () => {
-    activo = !activo;
+  const aplicar = () => {
     btn.setAttribute('aria-pressed', String(activo));
-    btn.textContent = activo ? 'ES' : 'GL';
+    btnES.setAttribute('aria-pressed', String(!activo));
     document.querySelectorAll('a,button,h1,h2,span,b,em').forEach(el => {
       if (el.children.length && el.tagName !== 'H2') return;
       if (el.tagName === 'H2') return;
@@ -2758,6 +2780,8 @@ function initGallego(){
       else if (!activo && originales.has(el)) el.textContent = originales.get(el);
     });
   };
+  btn.onclick = () => { if (!activo){ activo = true; aplicar(); } };
+  btnES.onclick = () => { if (activo){ activo = false; aplicar(); } };
 }
 
 // ---- Ficha de cargo ----

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El Tablón del PAXE — Partido Abulense por España</title>
+<meta name="description" content="Publicaciones de la secretaría general y los cargos del PAXE en Civoria.">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,900;1,900&family=Archivo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0a2418;--lime:#b8e62e;--paper:#f4efe2;--muted:#5c665c;--line:#ddd5bd}
+*{box-sizing:border-box;margin:0}
+body{font-family:Archivo,system-ui,sans-serif;background:var(--paper);color:var(--ink)}
+.wrap{max-width:880px;margin:0 auto;padding:0 1.2rem}
+header{background:var(--ink);color:#fff;padding:1rem 0}
+header .wrap{display:flex;align-items:center;gap:1rem}
+header img.simbolo{height:44px;width:auto}
+header img.letras{height:24px;width:auto;display:block}
+header a.volver{margin-left:auto;color:var(--lime);font-weight:800;text-decoration:none}
+.cabecera{text-align:center;padding:3.2rem 0 2rem;border-bottom:4px double var(--ink)}
+.cabecera .kicker{letter-spacing:.22em;font-weight:800;font-size:.8rem;color:#4d7c0f;text-transform:uppercase}
+.cabecera h1{font-family:Fraunces,serif;font-weight:900;font-size:clamp(2.6rem,7vw,4.6rem);line-height:1}
+.cabecera h1 em{color:#6da300}
+.cabecera p{color:var(--muted);margin-top:.8rem}
+article{background:#fff;border:1.5px solid var(--line);border-radius:24px;padding:2rem;margin:1.6rem 0}
+article .meta{font-size:.85rem;font-weight:800;color:#4d7c0f;letter-spacing:.04em;text-transform:uppercase}
+article h2{font-family:Fraunces,serif;font-weight:900;font-size:clamp(1.7rem,4vw,2.5rem);line-height:1.12;margin:.6rem 0 1rem}
+article p{line-height:1.75;color:#2c3a2e;margin-bottom:1rem;font-size:1.05rem}
+article p:first-of-type::first-letter{font-family:Fraunces,serif;font-size:3.1em;font-weight:900;float:left;line-height:.85;padding-right:.12em;color:#6da300}
+.firma{border-top:1px solid var(--line);padding-top:1rem;color:var(--muted);font-weight:700}
+footer{text-align:center;color:var(--muted);padding:2.5rem 0 3rem}
+.btn{display:inline-block;background:var(--lime);color:var(--ink);font-weight:800;border-radius:999px;padding:.8rem 1.5rem;text-decoration:none;border:2px solid var(--ink)}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <img class="simbolo" src="assets/logo-simbolo.png" alt="">
+  <img class="letras" src="assets/logo-letras.png" alt="PAXE">
+  <a class="volver" href="./">← Volver a la web</a>
+</div></header>
+<main class="wrap">
+  <div class="cabecera">
+    <span class="kicker">El periódico del partido</span>
+    <h1>El Tablón <em>del PAXE</em></h1>
+    <p>Publicaciones de la secretaría general y de los cargos del Partido Abulense por España en Civoria.</p>
+  </div>
+  <div id="publicaciones"><p style="padding:2rem 0">Cargando publicaciones…</p></div>
+  <p style="text-align:center;margin:2rem 0">
+    <a class="btn" target="_blank" rel="noopener"
+      href="https://github.com/amsalejandro27/paxe-civoria/issues/new?labels=publicacion&title=Título%20de%20la%20publicación">
+      Escribir una publicación</a></p>
+</main>
+<footer>Ávila, en el mapa · Partido ficticio dentro de Civoria</footer>
+<script>
+const esc = t => String(t ?? '').replace(/[&<>"']/g,
+  c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+(async () => {
+  const cont = document.getElementById('publicaciones');
+  try {
+    const r = await fetch('https://api.github.com/repos/amsalejandro27/paxe-civoria/issues?labels=publicacion&state=all&per_page=30');
+    if (!r.ok) throw new Error(r.status);
+    const issues = (await r.json()).filter(i => !i.pull_request);
+    cont.innerHTML = issues.length ? issues.map(i => `
+      <article>
+        <span class="meta">${esc(i.user.login)} · ${new Date(i.created_at).toLocaleDateString('es-ES',
+          {day:'numeric',month:'long',year:'numeric'})}</span>
+        <h2>${esc(i.title)}</h2>
+        ${(i.body || '').split(/\n{2,}/).map(p => `<p>${esc(p.trim())}</p>`).join('')}
+        <p class="firma">— ${esc(i.user.login)}, PAXE</p>
+      </article>`).join('')
+      : '<p style="padding:2rem 0">Aún no hay publicaciones.</p>';
+  } catch (e) {
+    cont.innerHTML = '<p style="padding:2rem 0">No se pudo cargar el tablón ahora mismo.</p>';
+  }
+})();
+</script>
+</body>
+</html>
