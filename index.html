@@ -487,6 +487,19 @@ details p{color:var(--muted);line-height:1.6;margin-top:.6rem}
 #mapaAvila path.comarca-linea{fill:rgba(201,154,60,.08);stroke:#c99a3c;stroke-width:1.6;stroke-dasharray:6 4;cursor:pointer}
 #mapaAvila path.buscado{stroke:#0a2418;stroke-width:3}
 #btnGallego{min-height:40px}
+
+/* ---- D'Hondt visual ---- */
+.dhondt-barras{margin:1rem 0}
+.dhondt-fila{display:grid;grid-template-columns:110px 1fr 2rem auto;gap:.7rem;align-items:center;padding:.45rem 0;border-bottom:1px solid var(--line)}
+.dhondt-nombre{font-weight:900}
+.dhondt-barra{height:16px;background:rgba(10,36,24,.08);border-radius:999px;overflow:hidden}
+.dhondt-barra i{display:block;height:100%;border-radius:999px}
+.dhondt-fila b{font-family:var(--serif);font-size:1.25rem;text-align:right}
+.dhondt-puntos{color:#7fb800;letter-spacing:.15em;font-size:.8rem}
+.cocientes{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.6rem}
+.cociente{border:2px solid;border-radius:999px;padding:.35rem .8rem;font-size:.88rem;background:#fff}
+.cociente b{font-family:var(--serif)}
+.cociente small{color:var(--muted)}
 </style>
 </head>
 <body>
@@ -1416,15 +1429,28 @@ function fichaCompleta(m){
     return dhondt(partidos.map(p => p.nombre === 'PAXE' ? {...p, voto:votoPaxe}
       : {...p, voto:p.voto / sumaOtros * resto}), pleno)['PAXE'];
   };
-  return `<h4 style="margin-top:1.4rem">Reparto D'Hondt paso a paso · pleno de ${pleno}</h4>
+  const maxVoto = Math.max(...partidos.map(p => p.voto));
+  return `<h4 style="margin-top:1.4rem">Reparto D'Hondt · pleno de ${pleno}</h4>
     <p class="nota">${esc(fuerzas.nota)} Porcentajes sin dato oficial: estimación propia.</p>
-    <ol style="margin:.6rem 0;padding-left:1.4rem">
-      ${cocientes.slice(0, pleno).map(c => `<li><span style="color:${c.color};font-weight:900">${esc(c.nombre)}</span>
-        · cociente ${c.q.toFixed(1).replace('.', ',')} (voto ÷ ${c.divisor})</li>`).join('')}
-    </ol>
-    <p><b>Resultado:</b> ${partidos.map(p => `${esc(p.nombre)} ${reparto[p.nombre]}`).join(' · ')}</p>
-    <p><b>¿Y si el PAXE sube o baja 5 puntos?</b> Con +5: ${escenario(5)} concejales ·
-    con −5: ${escenario(-5)} concejales (ahora ${reparto['PAXE']}).</p>`;
+    <div class="dhondt-barras">
+      ${partidos.slice().sort((a,b) => reparto[b.nombre] - reparto[a.nombre]).map(p => `
+        <div class="dhondt-fila">
+          <span class="dhondt-nombre" style="color:${p.color}">${esc(p.nombre)}</span>
+          <div class="dhondt-barra"><i style="width:${p.voto / maxVoto * 100}%;background:${p.color}"></i></div>
+          <b>${reparto[p.nombre]}</b>
+          <span class="dhondt-puntos">${'●'.repeat(reparto[p.nombre])}</span>
+        </div>`).join('')}
+    </div>
+    <p class="nota" style="margin-top:.9rem">Así se reparten, cociente a cociente
+    (voto ÷ 1, ÷ 2, ÷ 3…):</p>
+    <div class="cocientes">
+      ${cocientes.slice(0, pleno).map((c,i) => `
+        <span class="cociente" style="border-color:${c.color}">
+          <b>${i+1}</b> <span style="color:${c.color};font-weight:900">${esc(c.nombre)}</span>
+          ${c.q.toFixed(1).replace('.', ',')} <small>÷${c.divisor}</small></span>`).join('')}
+    </div>
+    <p style="margin-top:1rem"><b>¿Y si el PAXE sube o baja 5 puntos?</b>
+    Con +5: ${escenario(5)} concejales · con −5: ${escenario(-5)} concejales (ahora ${reparto['PAXE']}).</p>`;
 }
 
 function abrirFicha(m){
