@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Logotipo del PAXE: la A de Ávila con las almenas de la muralla">
+  <circle cx="100" cy="100" r="95" fill="#b8e62e" stroke="#0a2418" stroke-width="5"/>
+  <!-- A de Ávila / Abulense: dos lienzos de muralla que se encuentran -->
+  <polygon points="40,157 81,60 119,60 160,157 132,157 115,109 85,109 68,157" fill="#0a2418"/>
+  <!-- Almenas -->
+  <rect x="82" y="46" width="9" height="15" fill="#0a2418"/>
+  <rect x="95.5" y="46" width="9" height="15" fill="#0a2418"/>
+  <rect x="109" y="46" width="9" height="15" fill="#0a2418"/>
+  <!-- Puerta de la muralla -->
+  <path d="M87,157 L87,131 A13,13 0 0 1 113,131 L113,157 Z" fill="#f4efe2"/>
+  <!-- Base / camino de ronda -->
+  <rect x="32" y="157" width="136" height="7" fill="#0a2418"/>
+</svg>

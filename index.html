@@ -11,7 +11,8 @@
 <meta property="og:description" content="Centro conservador, municipalista. Vivienda, transporte y mundo rural. Ávila, en el mapa.">
 <meta property="og:image" content="assets/avila-muralla.webp">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='47' fill='%23b8e62e' stroke='%230a2418' stroke-width='4'/%3E%3Ctext x='50' y='60' font-family='Arial Black,Arial' font-size='26' font-weight='900' text-anchor='middle' fill='%230a2418'%3EPAXE%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,600&family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -38,11 +39,10 @@ a{color:inherit}
 .nav.scrolled{background:rgba(10,36,24,.92);backdrop-filter:blur(12px);box-shadow:0 8px 30px rgba(0,0,0,.25)}
 .nav-in{display:flex;align-items:center;gap:2rem;padding:.85rem 0}
 .brand{display:flex;align-items:center;gap:.7rem;text-decoration:none;color:#fff}
-.emblem{width:46px;height:46px;border-radius:50%;background:var(--lime);border:2px solid var(--ink);
-  display:grid;place-items:center;font-weight:900;font-size:.72rem;letter-spacing:.04em;color:var(--ink);flex:none}
+.emblem{width:48px;height:48px;border-radius:50%;flex:none;display:block}
 .brand b{font-size:1.05rem;letter-spacing:.02em;display:block;line-height:1.1}
 .brand small{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--lime-soft)}
-.nav-links{display:flex;gap:1.6rem;margin-left:auto}
+.nav-links{display:flex;gap:1.25rem;margin-left:auto}
 .nav-links a{color:#fff;text-decoration:none;font-weight:600;font-size:.92rem;position:relative;padding:.3rem 0}
 .nav-links a::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--lime);transition:width .25s}
 .nav-links a:hover::after{width:100%}
@@ -189,6 +189,29 @@ h2 em{font-style:italic;color:#4d7c0f}
 .fila-oposicion b{font-family:var(--serif);font-size:1.3rem}
 .fila-oposicion span{color:var(--muted)}
 
+/* Mapa */
+.mapa-sec{background:var(--ink);color:var(--cream)}
+.mapa-sec .sec-head .kicker{color:var(--lime)}
+.mapa-sec .sec-head .kicker::before{background:var(--lime)}
+.mapa-sec h2 em{color:var(--lime)}
+.mapa-sec .lead{color:#cfdcc4}
+.leyenda{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;margin-bottom:2rem;font-size:.9rem;font-weight:600}
+.leyenda span{display:inline-flex;align-items:center;gap:.5rem}
+.leyenda i{width:16px;height:16px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:2px solid #fff;display:inline-block}
+.mapas{display:grid;grid-template-columns:1.35fr .85fr;gap:1.4rem}
+.mapa-card{background:var(--ink-2);border:1px solid rgba(184,230,46,.28);border-radius:22px;padding:1.4rem}
+.mapa-card h3{font-family:var(--serif);font-size:1.5rem;font-weight:900;margin-bottom:.3rem}
+.mapa-card p{color:#b9c8ab;font-size:.92rem;margin-bottom:1rem}
+.mapa-box{height:460px;border-radius:14px;overflow:hidden;z-index:0}
+.mapas-prov{display:grid;gap:1.4rem}
+.mapas-prov .mapa-box{height:300px}
+.pin{width:30px;height:30px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);
+  border:3px solid #fff;box-shadow:0 4px 12px rgba(0,0,0,.45);display:grid;place-items:center}
+.pin b{transform:rotate(45deg);font-size:.72rem;font-weight:900;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+.leaflet-popup-content{font-family:var(--sans);font-size:.95rem;line-height:1.45}
+.leaflet-popup-content b{font-size:1.05rem}
+@media (max-width:1020px){.mapas{grid-template-columns:1fr}.mapa-box{height:380px}}
+
 /* Actualidad */
 .noticias{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem}
 .noticia{border-top:3px solid var(--ink);padding-top:1.4rem}
@@ -256,7 +279,7 @@ footer .brand b{color:#fff}
 <header class="nav" id="nav">
   <div class="wrap nav-in">
     <a class="brand" href="#inicio" aria-label="PAXE, inicio">
-      <span class="emblem" aria-hidden="true">PAXE</span>
+      <img class="emblem" src="assets/logo.svg" alt="" aria-hidden="true">
       <span><b>PAXE</b><small>Ávila, en el mapa</small></span>
     </a>
     <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks">Menú</button>
@@ -266,6 +289,7 @@ footer .brand b{color:#fff}
       <a href="#objetivos">Objetivos</a>
       <a href="#equipo">Equipo</a>
       <a href="#presencia">Presencia</a>
+      <a href="#mapa">Mapa</a>
       <a href="#actualidad">Actualidad</a>
     </nav>
     <a class="btn small" href="https://civoria.es/partido/p_UYa1BA7Cit88" target="_blank" rel="noopener">Ficha en Civoria</a>
@@ -277,6 +301,7 @@ footer .brand b{color:#fff}
 <div class="hero" id="inicio">
   <div class="hero-bg"><img src="assets/avila-muralla.webp" alt="La muralla de Ávila al atardecer, con la sierra nevada al fondo" fetchpriority="high"></div>
   <div class="wrap hero-in">
+    <img src="assets/logo.svg" alt="Logotipo del PAXE" width="92" height="92" style="margin-bottom:1.4rem">
     <span class="kicker">Partido fundado el 14 de diciembre de 2026 · Civoria</span>
     <h1>Ávila, <em>en el mapa.</em></h1>
     <p class="hero-sub">Somos el <b>Partido Abulense por España (PAXE)</b>: centro conservador y municipalista.
@@ -289,10 +314,10 @@ footer .brand b{color:#fff}
   </div>
   <div class="stats">
     <div class="wrap stats-in">
-      <div class="stat"><b data-count="5">5</b><span>Afiliados</span></div>
-      <div class="stat"><b data-count="2">2</b><span>Alcaldías</span></div>
-      <div class="stat"><b data-count="2">2</b><span>En la oposición</span></div>
-      <div class="stat"><b>2266.º</b><span>Ranking nacional</span></div>
+      <div class="stat"><b id="statAfiliados" data-count="5">5</b><span>Afiliados</span></div>
+      <div class="stat"><b id="statAlcaldias" data-count="2">2</b><span>Alcaldías</span></div>
+      <div class="stat"><b id="statOposicion" data-count="2">2</b><span>En la oposición</span></div>
+      <div class="stat"><b id="statRanking">2266.º</b><span>Ranking nacional</span></div>
     </div>
     <div class="almenas" aria-hidden="true"></div>
   </div>
@@ -323,6 +348,13 @@ footer .brand b{color:#fff}
         <p>Hoy gobernamos <b>Fontiveros</b> y <b>Mironcillo</b>, hacemos oposición en otros dos municipios y
           sumamos cinco afiliados. Es un comienzo modesto, y lo decimos sin complejos: cada alcaldía se gana
           pueblo a pueblo, domingo a domingo.</p>
+        <p>Nuestro nombre lo dice todo, y lo decimos en serio: <b>Abulense</b> y <b>por España</b>. Amamos
+          España, y precisamente por eso creemos que un país se construye desde abajo: desde sus municipios
+          pequeños, desde cada pueblo que resiste, y en concreto desde <b>Ávila</b>, una provincia que
+          demasiadas veces ha quedado fuera del mapa de las decisiones.</p>
+        <p>Y lo decimos también sin complejos: estamos <b>abiertos a negociar con otras fuerzas de todos los
+          espectros</b> —de izquierdas, de centro o de derechas— siempre que sea en defensa de nuestra
+          provincia y de nuestro país. Los pactos no nos dan miedo; nos da miedo que Ávila siga esperando.</p>
       </div>
       <ul class="principios reveal">
         <li><span class="n">01</span><div><b>Municipalismo de verdad</b>
@@ -333,6 +365,8 @@ footer .brand b{color:#fff}
           <span>Ávila no es un lugar de paso entre Madrid y Salamanca: es un destino.</span></div></li>
         <li><span class="n">04</span><div><b>España desde lo local</b>
           <span>Defender España empieza por defender tu pueblo.</span></div></li>
+        <li><span class="n">05</span><div><b>Pactos sin complejos</b>
+          <span>Negociar con quien sea, de cualquier espectro, si es por Ávila y por España.</span></div></li>
       </ul>
     </div>
   </div>
@@ -438,7 +472,7 @@ footer .brand b{color:#fff}
       <p class="lead">La ejecutiva del PAXE según la ficha oficial del partido en Civoria, con el pueblo
         de cada afiliado.</p>
     </div>
-    <div class="equipo">
+    <div class="equipo" id="equipoGrid">
       <article class="persona reveal">
         <div class="avatar" aria-hidden="true">A</div>
         <h3>amsalejandro27</h3>
@@ -477,7 +511,7 @@ footer .brand b{color:#fff}
     </div>
     <p class="nota">Datos de afiliación, cargos y pueblos tomados de la
       <a href="https://civoria.es/partido/p_UYa1BA7Cit88" target="_blank" rel="noopener">ficha oficial del PAXE en Civoria</a>
-      a 20 de diciembre de 2026. En el juego, cada cuenta gobierna o disputa un solo pueblo: por eso cada
+      a <span id="fechaDatos">20 de diciembre de 2026</span>, y se actualiza automáticamente desde el juego. En Civoria, cada cuenta gobierna o disputa un solo pueblo: por eso cada
       afiliado aparece ligado al suyo.</p>
   </div>
 </section>
@@ -491,7 +525,7 @@ footer .brand b{color:#fff}
       <p class="lead">Dos alcaldías en la provincia de Ávila, ambas primeras de su comarca, y oposición en
         Ávila capital y Allariz.</p>
     </div>
-    <div class="presencia-grid">
+    <div class="presencia-grid" id="presenciaGrid">
       <article class="muni reveal">
         <div class="muni-foto"><img src="assets/fontiveros.jpg" alt="Iglesia de San Juan Bautista de Fontiveros, Ávila" loading="lazy"></div>
         <div class="muni-body">
@@ -527,10 +561,33 @@ footer .brand b{color:#fff}
         </article>
       </div>
     </div>
-    <div class="fila-oposicion reveal">
+    <div class="fila-oposicion reveal" id="filaOposicion">
       <div><b>Ávila capital</b> <span>— Anotop At, portavoz, en la oposición</span></div>
       <div><b>Allariz</b> <span>— Boloncho, secretaría de organización, en la oposición</span></div>
     </div>
+  </div>
+</section>
+
+<!-- MAPA -->
+<section class="mapa-sec" id="mapa">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">Mapa del PAXE</span>
+      <h2>Ávila, en el mapa. <em>Y España también.</em></h2>
+      <p class="lead">Todos los pueblos donde el PAXE está presente en Civoria, en el mapa nacional y
+        provincia a provincia. El color de cada marcador indica el cargo que ocupamos allí.</p>
+    </div>
+    <div class="leyenda reveal" id="leyenda" aria-label="Leyenda de cargos"></div>
+    <div class="mapas reveal">
+      <div class="mapa-card">
+        <h3>España</h3>
+        <p>Presencia nacional del partido.</p>
+        <div class="mapa-box" id="mapaNacional" role="application" aria-label="Mapa de España con los pueblos del PAXE"></div>
+      </div>
+      <div class="mapas-prov" id="mapasProvincia"></div>
+    </div>
+    <p class="nota" style="color:#b9c8ab">Marcadores según la ficha oficial del partido; el mapa se
+      actualiza automáticamente cuando cambian nuestros pueblos o cargos en el juego.</p>
   </div>
 </section>
 
@@ -541,7 +598,7 @@ footer .brand b{color:#fff}
       <span class="kicker">Actualidad</span>
       <h2>Últimas noticias <em>del partido.</em></h2>
     </div>
-    <div class="noticias">
+    <div class="noticias" id="noticiasGrid">
       <article class="noticia reveal">
         <time datetime="2026-12-14">14 dic 2026</time>
         <h3>Nace el Partido Abulense por España</h3>
@@ -581,7 +638,7 @@ footer .brand b{color:#fff}
   <div class="wrap">
     <div class="foot-grid">
       <a class="brand" href="#inicio">
-        <span class="emblem" aria-hidden="true">PAXE</span>
+        <img class="emblem" src="assets/logo.svg" alt="" aria-hidden="true">
         <span><b>PAXE</b><small>Partido Abulense por España</small></span>
       </a>
       <nav class="foot-links" aria-label="Pie de página">
@@ -602,7 +659,136 @@ footer .brand b{color:#fff}
   </div>
 </footer>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
+// ===== Datos oficiales (data.json, actualizado automáticamente desde Civoria) =====
+const CARGOS = {
+  alcaldia:              {label:'Alcaldía',                    color:'#7fb800'},
+  gobierno:              {label:'Equipo de gobierno',          color:'#0e7c86'},
+  oposicion:             {label:'Oposición',                   color:'#e08a00'},
+  autonomico:            {label:'Escaño autonómico',           color:'#2563eb'},
+  congreso:              {label:'Escaño en el Congreso',       color:'#c0392b'},
+  presidencia_autonomica:{label:'Presidencia autonómica',      color:'#c99a3c'},
+  presidencia_gobierno:  {label:'Presidencia del Gobierno',    color:'#111111'},
+  sin_pueblo:            {label:'Sin pueblo todavía',          color:'#8a8f7a'}
+};
+const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pinIcon = estado => L.divIcon({className:'', iconSize:[30,30], iconAnchor:[15,28], popupAnchor:[0,-26],
+  html:`<div class="pin" style="background:${CARGOS[estado]?.color || '#555'}"><b>${estado==='alcaldia'?'★':'●'}</b></div>`});
+const popupHtml = m => `<b>${esc(m.pueblo)}</b> (${esc(m.provincia)})<br>${esc(m.nombre)}<br>` +
+  `<span style="color:${CARGOS[m.estado]?.color};font-weight:700">${esc(CARGOS[m.estado]?.label || m.etiqueta)}</span>` +
+  (m.cargo ? `<br><small>${esc(m.cargo)}</small>` : '');
+const tileLayer = () => L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',
+  {attribution:'© OpenStreetMap © CARTO', maxZoom:18});
+
+async function cargarDatos(){
+  let d;
+  try { d = await (await fetch('data.json', {cache:'no-store'})).json(); }
+  catch(e){ return; } // sin datos: se queda el contenido estático de respaldo
+
+  // Cifras del hero
+  const set = (id,v) => { const el=document.getElementById(id); if(el && v!=null){ el.textContent=v; el.dataset.count=v; } };
+  set('statAfiliados', d.miembros.length);
+  set('statAlcaldias', d.alcaldias);
+  set('statOposicion', d.oposicion);
+  const rk = document.getElementById('statRanking');
+  if (rk && d.ranking) rk.textContent = d.ranking.toLocaleString('es-ES') + '.º';
+  const fd = document.getElementById('fechaDatos');
+  if (fd && d.actualizado) fd.textContent = new Date(d.actualizado+'T12:00:00')
+    .toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'});
+
+  // Equipo
+  const pinSvg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4d7c0f" stroke-width="2.4"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>';
+  const badgeCls = e => e==='alcaldia' ? 'alcaldia' : (e==='sin_pueblo' ? 'sinpueblo' : 'oposicion');
+  document.getElementById('equipoGrid').innerHTML = d.miembros.map(m => `
+    <article class="persona in">
+      <div class="avatar" aria-hidden="true">${esc(m.nombre.charAt(0).toUpperCase())}</div>
+      <h3>${esc(m.nombre)}</h3>
+      <p class="cargo">${esc(m.cargo || 'Afiliado/a')}</p>
+      <p class="pueblo">${pinSvg}${m.pueblo ? esc(m.pueblo) + (m.provincia && m.provincia!==m.pueblo ? ' ('+esc(m.provincia)+')' : '') : 'Sin pueblo todavía'}</p>
+      <span class="badge ${badgeCls(m.estado)}">${esc(m.etiqueta || CARGOS[m.estado]?.label || '')}</span>
+    </article>`).join('');
+
+  // Presencia municipal (alcaldías con cifras + fila de oposición)
+  const alcaldes = d.miembros.filter(m => m.estado === 'alcaldia');
+  const cifrasHtml = m => m.cifras ? `<div class="muni-cifras">
+      <div><b>${m.cifras.satisfaccion ?? '—'}</b><span>Satisfacción</span></div>
+      <div><b>${m.cifras.vecinos ?? '—'}</b><span>Vecinos</span></div>
+      <div><b>${m.cifras.obras ?? '—'}</b><span>Obras</span></div>
+      <div><b>${esc(m.cifras.comarca ?? '—')}</b><span>En la comarca</span></div>
+      <div><b>${m.cifras.reputacion ?? '—'}</b><span>Reputación</span></div>
+      <div><b>${m.cifras.mandatos ?? '—'}</b><span>Mandatos</span></div></div>` : '';
+  if (alcaldes.length) {
+    const [primero, ...resto] = alcaldes;
+    document.getElementById('presenciaGrid').innerHTML = `
+      <article class="muni in">
+        ${primero.pueblo === 'Fontiveros' ? '<div class="muni-foto"><img src="assets/fontiveros.jpg" alt="Iglesia de San Juan Bautista de Fontiveros, Ávila" loading="lazy"></div>' : ''}
+        <div class="muni-body">
+          <div class="muni-top"><h3>${esc(primero.pueblo)}</h3><span class="quien">${esc(primero.nombre)} · alcaldía</span></div>
+          ${cifrasHtml(primero)}
+        </div>
+      </article>
+      <div class="mini-lista">
+        ${resto.map(m => `<article class="mini in"><h3>${esc(m.pueblo)}</h3>
+          <p class="quien">${esc(m.nombre)} · alcaldía</p>${cifrasHtml(m)}</article>`).join('')}
+        <article class="mini in" style="background:var(--lime);color:var(--ink)">
+          <h3>El partido, en cifras</h3>
+          <p style="color:#33413a;margin-top:.5rem">${d.alcaldias} alcaldía${d.alcaldias===1?'':'s'} y ${d.oposicion} en la oposición,
+            puesto ${d.ranking ? d.ranking.toLocaleString('es-ES')+'.º' : '—'} del ranking nacional.
+            El objetivo inmediato: que el mapa de Ávila se tiña de verde lima, pueblo a pueblo.</p>
+        </article>
+      </div>`;
+  }
+  const opos = d.miembros.filter(m => m.estado === 'oposicion');
+  const fila = document.getElementById('filaOposicion');
+  if (fila) fila.innerHTML = opos.length
+    ? opos.map(m => `<div><b>${esc(m.pueblo)}</b> <span>— ${esc(m.nombre)}${m.cargo ? ', '+esc(m.cargo.toLowerCase()) : ''}, en la oposición</span></div>`).join('')
+    : '<div><b>Sin oposición por ahora</b> <span>— gobernamos donde estamos presentes</span></div>';
+
+  // Noticias
+  if (d.noticias?.length) document.getElementById('noticiasGrid').innerHTML = d.noticias.map(n => `
+    <article class="noticia in">
+      <time datetime="${esc(n.fecha)}">${new Date(n.fecha+'T12:00:00').toLocaleDateString('es-ES',{day:'numeric',month:'short',year:'numeric'})}</time>
+      <h3>${esc(n.titulo)}</h3><p>${esc(n.texto)}</p>
+    </article>`).join('');
+
+  // Leyenda de cargos
+  document.getElementById('leyenda').innerHTML = Object.values(CARGOS)
+    .map(c => `<span><i style="background:${c.color}"></i>${c.label}</span>`).join('');
+
+  // Mapas
+  if (typeof L === 'undefined') return;
+  const conPueblo = d.miembros.filter(m => m.lat != null && m.lon != null);
+  const nacional = L.map('mapaNacional', {scrollWheelZoom:false});
+  tileLayer().addTo(nacional);
+  const pts = conPueblo.map(m => [m.lat, m.lon]);
+  conPueblo.forEach(m => L.marker([m.lat,m.lon], {icon:pinIcon(m.estado)})
+    .addTo(nacional).bindPopup(popupHtml(m)).bindTooltip(esc(m.pueblo), {direction:'top', offset:[0,-24]}));
+  if (pts.length) nacional.fitBounds(L.latLngBounds(pts).pad(0.6));
+  else nacional.setView([40.2,-3.6], 5);
+  nacional.on('click', () => nacional.scrollWheelZoom.enable());
+
+  // Un mapa por provincia con presencia
+  const porProvincia = {};
+  conPueblo.forEach(m => (porProvincia[m.provincia] ??= []).push(m));
+  const cont = document.getElementById('mapasProvincia');
+  cont.innerHTML = Object.keys(porProvincia).map((prov,i) => `
+    <div class="mapa-card"><h3>${esc(prov)}</h3>
+    <p>${porProvincia[prov].map(m=>esc(m.pueblo)).join(' · ')}</p>
+    <div class="mapa-box" id="mapaProv${i}" aria-label="Mapa de la provincia de ${esc(prov)}"></div></div>`).join('');
+  Object.values(porProvincia).forEach((ms,i) => {
+    const map = L.map('mapaProv'+i, {scrollWheelZoom:false});
+    tileLayer().addTo(map);
+    ms.forEach(m => L.marker([m.lat,m.lon], {icon:pinIcon(m.estado)})
+      .addTo(map).bindPopup(popupHtml(m))
+      .bindTooltip(esc(m.pueblo), {permanent:true, direction:'top', offset:[0,-24]}));
+    if (ms.length > 1) map.fitBounds(L.latLngBounds(ms.map(m=>[m.lat,m.lon])).pad(0.35));
+    else map.setView([ms[0].lat, ms[0].lon], 10);
+    map.on('click', () => map.scrollWheelZoom.enable());
+  });
+}
+cargarDatos();
+
 // Nav al hacer scroll
 const nav = document.getElementById('nav');
 addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 40), {passive:true});

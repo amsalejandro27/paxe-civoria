@@ -1,0 +1,181 @@
+#!/usr/bin/env python3
+"""Actualiza data.json desde la ficha pública del PAXE en Civoria.
+
+Se ejecuta en GitHub Actions (ver .github/workflows/actualizar-datos.yml).
+Si la ficha no se puede leer o el parseo no es fiable, sale con error SIN
+tocar data.json: la web sigue mostrando los últimos datos buenos.
+"""
+import json
+import re
+import sys
+import unicodedata
+import urllib.parse
+import urllib.request
+from datetime import datetime
+from html import unescape
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+PARTIDO_URL = "https://civoria.es/partido/p_UYa1BA7Cit88"
+DATA = Path(__file__).resolve().parent.parent / "data.json"
+UA = {"User-Agent": "paxe-civoria-web/1.0 (web del partido en Civoria; contacto: repo GitHub)"}
+CARGOS = ["Secretaría general", "Secretaría de organización", "Portavoz", "Comunicación"]
+
+
+def fetch(url):
+    req = urllib.request.Request(url, headers=UA)
+    with urllib.request.urlopen(req, timeout=30) as resp:
+        return resp.read().decode("utf-8", errors="replace")
+
+
+def texto(html):
+    html = re.sub(r"(?is)<(script|style)[^>]*>.*?</\1>", "\n", html)
+    html = re.sub(r"(?i)<br\s*/?>|</(p|div|li|h[1-6]|section|article|tr)>", "\n", html)
+    html = re.sub(r"<[^>]+>", " ", html)
+    lineas = [re.sub(r"\s+", " ", unescape(l)).strip() for l in html.splitlines()]
+    return [l for l in lineas if l]
+
+
+def numero(patron, txt):
+    m = re.search(patron, txt, re.I)
+    return int(m.group(1).replace(".", "")) if m else None
+
+
+def slug(nombre):
+    n = unicodedata.normalize("NFKD", nombre).encode("ascii", "ignore").decode().lower()
+    return re.sub(r"[^a-z0-9]+", "-", n).strip("-")
+
+
+def geocodificar(pueblo):
+    """Coordenadas y provincia de un pueblo nuevo (Nominatim, 1 petición)."""
+    q = urllib.parse.urlencode({"q": f"{pueblo}, España", "format": "jsonv2",
+                                "limit": 1, "addressdetails": 1})
+    try:
+        datos = json.loads(fetch(f"https://nominatim.openstreetmap.org/search?{q}"))
+        if not datos:
+            return None
+        d = datos[0]
+        dir_ = d.get("address", {})
+        provincia = dir_.get("county") or dir_.get("state")
+        return {"lat": float(d["lat"]), "lon": float(d["lon"]), "provincia": provincia}
+    except Exception as e:  # sin coordenadas: el miembro sale en la lista, no en el mapa
+        print(f"aviso: no se pudo geocodificar {pueblo}: {e}", file=sys.stderr)
+        return None
+
+
+def cifras_alcalde(pueblo):
+    try:
+        lineas = texto(fetch(f"https://civoria.es/alcalde/{slug(pueblo)}"))
+    except Exception as e:
+        print(f"aviso: sin cifras de {pueblo}: {e}", file=sys.stderr)
+        return None
+    txt = "\n".join(lineas)
+    cifras = {
+        "satisfaccion": numero(r"Satisfacción\D{0,12}?(\d+)", txt),
+        "vecinos": numero(r"Vecinos\D{0,12}?([\d.]+)", txt),
+        "obras": numero(r"Obras\D{0,12}?(\d+)", txt),
+        "reputacion": numero(r"Reputación\D{0,12}?(\d+)", txt),
+        "mandatos": numero(r"Mandatos\D{0,12}?(\d+)", txt),
+    }
+    m = re.search(r"En la comarca\D{0,12}?(\d+)\s*\.?\s*º", txt, re.I)
+    cifras["comarca"] = f"{m.group(1)}.º" if m else None
+    return cifras if any(v is not None for v in cifras.values()) else None
+
+
+def parsear_miembros(lineas, anteriores):
+    """Extrae afiliados de la sección AFILIADOS de la ficha."""
+    inicio = None
+    for i, l in enumerate(lineas):
+        if re.fullmatch(r"AFILIADOS( \d+)?", l, re.I):
+            inicio = i + 1
+    if inicio is None:
+        return None
+    miembros, actual = [], None
+    for l in lineas[inicio:]:
+        if re.match(r"(ÚLTIMAS NOTICIAS|NOTICIAS|DÓNDE GOBIERNA|IDEARIO|Partidos, personas)", l, re.I):
+            break
+        cargo = next((c for c in CARGOS if l.lower().startswith(c.lower())), None)
+        m_alcalde = re.match(r"Alcalde(?:sa)? de (.+)", l, re.I)
+        m_en = re.match(r"En (.+)", l)
+        if cargo and actual is not None:
+            actual["cargo"] = cargo
+        elif m_alcalde and actual is not None:
+            actual.update(pueblo=m_alcalde.group(1).strip(), estado="alcaldia",
+                          etiqueta=f"Alcalde de {m_alcalde.group(1).strip()}")
+        elif re.match(r"Sin pueblo", l, re.I) and actual is not None:
+            actual.update(pueblo=None, estado="sin_pueblo", etiqueta="Busca su pueblo")
+        elif m_en and actual is not None and len(l) < 60:
+            actual.update(pueblo=m_en.group(1).strip(), estado="oposicion",
+                          etiqueta="En la oposición")
+        elif re.match(r"Reclutador", l, re.I):
+            continue
+        elif len(l) <= 40 and not re.search(r"\d{4}|http", l):
+            actual = {"nombre": l, "cargo": None, "pueblo": None,
+                      "estado": "sin_pueblo", "etiqueta": "Afiliado/a"}
+            miembros.append(actual)
+    if not miembros:
+        return None
+    # Fusionar con lo conocido: coordenadas, provincia, cargos manuales
+    for m in miembros:
+        prev = anteriores.get(m["nombre"].lower(), {})
+        if prev.get("cargo") and (not m["cargo"] or "Fundador" in prev["cargo"]):
+            m["cargo"] = prev["cargo"]
+        m["cargo"] = m["cargo"] or "Afiliado/a"
+        if m["pueblo"] and prev.get("pueblo") == m["pueblo"]:
+            m.update(provincia=prev.get("provincia"), lat=prev.get("lat"), lon=prev.get("lon"))
+            if prev.get("cifras"):
+                m["cifras"] = prev["cifras"]
+        elif m["pueblo"]:
+            geo = geocodificar(m["pueblo"])
+            if geo:
+                m.update(geo)
+            else:
+                m.update(provincia=None, lat=None, lon=None)
+        else:
+            m.update(provincia=None, lat=None, lon=None)
+        if m["estado"] == "alcaldia":
+            cifras = cifras_alcalde(m["pueblo"])
+            if cifras:
+                m["cifras"] = cifras
+    return miembros
+
+
+def main():
+    anterior = json.loads(DATA.read_text(encoding="utf-8")) if DATA.exists() else {}
+    anteriores = {m["nombre"].lower(): m for m in anterior.get("miembros", [])}
+
+    lineas = texto(fetch(PARTIDO_URL))
+    txt = "\n".join(lineas)
+    datos = {
+        "actualizado": datetime.now(ZoneInfo("Europe/Madrid")).date().isoformat(),
+        "fuente": PARTIDO_URL,
+        "ranking": numero(r"Ranking\D{0,16}?([\d.]+)\s*\.?\s*º", txt),
+        "alcaldias": numero(r"Alcaldías\D{0,8}?(\d+)", txt),
+        "oposicion": numero(r"Oposición\D{0,8}?(\d+)", txt),
+        "parlamentos": numero(r"Parlamentos\D{0,8}?(\d+)", txt),
+        "congreso": numero(r"Congreso\D{0,8}?(\d+)", txt),
+    }
+    afiliados = numero(r"Afiliados\D{0,8}?(\d+)", txt)
+    miembros = parsear_miembros(lineas, anteriores)
+
+    # Red de seguridad: sin cifras o sin afiliados fiables, no se toca nada
+    if datos["alcaldias"] is None or not miembros:
+        print("ERROR: no se pudo leer la ficha con fiabilidad; data.json intacto.",
+              file=sys.stderr)
+        print("Primeras líneas leídas:", lineas[:25], file=sys.stderr)
+        return 2
+    if afiliados and abs(len(miembros) - afiliados) > 1:
+        print(f"ERROR: la ficha dice {afiliados} afiliados y se parsearon "
+              f"{len(miembros)}; data.json intacto.", file=sys.stderr)
+        return 2
+
+    datos["miembros"] = miembros
+    datos["noticias"] = anterior.get("noticias", [])
+    DATA.write_text(json.dumps(datos, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"OK: {len(miembros)} afiliados, {datos['alcaldias']} alcaldías, "
+          f"{datos['oposicion']} oposición, ranking {datos['ranking']}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
