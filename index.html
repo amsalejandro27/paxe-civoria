@@ -1460,12 +1460,12 @@ function fichaCompleta(m){
   return `<h4 style="margin-top:1.4rem">Reparto D'Hondt · pleno de ${pleno}</h4>
     <p class="nota">${esc(fuerzas.nota)} Porcentajes sin dato oficial: estimación propia.</p>
     <div class="dhondt-barras">
-      ${partidos.slice().sort((a,b) => reparto[b.nombre] - reparto[a.nombre]).map(p => `
+      ${partidos.slice().sort((a,b) => (b.concejales ?? reparto[b.nombre]) - (a.concejales ?? reparto[a.nombre])).map(p => `
         <div class="dhondt-fila">
           <span class="dhondt-nombre" style="color:${p.color}">${esc(p.nombre)}</span>
           <div class="dhondt-barra"><i style="width:${p.voto / maxVoto * 100}%;background:${p.color}"></i></div>
-          <b>${reparto[p.nombre]}</b>
-          <span class="dhondt-puntos">${'●'.repeat(reparto[p.nombre])}</span>
+          <b>${p.concejales ?? reparto[p.nombre]}</b>
+          <span class="dhondt-puntos">${'●'.repeat(p.concejales ?? reparto[p.nombre])}</span>
         </div>`).join('')}
     </div>
     <p class="nota" style="margin-top:.9rem">Así se reparten, cociente a cociente
@@ -2014,7 +2014,7 @@ function initSimulador(){
                                   : `<span class="no">${mayoria - reparto['PAXE'] === 1 ? 'falta 1' : 'faltan ' + (mayoria - reparto['PAXE'])}</span>`);
     document.getElementById('simResultado').innerHTML =
       partidos.map(p => `<b style="color:${colores[p.nombre]}">●</b> ${p.nombre}: ` +
-        `${p.voto.toFixed(1).replace('.', ',')} % → <b>${reparto[p.nombre]}</b> ${reparto[p.nombre] === 1 ? 'concejal' : 'concejales'}`).join('<br>');
+        `${p.voto.toFixed(1).replace('.', ',')} % → <b>${p.concejales ?? reparto[p.nombre]}</b> ${reparto[p.nombre] === 1 ? 'concejal' : 'concejales'}`).join('<br>');
     // Curva % -> concejales
     const pts = [];
     for (let v = 0; v <= 70; v += 1)
