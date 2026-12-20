@@ -520,7 +520,6 @@ details p{color:var(--muted);line-height:1.6;margin-top:.6rem}
 #selectorIdioma.abierto button{display:inline-flex}
 #selectorIdioma button[aria-pressed="true"]{display:inline-flex}
 .hero{background:#0a2418}
-.nav{background:rgba(10,36,24,.88);backdrop-filter:blur(12px)}
 
 .objetivos-controles{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;justify-content:center;margin:1.2rem auto;text-align:center}
 .objetivos-controles input[type="search"]{min-width:min(320px,80vw)}
@@ -2679,11 +2678,7 @@ function initPortada(d){
       const texto = ahora.getDay() === 0 && ahora.getHours() < 21
         ? `🔴 Hoy hay municipales · faltan ${h}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`
         : `Municipales cada domingo a las 21:00 · faltan ${Math.floor(h/24)} días y ${h%24} h`;
-      if (track && track.dataset.texto !== texto){
-        track.dataset.texto = texto;
-        const extra = track.dataset.extra || '';
-        track.innerHTML = Array(4).fill(`<span>${texto}</span>${extra}`).join('');
-      }
+      chip.textContent = texto;
     };
     tick(); setInterval(tick, 1000);
   }
@@ -2695,14 +2690,6 @@ function initPortada(d){
     if (ult.alcaldias > ant.alcaldias) cambios.push(`+${ult.alcaldias-ant.alcaldias} alcaldías`);
     if (ult.ranking && ant.ranking && ult.ranking < ant.ranking)
       cambios.push(`ranking ${ant.ranking}.º → ${ult.ranking}.º`);
-    if (cambios.length && cta){
-      const banda = document.createElement('p');
-      banda.className = 'banda-hito';
-      banda.textContent = '🎉 Hito de la semana: ' + cambios.join(' · ');
-      const tr = document.getElementById('marqueeNovedadesTrack');
-      if (tr) tr.dataset.extra = `<span>🎉 Hito de la semana: ${cambios.join(' · ')}</span>`;
-      document.getElementById('cuentaAtrasHero')?.after(banda);
-    }
     const ahora = new Date(new Date().toLocaleString('en-US', {timeZone:'Europe/Madrid'}));
     if ((ahora.getDay() === 1 || ahora.getDay() === 2) && cta){
       const res = document.createElement('p');
@@ -2771,31 +2758,45 @@ const GL = {
 function initGallego(){
   if (document.getElementById('selectorIdioma')) return;
   const banderaES = '<svg viewBox="0 0 20 14"><rect width="20" height="14" fill="#AA151B"/><rect y="3.5" width="20" height="7" fill="#F1BF00"/></svg>';
-  const banderaGL = '<svg viewBox="0 0 20 14"><rect width="20" height="14" fill="#fff"/><path d="M0 11 L20 3 L20 6.5 L0 14 Z" fill="#009BDB"/></svg>';
+  const banderaGL = '<svg viewBox="0 0 20 14"><rect width="20" height="14" fill="#fff"/><path d="M0 0 L20 8.5 L20 12 L0 3.5 Z" fill="#009BDB"/></svg>';
   const sel = document.createElement('div');
   sel.id = 'selectorIdioma';
   sel.title = 'Idioma / Lingua';
   sel.onclick = () => sel.classList.toggle('abierto');
+  const banderaCA = '<svg viewBox="0 0 20 14"><rect width="20" height="14" fill="#FCDD09"/><path d="M0 1.6h20v1.6H0zM0 4.8h20v1.6H0zM0 8h20v1.6H0zM0 11.2h20v1.6H0z" fill="#DA121A"/></svg>';
+  const banderaVA = '<svg viewBox="0 0 20 14"><rect width="20" height="14" fill="#FCDD09"/><path d="M4 1.6h16v1.6H4zM4 4.8h16v1.6H4zM4 8h16v1.6H4zM4 11.2h16v1.6H4z" fill="#DA121A"/><rect width="4" height="14" fill="#0057A8"/></svg>';
+  const banderaEU = '<svg viewBox="0 0 20 14"><rect width="20" height="14" fill="#D52B1E"/><path d="M0 0 L20 14 M20 0 L0 14" stroke="#009B48" stroke-width="2.4"/><path d="M10 0v14M0 7h20" stroke="#fff" stroke-width="2.2"/></svg>';
   sel.innerHTML = `<button type="button" data-idioma="es" aria-pressed="true">${banderaES}ES</button>
-    <button type="button" data-idioma="gl" aria-pressed="false">${banderaGL}GL</button>`;
+    <button type="button" data-idioma="gl" aria-pressed="false">${banderaGL}GL</button>
+    <button type="button" data-idioma="ca" aria-pressed="false">${banderaCA}CA</button>
+    <button type="button" data-idioma="va" aria-pressed="false">${banderaVA}VA</button>
+    <button type="button" data-idioma="eu" aria-pressed="false">${banderaEU}EU</button>`;
   document.body.appendChild(sel);
-  const btn = sel.querySelector('[data-idioma="gl"]');
   const btnES = sel.querySelector('[data-idioma="es"]');
-  let activo = false;
+  const CA = {'Manifiesto':'Manifest','Ideario':'Ideari','Equipo':'Equip','Mapa':'Mapa','Herramientas':'Eines','Actualidad':'Actualitat','Conoce el ideario':'Coneix l\'ideari','Ver la ficha oficial':'Veure la fitxa oficial','Ficha en Civoria':'Fitxa a Civoria','AFILIADOS':'AFILIATS','ALCALDÍAS':'ALCALDIES','EN LA OPOSICIÓN':'A L\'OPOSICIÓ','Ranking nacional':'Classificació nacional','Vivienda':'Habitatge','Mundo rural':'Món rural','Únete al PAXE':'Uneix-te al PAXE','Objetivos':'Objectius','Tablón del partido':'Tauler del partit','Ver comarcas':'Veure comarques','Objetivos prioritarios':'Objectius prioritaris','Guardar objetivos en GitHub':'Desar objectius a GitHub','Escribir una publicación':'Escriure una publicació'};
+  const VA = {...CA,'Conoce el ideario':'Coneix l\'ideari','Ver la ficha oficial':'Vore la fitxa oficial','Ficha en Civoria':'Fitxa en Civoria','Únete al PAXE':'Unix-te al PAXE','Tablón del partido':'Tauler del partit'};
+  const EU = {'Manifiesto':'Manifestua','Ideario':'Idearioa','Equipo':'Taldea','Mapa':'Mapa','Herramientas':'Tresnak','Actualidad':'Gaurkotasuna','Conoce el ideario':'Ezagutu idearioa','Ver la ficha oficial':'Ikusi fitxa ofiziala','Ficha en Civoria':'Fitxa Civorian','AFILIADOS':'AFILIATUAK','ALCALDÍAS':'ALKATETZAK','EN LA OPOSICIÓN':'OPOSIZIOAN','Ranking nacional':'Sailkapen nazionala','Vivienda':'Etxebizitza','Transporte':'Garraioa','Mundo rural':'Landa-mundua','Únete al PAXE':'Batu PAXEra','Objetivos':'Helburuak','Tablón del partido':'Alderdiaren taula','Ver comarcas':'Ikusi eskualdeak','Objetivos prioritarios':'Lehentasunezko helburuak','Guardar objetivos en GitHub':'Gorde helburuak GitHuben','Escribir una publicación':'Idatzi argitalpen bat'};
+  const DICCIONARIOS = {gl: GL, ca: CA, va: VA, eu: EU};
+  let activo = 'es';
   const originales = new Map();
   const aplicar = () => {
-    btn.setAttribute('aria-pressed', String(activo));
-    btnES.setAttribute('aria-pressed', String(!activo));
+    sel.querySelectorAll('button').forEach(b =>
+      b.setAttribute('aria-pressed', String(b.dataset.idioma === activo)));
+    const dic = DICCIONARIOS[activo] || {};
     document.querySelectorAll('a,button,h1,h2,span,b,em').forEach(el => {
       if (el.children.length && el.tagName !== 'H2') return;
       if (el.tagName === 'H2') return;
       const t = el.textContent.trim();
-      if (activo && GL[t]){ originales.set(el, el.textContent); el.textContent = GL[t]; }
-      else if (!activo && originales.has(el)) el.textContent = originales.get(el);
+      const original = originales.has(el) ? originales.get(el).trim() : t;
+      if (dic[original]){ if (!originales.has(el)) originales.set(el, el.textContent); el.textContent = dic[original]; }
+      else if (originales.has(el)) el.textContent = originales.get(el);
     });
   };
-  btn.onclick = () => { if (!activo){ activo = true; aplicar(); } };
-  btnES.onclick = () => { if (activo){ activo = false; aplicar(); } };
+  sel.querySelectorAll('button').forEach(b => b.onclick = ev => {
+    ev.stopPropagation();
+    if (activo !== b.dataset.idioma){ activo = b.dataset.idioma; aplicar(); }
+    sel.classList.remove('abierto');
+  });
 }
 
 // ---- Ficha de cargo ----
