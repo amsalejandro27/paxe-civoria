@@ -500,6 +500,11 @@ details p{color:var(--muted);line-height:1.6;margin-top:.6rem}
 .cociente{border:2px solid;border-radius:999px;padding:.35rem .8rem;font-size:.88rem;background:#fff}
 .cociente b{font-family:var(--serif)}
 .cociente small{color:var(--muted)}
+
+#btnGallego{background:transparent;border:1.5px solid rgba(255,255,255,.45);color:#fff;border-radius:999px;padding:.28rem .7rem;font:inherit;font-weight:800;font-size:.8rem;letter-spacing:.06em;cursor:pointer;align-self:center;transition:border-color .18s ease,color .18s ease}
+#btnGallego:hover{border-color:var(--lime);color:var(--lime)}
+#btnGallego[aria-pressed="true"]{background:var(--lime);color:var(--ink);border-color:var(--lime)}
+.nav-links{align-items:center;gap:1.1rem}
 </style>
 </head>
 <body>
@@ -2711,11 +2716,31 @@ const GL = {
   'Noches electorales,':'Noites electorais,','guardadas.':'gardadas.',
   'Lo que dice el PAXE,':'O que di o PAXE,','de primera mano.':'de primeira man.'
 };
+
+  Object.assign(GL, {
+    'Vivienda':'Vivenda','Transporte':'Transporte','Mundo rural':'Mundo rural',
+    'Únete al PAXE':'Únete ao PAXE','Presencia municipal':'Presenza municipal',
+    'Dónde gobernamos,':'Onde gobernamos,','Bajo el gobierno del PAXE':'Baixo o goberno do PAXE',
+    'Antes y después,':'Antes e despois,','pueblo a pueblo.':'pobo a pobo.',
+    'Súmate':'Súmate','Cronología':'Cronoloxía','Archivo':'Arquivo',
+    'Tablón del partido':'Taboleiro do partido','Prensa y kit de marca':'Prensa e kit de marca',
+    'Objetivos':'Obxectivos','Equipo y afiliados':'Equipo e afiliados',
+    'Pactómetro':'Pactómetro','Sondeo semanal':'Sondaxe semanal',
+    'Comparar pueblos':'Comparar pobos','Simulador electoral':'Simulador electoral',
+    'Tu pueblo':'O teu pobo','Calendario':'Calendario',
+    'Contra otros partidos':'Contra outros partidos','Calculadora de escaños':'Calculadora de escanos',
+    'En los pueblos':'Nos pobos','El partido':'O partido',
+    'Ver la ficha oficial':'Ver a ficha oficial','Ficha en Civoria':'Ficha en Civoria',
+    'Escribir una publicación':'Escribir unha publicación',
+    'Guardar objetivos en GitHub':'Gardar obxectivos en GitHub',
+    'Objetivos prioritarios':'Obxectivos prioritarios','Ver comarcas':'Ver comarcas'
+  });
+
 function initGallego(){
   const nav = document.getElementById('navLinks');
   if (!nav || document.getElementById('btnGallego')) return;
   const btn = document.createElement('button');
-  btn.id = 'btnGallego'; btn.className = 'tab'; btn.textContent = 'GL';
+  btn.id = 'btnGallego'; btn.textContent = 'GL';
   btn.setAttribute('aria-pressed', 'false');
   btn.title = 'Versión en galego das seccións principais';
   nav.appendChild(btn);
