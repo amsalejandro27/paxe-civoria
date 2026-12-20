@@ -515,19 +515,22 @@ details p{color:var(--muted);line-height:1.6;margin-top:.6rem}
 #selectorIdioma button{background:transparent;border:0;border-radius:999px;padding:.22rem .55rem;cursor:pointer;font:inherit;font-weight:800;font-size:.78rem;color:#e8f3da;display:inline-flex;gap:.35rem;align-items:center}
 #selectorIdioma button[aria-pressed="true"]{background:var(--lime);color:var(--ink)}
 #selectorIdioma svg{width:20px;height:14px;border-radius:3px;display:block}
-.cuenta-atras,.banda-hito{display:none}
-.nav{top:33px}
-#selectorIdioma{top:.18rem;right:.6rem;padding:.14rem;background:rgba(10,36,24,.92)}
+#selectorIdioma{top:auto;bottom:1rem;right:1rem;flex-direction:column;align-items:stretch}
+#selectorIdioma button{display:none}
+#selectorIdioma.abierto button{display:inline-flex}
+#selectorIdioma button[aria-pressed="true"]{display:inline-flex}
 .hero{background:#0a2418}
 .nav{background:rgba(10,36,24,.88);backdrop-filter:blur(12px)}
+
+.objetivos-controles{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;justify-content:center;margin:1.2rem auto;text-align:center}
+.objetivos-controles input[type="search"]{min-width:min(320px,80vw)}
+.toggle-comarcas{display:inline-flex;align-items:center;gap:.55rem;background:#fff;border:2px solid var(--ink);border-radius:999px;padding:.55rem 1.1rem;font-weight:800;cursor:pointer}
+.toggle-comarcas input{accent-color:#6da300;width:1.1rem;height:1.1rem;cursor:pointer}
 </style>
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
 
-<div class="marquee-novedades" id="marqueeNovedades" aria-label="Novedades del partido">
-  <div class="marquee-novedades-track" id="marqueeNovedadesTrack"><span>🔴 Municipales cada domingo a las 21:00 · Ávila, en el mapa</span><span>🔴 Municipales cada domingo a las 21:00 · Ávila, en el mapa</span><span>🔴 Municipales cada domingo a las 21:00 · Ávila, en el mapa</span><span>🔴 Municipales cada domingo a las 21:00 · Ávila, en el mapa</span></div>
-</div>
 <header class="nav" id="nav">
   <div class="wrap nav-in">
     <a class="brand" href="#inicio" aria-label="PAXE, inicio">
@@ -1768,6 +1771,8 @@ async function renderMapa(d){
 function initPactometro(d){
   const pueblos = d.miembros.filter(m => m.pueblo);
   const sel = document.getElementById('pactoPueblo');
+  sel.title = 'Idioma / Lingua';
+  sel.onclick = () => sel.classList.toggle('abierto');
   sel.innerHTML = pueblos.map(m =>
     `<option value="${esc(m.pueblo)}">${esc(m.pueblo)} (${esc(m.provincia)}) · pleno de ${plenoDe(m)}</option>`).join('');
   // Fuerzas reales de Civoria (data.json > fuerzas); el resto, estimación etiquetada
@@ -2769,6 +2774,8 @@ function initGallego(){
   const banderaGL = '<svg viewBox="0 0 20 14"><rect width="20" height="14" fill="#fff"/><path d="M0 11 L20 3 L20 6.5 L0 14 Z" fill="#009BDB"/></svg>';
   const sel = document.createElement('div');
   sel.id = 'selectorIdioma';
+  sel.title = 'Idioma / Lingua';
+  sel.onclick = () => sel.classList.toggle('abierto');
   sel.innerHTML = `<button type="button" data-idioma="es" aria-pressed="true">${banderaES}ES</button>
     <button type="button" data-idioma="gl" aria-pressed="false">${banderaGL}GL</button>`;
   document.body.appendChild(sel);
