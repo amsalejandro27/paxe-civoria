@@ -116,82 +116,115 @@
     },
     "Mironcillo": {
       "fecha": "20-12-2026",
-      "nota": "Resultado oficial 20-12-2026: PAXE 46 %. Resto de porcentajes: estimación propia, el desglose por candidatura no es público.",
+      "pleno": 5,
+      "nota": "Resultado oficial 20-12-2026: PAXE 46 % y concejales por fuerza según el pleno. Resto de porcentajes: estimación propia.",
       "partidos": [
         {
           "nombre": "PAXE",
           "color": "#7fb800",
           "voto": 46,
+          "concejales": 3,
           "real": true
         },
         {
-          "nombre": "Fuerza local A",
-          "color": "#2563eb",
-          "voto": 23.5
+          "nombre": "VM",
+          "color": "#5b8dd9",
+          "voto": 27.0,
+          "concejales": 1
         },
         {
-          "nombre": "Fuerza local B",
+          "nombre": "IM",
           "color": "#c0392b",
-          "voto": 18.3
-        },
-        {
-          "nombre": "Fuerza local C",
-          "color": "#8a8f7a",
-          "voto": 12.2
+          "voto": 27.0,
+          "concejales": 1
         }
       ]
     },
     "Ávila": {
       "fecha": "20-12-2026",
-      "nota": "Resultado oficial 20-12-2026: ACD 46 %. Resto de porcentajes: estimación propia, el desglose por candidatura no es público.",
+      "pleno": 25,
+      "nota": "Resultado oficial 20-12-2026: ACD 46 % y concejales por fuerza según el pleno. Resto de porcentajes: estimación propia.",
       "partidos": [
         {
           "nombre": "ACD",
           "color": "#2563eb",
           "voto": 46,
+          "concejales": 14,
           "real": true
-        },
-        {
-          "nombre": "PAXE",
-          "color": "#7fb800",
-          "voto": 12.3
         },
         {
           "nombre": "PDR",
           "color": "#0e7c86",
-          "voto": 9.6
+          "voto": 14.7,
+          "concejales": 3
         },
         {
-          "nombre": "Otras fuerzas",
-          "color": "#8a8f7a",
-          "voto": 32.1
+          "nombre": "TPNP",
+          "color": "#14b8a6",
+          "voto": 14.7,
+          "concejales": 3
+        },
+        {
+          "nombre": "PAXE",
+          "color": "#7fb800",
+          "voto": 4.9,
+          "concejales": 1
+        },
+        {
+          "nombre": "PE",
+          "color": "#65a30d",
+          "voto": 4.9,
+          "concejales": 1
+        },
+        {
+          "nombre": "FOA",
+          "color": "#9333ea",
+          "voto": 4.9,
+          "concejales": 1
+        },
+        {
+          "nombre": "VA",
+          "color": "#5b8dd9",
+          "voto": 4.9,
+          "concejales": 1
+        },
+        {
+          "nombre": "IA",
+          "color": "#c0392b",
+          "voto": 4.9,
+          "concejales": 1
         }
       ]
     },
     "Allariz": {
       "fecha": "20-12-2026",
-      "nota": "Resultado oficial 20-12-2026: PFES 44 %. Resto de porcentajes: estimación propia, el desglose por candidatura no es público.",
+      "pleno": 13,
+      "nota": "Resultado oficial 20-12-2026: PFES + PAXE 44 % y concejales por fuerza según el pleno. Resto de porcentajes: estimación propia.",
       "partidos": [
         {
-          "nombre": "PFES",
+          "nombre": "PFES + PAXE",
           "color": "#c0392b",
           "voto": 44,
+          "concejales": 7,
           "real": true
-        },
-        {
-          "nombre": "PAXE",
-          "color": "#7fb800",
-          "voto": 13.8
         },
         {
           "nombre": "BN",
           "color": "#5b8dd9",
-          "voto": 11.5
+          "voto": 37.3,
+          "concejales": 4
         },
         {
-          "nombre": "Otras fuerzas",
-          "color": "#8a8f7a",
-          "voto": 30.7
+          "nombre": "FC",
+          "color": "#e0a800",
+          "voto": 9.3,
+          "concejales": 1
+        },
+        {
+          "nombre": "IA",
+          "color": "#c0392b",
+          "voto": 9.3,
+          "concejales": 1
         }
       ]
     }
@@ -334,93 +367,129 @@
     },
     "Mironcillo": {
       "fecha": "20-12-2026",
-      "nota": "Resultado oficial 20-12-2026: PAXE 46 %. Resto de porcentajes: estimación propia, el desglose por candidatura no es público.",
+      "pleno": 5,
+      "nota": "Resultado oficial 20-12-2026: PAXE 46 % y concejales por fuerza según el pleno. Resto de porcentajes: estimación propia.",
       "partidos": [
         {
           "nombre": "PAXE",
           "color": "#7fb800",
           "voto": 46,
-          "horquilla": 3.0,
-          "real": true
-        },
-        {
-          "nombre": "Fuerza local A",
-          "color": "#2563eb",
-          "voto": 23.5,
+          "concejales": 3,
+          "real": true,
           "horquilla": 3.0
         },
         {
-          "nombre": "Fuerza local B",
+          "nombre": "VM",
+          "color": "#5b8dd9",
+          "voto": 27.0,
+          "concejales": 1,
+          "horquilla": 3.0
+        },
+        {
+          "nombre": "IM",
           "color": "#c0392b",
-          "voto": 18.3,
-          "horquilla": 3.0
-        },
-        {
-          "nombre": "Fuerza local C",
-          "color": "#8a8f7a",
-          "voto": 12.2,
+          "voto": 27.0,
+          "concejales": 1,
           "horquilla": 3.0
         }
       ]
     },
     "Ávila": {
       "fecha": "20-12-2026",
-      "nota": "Resultado oficial 20-12-2026: ACD 46 %. Resto de porcentajes: estimación propia, el desglose por candidatura no es público.",
+      "pleno": 25,
+      "nota": "Resultado oficial 20-12-2026: ACD 46 % y concejales por fuerza según el pleno. Resto de porcentajes: estimación propia.",
       "partidos": [
         {
           "nombre": "ACD",
           "color": "#2563eb",
           "voto": 46,
+          "concejales": 14,
           "real": true,
-          "horquilla": 3.0
-        },
-        {
-          "nombre": "PAXE",
-          "color": "#7fb800",
-          "voto": 12.3,
           "horquilla": 3.0
         },
         {
           "nombre": "PDR",
           "color": "#0e7c86",
-          "voto": 9.6,
+          "voto": 14.7,
+          "concejales": 3,
           "horquilla": 3.0
         },
         {
-          "nombre": "Otras fuerzas",
-          "color": "#8a8f7a",
-          "voto": 32.1,
+          "nombre": "TPNP",
+          "color": "#14b8a6",
+          "voto": 14.7,
+          "concejales": 3,
+          "horquilla": 3.0
+        },
+        {
+          "nombre": "PAXE",
+          "color": "#7fb800",
+          "voto": 4.9,
+          "concejales": 1,
+          "horquilla": 3.0
+        },
+        {
+          "nombre": "PE",
+          "color": "#65a30d",
+          "voto": 4.9,
+          "concejales": 1,
+          "horquilla": 3.0
+        },
+        {
+          "nombre": "FOA",
+          "color": "#9333ea",
+          "voto": 4.9,
+          "concejales": 1,
+          "horquilla": 3.0
+        },
+        {
+          "nombre": "VA",
+          "color": "#5b8dd9",
+          "voto": 4.9,
+          "concejales": 1,
+          "horquilla": 3.0
+        },
+        {
+          "nombre": "IA",
+          "color": "#c0392b",
+          "voto": 4.9,
+          "concejales": 1,
           "horquilla": 3.0
         }
       ]
     },
     "Allariz": {
       "fecha": "20-12-2026",
-      "nota": "Resultado oficial 20-12-2026: PFES 44 %. Resto de porcentajes: estimación propia, el desglose por candidatura no es público.",
+      "pleno": 13,
+      "nota": "Resultado oficial 20-12-2026: PFES + PAXE 44 % y concejales por fuerza según el pleno. Resto de porcentajes: estimación propia.",
       "partidos": [
         {
-          "nombre": "PFES",
+          "nombre": "PFES + PAXE",
           "color": "#c0392b",
           "voto": 44,
+          "concejales": 7,
           "real": true,
-          "horquilla": 3.0
-        },
-        {
-          "nombre": "PAXE",
-          "color": "#7fb800",
-          "voto": 13.8,
           "horquilla": 3.0
         },
         {
           "nombre": "BN",
           "color": "#5b8dd9",
-          "voto": 11.5,
+          "voto": 37.3,
+          "concejales": 4,
           "horquilla": 3.0
         },
         {
-          "nombre": "Otras fuerzas",
-          "color": "#8a8f7a",
-          "voto": 30.7,
+          "nombre": "FC",
+          "color": "#e0a800",
+          "voto": 9.3,
+          "concejales": 1,
+          "horquilla": 3.0
+        },
+        {
+          "nombre": "IA",
+          "color": "#c0392b",
+          "voto": 9.3,
+          "concejales": 1,
           "horquilla": 3.0
         }
       ]
