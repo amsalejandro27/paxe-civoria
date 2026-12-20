@@ -465,6 +465,8 @@ details p{color:var(--muted);line-height:1.6;margin-top:.6rem}
 .publicacion a{font-weight:800}
 @media (prefers-reduced-motion:reduce){.publicacion{transition:none}.publicacion:hover{transform:none}}
 .paso{position:relative;overflow:hidden}.paso::before,.paso::after{content:none}
+.tabs-grupo{flex-basis:100%;font-size:.78rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#4d7c0f;margin-top:.9rem}.tabs-grupo:first-child{margin-top:0}
+#herramientas .tab{padding:.55rem 1rem;font-size:.95rem}
 </style>
 </head>
 <body>
@@ -807,13 +809,15 @@ details p{color:var(--muted);line-height:1.6;margin-top:.6rem}
         etiquetado como tal; los datos oficiales vienen de la ficha del partido en Civoria.</p>
     </div>
     <div class="tabs reveal" role="tablist" aria-label="Herramientas del PAXE">
+      <span class="tabs-grupo">En los pueblos</span>
       <button class="tab" role="tab" aria-selected="true" data-panel="panelPactometro">Pactómetro</button>
+      <button class="tab" role="tab" aria-selected="false" data-panel="panelSondeo">Sondeo semanal</button>
       <button class="tab" role="tab" aria-selected="false" data-panel="panelComparar">Comparar pueblos</button>
       <button class="tab" role="tab" aria-selected="false" data-panel="panelSimulador">Simulador electoral</button>
+      <span class="tabs-grupo">El partido</span>
       <button class="tab" role="tab" aria-selected="false" data-panel="panelTuPueblo">Tu pueblo</button>
       <button class="tab" role="tab" aria-selected="false" data-panel="panelCalendario">Calendario</button>
       <button class="tab" role="tab" aria-selected="false" data-panel="panelPartidos">Contra otros partidos</button>
-      <button class="tab" role="tab" aria-selected="false" data-panel="panelSondeo">Sondeo semanal</button>
       <button class="tab" role="tab" aria-selected="false" data-panel="panelCalculadora">Calculadora de escaños</button>
     </div>
 
