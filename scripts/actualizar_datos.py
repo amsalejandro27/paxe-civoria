@@ -167,6 +167,8 @@ def main():
     if afiliados and abs(len(miembros) - afiliados) > 1:
         print(f"ERROR: la ficha dice {afiliados} afiliados y se parsearon "
               f"{len(miembros)}; data.json intacto.", file=sys.stderr)
+        print("Parseados:", [(m["nombre"], m["cargo"], m["pueblo"], m["estado"])
+                             for m in miembros], file=sys.stderr)
         return 2
 
     datos["miembros"] = miembros
