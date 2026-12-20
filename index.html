@@ -2669,23 +2669,6 @@ function proximoDomingo21(){
 }
 function initPortada(d){
   const cta = document.querySelector('.hero-cta');
-  if (cta && !document.getElementById('cuentaAtrasHero')){
-    const chip = document.createElement('p');
-    chip.id = 'cuentaAtrasHero'; chip.className = 'cuenta-atras';
-    cta.after(chip);
-    const track = document.getElementById('marqueeNovedadesTrack');
-    const tick = () => {
-      const {ahora, objetivo} = proximoDomingo21();
-      const ms = objetivo - ahora;
-      const h = Math.floor(ms / 3.6e6), m = Math.floor(ms % 3.6e6 / 6e4),
-            s = Math.floor(ms % 6e4 / 1e3);
-      const texto = ahora.getDay() === 0 && ahora.getHours() < 21
-        ? `🔴 Hoy hay municipales · faltan ${h}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`
-        : `Municipales cada domingo a las 21:00 · faltan ${Math.floor(h/24)} días y ${h%24} h`;
-      chip.textContent = texto;
-    };
-    tick(); setInterval(tick, 1000);
-  }
   const h = (d.historial || []).slice().sort((a,b) => a.fecha.localeCompare(b.fecha));
   if (h.length >= 2){
     const ult = h[h.length-1], ant = h[h.length-2];
