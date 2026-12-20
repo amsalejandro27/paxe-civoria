@@ -993,7 +993,7 @@ function dhondt(partidos, pleno, barrera = 5){
 
 function hemiciclo(svg, reparto, colores, pleno){
   const filas = pleno <= 7 ? 2 : pleno <= 13 ? 3 : pleno <= 21 ? 4 : 5;
-  const radios = Array.from({length:filas}, (_, f) => 58 + f * 32);
+  const radios = Array.from({length:filas}, (_, f) => filas === 1 ? 110 : 54 + f * (96 / (filas - 1)));
   const totalR = radios.reduce((a, b) => a + b, 0);
   const porFila = radios.map(r => Math.max(1, Math.round(pleno * r / totalR)));
   while (porFila.reduce((a, b) => a + b, 0) > pleno) porFila[porFila.indexOf(Math.max(...porFila))]--;
@@ -1001,20 +1001,20 @@ function hemiciclo(svg, reparto, colores, pleno){
   const posiciones = [];
   porFila.forEach((n, f) => {
     for (let i = 0; i < n; i++){
-      const ang = Math.PI - (n === 1 ? Math.PI / 2 : (i / (n - 1)) * Math.PI);
-      posiciones.push({ang, x:200 + radios[f] * Math.cos(ang), y:196 - radios[f] * Math.sin(ang)});
+      const ang = Math.PI * (1 - (i + 0.5) / n);
+      posiciones.push({ang, x:200 + radios[f] * Math.cos(ang), y:176 - radios[f] * Math.sin(ang)});
     }
   });
   posiciones.sort((a, b) => b.ang - a.ang);
   const secuencia = [];
   reparto.forEach(p => { for (let i = 0; i < p.concejales; i++) secuencia.push(p.nombre); });
-  const r = pleno > 17 ? 9 : pleno > 11 ? 11 : 13;
+  const r = pleno > 17 ? 9 : pleno > 11 ? 10.5 : 12;
   const puntos = posiciones.map((pos, i) =>
     `<circle cx="${pos.x.toFixed(1)}" cy="${pos.y.toFixed(1)}" r="${r}" fill="${colores[secuencia[i]] || '#ccc'}"
       stroke="#fff" stroke-width="2"><title>${esc(secuencia[i])}</title></circle>`).join('');
   const mayoria = Math.floor(pleno / 2) + 1;
   svg.innerHTML = puntos +
-    `<text x="200" y="192" text-anchor="middle" font-family="Fraunces,serif" font-weight="900" font-size="28" fill="#0a2418">${pleno}</text>
+    `<text x="200" y="198" text-anchor="middle" font-family="Fraunces,serif" font-weight="900" font-size="28" fill="#0a2418">${pleno}</text>
      <text x="200" y="210" text-anchor="middle" font-size="10.5" font-weight="700" letter-spacing="1.6" fill="#5c665c">CONCEJALES · MAYORÍA ${mayoria}</text>`;
 }
 
