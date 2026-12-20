@@ -521,7 +521,9 @@ details p{color:var(--muted);line-height:1.6;margin-top:.6rem}
 #selectorIdioma button[aria-pressed="true"]{display:inline-flex}
 .hero{background:#0a2418}
 
-.objetivos-controles{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;justify-content:center;margin:1.2rem auto;text-align:center}
+.objetivos-controles{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between;margin:1.2rem 0}
+.objetivos-controles .tabs{display:flex;flex-wrap:wrap;gap:.6rem;max-width:100%}
+.objetivos-buscar{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;margin-left:auto}
 .objetivos-controles input[type="search"]{min-width:min(320px,80vw)}
 .toggle-comarcas,.check-comarcas{display:inline-flex;align-items:center;gap:.55rem;background:#fff;border:2px solid var(--ink);border-radius:999px;padding:.55rem 1.1rem;font-weight:800;cursor:pointer}
 .toggle-comarcas input,.check-comarcas input{accent-color:#6da300;width:1.1rem;height:1.1rem;cursor:pointer}
@@ -2493,10 +2495,12 @@ async function initObjetivos(d){
       ${provincias.map((p,i) => `<button class="tab" role="tab" aria-selected="${i===0}"
         data-provincia="${esc(p)}">${esc(p)}</button>`).join('')}
     </div>
-    <input type="search" id="buscaObjetivo" list="listaObjetivos"
-      placeholder="Busca un pueblo…" aria-label="Buscar pueblo objetivo">
-    <datalist id="listaObjetivos"></datalist>
-    <label class="check-comarcas"><input type="checkbox" id="verComarcas"> Ver comarcas</label>
+    <div class="objetivos-buscar">
+      <input type="search" id="buscaObjetivo" list="listaObjetivos"
+        placeholder="Busca un pueblo…" aria-label="Buscar pueblo objetivo">
+      <datalist id="listaObjetivos"></datalist>
+      <label class="check-comarcas"><input type="checkbox" id="verComarcas"> Ver comarcas</label>
+    </div>
     <p class="nota" id="comarcaInfo"></p>`;
   document.querySelector('.objetivos-grid').before(controles);
   let feats = [], provinciaActual = provincias[0];
@@ -2794,8 +2798,12 @@ function initGallego(){
   };
   sel.querySelectorAll('button').forEach(b => b.onclick = ev => {
     ev.stopPropagation();
+    if (!sel.classList.contains('abierto')){ sel.classList.add('abierto'); return; }
     if (activo !== b.dataset.idioma){ activo = b.dataset.idioma; aplicar(); }
     sel.classList.remove('abierto');
+  });
+  document.addEventListener('click', ev => {
+    if (!sel.contains(ev.target)) sel.classList.remove('abierto');
   });
 }
 
