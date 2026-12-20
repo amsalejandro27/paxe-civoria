@@ -425,6 +425,35 @@ details p{color:var(--muted);line-height:1.6;margin-top:.6rem}
 .tabla-scroll{background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:.4rem .8rem;overflow-x:auto}
 #agrupacionesCuerpo>p{margin:.4rem 0 2.4rem;max-width:72ch;line-height:1.65;color:var(--muted);font-size:1.02rem}
 #rankingContexto .nota{margin-bottom:1.2rem}
+
+/* ---- Tanda 3: gobierno, funda, cronología (diseño) ---- */
+.gobierno-card{background:#fff;border:1.5px solid var(--line);border-radius:24px;padding:1.7rem;transition:transform .2s ease,border-color .2s ease}
+.gobierno-card:hover{transform:translateY(-3px);border-color:#7fb800}
+.gobierno-card h3{font-family:var(--serif);font-size:1.9rem;font-weight:900;margin:.3rem 0 1.1rem}
+.antes-despues{display:grid;grid-template-columns:1fr auto 1fr;gap:1rem;align-items:center;background:rgba(184,230,46,.14);border-radius:18px;padding:1.1rem 1.2rem}
+.antes-despues span{display:block;font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#4d7c0f}
+.antes-despues b{font-family:var(--serif);font-size:1.15rem}
+.antes-despues small{display:block;color:var(--muted);margin-top:.25rem;line-height:1.45}
+.antes-despues .flecha{font-size:1.6rem;font-weight:900;color:#7fb800}
+.parte{line-height:1.65;margin:1.1rem 0}
+.pasos{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.1rem}
+.paso{background:var(--ink);color:#e8f3da;border-radius:22px;padding:1.5rem;transition:transform .2s ease}
+.paso:hover{transform:translateY(-3px)}
+.paso b{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--lime);color:var(--ink);font-family:var(--serif);font-size:1.3rem;margin-bottom:1rem}
+.paso h3{font-family:var(--serif);font-size:1.3rem;color:#f4efe2;margin-bottom:.5rem}
+.paso p{color:#b9c8ab;line-height:1.6}
+.subtitulo{font-family:var(--serif);font-size:clamp(1.4rem,2.6vw,1.9rem);font-weight:900;margin:2.2rem 0 .6rem}
+.chip.objetivo{text-decoration:none;min-height:40px;display:inline-flex;align-items:center;transition:transform .15s ease,background .15s ease}
+.chip.objetivo:hover{transform:translateY(-2px);background:rgba(184,230,46,.35)}
+.cronologia{list-style:none;border-left:3px solid #7fb800;margin:0 0 1.2rem .6rem;padding:0}
+.cronologia li{position:relative;padding:.55rem 0 .55rem 1.6rem}
+.cronologia li::before{content:"";position:absolute;left:-9px;top:1.05rem;width:15px;height:15px;border-radius:50%;background:var(--lime);border:3px solid var(--ink)}
+.cronologia time{font-weight:800;color:#4d7c0f;font-size:.9rem}
+.cronologia p{line-height:1.55}
+.titular-auto{background:#fff;border:1.5px solid var(--line);border-left:8px solid #7fb800;border-radius:20px;padding:1.5rem 1.7rem;margin-bottom:2rem}
+.titular-auto h3{font-family:var(--serif);font-size:clamp(1.5rem,3vw,2.2rem);font-weight:900;line-height:1.15;margin:.4rem 0 .6rem}
+.titular-auto p{color:var(--muted);line-height:1.6;margin-bottom:1rem}
+@media (prefers-reduced-motion:reduce){.gobierno-card,.paso,.chip.objetivo{transition:none}.gobierno-card:hover,.paso:hover,.chip.objetivo:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -915,6 +944,7 @@ details p{color:var(--muted);line-height:1.6;margin-top:.6rem}
       <span class="kicker">Actualidad</span>
       <h2>Últimas noticias <em>del partido.</em></h2>
     </div>
+    <div id="titularAutomatico" class="titular-auto"></div>
     <div id="evolucion"></div>
     <div class="noticias" id="noticiasGrid">
       <article class="noticia reveal">
@@ -934,6 +964,62 @@ details p{color:var(--muted);line-height:1.6;margin-top:.6rem}
 </section>
 
 
+
+
+<!-- GOBIERNO PAXE: antes y después + parte del alcalde -->
+<section id="gobierno" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">Bajo el gobierno del PAXE</span>
+      <h2>Antes y después, <em>pueblo a pueblo.</em></h2>
+      <p class="lead">Lo que ha cambiado desde que gobernamos, y el parte semanal de cada alcaldía,
+      generado con las cifras oficiales de Civoria.</p>
+    </div>
+    <div id="gobiernoContenido"></div>
+  </div>
+</section>
+
+<!-- FUNDA TU AGRUPACIÓN + PUEBLOS OBJETIVO -->
+<section id="funda" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">Súmate</span>
+      <h2>Funda tu agrupación, <em>reclama tu pueblo.</em></h2>
+      <p class="lead">Ávila tiene 248 municipios y el PAXE solo está en tres. Cada pueblo sin
+      agrupación es una alcaldía esperando a alguien.</p>
+    </div>
+    <div class="pasos">
+      <div class="paso"><b>1</b><h3>Elige tu pueblo</h3>
+        <p>Busca el tuyo en la lista de objetivos o en «Tu pueblo» de Herramientas y mira a qué
+        distancia está la agrupación más cercana.</p></div>
+      <div class="paso"><b>2</b><h3>Afíliate en Civoria</h3>
+        <p>Entra en la ficha oficial del PAXE, únete y sitúate en tu municipio. Si nadie está
+        allí, la agrupación la fundas tú.</p></div>
+      <div class="paso"><b>3</b><h3>Primera semana</h3>
+        <p>Preséntate en la prensa local de tu pueblo, mira quién gobierna y prepara tu primera
+        propuesta de vivienda, transporte o mundo rural.</p></div>
+      <div class="paso"><b>4</b><h3>Domingo, 21:00</h3>
+        <p>Las municipales son cada domingo. Tu pueblo entra en el mapa del PAXE y en esta web
+        en la siguiente actualización.</p></div>
+    </div>
+    <p style="margin:1.6rem 0"><a class="btn" href="https://civoria.es/partido/p_UYa1BA7Cit88"
+      target="_blank" rel="noopener">Afiliarme en la ficha oficial</a></p>
+    <h3 class="subtitulo">Pueblos objetivo en la provincia de Ávila</h3>
+    <p class="nota" id="objetivosNota">Cargando municipios…</p>
+    <div class="chips" id="objetivosChips"></div>
+  </div>
+</section>
+
+<!-- CRONOLOGÍA -->
+<section id="cronologia" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">Cronología</span>
+      <h2>La historia del PAXE, <em>desde el 14 de diciembre.</em></h2>
+    </div>
+    <div id="cronologiaContenido"></div>
+  </div>
+</section>
 
 <!-- AGRUPACIONES -->
 <section id="agrupaciones" style="padding-top:0">
@@ -1163,6 +1249,10 @@ async function cargarDatos(){
   initSondeo(d);
   initAgrupaciones(d);
   initRankingContexto(d);
+  initGobierno(d);
+  initObjetivos(d);
+  initCronologia(d);
+  initNocheElectoral(d);
 }
 
 // ===== Herramientas y mapa vectorial =====
@@ -2196,6 +2286,102 @@ function initRankingContexto(d){
     </table></div>
     <p>En Civoria el ranking premia gobernar: cada alcaldía suma mucho más que estar en la oposición.
     Ganar Ávila capital o Allariz nos haría saltar cientos de puestos.</p>`;
+}
+
+
+// ---- Gobierno PAXE: antes/después + parte del alcalde + prensa local ----
+const slugPueblo = n => n.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+  .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+function initGobierno(d){
+  const cont = document.getElementById('gobiernoContenido');
+  if (!cont) return;
+  const alcaldias = d.miembros.filter(m => m.estado === 'alcaldia' && m.cifras);
+  cont.innerHTML = '<div class="grid-2">' + alcaldias.map(m => {
+    const c = m.cifras;
+    return `<article class="gobierno-card">
+      <span class="kicker" style="color:#4d7c0f">${esc(m.provincia)} · ${esc(m.nombre)}</span>
+      <h3>${esc(m.pueblo)}</h3>
+      <div class="antes-despues">
+        <div><span>Al llegar</span><b>En funciones</b><small>Sin mandato previo, pueblo por estrenar</small></div>
+        <div class="flecha" aria-hidden="true">→</div>
+        <div><span>Hoy</span><b>${c.satisfaccion}/100 de satisfacción</b>
+        <small>${c.obras} obras · ${esc(c.comarca)} de su comarca · reputación ${c.reputacion}</small></div>
+      </div>
+      <p class="parte"><b>Parte del alcalde.</b> ${esc(m.pueblo)} (${c.vecinos} vecinos) va
+      ${esc(c.comarca)} en su comarca con ${c.satisfaccion} de satisfacción y ${c.obras} obras en marcha
+      o terminadas. El domingo defendemos la alcaldía en las municipales de las 21:00.</p>
+      <p><a href="https://civoria.es/prensa/${slugPueblo(m.pueblo)}" target="_blank" rel="noopener">
+        🗞 Prensa local de ${esc(m.pueblo)} en Civoria</a></p>
+    </article>`;
+  }).join('') + '</div>' +
+  `<p class="nota" style="margin-top:1.2rem">Prensa local también donde estamos en la oposición:
+    ${d.miembros.filter(m => m.estado === 'oposicion' && m.pueblo).map(m =>
+      `<a href="https://civoria.es/prensa/${slugPueblo(m.pueblo)}" target="_blank" rel="noopener">${esc(m.pueblo)}</a>`)
+      .join(' · ')}. Titulares de la prensa ficticia de Civoria, enlazados a la fuente.</p>`;
+}
+
+// ---- Pueblos objetivo de Ávila ----
+async function initObjetivos(d){
+  const chips = document.getElementById('objetivosChips');
+  const nota = document.getElementById('objetivosNota');
+  if (!chips) return;
+  try {
+    const t = await (await fetch(
+      'https://cdn.jsdelivr.net/npm/es-atlas@0.6.0/es/municipalities.json')).json();
+    const todos = topojson.feature(t, t.objects.municipalities).features
+      .filter(f => String(f.id).startsWith('05'))
+      .map(f => f.properties.name).sort((a,b) => a.localeCompare(b, 'es'));
+    const nuestros = new Set(d.miembros.map(m => m.pueblo && normaliza(m.pueblo)));
+    const objetivos = todos.filter(n => !nuestros.has(normaliza(n)));
+    nota.textContent = `${objetivos.length} de ${todos.length} municipios abulenses sin agrupación del PAXE. ` +
+      'Pulsa uno para ver su prensa local y pensar tu candidatura.';
+    chips.innerHTML = objetivos.map(n =>
+      `<a class="chip objetivo" href="https://civoria.es/prensa/${slugPueblo(n)}" target="_blank"
+        rel="noopener">${esc(n)}</a>`).join('');
+  } catch (e) {
+    nota.textContent = 'No se pudo cargar la lista de municipios; prueba en el mapa.';
+  }
+}
+
+// ---- Cronología del partido ----
+function initCronologia(d){
+  const cont = document.getElementById('cronologiaContenido');
+  if (!cont) return;
+  const hitos = [
+    {fecha:'2026-12-14', texto:'Fundación del Partido Abulense por España en Civoria.'},
+    ...(d.historial || []).filter(h => h.fecha !== '2026-12-14').map(h => ({
+      fecha:h.fecha,
+      texto:`${h.afiliados} afiliados, ${h.alcaldias} alcaldías, ${h.oposicion} en oposición` +
+        (h.ranking ? `, ranking nacional ${h.ranking}.º` : '') + '.'
+    }))
+  ].sort((a,b) => a.fecha.localeCompare(b.fecha));
+  cont.innerHTML = '<ol class="cronologia">' + hitos.map(h => `
+    <li><time>${esc(h.fecha.split('-').reverse().join('-'))}</time><p>${esc(h.texto)}</p></li>`).join('') + '</ol>' +
+    '<p class="nota">La cronología crece sola con el historial diario de la ficha oficial.</p>';
+}
+
+// ---- Modo noche electoral + titular automático ----
+function initNocheElectoral(d){
+  const ahora = new Date(new Date().toLocaleString('en-US', {timeZone:'Europe/Madrid'}));
+  const esDomingoNoche = ahora.getDay() === 0 && ahora.getHours() >= 21;
+  const banner = document.getElementById('nocheBanner');
+  if (banner && esDomingoNoche) banner.classList.add('activa');
+  const titular = document.getElementById('titularAutomatico');
+  if (!titular) return;
+  const alcaldias = d.miembros.filter(m => m.estado === 'alcaldia').map(m => m.pueblo);
+  const oposicion = d.miembros.filter(m => m.estado === 'oposicion').map(m => m.pueblo);
+  titular.innerHTML = `
+    <span class="kicker" style="color:#4d7c0f">Titular de la casa</span>
+    <h3>El PAXE defiende ${alcaldias.join(' y ')} y asalta ${oposicion.join(' y ')}</h3>
+    <p>${d.afiliados ?? d.miembros.length} afiliados, ${d.alcaldias} alcaldías y el puesto ${d.ranking}.º
+    nacional a una semana de fundarse. Ávila, en el mapa.</p>
+    <button class="btn small" type="button" id="copiarTitular">Copiar titular para compartir</button>`;
+  titular.querySelector('#copiarTitular').onclick = async ev => {
+    const texto = `El PAXE defiende ${alcaldias.join(' y ')} y asalta ${oposicion.join(' y ')}. ` +
+      'Ávila, en el mapa. https://amsalejandro27.github.io/paxe-civoria/';
+    try { await navigator.clipboard.writeText(texto); ev.target.textContent = '¡Copiado!'; }
+    catch (e) { ev.target.textContent = texto; }
+  };
 }
 
 initSimulador();
