@@ -467,6 +467,16 @@ details p{color:var(--muted);line-height:1.6;margin-top:.6rem}
 .paso{position:relative;overflow:hidden}.paso::before,.paso::after{content:none}
 .tabs-grupo{flex-basis:100%;font-size:.78rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#4d7c0f;margin-top:.9rem}.tabs-grupo:first-child{margin-top:0}
 #herramientas .tab{padding:.55rem 1rem;font-size:.95rem}
+
+/* ---- Mapa de objetivos de Ávila ---- */
+.objetivos-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(240px,1fr);gap:2rem;align-items:start}
+@media(max-width:900px){.objetivos-grid{grid-template-columns:1fr}}
+#mapaAvila{width:100%;height:auto;background:#fff;border:1.5px solid var(--line);border-radius:24px}
+#mapaAvila path{stroke:#fff;stroke-width:.7;cursor:pointer;transition:fill .15s ease}
+#mapaAvila path:hover{fill:#b8e62e}
+#mapaAvila path.nuestro{fill:#7fb800;cursor:default}
+#mapaAvila path.prioritario{fill:#b8e62e;stroke:#0a2418;stroke-width:1.4}
+#mapaAvila path.libre{fill:#e7e2cf}
 </style>
 </head>
 <body>
@@ -1020,8 +1030,21 @@ details p{color:var(--muted);line-height:1.6;margin-top:.6rem}
     <p style="margin:1.6rem 0"><a class="btn" href="https://civoria.es/partido/p_UYa1BA7Cit88"
       target="_blank" rel="noopener">Afiliarme en la ficha oficial</a></p>
     <h3 class="subtitulo">Pueblos objetivo en la provincia de Ávila</h3>
-    <p class="nota" id="objetivosNota">Cargando municipios…</p>
-    <div class="chips" id="objetivosChips"></div>
+    <p class="nota" id="objetivosNota">Cargando el mapa de la provincia…</p>
+    <div class="objetivos-grid">
+      <svg id="mapaAvila" viewBox="0 0 720 620" role="img"
+        aria-label="Mapa de municipios de la provincia de Ávila"></svg>
+      <div>
+        <h4 class="subtitulo" style="margin-top:0;font-size:1.25rem">Objetivos prioritarios</h4>
+        <p class="nota">Los marca la presidencia del partido pulsando en el mapa.
+        En verde, donde ya estamos; en lima, los prioritarios.</p>
+        <div class="chips" id="objetivosPrioritarios"></div>
+        <p style="margin-top:1.2rem">
+          <button class="btn small" type="button" id="guardarObjetivos">Guardar objetivos en GitHub</button></p>
+        <p class="nota">Al guardar se abre GitHub con la lista preparada: confirma la
+        publicación y la web la leerá como objetivos oficiales.</p>
+      </div>
+    </div>
   </div>
 </section>
 
