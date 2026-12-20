@@ -196,7 +196,7 @@ h2 em{font-style:italic;color:#4d7c0f}
 .mapa-sec .lead{color:#cfdcc4}
 .leyenda{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;margin-bottom:2rem;font-size:.9rem;font-weight:600}
 .leyenda span{display:inline-flex;align-items:center;gap:.5rem}
-.leyenda i{width:16px;height:16px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:2px solid #fff;display:inline-block}
+.leyenda i{width:17px;height:13px;border-radius:3px;border:2px solid #fff;display:inline-block}
 .mapas{display:grid;grid-template-columns:1.35fr .85fr;gap:1.4rem}
 .mapa-card{background:var(--ink-2);border:1px solid rgba(184,230,46,.28);border-radius:22px;padding:1.4rem}
 .mapa-card h3{font-family:var(--serif);font-size:1.5rem;font-weight:900;margin-bottom:.3rem}
@@ -276,8 +276,8 @@ footer .brand b{color:#fff}
 .mapa-svg-box svg{width:100%;height:auto;display:block}
 .provincia{stroke:rgba(217,245,154,.45);stroke-width:.8;fill:#1e5236;cursor:pointer;transition:fill .2s}
 .provincia:hover{fill:#1e5236}
-.provincia.con-presencia{fill:var(--lime)}
-.provincia.con-presencia:hover{fill:var(--lime-soft)}
+.provincia.con-presencia{fill:#8fce3a}
+.provincia.con-presencia:hover{fill:#a5dd55}
 .provincia.seleccionada{fill:#fff3c4}
 .ccaa-borde{fill:none;stroke:rgba(244,239,226,.55);stroke-width:1.6;pointer-events:none}
 .marcador{cursor:pointer}
@@ -676,7 +676,7 @@ dialog.ficha::backdrop{background:rgba(6,26,16,.65);backdrop-filter:blur(4px)}
       </div>
       <div class="mapa-lado" id="mapaLado"></div>
     </div>
-    <p class="nota" style="color:#b9c8ab">Marcadores según la ficha oficial del partido; el mapa se
+    <p class="nota" style="color:#b9c8ab">Municipios coloreados según el cargo en la ficha oficial del partido; el mapa se
       actualiza automáticamente cuando cambian nuestros pueblos o cargos en el juego.</p>
   </div>
 </section>
@@ -1200,18 +1200,30 @@ async function renderMapa(d){
   }
   cargarMunicipios().then(dibujarNuestrosMunicipios).catch(() => {});
 
+  function escalarEtiquetas(anchoVista){
+    const k = anchoVista / W;
+    gEtiquetas.selectAll('text.etiqueta-pueblo')
+      .attr('font-size', Math.max(2.2, 14 * k))
+      .style('stroke-width', Math.max(.5, 3.5 * k) + 'px');
+    gComarcas.selectAll('text.comarca-nombre')
+      .attr('font-size', Math.max(2.6, 17 * k))
+      .attr('stroke-width', Math.max(.6, 4 * k));
+    gComarcas.selectAll('path.comarca').attr('stroke-width', Math.max(.35, 1.6 * k));
+    gMuni.selectAll('path.muni-prov').attr('stroke-width', Math.max(.12, .6 * k));
+    gMuni.selectAll('path.muni-nuestro').attr('stroke-width', Math.max(.3, 1.6 * k));
+  }
   const migaProv = document.getElementById('migaProv');
   let provinciaActual = null;
   async function zoomProvincia(f){
     provinciaActual = f;
     const cpro = String(f.id).padStart(2,'0');
     const b = (esCanariasId(f.id) ? pathCan : path).bounds(f);
-    const pad = 30;
+    const pad = Math.max(4, (b[1][0]-b[0][0]) * 0.07);
     svg.transition().duration(650).attr('viewBox',
       [b[0][0]-pad, b[0][1]-pad, (b[1][0]-b[0][0])+pad*2, (b[1][1]-b[0][1])+pad*2].join(' '));
     paths.classed('seleccionada', x => x === f);
     migaProv.textContent = '› ' + nombreProv(f) + ' — pulsa España para volver';
-    gEtiquetas.selectAll('text').attr('font-size', 8.5);
+    escalarEtiquetas((b[1][0]-b[0][0]) + pad*2);
     // Municipios de la provincia
     try {
       await cargarMunicipios();
@@ -1264,20 +1276,22 @@ async function renderMapa(d){
         .on('click', (ev, c) => {
           ev.stopPropagation();
           const bb = (esCanariasId(cpro) ? pathCan : path).bounds(c);
-          const p2 = 16;
+          const p2 = Math.max(2, (bb[1][0]-bb[0][0]) * 0.08);
           svg.transition().duration(650).attr('viewBox',
             [bb[0][0]-p2, bb[0][1]-p2, (bb[1][0]-bb[0][0])+p2*2, (bb[1][1]-bb[0][1])+p2*2].join(' '));
           migaProv.textContent = '› ' + nombreProv(f) + ' › ' + c.properties.name +
             ' — pulsa España para volver';
+          escalarEtiquetas((bb[1][0]-bb[0][0]) + p2*2);
         });
     }
+    escalarEtiquetas((b[1][0]-b[0][0]) + pad*2);
   }
   document.getElementById('migaEspana').onclick = () => {
     provinciaActual = null;
     svg.transition().duration(650).attr('viewBox', `0 0 ${W} ${H}`);
     paths.classed('seleccionada', false);
     migaProv.textContent = '';
-    gEtiquetas.selectAll('text').attr('font-size', 14);
+    escalarEtiquetas(W);
     gMuni.selectAll('path.muni-prov').remove();
     gComarcas.style('display','none');
     dibujarNuestrosMunicipios();
