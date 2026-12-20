@@ -319,7 +319,7 @@ footer .brand b{color:#fff}
 label.campo{display:block;font-weight:800;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.45rem}
 select,input[type="text"]{width:100%;font:inherit;font-weight:600;padding:.75rem 1rem;border:2px solid var(--ink);
   border-radius:12px;background:var(--paper);color:var(--ink)}
-.partido-fila{display:grid;grid-template-columns:14px 1fr 64px;gap:.8rem;align-items:center;padding:.7rem 0;border-bottom:1px solid var(--line)}
+.partido-fila{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:.8rem;align-items:center;padding:.7rem 0;border-bottom:1px solid var(--line)}
 .partido-fila .punto{width:14px;height:14px;border-radius:50%;border:2px solid var(--ink)}
 .partido-fila b{display:block;line-height:1.2}
 .partido-fila output{font-family:var(--serif);font-weight:900;font-size:1.15rem;text-align:right}
@@ -370,7 +370,7 @@ dialog.ficha::backdrop{background:rgba(6,26,16,.65);backdrop-filter:blur(4px)}
 .gestion-cifras{display:flex;gap:1.1rem;flex-wrap:wrap;font-size:.88rem}
 .gestion-cifras b{display:block;font-size:1.15rem}
 .prog{display:grid;grid-template-columns:1fr 1.2fr;gap:1rem;align-items:center;margin:.7rem 0;font-weight:600}
-.tabla-scroll{overflow-x:auto}
+.tabla-scroll{overflow-x:auto;background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:.4rem .8rem}
 .comparador{width:100%;border-collapse:collapse;margin:1rem 0}
 .comparador th,.comparador td{padding:.65rem .8rem;border-bottom:1px solid rgba(10,36,24,.15);text-align:left}
 .comparador th{font-family:var(--serif)}
@@ -422,6 +422,7 @@ details p{color:var(--muted);line-height:1.6;margin-top:.6rem}
   .tab,.mapa-card,details{transition:none}
   .tab:hover,#agrupaciones .mapa-card:hover{transform:none}
 }
+.tabla-scroll{background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:.4rem .8rem;overflow-x:auto}
 </style>
 </head>
 <body>
@@ -1217,7 +1218,7 @@ function hemiciclo(svg, reparto, colores, pleno, foco = 'PAXE'){
   const focoP = reparto.find(p => p.nombre === foco);
   html += `<line x1="${mx0.toFixed(1)}" y1="${my0.toFixed(1)}" x2="${mx1.toFixed(1)}" y2="${my1.toFixed(1)}" ` +
       `stroke="#e8f3da" stroke-width="3" stroke-dasharray="6 6"/>` +
-    `<text x="${cx}" y="20" text-anchor="middle" font-size="19" font-weight="800" fill="#b9c8ab">Mayoría ${mayoria}</text>` +
+    `<text x="${cx}" y="20" text-anchor="middle" font-size="19" font-weight="800" fill="#5b6b52">Mayoría ${mayoria}</text>` +
     `<text x="${cx}" y="${cy - 16}" text-anchor="middle" font-size="76" font-weight="900" fill="#b8e62e">${focoP ? focoP.concejales : 0}</text>` +
     `<text x="${cx}" y="${cy + 14}" text-anchor="middle" font-size="19" font-weight="700" fill="#b9c8ab">de ${pleno} · ${esc(foco)}</text>`;
   svg.setAttribute('viewBox', '0 0 420 232');
