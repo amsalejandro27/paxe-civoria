@@ -2424,7 +2424,7 @@ async function initObjetivos(d){
       .append('title')
       .text(f => f.properties.name + (nuestros.has(norm(f.properties.name)) ? ' · ya estamos'
         : prioritarios.has(norm(f.properties.name)) ? ' · objetivo prioritario' : ' · pulsa para marcar objetivo'));
-    nota.textContent = `${feats.length - nuestros.size} de ${feats.length} municipios abulenses sin ` +
+    nota.textContent = `${feats.filter(f => !nuestros.has(norm(f.properties.name))).length} de ${feats.length} municipios abulenses sin ` +
       'agrupación del PAXE. La presidencia marca los prioritarios en el mapa.';
     pintarLista();
     document.getElementById('guardarObjetivos').onclick = () => {
