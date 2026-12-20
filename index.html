@@ -464,6 +464,7 @@ details p{color:var(--muted);line-height:1.6;margin-top:.6rem}
 .publicacion p{color:var(--muted);line-height:1.65;margin-bottom:.7rem}
 .publicacion a{font-weight:800}
 @media (prefers-reduced-motion:reduce){.publicacion{transition:none}.publicacion:hover{transform:none}}
+.paso{position:relative;overflow:hidden}.paso::before,.paso::after{content:none}
 </style>
 </head>
 <body>
@@ -2037,7 +2038,7 @@ function initCalendario(){
 function initEvolucion(d){
   const cont = document.getElementById('evolucion');
   if (!cont) return;
-  const h = (d.historial || []).slice().sort((a,b) => a.fecha.localeCompare(b.fecha));
+  const h = (d.historial || []).filter(x => x.ranking).slice().sort((a,b) => a.fecha.localeCompare(b.fecha));
   if (!h.length){ cont.innerHTML = ''; return; }
   const ult = h[h.length - 1], pri = h[0];
   const W = 760, H = 220, pad = 44;
@@ -2356,7 +2357,7 @@ async function initObjetivos(d){
     const t = await (await fetch(
       'https://cdn.jsdelivr.net/npm/es-atlas@0.6.0/es/municipalities.json')).json();
     const todos = topojson.feature(t, t.objects.municipalities).features
-      .filter(f => String(f.id).startsWith('05'))
+      .filter(f => String(f.id).padStart(5, '0').startsWith('05'))
       .map(f => f.properties.name).sort((a,b) => a.localeCompare(b, 'es'));
     const nuestros = new Set(d.miembros.map(m => m.pueblo && normaliza(m.pueblo)));
     const objetivos = todos.filter(n => !nuestros.has(normaliza(n)));
