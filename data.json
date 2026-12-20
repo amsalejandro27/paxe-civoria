@@ -89,28 +89,27 @@
   "fuerzas": {
     "Fontiveros": {
       "fecha": "20-12-2026",
-      "nota": "Resultado oficial 20-12-2026: PAXE 51 %. Resto de porcentajes: estimación propia, el desglose por candidatura no es público.",
+      "pleno": 7,
+      "nota": "Resultado oficial 20-12-2026: PAXE 51 % y 4 de 7 concejales, mayoría absoluta. Resto de porcentajes: estimación propia.",
       "partidos": [
         {
           "nombre": "PAXE",
           "color": "#7fb800",
           "voto": 51,
-          "real": true
+          "real": true,
+          "concejales": 4
         },
         {
-          "nombre": "Fuerza local A",
-          "color": "#2563eb",
-          "voto": 21.3
-        },
-        {
-          "nombre": "Fuerza local B",
+          "nombre": "IF",
           "color": "#c0392b",
-          "voto": 16.6
+          "voto": 27,
+          "concejales": 2
         },
         {
-          "nombre": "Fuerza local C",
-          "color": "#8a8f7a",
-          "voto": 11.1
+          "nombre": "VF",
+          "color": "#5b8dd9",
+          "voto": 22,
+          "concejales": 1
         }
       ]
     },
@@ -336,32 +335,42 @@
   "sondeos": {
     "Fontiveros": {
       "fecha": "20-12-2026",
-      "nota": "Resultado oficial 20-12-2026: PAXE 51 %. Resto de porcentajes: estimación propia, el desglose por candidatura no es público.",
+      "nota": "Encuesta publicada en Civoria tras las elecciones del 20-12-2026: intención de voto por grupos.",
       "partidos": [
         {
           "nombre": "PAXE",
           "color": "#7fb800",
-          "voto": 51,
+          "voto": 53,
           "horquilla": 3.0,
           "real": true
         },
         {
-          "nombre": "Fuerza local A",
-          "color": "#2563eb",
-          "voto": 21.3,
-          "horquilla": 3.0
+          "nombre": "VF",
+          "color": "#5b8dd9",
+          "voto": 18,
+          "horquilla": 3.0,
+          "real": true
         },
         {
-          "nombre": "Fuerza local B",
+          "nombre": "IF",
           "color": "#c0392b",
-          "voto": 16.6,
-          "horquilla": 3.0
+          "voto": 14,
+          "horquilla": 3.0,
+          "real": true
         },
         {
-          "nombre": "Fuerza local C",
-          "color": "#8a8f7a",
-          "voto": 11.1,
-          "horquilla": 3.0
+          "nombre": "RF",
+          "color": "#9333ea",
+          "voto": 8,
+          "horquilla": 3.0,
+          "real": true
+        },
+        {
+          "nombre": "VDF",
+          "color": "#65a30d",
+          "voto": 7,
+          "horquilla": 3.0,
+          "real": true
         }
       ]
     },
