@@ -2358,11 +2358,7 @@ async function initObjetivos(d){
   const nota = document.getElementById('objetivosNota');
   if (!chips) return;
   try {
-    const t = await (await fetch(
-      'https://cdn.jsdelivr.net/npm/es-atlas@0.6.0/es/municipalities.json')).json();
-    const todos = topojson.feature(t, t.objects.municipalities).features
-      .filter(f => String(f.id).padStart(5, '0').startsWith('05'))
-      .map(f => f.properties.name).sort((a,b) => a.localeCompare(b, 'es'));
+    const todos = await (await fetch('assets/municipios-avila.json')).json();
     const norm = t => String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
     const nuestros = new Set(d.miembros.map(m => m.pueblo && norm(m.pueblo)));
     const objetivos = todos.filter(n => !nuestros.has(norm(n)));
