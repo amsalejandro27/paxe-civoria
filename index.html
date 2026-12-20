@@ -1125,13 +1125,13 @@ details p{color:var(--muted);line-height:1.6;margin-top:.6rem}
 <section id="tablon" style="padding-top:0">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="kicker">Tablón del partido</span>
+      <span class="kicker">La Almena</span>
       <h2>Lo que dice el PAXE, <em>de primera mano.</em></h2>
       <p class="lead">Publicaciones de la secretaría general y de los cargos del partido.
       Se escriben en GitHub y aparecen aquí solas.</p>
     </div>
     <div id="tablonContenido"><p class="nota">Cargando publicaciones…</p></div>
-    <p style="margin-top:1.6rem"><a class="btn" href="tablon.html">Abrir El Tablón del PAXE</a>
+    <p style="margin-top:1.6rem"><a class="btn" href="tablon.html">Abrir La Almena, el periódico del PAXE</a>
     <a class="btn ghost" target="_blank" rel="noopener" style="color:var(--ink);border-color:var(--ink)"
       href="https://github.com/amsalejandro27/paxe-civoria/issues/new?labels=publicacion&title=Título%20de%20la%20publicación">
       Escribir una publicación</a></p>
@@ -2648,7 +2648,7 @@ async function initTablon(){
           {day:'numeric',month:'long',year:'numeric'})}</span>
         <h3>${esc(i.title)}</h3>
         ${(i.body || '').split(/\n{2,}/).map(p => `<p>${esc(p.trim())}</p>`).join('')}
-        <a href="tablon.html">Leer en El Tablón →</a>
+        <a href="tablon.html">Leer en La Almena →</a>
       </article>`).join('') + '</div>';
   } catch (e) {
     cont.innerHTML = '<p class="nota">No se pudo cargar el tablón ahora mismo; las publicaciones están en ' +
@@ -2746,7 +2746,7 @@ const GL = {
     'Dónde gobernamos,':'Onde gobernamos,','Bajo el gobierno del PAXE':'Baixo o goberno do PAXE',
     'Antes y después,':'Antes e despois,','pueblo a pueblo.':'pobo a pobo.',
     'Súmate':'Súmate','Cronología':'Cronoloxía','Archivo':'Arquivo',
-    'Tablón del partido':'Taboleiro do partido','Prensa y kit de marca':'Prensa e kit de marca',
+    'La Almena':'Taboleiro do partido','Prensa y kit de marca':'Prensa e kit de marca',
     'Objetivos':'Obxectivos','Equipo y afiliados':'Equipo e afiliados',
     'Pactómetro':'Pactómetro','Sondeo semanal':'Sondaxe semanal',
     'Comparar pueblos':'Comparar pobos','Simulador electoral':'Simulador electoral',
@@ -2777,9 +2777,9 @@ function initGallego(){
     <button type="button" data-idioma="eu" aria-pressed="false">${banderaEU}EU</button>`;
   document.body.appendChild(sel);
   const btnES = sel.querySelector('[data-idioma="es"]');
-  const CA = {'Manifiesto':'Manifest','Ideario':'Ideari','Equipo':'Equip','Mapa':'Mapa','Herramientas':'Eines','Actualidad':'Actualitat','Conoce el ideario':'Coneix l\'ideari','Ver la ficha oficial':'Veure la fitxa oficial','Ficha en Civoria':'Fitxa a Civoria','AFILIADOS':'AFILIATS','ALCALDÍAS':'ALCALDIES','EN LA OPOSICIÓN':'A L\'OPOSICIÓ','Ranking nacional':'Classificació nacional','Vivienda':'Habitatge','Mundo rural':'Món rural','Únete al PAXE':'Uneix-te al PAXE','Objetivos':'Objectius','Tablón del partido':'Tauler del partit','Ver comarcas':'Veure comarques','Objetivos prioritarios':'Objectius prioritaris','Guardar objetivos en GitHub':'Desar objectius a GitHub','Escribir una publicación':'Escriure una publicació'};
-  const VA = {...CA,'Conoce el ideario':'Coneix l\'ideari','Ver la ficha oficial':'Vore la fitxa oficial','Ficha en Civoria':'Fitxa en Civoria','Únete al PAXE':'Unix-te al PAXE','Tablón del partido':'Tauler del partit'};
-  const EU = {'Manifiesto':'Manifestua','Ideario':'Idearioa','Equipo':'Taldea','Mapa':'Mapa','Herramientas':'Tresnak','Actualidad':'Gaurkotasuna','Conoce el ideario':'Ezagutu idearioa','Ver la ficha oficial':'Ikusi fitxa ofiziala','Ficha en Civoria':'Fitxa Civorian','AFILIADOS':'AFILIATUAK','ALCALDÍAS':'ALKATETZAK','EN LA OPOSICIÓN':'OPOSIZIOAN','Ranking nacional':'Sailkapen nazionala','Vivienda':'Etxebizitza','Transporte':'Garraioa','Mundo rural':'Landa-mundua','Únete al PAXE':'Batu PAXEra','Objetivos':'Helburuak','Tablón del partido':'Alderdiaren taula','Ver comarcas':'Ikusi eskualdeak','Objetivos prioritarios':'Lehentasunezko helburuak','Guardar objetivos en GitHub':'Gorde helburuak GitHuben','Escribir una publicación':'Idatzi argitalpen bat'};
+  const CA = {'Manifiesto':'Manifest','Ideario':'Ideari','Equipo':'Equip','Mapa':'Mapa','Herramientas':'Eines','Actualidad':'Actualitat','Conoce el ideario':'Coneix l\'ideari','Ver la ficha oficial':'Veure la fitxa oficial','Ficha en Civoria':'Fitxa a Civoria','AFILIADOS':'AFILIATS','ALCALDÍAS':'ALCALDIES','EN LA OPOSICIÓN':'A L\'OPOSICIÓ','Ranking nacional':'Classificació nacional','Vivienda':'Habitatge','Mundo rural':'Món rural','Únete al PAXE':'Uneix-te al PAXE','Objetivos':'Objectius','La Almena':'Tauler del partit','Ver comarcas':'Veure comarques','Objetivos prioritarios':'Objectius prioritaris','Guardar objetivos en GitHub':'Desar objectius a GitHub','Escribir una publicación':'Escriure una publicació'};
+  const VA = {...CA,'Conoce el ideario':'Coneix l\'ideari','Ver la ficha oficial':'Vore la fitxa oficial','Ficha en Civoria':'Fitxa en Civoria','Únete al PAXE':'Unix-te al PAXE','La Almena':'Tauler del partit'};
+  const EU = {'Manifiesto':'Manifestua','Ideario':'Idearioa','Equipo':'Taldea','Mapa':'Mapa','Herramientas':'Tresnak','Actualidad':'Gaurkotasuna','Conoce el ideario':'Ezagutu idearioa','Ver la ficha oficial':'Ikusi fitxa ofiziala','Ficha en Civoria':'Fitxa Civorian','AFILIADOS':'AFILIATUAK','ALCALDÍAS':'ALKATETZAK','EN LA OPOSICIÓN':'OPOSIZIOAN','Ranking nacional':'Sailkapen nazionala','Vivienda':'Etxebizitza','Transporte':'Garraioa','Mundo rural':'Landa-mundua','Únete al PAXE':'Batu PAXEra','Objetivos':'Helburuak','La Almena':'Alderdiaren taula','Ver comarcas':'Ikusi eskualdeak','Objetivos prioritarios':'Lehentasunezko helburuak','Guardar objetivos en GitHub':'Gorde helburuak GitHuben','Escribir una publicación':'Idatzi argitalpen bat'};
   const DICCIONARIOS = {gl: GL, ca: CA, va: VA, eu: EU};
   let activo = 'es';
   const originales = new Map();
