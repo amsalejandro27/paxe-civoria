@@ -87,12 +87,12 @@ def parsear_miembros(lineas, anteriores):
     inicio = None
     for i, l in enumerate(lineas):
         if re.fullmatch(r"AFILIADOS( \d+)?", l, re.I):
-            inicio = i + 1
+            inicio = i + 1  # la última aparición es la lista de afiliados
     if inicio is None:
         return None
     miembros, actual = [], None
     for l in lineas[inicio:]:
-        if re.match(r"(ÚLTIMAS NOTICIAS|NOTICIAS|DÓNDE GOBIERNA|IDEARIO|Partidos, personas)", l, re.I):
+        if re.match(r"(ÚLTIMAS NOTICIAS|NOTICIAS|DÓNDE GOBIERNA|IDEARIO|Partidos, personas|Únete|Jugar)", l, re.I):
             break
         cargo = next((c for c in CARGOS if l.lower().startswith(c.lower())), None)
         m_alcalde = re.match(r"Alcalde(?:sa)? de (.+)", l, re.I)
@@ -109,8 +109,13 @@ def parsear_miembros(lineas, anteriores):
                           etiqueta="En la oposición")
         elif re.match(r"Reclutador", l, re.I):
             continue
-        elif len(l) <= 40 and not re.search(r"\d{4}|http", l):
-            actual = {"nombre": l, "cargo": None, "pueblo": None,
+        elif len(l) <= 60 and not re.search(r"\d{4}|http", l):
+            nombre = re.sub(r"\s*[·|].*$", "", l).strip()
+            cargo_linea = next((c for c in CARGOS
+                                if c.lower() in nombre.lower()), None)
+            if cargo_linea:
+                nombre = nombre[: nombre.lower().index(cargo_linea.lower())].strip(" ·-")
+            actual = {"nombre": nombre, "cargo": cargo_linea, "pueblo": None,
                       "estado": "sin_pueblo", "etiqueta": "Afiliado/a"}
             miembros.append(actual)
     if not miembros:
@@ -164,7 +169,7 @@ def main():
               file=sys.stderr)
         print("Primeras líneas leídas:", lineas[:25], file=sys.stderr)
         return 2
-    if afiliados and abs(len(miembros) - afiliados) > 1:
+    if afiliados and len(miembros) != afiliados:
         print(f"ERROR: la ficha dice {afiliados} afiliados y se parsearon "
               f"{len(miembros)}; data.json intacto.", file=sys.stderr)
         print("Parseados:", [(m["nombre"], m["cargo"], m["pueblo"], m["estado"])
@@ -173,6 +178,12 @@ def main():
 
     datos["miembros"] = miembros
     datos["noticias"] = anterior.get("noticias", [])
+    historial = [h for h in anterior.get("historial", [])
+                 if h.get("fecha") != datos["actualizado"]]
+    historial.append({"fecha": datos["actualizado"], "ranking": datos["ranking"],
+                      "afiliados": len(miembros), "alcaldias": datos["alcaldias"],
+                      "oposicion": datos["oposicion"]})
+    datos["historial"] = historial[-365:]
     DATA.write_text(json.dumps(datos, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"OK: {len(miembros)} afiliados, {datos['alcaldias']} alcaldías, "
           f"{datos['oposicion']} oposición, ranking {datos['ranking']}")

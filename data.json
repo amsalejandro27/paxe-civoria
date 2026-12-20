@@ -1,1 +1,98 @@
-{"actualizado":"2026-12-20","alcaldias":2,"congreso":0,"fuente":"https://civoria.es/partido/p_UYa1BA7Cit88","miembros":[{"cargo":"Secretaría general · Fundador","cifras":{"comarca":"1.º","mandatos":0,"obras":7,"reputacion":47,"satisfaccion":86,"vecinos":832},"estado":"alcaldia","etiqueta":"Alcalde de Fontiveros","lat":40.9305,"lon":-4.96447,"nombre":"amsalejandro27","provincia":"Ávila","pueblo":"Fontiveros"},{"cargo":"Comunicación","cifras":{"comarca":"1.º","mandatos":0,"obras":3,"reputacion":13,"satisfaccion":69,"vecinos":113},"estado":"alcaldia","etiqueta":"Alcalde de Mironcillo","lat":40.55544,"lon":-4.82304,"nombre":"Laplace","provincia":"Ávila","pueblo":"Mironcillo"},{"cargo":"Secretaría de organización","estado":"oposicion","etiqueta":"En la oposición","lat":42.18967,"lon":-7.80336,"nombre":"Boloncho","provincia":"Ourense","pueblo":"Allariz"},{"cargo":"Portavoz","estado":"oposicion","etiqueta":"En la oposición","lat":40.65786,"lon":-4.69226,"nombre":"Anotop At","provincia":"Ávila","pueblo":"Ávila"},{"cargo":"Afiliada","estado":"sin_pueblo","etiqueta":"Busca su pueblo","lat":null,"lon":null,"nombre":"Isabel I","provincia":null,"pueblo":null}],"noticias":[{"fecha":"2026-12-14","texto":"amsalejandro27 funda el PAXE en Civoria con un ideario claro: centro conservador, municipalista, y tres pilares —vivienda, transporte y mundo rural— bajo el lema «Ávila, en el mapa».","titulo":"Nace el Partido Abulense por España"},{"fecha":"2026-12-14","texto":"El partido entra en el ranking nacional en el puesto 2266.º, con dos alcaldías en la provincia de Ávila y presencia en cuatro municipios. Esto acaba de empezar.","titulo":"Primera semana: 2266.º del ranking"}],"oposicion":2,"parlamentos":0,"ranking":2266}
+{
+  "actualizado": "2026-12-20",
+  "fuente": "https://civoria.es/partido/p_UYa1BA7Cit88",
+  "ranking": 2266,
+  "alcaldias": 2,
+  "oposicion": 2,
+  "parlamentos": 0,
+  "congreso": 0,
+  "miembros": [
+    {
+      "nombre": "amsalejandro27",
+      "cargo": "Secretaría general · Fundador",
+      "pueblo": "Fontiveros",
+      "estado": "alcaldia",
+      "etiqueta": "Alcalde de Fontiveros",
+      "provincia": "Ávila",
+      "lat": 40.9305,
+      "lon": -4.96447,
+      "cifras": {
+        "satisfaccion": 86,
+        "vecinos": 832,
+        "obras": 7,
+        "reputacion": 47,
+        "mandatos": 0,
+        "comarca": "1.º"
+      }
+    },
+    {
+      "nombre": "Laplace",
+      "cargo": "Comunicación",
+      "pueblo": "Mironcillo",
+      "estado": "alcaldia",
+      "etiqueta": "Alcalde de Mironcillo",
+      "provincia": "Ávila",
+      "lat": 40.55544,
+      "lon": -4.82304,
+      "cifras": {
+        "satisfaccion": 69,
+        "vecinos": 113,
+        "obras": 3,
+        "reputacion": 13,
+        "mandatos": 0,
+        "comarca": "1.º"
+      }
+    },
+    {
+      "nombre": "Boloncho",
+      "cargo": "Secretaría de organización",
+      "pueblo": "Allariz",
+      "estado": "oposicion",
+      "etiqueta": "En la oposición",
+      "provincia": "Ourense",
+      "lat": 42.18967,
+      "lon": -7.80336
+    },
+    {
+      "nombre": "Anotop At",
+      "cargo": "Portavoz",
+      "pueblo": "Ávila",
+      "estado": "oposicion",
+      "etiqueta": "En la oposición",
+      "provincia": "Ávila",
+      "lat": 40.65786,
+      "lon": -4.69226
+    },
+    {
+      "nombre": "Isabel I",
+      "cargo": "Afiliada",
+      "pueblo": null,
+      "estado": "sin_pueblo",
+      "etiqueta": "Busca su pueblo",
+      "provincia": null,
+      "lat": null,
+      "lon": null
+    }
+  ],
+  "noticias": [
+    {
+      "fecha": "2026-12-14",
+      "texto": "amsalejandro27 funda el PAXE en Civoria con un ideario claro: centro conservador, municipalista, y tres pilares —vivienda, transporte y mundo rural— bajo el lema «Ávila, en el mapa».",
+      "titulo": "Nace el Partido Abulense por España"
+    },
+    {
+      "fecha": "2026-12-14",
+      "texto": "El partido entra en el ranking nacional en el puesto 2266.º, con dos alcaldías en la provincia de Ávila y presencia en cuatro municipios. Esto acaba de empezar.",
+      "titulo": "Primera semana: 2266.º del ranking"
+    }
+  ],
+  "historial": [
+    {
+      "fecha": "2026-12-20",
+      "ranking": 2266,
+      "afiliados": 5,
+      "alcaldias": 2,
+      "oposicion": 2
+    }
+  ]
+}
