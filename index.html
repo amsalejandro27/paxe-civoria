@@ -2376,22 +2376,67 @@ function initGobierno(d){
 }
 
 // ---- Pueblos objetivo de Ávila ----
+
 async function initObjetivos(d){
-  const chips = document.getElementById('objetivosChips');
+  const svg = document.getElementById('mapaAvila');
   const nota = document.getElementById('objetivosNota');
-  if (!chips) return;
+  const lista = document.getElementById('objetivosPrioritarios');
+  if (!svg || typeof d3 === 'undefined' || typeof topojson === 'undefined') return;
+  const norm = t => String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  const nuestros = new Set(d.miembros.map(m => m.pueblo && norm(m.pueblo)));
+  let prioritarios = new Set();
   try {
-    const todos = await (await fetch('assets/municipios-avila.json')).json();
-    const norm = t => String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-    const nuestros = new Set(d.miembros.map(m => m.pueblo && norm(m.pueblo)));
-    const objetivos = todos.filter(n => !nuestros.has(norm(n)));
-    nota.textContent = `${objetivos.length} de ${todos.length} municipios abulenses sin agrupación del PAXE. ` +
-      'Pulsa uno para ver su prensa local y pensar tu candidatura.';
-    chips.innerHTML = objetivos.map(n =>
-      `<a class="chip objetivo" href="https://civoria.es/prensa/${slugPueblo(n)}" target="_blank"
-        rel="noopener">${esc(n)}</a>`).join('');
+    const r = await fetch('https://api.github.com/repos/amsalejandro27/paxe-civoria/issues?labels=objetivos&state=all&per_page=1');
+    if (r.ok){
+      const issues = await r.json();
+      if (issues.length)
+        (issues[0].body || '').split('\n').map(x => x.replace(/^[-*]\s*/, '').trim())
+          .filter(Boolean).forEach(n => prioritarios.add(norm(n)));
+    }
+  } catch (e) {}
+  try {
+    const t = await (await fetch(
+      'https://cdn.jsdelivr.net/npm/es-atlas@0.6.0/es/municipalities.json')).json();
+    const feats = topojson.feature(t, t.objects.municipalities).features
+      .filter(f => String(f.id).padStart(5, '0').startsWith('05'));
+    const proy = d3.geoMercator().fitExtent([[18,18],[702,602]],
+      {type:'FeatureCollection', features:feats});
+    const path = d3.geoPath(proy);
+    const pintarLista = () => {
+      const nombres = feats.filter(f => prioritarios.has(norm(f.properties.name)))
+        .map(f => f.properties.name).sort((a,b) => a.localeCompare(b, 'es'));
+      lista.innerHTML = nombres.length
+        ? nombres.map(n => `<a class="chip objetivo" href="https://civoria.es/prensa/${slugPueblo(n)}"
+            target="_blank" rel="noopener">★ ${esc(n)}</a>`).join('')
+        : '<p class="nota">Aún ninguno marcado. Pulsa municipios en el mapa.</p>';
+    };
+    d3.select(svg).selectAll('path').data(feats).join('path')
+      .attr('d', path)
+      .attr('class', f => nuestros.has(norm(f.properties.name)) ? 'nuestro'
+        : prioritarios.has(norm(f.properties.name)) ? 'prioritario' : 'libre')
+      .on('click', (ev, f) => {
+        const n = norm(f.properties.name);
+        if (nuestros.has(n)) return;
+        prioritarios.has(n) ? prioritarios.delete(n) : prioritarios.add(n);
+        d3.select(ev.currentTarget).attr('class', prioritarios.has(n) ? 'prioritario' : 'libre');
+        pintarLista();
+      })
+      .append('title')
+      .text(f => f.properties.name + (nuestros.has(norm(f.properties.name)) ? ' · ya estamos'
+        : prioritarios.has(norm(f.properties.name)) ? ' · objetivo prioritario' : ' · pulsa para marcar objetivo'));
+    nota.textContent = `${feats.length - nuestros.size} de ${feats.length} municipios abulenses sin ` +
+      'agrupación del PAXE. La presidencia marca los prioritarios en el mapa.';
+    pintarLista();
+    document.getElementById('guardarObjetivos').onclick = () => {
+      const nombres = feats.filter(f => prioritarios.has(norm(f.properties.name)))
+        .map(f => f.properties.name).sort((a,b) => a.localeCompare(b, 'es'));
+      const cuerpo = nombres.map(n => '- ' + n).join('\n') || '- (ninguno)';
+      window.open('https://github.com/amsalejandro27/paxe-civoria/issues/new?labels=objetivos' +
+        '&title=' + encodeURIComponent('Objetivos prioritarios del PAXE') +
+        '&body=' + encodeURIComponent(cuerpo), '_blank', 'noopener');
+    };
   } catch (e) {
-    nota.textContent = 'No se pudo cargar la lista de municipios; prueba en el mapa.';
+    nota.textContent = 'No se pudo cargar el mapa de la provincia ahora mismo.';
   }
 }
 
