@@ -413,6 +413,9 @@ dialog.ficha::backdrop{background:rgba(6,26,16,.65);backdrop-filter:blur(4px)}
 <div class="hero" id="inicio">
   <div class="hero-bg"><img src="assets/avila-muralla.webp" alt="La muralla de Ávila al atardecer, con la sierra nevada al fondo" fetchpriority="high"></div>
   <div class="wrap hero-in">
+    <img src="assets/logo-simbolo.png" alt="Símbolo del PAXE: perfil de cubos de la muralla de Ávila"
+      style="width:clamp(250px,34vw,390px);height:auto;display:block;margin-bottom:1.6rem;
+      filter:drop-shadow(0 10px 28px rgba(0,0,0,.55))">
     <span class="kicker">Partido fundado el 14 de diciembre de 2026 · Civoria</span>
     <h1>Ávila, <em>en el mapa.</em></h1>
     <p class="hero-sub">Somos el <b>Partido Abulense por España (PAXE)</b>: centro conservador y municipalista.
@@ -701,6 +704,11 @@ dialog.ficha::backdrop{background:rgba(6,26,16,.65);backdrop-filter:blur(4px)}
           comarcas agrarias del Ministerio de Agricultura. Canarias desplazada en el recuadro.</p>
       </div>
       <div class="mapa-lado" id="mapaLado"></div>
+      <div style="margin-top:1.4rem">
+        <label class="campo" for="verCrecer">Ver crecer el PAXE</label>
+        <input type="range" id="verCrecer" min="0" max="0" step="1" value="0" style="width:100%">
+        <p class="nota" id="verCrecerTxt"></p>
+      </div>
     </div>
     <p class="nota" style="color:#b9c8ab">Municipios coloreados según el cargo en la ficha oficial del partido; el mapa se
       actualiza automáticamente cuando cambian nuestros pueblos o cargos en el juego.</p>
@@ -724,6 +732,8 @@ dialog.ficha::backdrop{background:rgba(6,26,16,.65);backdrop-filter:blur(4px)}
       <button class="tab" role="tab" aria-selected="false" data-panel="panelTuPueblo">Tu pueblo</button>
       <button class="tab" role="tab" aria-selected="false" data-panel="panelCalendario">Calendario</button>
       <button class="tab" role="tab" aria-selected="false" data-panel="panelPartidos">Contra otros partidos</button>
+      <button class="tab" role="tab" aria-selected="false" data-panel="panelSondeo">Sondeo semanal</button>
+      <button class="tab" role="tab" aria-selected="false" data-panel="panelCalculadora">Calculadora de escaños</button>
     </div>
 
     <div class="panel activo reveal" id="panelPactometro" role="tabpanel">
@@ -823,6 +833,20 @@ dialog.ficha::backdrop{background:rgba(6,26,16,.65);backdrop-filter:blur(4px)}
       <div id="comparadorPartidos"></div>
     </div>
 
+    <div class="panel" id="panelSondeo" role="tabpanel">
+      <h3>Sondeo propio semanal</h3>
+      <p class="sub">Nuestra estimación de voto por pueblo, actualizada cada semana con horquilla.
+      No es una encuesta oficial de Civoria: es el termómetro interno del partido.</p>
+      <div id="sondeoContenido"></div>
+    </div>
+
+    <div class="panel" id="panelCalculadora" role="tabpanel">
+      <h3>Calculadora autonómica y del Congreso</h3>
+      <p class="sub">¿Qué voto provincial necesita el PAXE en Ávila para sentarse en las Cortes
+      de Castilla y León o en el Congreso?</p>
+      <div id="calculadoraContenido"></div>
+    </div>
+
     <div class="panel" id="panelCalendario" role="tabpanel">
       <h3>Calendario electoral</h3>
       <p class="sub">En Civoria las municipales se celebran cada domingo a las 21:00 (hora peninsular).
@@ -868,6 +892,57 @@ dialog.ficha::backdrop{background:rgba(6,26,16,.65);backdrop-filter:blur(4px)}
   </div>
 </section>
 
+
+
+<!-- AGRUPACIONES -->
+<section id="agrupaciones" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">Agrupaciones</span>
+      <h2>Provincia a provincia, <em>institución a institución.</em></h2>
+    </div>
+    <div id="agrupacionesContenido"></div>
+    <div id="rankingContexto" style="margin-top:2.6rem"></div>
+  </div>
+</section>
+
+<!-- AGENDA Y FAQ -->
+<section id="agenda" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">Agenda y preguntas</span>
+      <h2>Qué viene, <em>y cómo sumarte.</em></h2>
+    </div>
+    <div class="grid-2">
+      <div>
+        <h3>Agenda del partido</h3>
+        <ul class="citas">
+          <li><b>Cada domingo · 21:00</b><span>Municipales en Civoria: defendemos Fontiveros y Mironcillo y asaltamos Ávila y Allariz.</span></li>
+          <li><b>Cada lunes</b><span>Constitución de diputaciones tras las municipales.</span></li>
+          <li><b>Cada semana</b><span>Sondeo propio actualizado en Herramientas y datos refrescados a diario.</span></li>
+          <li><b>Objetivo inmediato</b><span>10 afiliados y el primer pueblo nuevo fuera de Ávila y Ourense.</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Preguntas frecuentes</h3>
+        <details><summary><b>¿Cómo me afilio al PAXE?</b></summary>
+          <p>Entra en nuestra ficha de Civoria, pulsa unirte y elige tu pueblo. Si ya estamos allí,
+          te sumas a la agrupación; si no, la fundas tú.</p></details>
+        <details><summary><b>¿Qué defiende el partido?</b></summary>
+          <p>Centro conservador y municipalista: vivienda, transporte y mundo rural, con Ávila y los
+          municipios pequeños en el centro, y pactos sin complejos con quien defienda la provincia.</p></details>
+        <details><summary><b>¿Cuándo hay elecciones?</b></summary>
+          <p>Las municipales son cada domingo a las 21:00, hora peninsular. La cuenta atrás está en
+          Herramientas → Calendario.</p></details>
+        <details><summary><b>¿Los datos de esta web son oficiales?</b></summary>
+          <p>Afiliados, alcaldías y ranking salen de la ficha oficial de Civoria y se actualizan a diario.
+          Sondeos y simulaciones van etiquetados como estimación propia.</p></details>
+        <details><summary><b>¿Puedo usar el logotipo?</b></summary>
+          <p>Sí: en Prensa y kit de marca tienes logotipo, símbolo, avatar y cartel descargables.</p></details>
+      </div>
+    </div>
+  </div>
+</section>
 
 <!-- PRENSA Y KIT DE MARCA -->
 <section id="prensa" style="padding-top:0">
@@ -1044,6 +1119,9 @@ async function cargarDatos(){
   initGestion(d);
   initProgreso(d);
   initComparador(d);
+  initSondeo(d);
+  initAgrupaciones(d);
+  initRankingContexto(d);
 }
 
 // ===== Herramientas y mapa vectorial =====
@@ -1108,6 +1186,37 @@ function hemiciclo(svg, reparto, colores, pleno, foco = 'PAXE'){
   svg.innerHTML = html;
 }
 
+
+function fichaCompleta(m){
+  const fuerzas = DATOS?.fuerzas?.[m.pueblo];
+  if (!m.pueblo || !fuerzas) return '';
+  const pleno = plenoDe(m);
+  const partidos = fuerzas.partidos;
+  const cocientes = [];
+  partidos.filter(p => p.voto >= 5).forEach(p => {
+    for (let i = 1; i <= pleno; i++) cocientes.push({nombre:p.nombre, color:p.color, q:p.voto / i, divisor:i});
+  });
+  cocientes.sort((a,b) => b.q - a.q);
+  const reparto = dhondt(partidos, pleno);
+  const escenario = delta => {
+    const votoPaxe = Math.max(0, Math.min(95,
+      partidos.find(p => p.nombre === 'PAXE').voto + delta));
+    const resto = 100 - votoPaxe;
+    const sumaOtros = partidos.filter(p => p.nombre !== 'PAXE').reduce((s,p) => s + p.voto, 0) || 1;
+    return dhondt(partidos.map(p => p.nombre === 'PAXE' ? {...p, voto:votoPaxe}
+      : {...p, voto:p.voto / sumaOtros * resto}), pleno)['PAXE'];
+  };
+  return `<h4 style="margin-top:1.4rem">Reparto D'Hondt paso a paso · pleno de ${pleno}</h4>
+    <p class="nota">${esc(fuerzas.nota)} Porcentajes sin dato oficial: estimación propia.</p>
+    <ol style="margin:.6rem 0;padding-left:1.4rem">
+      ${cocientes.slice(0, pleno).map(c => `<li><span style="color:${c.color};font-weight:900">${esc(c.nombre)}</span>
+        · cociente ${c.q.toFixed(1).replace('.', ',')} (voto ÷ ${c.divisor})</li>`).join('')}
+    </ol>
+    <p><b>Resultado:</b> ${partidos.map(p => `${esc(p.nombre)} ${reparto[p.nombre]}`).join(' · ')}</p>
+    <p><b>¿Y si el PAXE sube o baja 5 puntos?</b> Con +5: ${escenario(5)} concejales ·
+    con −5: ${escenario(-5)} concejales (ahora ${reparto['PAXE']}).</p>`;
+}
+
 function abrirFicha(m){
   const dlg = document.getElementById('fichaDialog');
   const c = m.cifras;
@@ -1125,6 +1234,7 @@ function abrirFicha(m){
       <div><b>${c.reputacion ?? '—'}</b><span>Reputación</span></div>
       <div><b>${c.mandatos ?? '—'}</b><span>Mandatos</span></div></div>`
     : '<p style="color:var(--muted)">Sin cifras de gestión: estamos en la oposición, trabajando para gobernar.</p>'}
+    ${fichaCompleta(m)}
     ${m.pueblo ? `<button class="btn small" id="fichaPacto" style="margin-top:1rem">Ver en el pactómetro</button>` : ''}`;
   document.getElementById('fichaCerrar').onclick = () => dlg.close();
   const bp = document.getElementById('fichaPacto');
@@ -1272,6 +1382,27 @@ async function renderMapa(d){
       .attr('font-size', 14).text(x => x.m.pueblo);
   }
   cargarMunicipios().then(dibujarNuestrosMunicipios).catch(() => {});
+  // Ver crecer: deslizador por el historial de afiliados
+  const historial = (d.historial || []).slice().sort((a,b) => a.fecha.localeCompare(b.fecha));
+  const sliderCrecer = document.getElementById('verCrecer');
+  const txtCrecer = document.getElementById('verCrecerTxt');
+  if (sliderCrecer && historial.length){
+    sliderCrecer.max = historial.length - 1;
+    sliderCrecer.value = historial.length - 1;
+    const aplicarCrecer = () => {
+      const h = historial[+sliderCrecer.value];
+      const visibles = Math.max(0, Math.min(conPueblo.length, h.afiliados));
+      gMuni.selectAll('path.muni-nuestro')
+        .style('opacity', (x, i) => i < visibles ? 1 : .12);
+      gEtiquetas.selectAll('text.etiqueta-pueblo')
+        .style('opacity', (x, i) => i < visibles ? 1 : .15);
+      if (txtCrecer) txtCrecer.textContent =
+        `${h.fecha}: ${h.afiliados} afiliados, ${h.alcaldias} alcaldías, ${h.oposicion} en oposición, ` +
+        `ranking ${h.ranking}.º. Reconstrucción según los afiliados registrados ese día.`;
+    };
+    sliderCrecer.addEventListener('input', aplicarCrecer);
+    aplicarCrecer();
+  }
 
   function escalarEtiquetas(anchoVista){
     const k = anchoVista / W;
@@ -1855,7 +1986,179 @@ function initComparador(d){
     en Allariz. Nuestro camino: más afiliados, más pueblos, y a por Ávila capital.</p>`;
 }
 
+
+// ---- Sondeo propio semanal ----
+function initSondeo(d){
+  const cont = document.getElementById('sondeoContenido');
+  if (!cont) return;
+  const pueblos = Object.keys(d.sondeos || {});
+  if (!pueblos.length){ cont.innerHTML = '<p>Sin sondeo publicado todavía.</p>'; return; }
+  cont.innerHTML = `
+    <label class="campo" for="sondeoPueblo">Municipio</label>
+    <select id="sondeoPueblo">${pueblos.map(p => `<option>${esc(p)}</option>`).join('')}</select>
+    <div id="sondeoCuerpo" style="margin-top:1.2rem"></div>`;
+  const sel = cont.querySelector('#sondeoPueblo');
+  function pintar(){
+    const s = d.sondeos[sel.value];
+    const m = d.miembros.find(x => x.pueblo === sel.value);
+    const pleno = m ? plenoDe(m) : 11;
+    const reparto = dhondt(s.partidos, pleno);
+    const colores = Object.fromEntries(s.partidos.map(p => [p.nombre, p.color]));
+    cont.querySelector('#sondeoCuerpo').innerHTML = `
+      <span class="aviso-dato">Sondeo propio del PAXE · ${esc(s.fecha)} · estimación con horquilla, no es una encuesta oficial de Civoria</span>
+      <div class="grid-2">
+        <svg class="hemiciclo" id="sondeoArco" viewBox="0 0 420 232"></svg>
+        <div>${s.partidos.map(p => `
+          <div class="partido-fila"><span class="punto" style="background:${p.color}"></span>
+            <div><b>${esc(p.nombre)}</b><br><small>${String(p.voto).replace('.', ',')} % ± ${String(p.horquilla).replace('.', ',')}</small></div>
+            <output>${reparto[p.nombre]} concejal${reparto[p.nombre] === 1 ? '' : 'es'}</output></div>`).join('')}
+          <p>${esc(s.nota)}</p>
+          <button class="btn" type="button" id="sondeoAlPacto">Llevar al pactómetro</button>
+        </div>
+      </div>`;
+    hemiciclo(cont.querySelector('#sondeoArco'),
+      s.partidos.map(p => ({nombre:p.nombre, concejales:reparto[p.nombre]})), colores, pleno);
+    cont.querySelector('#sondeoAlPacto').onclick = () => {
+      activarPanel('panelPactometro');
+      const pactoSel = document.getElementById('pactoPueblo');
+      pactoSel.value = sel.value;
+      pactoSel.dispatchEvent(new Event('change'));
+      document.getElementById('herramientas').scrollIntoView({behavior:'smooth'});
+    };
+  }
+  sel.addEventListener('change', pintar);
+  pintar();
+}
+
+// ---- Calculadora autonómica y del Congreso (Ávila) ----
+function initCalculadora(){
+  const cont = document.getElementById('calculadoraContenido');
+  if (!cont) return;
+  const camaras = [
+    {id:'cortes', nombre:'Cortes de Castilla y León · Ávila', escanos:7, barrera:3},
+    {id:'congreso', nombre:'Congreso de los Diputados · Ávila', escanos:3, barrera:3}
+  ];
+  cont.innerHTML = `
+    <label class="campo" for="calcCamara">Cámara</label>
+    <select id="calcCamara">${camaras.map(c => `<option value="${c.id}">${c.nombre} · ${c.escanos} escaños</option>`).join('')}</select>
+    <div class="partido-fila" style="margin-top:1rem">
+      <span class="punto" style="background:#7fb800"></span>
+      <div><b>Voto del PAXE en la provincia</b>
+      <input type="range" id="calcVoto" min="0" max="60" step="0.5" value="12" aria-label="Voto del PAXE"></div>
+      <output id="calcVotoOut">12 %</output>
+    </div>
+    <div class="grid-2">
+      <svg class="hemiciclo" id="calcArco" viewBox="0 0 420 232"></svg>
+      <div id="calcResultado"></div>
+    </div>
+    <p class="nota">Simulación D'Hondt con barrera del 3 % y el resto del voto repartido entre tres fuerzas
+    provinciales en proporción 42/34/24. Estimación propia, no es una encuesta oficial.</p>`;
+  const sel = cont.querySelector('#calcCamara'), rango = cont.querySelector('#calcVoto');
+  function repartoCon(camara, voto){
+    const resto = 100 - voto;
+    const partidos = [
+      {nombre:'PAXE', color:'#7fb800', voto},
+      {nombre:'Fuerza provincial A', color:'#2563eb', voto:resto * .42},
+      {nombre:'Fuerza provincial B', color:'#c0392b', voto:resto * .34},
+      {nombre:'Fuerza provincial C', color:'#8a8f7a', voto:resto * .24}];
+    return {partidos, reparto:dhondt(partidos, camara.escanos, camara.barrera)};
+  }
+  function pintar(){
+    const camara = camaras.find(c => c.id === sel.value);
+    const voto = +rango.value;
+    cont.querySelector('#calcVotoOut').textContent = String(voto).replace('.', ',') + ' %';
+    const {partidos, reparto} = repartoCon(camara, voto);
+    hemiciclo(cont.querySelector('#calcArco'),
+      partidos.map(p => ({nombre:p.nombre, concejales:reparto[p.nombre]})),
+      Object.fromEntries(partidos.map(p => [p.nombre, p.color])), camara.escanos);
+    let umbral = null;
+    for (let v = 0; v <= 60; v += 0.1)
+      if (repartoCon(camara, v).reparto['PAXE'] >= 1){ umbral = v; break; }
+    cont.querySelector('#calcResultado').innerHTML = `
+      <p class="mayoria-txt">PAXE: <b>${reparto['PAXE']} de ${camara.escanos}</b> escaños</p>
+      <p>${reparto['PAXE'] >= 1
+        ? 'Con ese voto, Ávila tendría representación del PAXE. 🎉'
+        : 'Aún sin escaño con ese voto.'}</p>
+      <p>El primer escaño por Ávila se consigue en torno al
+      <b>${umbral == null ? '—' : String(umbral.toFixed(1)).replace('.', ',') + ' %'}</b> provincial
+      en esta simulación. Cada pueblo que ganamos nos acerca.</p>`;
+  }
+  sel.addEventListener('change', pintar);
+  rango.addEventListener('input', pintar);
+  pintar();
+}
+
+// ---- Agrupaciones por provincia y comunidad ----
+function initAgrupaciones(d){
+  const cont = document.getElementById('agrupacionesContenido');
+  if (!cont) return;
+  const CCAA = {'Ávila':'Castilla y León', 'Ourense':'Galicia'};
+  const conPueblo = d.miembros.filter(m => m.pueblo);
+  const porProv = {}, porCcaa = {};
+  conPueblo.forEach(m => {
+    (porProv[m.provincia] ??= []).push(m);
+    (porCcaa[CCAA[m.provincia] || m.provincia] ??= []).push(m);
+  });
+  const tarjeta = (titulo, ms) => `
+    <div class="mapa-card"><h3>${esc(titulo)}</h3>
+      <p>${ms.filter(m => m.estado === 'alcaldia').length} alcaldía(s) ·
+         ${ms.filter(m => m.estado === 'oposicion').length} en oposición</p>
+      <div class="chips">${ms.map(m => `<span class="chip"><i style="background:${CARGOS[m.estado]?.color}"></i>
+        ${esc(m.pueblo)} · ${esc(m.nombre)}</span>`).join('')}</div></div>`;
+  cont.innerHTML = `
+    <div class="tabs" role="tablist" aria-label="Nivel institucional">
+      ${['Municipales','Diputación','Autonómicas','Generales'].map((t,i) =>
+        `<button class="tab" role="tab" aria-selected="${i===0}" data-nivel="${t}">${t}</button>`).join('')}
+    </div>
+    <div id="agrupacionesCuerpo" style="margin-top:1.2rem"></div>`;
+  const cuerpo = cont.querySelector('#agrupacionesCuerpo');
+  function pintar(nivel){
+    if (nivel === 'Municipales')
+      cuerpo.innerHTML = '<div class="mapa-lado" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">' +
+        Object.entries(porProv).map(([p, ms]) => tarjeta('Provincia de ' + p, ms)).join('') + '</div>';
+    else if (nivel === 'Diputación')
+      cuerpo.innerHTML = '<p>Las diputaciones se constituyen los lunes tras las municipales. ' +
+        'Objetivo: entrar en la Diputación de Ávila cuando gobernemos más pueblos de la provincia.</p>' +
+        '<div class="mapa-lado" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">' +
+        Object.entries(porProv).map(([p, ms]) => tarjeta('Diputación de ' + p + ' · objetivo', ms)).join('') + '</div>';
+    else if (nivel === 'Autonómicas')
+      cuerpo.innerHTML = `<p>${d.parlamentos} escaños autonómicos de momento. Prueba la calculadora de Herramientas
+        para ver qué voto provincial nos daría el primero.</p>` +
+        '<div class="mapa-lado" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">' +
+        Object.entries(porCcaa).map(([c, ms]) => tarjeta(c, ms)).join('') + '</div>';
+    else
+      cuerpo.innerHTML = `<p>${d.congreso} diputados de momento. Ávila elige 3 diputados al Congreso:
+        ese es el peldaño final de nuestra hoja de ruta.</p>` +
+        '<div class="mapa-lado" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">' +
+        Object.entries(porProv).map(([p, ms]) => tarjeta('Circunscripción de ' + p, ms)).join('') + '</div>';
+  }
+  cont.querySelectorAll('[data-nivel]').forEach(b => b.onclick = () => {
+    cont.querySelectorAll('[data-nivel]').forEach(x => x.setAttribute('aria-selected', x === b));
+    pintar(b.dataset.nivel);
+  });
+  pintar('Municipales');
+}
+
+// ---- Ranking nacional en contexto ----
+function initRankingContexto(d){
+  const cont = document.getElementById('rankingContexto');
+  if (!cont) return;
+  const vecinos = d.ranking_vecinos || [];
+  if (!vecinos.length){ cont.innerHTML = ''; return; }
+  cont.innerHTML = `<h3>El PAXE en el ranking nacional</h3>
+    <p class="nota">Quién va justo por encima y por debajo de nosotros en Civoria a ${esc(vecinos[0].fecha || '')}.</p>
+    <div class="tabla-scroll"><table class="comparador">
+      <tr><th>Puesto</th><th>Partido</th><th>Alcaldías</th><th>Oposición</th><th>Afiliados</th></tr>
+      ${vecinos.map(v => `<tr${v.propio ? ' style="background:rgba(184,230,46,.25);font-weight:800"' : ''}>
+        <td>${v.puesto}.º</td><td>${esc(v.nombre)}${v.propio ? ' ★' : ''}</td>
+        <td>${v.alcaldias ?? '—'}</td><td>${v.oposicion ?? '—'}</td><td>${v.afiliados ?? '—'}</td></tr>`).join('')}
+    </table></div>
+    <p>En Civoria el ranking premia gobernar: cada alcaldía suma mucho más que estar en la oposición.
+    Ganar Ávila capital o Allariz nos haría saltar cientos de puestos.</p>`;
+}
+
 initSimulador();
+initCalculadora();
 initCalendario();
 cargarDatos();
 

@@ -180,6 +180,8 @@ def main():
     datos["noticias"] = anterior.get("noticias", [])
     datos["fuerzas"] = anterior.get("fuerzas", {})
     datos["partidos_rivales"] = anterior.get("partidos_rivales", [])
+    datos["ranking_vecinos"] = anterior.get("ranking_vecinos", [])
+    datos["sondeos"] = anterior.get("sondeos", {})
     historial = [h for h in anterior.get("historial", [])
                  if h.get("fecha") != datos["actualizado"]]
     historial.append({"fecha": datos["actualizado"], "ranking": datos["ranking"],
