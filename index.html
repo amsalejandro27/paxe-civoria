@@ -2145,12 +2145,12 @@ function initRankingContexto(d){
   if (!cont) return;
   const vecinos = d.ranking_vecinos || [];
   if (!vecinos.length){ cont.innerHTML = ''; return; }
-  cont.innerHTML = `<h3>El PAXE en el ranking nacional</h3>
-    <p class="nota">Quién va justo por encima y por debajo de nosotros en Civoria a ${esc(vecinos[0].fecha || '')}.</p>
+  cont.innerHTML = `<h3>El PAXE en el ranking de Castilla y León</h3>
+    <p class="nota">Quién va justo por encima y por debajo de nosotros en Castilla y León a ${esc(vecinos[0].fecha || '')}. En el ranking nacional somos el 2266.º y el 98.º por afiliados; el ranking público de Civoria solo muestra los 100 primeros, así que los vecinos nacionales no son visibles.</p>
     <div class="tabla-scroll"><table class="comparador">
-      <tr><th>Puesto</th><th>Partido</th><th>Alcaldías</th><th>Oposición</th><th>Afiliados</th></tr>
+      <tr><th>Puesto CyL</th><th>Partido</th><th>Puntos</th><th>Alcaldías</th><th>Oposición</th><th>Afiliados</th></tr>
       ${vecinos.map(v => `<tr${v.propio ? ' style="background:rgba(184,230,46,.25);font-weight:800"' : ''}>
-        <td>${v.puesto}.º</td><td>${esc(v.nombre)}${v.propio ? ' ★' : ''}</td>
+        <td>${v.puesto}.º</td><td>${esc(v.nombre)}${v.propio ? ' ★' : ''}</td><td>${v.puntos ?? '—'}</td>
         <td>${v.alcaldias ?? '—'}</td><td>${v.oposicion ?? '—'}</td><td>${v.afiliados ?? '—'}</td></tr>`).join('')}
     </table></div>
     <p>En Civoria el ranking premia gobernar: cada alcaldía suma mucho más que estar en la oposición.

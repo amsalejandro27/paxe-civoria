@@ -359,5 +359,76 @@
       ]
     }
   },
-  "ranking_vecinos": []
+  "ranking_vecinos": [
+    {
+      "puesto": 18,
+      "nombre": "AHR — AHORA REFORMA",
+      "puntos": 23,
+      "alcaldias": 3,
+      "oposicion": 7,
+      "afiliados": 10,
+      "propio": false,
+      "fecha": "20-12-2026"
+    },
+    {
+      "puesto": 19,
+      "nombre": "PLM — Partido Liberal Moralista",
+      "puntos": 21,
+      "alcaldias": 39,
+      "oposicion": 34,
+      "afiliados": 77,
+      "propio": false,
+      "fecha": "20-12-2026"
+    },
+    {
+      "puesto": 20,
+      "nombre": "PDMS — Podiamos",
+      "puntos": 21,
+      "alcaldias": 4,
+      "oposicion": 4,
+      "afiliados": 8,
+      "propio": false,
+      "fecha": "20-12-2026"
+    },
+    {
+      "puesto": 21,
+      "nombre": "PAXE — Partido Abulense por España",
+      "puntos": 21,
+      "alcaldias": 2,
+      "oposicion": 2,
+      "afiliados": 5,
+      "propio": true,
+      "fecha": "20-12-2026"
+    },
+    {
+      "puesto": 22,
+      "nombre": "VU — Vecinos Unidos",
+      "puntos": 21,
+      "alcaldias": 2,
+      "oposicion": 1,
+      "afiliados": 3,
+      "propio": false,
+      "fecha": "20-12-2026"
+    },
+    {
+      "puesto": 23,
+      "nombre": "PSL — Partido Socialdemócrata Leonés",
+      "puntos": 21,
+      "alcaldias": 2,
+      "oposicion": 1,
+      "afiliados": 3,
+      "propio": false,
+      "fecha": "20-12-2026"
+    },
+    {
+      "puesto": 24,
+      "nombre": "PPP — POR Y PARA EL PUEBLO",
+      "puntos": 21,
+      "alcaldias": 2,
+      "oposicion": 1,
+      "afiliados": 3,
+      "propio": false,
+      "fecha": "20-12-2026"
+    }
+  ]
 }
