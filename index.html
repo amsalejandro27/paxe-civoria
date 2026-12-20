@@ -2518,6 +2518,12 @@ async function initObjetivos(d){
       .append('title').text(c => 'Comarca de ' + c.properties.name);
     document.getElementById('listaObjetivos').innerHTML =
       feats.map(f => `<option value="${esc(f.properties.name)}">`).join('');
+    document.querySelector('#funda .subtitulo').textContent =
+      'Pueblos objetivo en la provincia de ' + provincia;
+    const busca = document.getElementById('buscaObjetivo');
+    if (busca) busca.value = '';
+    const verC = document.getElementById('verComarcas');
+    d3.select(svg).select('.comarcas-g').style('display', verC?.checked ? null : 'none');
     nota.textContent = `${feats.filter(f => !nuestros.has(norm(f.properties.name))).length} de ` +
       `${feats.length} municipios de ${provincia} sin agrupación del PAXE. ` +
       'La presidencia marca los prioritarios en el mapa.';
@@ -2631,9 +2637,9 @@ function proximoDomingo21(){
 }
 function initPortada(d){
   const cta = document.querySelector('.hero-cta');
-  if (cta && !document.getElementById('cuentaAtras')){
+  if (cta && !document.getElementById('cuentaAtrasHero')){
     const chip = document.createElement('p');
-    chip.id = 'cuentaAtras'; chip.className = 'cuenta-atras';
+    chip.id = 'cuentaAtrasHero'; chip.className = 'cuenta-atras';
     cta.after(chip);
     const tick = () => {
       const {ahora, objetivo} = proximoDomingo21();
@@ -2658,7 +2664,7 @@ function initPortada(d){
       const banda = document.createElement('p');
       banda.className = 'banda-hito';
       banda.textContent = '🎉 Hito de la semana: ' + cambios.join(' · ');
-      document.getElementById('cuentaAtras')?.after(banda);
+      document.getElementById('cuentaAtrasHero')?.after(banda);
     }
     const ahora = new Date(new Date().toLocaleString('en-US', {timeZone:'Europe/Madrid'}));
     if ((ahora.getDay() === 1 || ahora.getDay() === 2) && cta){
@@ -2666,7 +2672,7 @@ function initPortada(d){
       res.className = 'banda-hito';
       res.textContent = `Resultados del domingo: ${ult.alcaldias} alcaldías, ${ult.oposicion} en ` +
         `oposición, ${ult.afiliados} afiliados${ult.ranking ? ', ranking ' + ult.ranking + '.º' : ''}.`;
-      document.getElementById('cuentaAtras')?.after(res);
+      document.getElementById('cuentaAtrasHero')?.after(res);
     }
   }
 }
@@ -2677,7 +2683,9 @@ function initArchivoNoches(d){
   if (!cont) return;
   const domingos = (d.historial || []).filter(x => {
     const f = new Date(x.fecha + 'T12:00:00');
-    return f.getDay() === 0 || x.fecha === '2026-12-20';
+    const hoy = new Date(new Date().toLocaleString('en-US', {timeZone:'Europe/Madrid'}));
+    const esHoy = x.fecha === hoy.toISOString().slice(0,10);
+    return f.getDay() === 0 && (!esHoy || hoy.getHours() >= 21);
   }).sort((a,b) => b.fecha.localeCompare(a.fecha));
   cont.innerHTML = domingos.length ? '<div class="tablon-grid">' + domingos.map(x => `
     <article class="publicacion">
@@ -2696,7 +2704,12 @@ const GL = {
   'Ávila, en el mapa.':'Ávila, no mapa.',
   'Conoce el ideario':'Coñece o ideario','Ver la ficha oficial':'Ver a ficha oficial',
   'Afiliados':'Afiliados','Alcaldías':'Alcaldías','En la oposición':'Na oposición',
-  'Ranking nacional':'Clasificación nacional'
+  'Ranking nacional':'Clasificación nacional',
+  'Dónde gobernamos,':'Onde gobernamos,','y cómo lo hacemos.':'e como o facemos.',
+  'Pactómetro, comparador':'Pactómetro, comparador','y simulador.':'e simulador.',
+  'Funda tu agrupación,':'Funda a túa agrupación,','reclama tu pueblo.':'reclama o teu pobo.',
+  'Noches electorales,':'Noites electorais,','guardadas.':'gardadas.',
+  'Lo que dice el PAXE,':'O que di o PAXE,','de primera mano.':'de primeira man.'
 };
 function initGallego(){
   const nav = document.getElementById('navLinks');
@@ -2712,8 +2725,9 @@ function initGallego(){
     activo = !activo;
     btn.setAttribute('aria-pressed', String(activo));
     btn.textContent = activo ? 'ES' : 'GL';
-    document.querySelectorAll('a,button,h1,span,b').forEach(el => {
-      if (el.children.length) return;
+    document.querySelectorAll('a,button,h1,h2,span,b,em').forEach(el => {
+      if (el.children.length && el.tagName !== 'H2') return;
+      if (el.tagName === 'H2') return;
       const t = el.textContent.trim();
       if (activo && GL[t]){ originales.set(el, el.textContent); el.textContent = GL[t]; }
       else if (!activo && originales.has(el)) el.textContent = originales.get(el);
