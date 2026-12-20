@@ -94,5 +94,113 @@
       "alcaldias": 2,
       "oposicion": 2
     }
-  ]
+  ],
+  "fuerzas": {
+    "Fontiveros": {
+      "fecha": "20-12-2026",
+      "nota": "gobierna el PAXE en funciones, sin porcentaje público; la oposición no se muestra fuera de la partida.",
+      "partidos": [
+        {
+          "nombre": "PAXE",
+          "color": "#7fb800",
+          "voto": 38
+        },
+        {
+          "nombre": "Fuerza local A",
+          "color": "#2563eb",
+          "voto": 27
+        },
+        {
+          "nombre": "Fuerza local B",
+          "color": "#c0392b",
+          "voto": 21
+        },
+        {
+          "nombre": "Fuerza local C",
+          "color": "#8a8f7a",
+          "voto": 14
+        }
+      ]
+    },
+    "Mironcillo": {
+      "fecha": "20-12-2026",
+      "nota": "gobierna el PAXE en funciones, sin porcentaje público; la oposición no se muestra fuera de la partida.",
+      "partidos": [
+        {
+          "nombre": "PAXE",
+          "color": "#7fb800",
+          "voto": 38
+        },
+        {
+          "nombre": "Fuerza local A",
+          "color": "#2563eb",
+          "voto": 27
+        },
+        {
+          "nombre": "Fuerza local B",
+          "color": "#c0392b",
+          "voto": 21
+        },
+        {
+          "nombre": "Fuerza local C",
+          "color": "#8a8f7a",
+          "voto": 14
+        }
+      ]
+    },
+    "Ávila": {
+      "fecha": "20-12-2026",
+      "nota": "gobierna ACD (21 % oficial) en coalición con el PDR; hay 7 candidaturas de jugadores y el PAXE está en la oposición.",
+      "partidos": [
+        {
+          "nombre": "ACD",
+          "color": "#2563eb",
+          "voto": 21,
+          "real": true
+        },
+        {
+          "nombre": "PAXE",
+          "color": "#7fb800",
+          "voto": 18
+        },
+        {
+          "nombre": "PDR",
+          "color": "#0e7c86",
+          "voto": 14
+        },
+        {
+          "nombre": "Otras fuerzas",
+          "color": "#8a8f7a",
+          "voto": 47
+        }
+      ]
+    },
+    "Allariz": {
+      "fecha": "20-12-2026",
+      "nota": "gobierna el PFES (27 % oficial) en coalición con el BN; hay 5 candidaturas de jugadores y el PAXE está en la oposición.",
+      "partidos": [
+        {
+          "nombre": "PFES",
+          "color": "#c0392b",
+          "voto": 27,
+          "real": true
+        },
+        {
+          "nombre": "PAXE",
+          "color": "#7fb800",
+          "voto": 18
+        },
+        {
+          "nombre": "BN",
+          "color": "#5b8dd9",
+          "voto": 15
+        },
+        {
+          "nombre": "Otras fuerzas",
+          "color": "#8a8f7a",
+          "voto": 40
+        }
+      ]
+    }
+  }
 }

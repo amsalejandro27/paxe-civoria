@@ -283,6 +283,7 @@ footer .brand b{color:#fff}
 .marcador{cursor:pointer}
 .marcador circle{stroke:#fff;stroke-width:2.4}
 .marcador text{font-family:var(--sans);font-weight:800;fill:#fff;paint-order:stroke;stroke:rgba(6,26,16,.85);stroke-width:3px}
+.etiqueta-pueblo{font-family:var(--sans);font-weight:800;fill:#fff;paint-order:stroke;stroke:rgba(6,26,16,.9);stroke-width:3.5px;pointer-events:none}
 .etiqueta-prov{font-family:var(--serif);font-weight:900;fill:var(--ink);pointer-events:none}
 .mapa-tooltip{position:absolute;pointer-events:none;background:#fff;color:var(--ink);border-radius:12px;
   padding:.6rem .8rem;font-size:.88rem;line-height:1.4;box-shadow:0 12px 30px rgba(0,0,0,.35);opacity:0;
@@ -661,7 +662,8 @@ dialog.ficha::backdrop{background:rgba(6,26,16,.65);backdrop-filter:blur(4px)}
       <span class="kicker">Mapa del PAXE</span>
       <h2>Ávila, en el mapa. <em>Y España también.</em></h2>
       <p class="lead">Mapa vectorial de España con las provincias donde el PAXE está presente teñidas de
-        verde lima. Pulsa una provincia para acercarte a sus pueblos y pulsa un marcador para ver su ficha.</p>
+        verde lima y nuestros municipios coloreados según el cargo. Pulsa una provincia para ver sus
+        comarcas y todos sus municipios, y pulsa un municipio nuestro para ver su ficha.</p>
     </div>
     <div class="leyenda reveal" id="leyenda" aria-label="Leyenda de cargos"></div>
     <div class="mapa-layout reveal">
@@ -669,8 +671,8 @@ dialog.ficha::backdrop{background:rgba(6,26,16,.65);backdrop-filter:blur(4px)}
         <div class="migas" id="migas"><button type="button" id="migaEspana">España</button><span id="migaProv"></span></div>
         <div id="mapaSvg" role="application" aria-label="Mapa vectorial de España con la presencia del PAXE"></div>
         <div class="mapa-tooltip" id="mapaTooltip" role="status"></div>
-        <p class="nota" style="color:#8fa184;margin-top:.8rem">Base cartográfica del Instituto Geográfico
-          Nacional (CC BY 4.0) vía es-atlas. Canarias desplazada en el recuadro.</p>
+        <p class="nota" style="color:#8fa184;margin-top:.8rem">Base cartográfica del Instituto Geográfico Nacional (CC BY 4.0) vía es-atlas;
+          comarcas agrarias del Ministerio de Agricultura. Canarias desplazada en el recuadro.</p>
       </div>
       <div class="mapa-lado" id="mapaLado"></div>
     </div>
@@ -701,7 +703,7 @@ dialog.ficha::backdrop{background:rgba(6,26,16,.65);backdrop-filter:blur(4px)}
       <h3>Pactómetro municipal</h3>
       <p class="sub">Elige un pueblo, mueve los porcentajes de voto y suma partidos hasta alcanzar la mayoría.
         Estamos abiertos a negociar con todas las fuerzas en defensa de Ávila y de España: pruébalo aquí.</p>
-      <span class="aviso-dato">Simulación con estimación propia · reparto D'Hondt con barrera del 5&nbsp;% · no es una encuesta oficial</span>
+      <span class="aviso-dato" id="pactoNota">Reparto D'Hondt con barrera del 5&nbsp;%</span>
       <div class="grid-2">
         <div>
           <label class="campo" for="pactoPueblo">Municipio</label>
@@ -1057,7 +1059,7 @@ function activarPanel(id){
 document.querySelectorAll('.tab').forEach(t =>
   t.addEventListener('click', () => activarPanel(t.dataset.panel)));
 
-// ---- Mapa vectorial (es-atlas / IGN) ----
+// ---- Mapa vectorial: provincias, comarcas y municipios coloreados ----
 async function renderMapa(d){
   const lado = document.getElementById('mapaLado');
   const conPueblo = d.miembros.filter(m => m.pueblo);
@@ -1065,13 +1067,14 @@ async function renderMapa(d){
   conPueblo.forEach(m => (porProvincia[m.provincia] ??= []).push(m));
   lado.innerHTML = Object.entries(porProvincia).map(([prov, ms]) => `
     <div class="mapa-card"><h3>${esc(prov)}</h3>
-      <p>${ms.length} pueblo${ms.length === 1 ? '' : 's'} con presencia del PAXE. Pulsa uno para ver su ficha.</p>
+      <p>${ms.length} pueblo${ms.length === 1 ? '' : 's'} con presencia del PAXE. Pulsa uno para ver su ficha,
+      o pulsa la provincia en el mapa para ver sus comarcas y municipios.</p>
       <div class="chips">${ms.map(m => `<button class="chip" data-pueblo="${esc(m.pueblo)}">
         <i style="background:${CARGOS[m.estado]?.color}"></i>${esc(m.pueblo)} · ${esc(CARGOS[m.estado]?.label || '')}</button>`).join('')}</div>
     </div>`).join('') +
     d.miembros.filter(m => !m.pueblo).map(m => `
     <div class="mapa-card"><h3>${esc(m.nombre)}</h3>
-      <p>Afiliada sin pueblo todavía: el siguiente punto del mapa puede ser el suyo.</p></div>`).join('');
+      <p>Afiliada sin pueblo todavía: el siguiente municipio coloreado puede ser el suyo.</p></div>`).join('');
   lado.querySelectorAll('[data-pueblo]').forEach(b => b.onclick = () =>
     abrirFicha(conPueblo.find(m => m.pueblo === b.dataset.pueblo)));
 
@@ -1080,9 +1083,12 @@ async function renderMapa(d){
     cont.innerHTML = '<p style="color:#cfdcc4;padding:2rem">El mapa no ha podido cargar; usa las tarjetas de provincias.</p>';
     return;
   }
-  let topo;
+  let topo, comarcasGeo;
   try {
-    topo = await (await fetch('https://cdn.jsdelivr.net/npm/es-atlas@0.6.0/es/provinces.json')).json();
+    [topo, comarcasGeo] = await Promise.all([
+      fetch('https://cdn.jsdelivr.net/npm/es-atlas@0.6.0/es/provinces.json').then(r => r.json()),
+      fetch('assets/comarcas.json').then(r => r.json()).catch(() => null)
+    ]);
   } catch(e){
     cont.innerHTML = '<p style="color:#cfdcc4;padding:2rem">El mapa no ha podido cargar; usa las tarjetas de provincias.</p>';
     return;
@@ -1093,7 +1099,6 @@ async function renderMapa(d){
   const svg = d3.select(cont).append('svg')
     .attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img');
   const g = svg.append('g');
-  // Península + Baleares + Ceuta/Melilla
   const pen = provincias.filter(f => !['35','38'].includes(String(f.id).padStart(2,'0')));
   const can = provincias.filter(f => ['35','38'].includes(String(f.id).padStart(2,'0')));
   const proj = d3.geoMercator().fitExtent([[18,14],[W-18,H-118]],
@@ -1101,85 +1106,169 @@ async function renderMapa(d){
   const projCan = d3.geoMercator().fitExtent([[26,H-104],[252,H-16]],
     {type:'FeatureCollection', features:can});
   const path = d3.geoPath(proj), pathCan = d3.geoPath(projCan);
-  const esCanarias = f => ['35','38'].includes(String(f.id).padStart(2,'0'));
+  const esCanariasId = id => ['35','38'].includes(String(id).padStart(2,'0'));
   const tooltip = document.getElementById('mapaTooltip');
   const box = document.getElementById('mapaBox');
   const nombreProv = f => f.properties.name.replace(/\s*\/.*$/, '');
   const presencia = f => porProvincia[nombreProv(f)] ||
     Object.entries(porProvincia).find(([p]) =>
       nombreProv(f).toLowerCase().includes(p.toLowerCase()))?.[1];
+  const mostrarTooltip = (ev, html) => {
+    tooltip.innerHTML = html;
+    const r = box.getBoundingClientRect();
+    tooltip.style.left = Math.min(ev.clientX - r.left + 14, r.width - 270) + 'px';
+    tooltip.style.top = (ev.clientY - r.top + 14) + 'px';
+    tooltip.style.opacity = 1;
+  };
+  const ocultarTooltip = () => tooltip.style.opacity = 0;
 
   g.append('rect').attr('x',18).attr('y',H-112).attr('width',242).attr('height',96)
     .attr('fill','none').attr('stroke','rgba(217,245,154,.5)').attr('stroke-dasharray','5 4').attr('rx',8);
   g.append('text').attr('x',26).attr('y',H-118).attr('fill','#b9c8ab')
     .attr('font-size',12).attr('font-weight',700).text('Canarias');
 
-  const paths = g.selectAll('path.provincia').data(provincias).join('path')
+  const gProv = g.append('g'), gMuni = g.append('g'),
+        gComarcas = g.append('g').style('display','none'),
+        gEtiquetas = g.append('g');
+  const paths = gProv.selectAll('path.provincia').data(provincias).join('path')
     .attr('class', f => 'provincia' + (presencia(f) ? ' con-presencia' : ''))
-    .attr('d', f => esCanarias(f) ? pathCan(f) : path(f))
+    .attr('d', f => esCanariasId(f.id) ? pathCan(f) : path(f))
     .on('mousemove', (ev, f) => {
       const ms = presencia(f);
-      tooltip.innerHTML = `<b>${esc(nombreProv(f))}</b>` + (ms
+      mostrarTooltip(ev, `<b>${esc(nombreProv(f))}</b>` + (ms
         ? '<br>' + ms.map(m => `${esc(m.pueblo)} · ${esc(CARGOS[m.estado]?.label || '')}`).join('<br>')
-          + '<br><small>Pulsa para acercarte</small>'
-        : '<br><small>Sin presencia del PAXE todavía</small>');
-      const r = box.getBoundingClientRect();
-      tooltip.style.left = Math.min(ev.clientX - r.left + 14, r.width - 270) + 'px';
-      tooltip.style.top = (ev.clientY - r.top + 14) + 'px';
-      tooltip.style.opacity = 1;
+          + '<br><small>Pulsa para ver comarcas y municipios</small>'
+        : '<br><small>Sin presencia del PAXE todavía · pulsa para explorarla</small>'));
     })
-    .on('mouseleave', () => tooltip.style.opacity = 0)
-    .on('click', (ev, f) => { if (presencia(f)) zoomProvincia(f); });
-
-  // Bordes autonómicos
+    .on('mouseleave', ocultarTooltip)
+    .on('click', (ev, f) => zoomProvincia(f));
   try {
     const ccaa = topojson.mesh(topo, topo.objects.autonomous_regions, (a,b) => a !== b);
-    g.append('path').attr('class','ccaa-borde').attr('d', path(ccaa));
+    gProv.append('path').attr('class','ccaa-borde').attr('d', path(ccaa));
   } catch(e){}
 
-  const punto = m => (m.lat < 30 ? projCan : proj)([m.lon, m.lat]);
-  const marcadores = g.selectAll('g.marcador')
-    .data(conPueblo.filter(m => m.lat != null)).join('g')
-    .attr('class','marcador')
-    .attr('transform', m => `translate(${punto(m)})`)
-    .on('click', (ev, m) => { ev.stopPropagation(); abrirFicha(m); })
-    .on('mousemove', (ev, m) => {
-      tooltip.innerHTML = `<b>${esc(m.pueblo)}</b> (${esc(m.provincia)})<br>${esc(m.nombre)}<br>` +
-        `<span style="color:${CARGOS[m.estado]?.color};font-weight:700">${esc(CARGOS[m.estado]?.label || '')}</span>` +
-        '<br><small>Pulsa para ver la ficha</small>';
-      const r = box.getBoundingClientRect();
-      tooltip.style.left = Math.min(ev.clientX - r.left + 14, r.width - 270) + 'px';
-      tooltip.style.top = (ev.clientY - r.top + 14) + 'px';
-      tooltip.style.opacity = 1;
-    })
-    .on('mouseleave', () => tooltip.style.opacity = 0);
-  marcadores.append('circle').attr('r', 11)
-    .attr('fill', m => CARGOS[m.estado]?.color || '#555');
-  marcadores.append('text').attr('text-anchor','middle').attr('dy','.36em')
-    .attr('font-size', 11).text(m => m.estado === 'alcaldia' ? '★' : '●');
-  const ladoEtiqueta = {'Mironcillo':-1, 'Fontiveros':1, 'Ávila':1, 'Allariz':1};
-  const etiquetas = marcadores.append('text').attr('class','etiqueta-pueblo')
-    .attr('x', m => 15 * (ladoEtiqueta[m.pueblo] || 1))
-    .attr('text-anchor', m => (ladoEtiqueta[m.pueblo] || 1) < 0 ? 'end' : 'start')
-    .attr('y', 4).attr('font-size', 14).text(m => m.pueblo);
+  // Municipios (carga diferida): los nuestros coloreados por cargo
+  let municipios = null, muniPorNombre = {};
+  const normaliza = t => String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  async function cargarMunicipios(){
+    if (municipios) return municipios;
+    const t = await (await fetch(
+      'https://cdn.jsdelivr.net/npm/es-atlas@0.6.0/es/municipalities.json')).json();
+    municipios = topojson.feature(t, t.objects.municipalities).features;
+    municipios.forEach(f => muniPorNombre[normaliza(f.properties.name)] = f);
+    return municipios;
+  }
+  const miembroDeMunicipio = f => conPueblo.find(m =>
+    normaliza(m.pueblo) === normaliza(f.properties.name) &&
+    String(f.id).startsWith(String(provincias.find(p =>
+      presencia(p)?.includes(m))?.id ?? '').padStart(2,'0')));
+  function dibujarNuestrosMunicipios(){
+    const nuestros = conPueblo.map(m => ({m, f:muniPorNombre[normaliza(m.pueblo)]}))
+      .filter(x => x.f);
+    gMuni.selectAll('path.muni-nuestro').data(nuestros, x => x.m.pueblo).join('path')
+      .attr('class','muni-nuestro')
+      .attr('d', x => esCanariasId(String(x.f.id).slice(0,2)) ? pathCan(x.f) : path(x.f))
+      .attr('fill', x => CARGOS[x.m.estado]?.color || '#555')
+      .attr('stroke', '#fff').attr('stroke-width', 1.4)
+      .style('cursor','pointer')
+      .on('mousemove', (ev, x) => mostrarTooltip(ev,
+        `<b>${esc(x.m.pueblo)}</b> (${esc(x.m.provincia)})<br>${esc(x.m.nombre)}<br>` +
+        `<span style="color:${CARGOS[x.m.estado]?.color};font-weight:700">${esc(CARGOS[x.m.estado]?.label || '')}</span>` +
+        '<br><small>Pulsa para ver la ficha</small>'))
+      .on('mouseleave', ocultarTooltip)
+      .on('click', (ev, x) => { ev.stopPropagation(); abrirFicha(x.m); });
+    gEtiquetas.selectAll('text.etiqueta-pueblo').data(nuestros, x => x.m.pueblo).join('text')
+      .attr('class','etiqueta-pueblo')
+      .attr('x', x => path.centroid(x.f)[0] + 8)
+      .attr('y', x => path.centroid(x.f)[1] + 4)
+      .attr('font-size', 14).text(x => x.m.pueblo);
+  }
+  cargarMunicipios().then(dibujarNuestrosMunicipios).catch(() => {});
 
   const migaProv = document.getElementById('migaProv');
-  function zoomProvincia(f){
-    const b = (esCanarias(f) ? pathCan : path).bounds(f);
-    const pad = 46;
-    const vb = [b[0][0]-pad, b[0][1]-pad, (b[1][0]-b[0][0])+pad*2, (b[1][1]-b[0][1])+pad*2];
-    svg.transition().duration(650).attr('viewBox', vb.join(' '));
+  let provinciaActual = null;
+  async function zoomProvincia(f){
+    provinciaActual = f;
+    const cpro = String(f.id).padStart(2,'0');
+    const b = (esCanariasId(f.id) ? pathCan : path).bounds(f);
+    const pad = 30;
+    svg.transition().duration(650).attr('viewBox',
+      [b[0][0]-pad, b[0][1]-pad, (b[1][0]-b[0][0])+pad*2, (b[1][1]-b[0][1])+pad*2].join(' '));
     paths.classed('seleccionada', x => x === f);
     migaProv.textContent = '› ' + nombreProv(f) + ' — pulsa España para volver';
-    etiquetas.attr('font-size', 8.5); marcadores.selectAll('circle').attr('r', 6.5);
+    gEtiquetas.selectAll('text').attr('font-size', 8.5);
+    // Municipios de la provincia
+    try {
+      await cargarMunicipios();
+      const deLaProv = municipios.filter(m => String(m.id).startsWith(cpro));
+      gMuni.selectAll('path.muni-prov').data(deLaProv, m => m.id).join('path')
+        .attr('class','muni-prov')
+        .attr('d', m => esCanariasId(cpro) ? pathCan(m) : path(m))
+        .attr('fill', m => {
+          const miembro = miembroDeMunicipio(m);
+          return miembro ? (CARGOS[miembro.estado]?.color || '#555') : 'rgba(22,64,42,.55)';
+        })
+        .attr('stroke', 'rgba(217,245,154,.4)').attr('stroke-width', .45)
+        .style('cursor','pointer')
+        .on('mousemove', (ev, m) => {
+          const miembro = miembroDeMunicipio(m);
+          mostrarTooltip(ev, `<b>${esc(m.properties.name)}</b>` + (miembro
+            ? `<br>${esc(miembro.nombre)} · ${esc(CARGOS[miembro.estado]?.label || '')}<br><small>Pulsa para ver la ficha</small>`
+            : '<br><small>Sin presencia del PAXE · pulsa para fundar la agrupación</small>'));
+        })
+        .on('mouseleave', ocultarTooltip)
+        .on('click', (ev, m) => {
+          ev.stopPropagation();
+          const miembro = miembroDeMunicipio(m);
+          if (miembro) abrirFicha(miembro);
+          else mostrarTooltip(ev, `<b>${esc(m.properties.name)}</b><br>` +
+            'Aquí aún no hay agrupación del PAXE. ' +
+            '<a href="https://civoria.es/partido/p_UYa1BA7Cit88" target="_blank" rel="noopener" ' +
+            'style="font-weight:800;color:#4d7c0f">Fúndala tú en Civoria →</a>');
+        });
+      dibujarNuestrosMunicipios();
+    } catch(e){}
+    // Comarcas de la provincia: límites discontinuos y nombres
+    if (comarcasGeo){
+      const comarcas = comarcasGeo.features.filter(c => c.properties.cpro === cpro);
+      gComarcas.style('display', null);
+      gComarcas.selectAll('path.comarca').data(comarcas, c => c.properties.name).join('path')
+        .attr('class','comarca')
+        .attr('d', c => esCanariasId(cpro) ? pathCan(c) : path(c))
+        .attr('fill','none').attr('stroke','#c99a3c').attr('stroke-width',1.1)
+        .attr('stroke-dasharray','5 3').style('pointer-events','none');
+      gComarcas.selectAll('text.comarca-nombre').data(comarcas, c => c.properties.name).join('text')
+        .attr('class','comarca-nombre')
+        .attr('x', c => (esCanariasId(cpro) ? pathCan : path).centroid(c)[0])
+        .attr('y', c => (esCanariasId(cpro) ? pathCan : path).centroid(c)[1])
+        .attr('text-anchor','middle').attr('font-size',10.5).attr('font-weight',800)
+        .attr('fill','#f3d98b').attr('paint-order','stroke')
+        .attr('stroke','rgba(6,26,16,.9)').attr('stroke-width',3)
+        .style('cursor','pointer')
+        .text(c => c.properties.name)
+        .on('click', (ev, c) => {
+          ev.stopPropagation();
+          const bb = (esCanariasId(cpro) ? pathCan : path).bounds(c);
+          const p2 = 16;
+          svg.transition().duration(650).attr('viewBox',
+            [bb[0][0]-p2, bb[0][1]-p2, (bb[1][0]-bb[0][0])+p2*2, (bb[1][1]-bb[0][1])+p2*2].join(' '));
+          migaProv.textContent = '› ' + nombreProv(f) + ' › ' + c.properties.name +
+            ' — pulsa España para volver';
+        });
+    }
   }
   document.getElementById('migaEspana').onclick = () => {
+    provinciaActual = null;
     svg.transition().duration(650).attr('viewBox', `0 0 ${W} ${H}`);
     paths.classed('seleccionada', false);
     migaProv.textContent = '';
-    etiquetas.attr('font-size', 14); marcadores.selectAll('circle').attr('r', 11);
+    gEtiquetas.selectAll('text').attr('font-size', 14);
+    gMuni.selectAll('path.muni-prov').remove();
+    gComarcas.style('display','none');
+    dibujarNuestrosMunicipios();
   };
 }
+
 
 // ---- Pactómetro ----
 function initPactometro(d){
@@ -1187,26 +1276,70 @@ function initPactometro(d){
   const sel = document.getElementById('pactoPueblo');
   sel.innerHTML = pueblos.map(m =>
     `<option value="${esc(m.pueblo)}">${esc(m.pueblo)} (${esc(m.provincia)}) · pleno de ${plenoDe(m)}</option>`).join('');
-  const estado = {votos:{'PAXE':38, 'Fuerza local A':27, 'Fuerza local B':21, 'Fuerza local C':14}, pacto:new Set(['PAXE'])};
-  const colores = {'PAXE':'#7fb800', ...Object.fromEntries(RIVALES.map(r => [r.nombre, r.color]))};
+  // Fuerzas reales de Civoria (data.json > fuerzas); el resto, estimación etiquetada
+  const FUERZAS_DEFECTO = [
+    {nombre:'PAXE', color:'#7fb800', voto:38},
+    {nombre:'Fuerza local A', color:'#2563eb', voto:27},
+    {nombre:'Fuerza local B', color:'#c0392b', voto:21},
+    {nombre:'Fuerza local C', color:'#8a8f7a', voto:14}
+  ];
+  let partidos = [], pacto = new Set(['PAXE']);
   const cont = document.getElementById('pactoPartidos');
-  cont.innerHTML = Object.keys(estado.votos).map(n => `
-    <div class="partido-fila">
-      <span class="punto" style="background:${colores[n]}"></span>
-      <div><b>${n}</b><input type="range" min="0" max="70" step="0.5" value="${estado.votos[n]}" data-partido="${n}" aria-label="Voto de ${n}"></div>
-      <output data-out="${n}">${estado.votos[n]} %</output>
-    </div>`).join('');
-  cont.querySelectorAll('input[type=range]').forEach(r => r.addEventListener('input', () => {
-    estado.votos[r.dataset.partido] = +r.value;
-    cont.querySelector(`[data-out="${r.dataset.partido}"]`).textContent = r.value + ' %';
+
+  function cargarPueblo(){
+    const m = pueblos.find(x => x.pueblo === sel.value) || pueblos[0];
+    const reales = d.fuerzas?.[m.pueblo];
+    partidos = (reales?.partidos || FUERZAS_DEFECTO).map(p => ({...p}));
+    // Normalizar a 100
+    const suma = partidos.reduce((s, p) => s + p.voto, 0) || 1;
+    partidos.forEach(p => p.voto = Math.round(p.voto / suma * 1000) / 10);
+    pacto = new Set(['PAXE']);
+    const nota = document.getElementById('pactoNota');
+    if (nota) nota.innerHTML = reales
+      ? `Fuerzas reales de ${esc(m.pueblo)} en Civoria a ${esc(reales.fecha)}: ${esc(reales.nota)} ` +
+        'Los porcentajes sin dato oficial son estimación propia y puedes moverlos; el total siempre suma 100 %.'
+      : 'Sin datos públicos de fuerzas en este pueblo: porcentajes de estimación propia. El total siempre suma 100 %.';
+    cont.innerHTML = partidos.map((p, i) => `
+      <div class="partido-fila">
+        <span class="punto" style="background:${p.color}"></span>
+        <div><b>${esc(p.nombre)}${p.real ? ' <small style="color:#4d7c0f">· dato oficial</small>' : ''}</b>
+        <input type="range" min="0" max="90" step="0.5" value="${p.voto}" data-i="${i}"
+          aria-label="Voto de ${esc(p.nombre)}"></div>
+        <output data-out="${i}">${String(p.voto).replace('.', ',')} %</output>
+      </div>`).join('');
+    cont.querySelectorAll('input[type=range]').forEach(r =>
+      r.addEventListener('input', () => ajustar(+r.dataset.i, +r.value)));
     pintar();
-  }));
-  sel.addEventListener('change', pintar);
+  }
+
+  // Al mover un partido, los demás se reescalan para que el total sea siempre 100
+  function ajustar(i, valor){
+    valor = Math.max(0, Math.min(95, valor));
+    const otros = partidos.filter((_, j) => j !== i);
+    const sumaOtros = otros.reduce((s, p) => s + p.voto, 0);
+    const resto = 100 - valor;
+    otros.forEach(p => p.voto = sumaOtros > 0
+      ? Math.round(p.voto / sumaOtros * resto * 10) / 10
+      : Math.round(resto / otros.length * 10) / 10);
+    partidos[i].voto = valor;
+    // Corregir redondeo en el mayor de los otros
+    const dif = Math.round((100 - partidos.reduce((s, p) => s + p.voto, 0)) * 10) / 10;
+    if (dif && otros.length){
+      const mayor = otros.reduce((a, b) => a.voto >= b.voto ? a : b);
+      mayor.voto = Math.round((mayor.voto + dif) * 10) / 10;
+    }
+    cont.querySelectorAll('input[type=range]').forEach(r => {
+      r.value = partidos[+r.dataset.i].voto;
+      cont.querySelector(`[data-out="${r.dataset.i}"]`).textContent =
+        String(partidos[+r.dataset.i].voto).replace('.', ',') + ' %';
+    });
+    pintar();
+  }
 
   function pintar(){
     const m = pueblos.find(x => x.pueblo === sel.value) || pueblos[0];
     const pleno = plenoDe(m), mayoria = Math.floor(pleno / 2) + 1;
-    const partidos = Object.entries(estado.votos).map(([nombre, voto]) => ({nombre, voto}));
+    const colores = Object.fromEntries(partidos.map(p => [p.nombre, p.color]));
     const reparto = dhondt(partidos, pleno);
     hemiciclo(document.getElementById('pactoHemiciclo'),
       partidos.map(p => ({nombre:p.nombre, concejales:reparto[p.nombre]})), colores, pleno);
@@ -1215,24 +1348,21 @@ function initPactometro(d){
       (reparto['PAXE'] >= mayoria
         ? '<span class="ok">mayoría absoluta en solitario ✔</span>'
         : `<span class="no">${mayoria - reparto['PAXE'] === 1 ? 'falta 1' : 'faltan ' + (mayoria - reparto['PAXE'])} para la mayoría</span>`);
-    // Chips de pacto
     const chips = document.getElementById('pactoChips');
     chips.innerHTML = partidos.map(p => `
-      <button class="pacto-chip" data-pacto="${p.nombre}" aria-pressed="${estado.pacto.has(p.nombre)}">
-        ${p.nombre} · ${reparto[p.nombre]}</button>`).join('');
+      <button class="pacto-chip" data-pacto="${esc(p.nombre)}" aria-pressed="${pacto.has(p.nombre)}">
+        ${esc(p.nombre)} · ${reparto[p.nombre]}</button>`).join('');
     chips.querySelectorAll('[data-pacto]').forEach(b => b.onclick = () => {
-      estado.pacto.has(b.dataset.pacto) ? estado.pacto.delete(b.dataset.pacto)
-                                        : estado.pacto.add(b.dataset.pacto);
+      pacto.has(b.dataset.pacto) ? pacto.delete(b.dataset.pacto) : pacto.add(b.dataset.pacto);
       pintar();
     });
-    const suma = [...estado.pacto].reduce((s, n) => s + reparto[n], 0);
-    document.getElementById('pactoResultado').innerHTML = estado.pacto.size
-      ? `Pacto <b>${[...estado.pacto].join(' + ')}</b>: <b>${suma}/${pleno}</b> — ` +
+    const suma = [...pacto].reduce((s, n) => s + (reparto[n] || 0), 0);
+    document.getElementById('pactoResultado').innerHTML = pacto.size
+      ? `Pacto <b>${[...pacto].join(' + ')}</b>: <b>${suma}/${pleno}</b> — ` +
         (suma >= mayoria ? '<b style="color:#4d7c0f">alcanza la mayoría ✔</b>'
                          : `<b style="color:#b3541e">no llega, ${mayoria - suma === 1 ? 'falta 1' : 'faltan ' + (mayoria - suma)}</b>`)
       : 'Pulsa partidos para sumar un pacto.';
-    // Mayorías posibles con PAXE (combinaciones mínimas)
-    const otros = RIVALES.map(r => r.nombre);
+    const otros = partidos.map(p => p.nombre).filter(n => n !== 'PAXE');
     const combos = [];
     for (let mask = 0; mask < (1 << otros.length); mask++){
       const c = otros.filter((_, i) => mask & (1 << i));
@@ -1245,33 +1375,41 @@ function initPactometro(d){
       <button class="pacto-chip" data-combo="${esc(c.join('|'))}">PAXE${c.length ? ' + ' + c.join(' + ') : ' en solitario'}</button>`).join('')
       : '<span style="color:var(--muted)">Con estos porcentajes no hay mayoría posible con el PAXE.</span>';
     pos.querySelectorAll('[data-combo]').forEach(b => b.onclick = () => {
-      estado.pacto = new Set(['PAXE', ...b.dataset.combo.split('|').filter(Boolean)]);
+      pacto = new Set(['PAXE', ...b.dataset.combo.split('|').filter(Boolean)]);
       pintar();
     });
-    // Márgenes D'Hondt
-    const conVoto = v => dhondt(partidos.map(p =>
-      p.nombre === 'PAXE' ? {...p, voto:v} : p), pleno)['PAXE'];
+    const conVoto = v => {
+      const resto = 100 - v;
+      const sumaOtros = partidos.filter(p => p.nombre !== 'PAXE')
+        .reduce((s, p) => s + p.voto, 0) || 1;
+      return dhondt(partidos.map(p => p.nombre === 'PAXE'
+        ? {...p, voto:v} : {...p, voto:p.voto / sumaOtros * resto}), pleno)['PAXE'];
+    };
+    const votoPaxe = partidos.find(p => p.nombre === 'PAXE').voto;
     const actual = reparto['PAXE'];
     let paraGanar = null, colchon = null;
-    for (let v = estado.votos['PAXE']; v <= 90; v += 0.1)
-      if (conVoto(v) > actual){ paraGanar = v - estado.votos['PAXE']; break; }
-    for (let v = estado.votos['PAXE']; v >= 0; v -= 0.1)
-      if (conVoto(v) < actual){ colchon = estado.votos['PAXE'] - v; break; }
+    for (let v = votoPaxe; v <= 95; v += 0.1)
+      if (conVoto(v) > actual){ paraGanar = v - votoPaxe; break; }
+    for (let v = votoPaxe; v >= 0; v -= 0.1)
+      if (conVoto(v) < actual){ colchon = votoPaxe - v; break; }
     document.getElementById('pactoMargenes').innerHTML = `
       <div class="margen"><span>Para ganar 1 concejal</span>
         <b>${paraGanar == null ? '—' : '+' + paraGanar.toFixed(1).replace('.', ',') + ' pts'}</b>
-        <p>${paraGanar == null ? 'Ni con el 90 % se gana otro.' :
+        <p>${paraGanar == null ? 'Ni con el 95 % se gana otro.' :
           paraGanar <= 1 ? 'Al filo: el próximo escaño está a tiro.' : 'Hay que convencer a más vecinos.'}</p></div>
       <div class="margen"><span>Colchón del PAXE</span>
         <b>${colchon == null ? '—' : colchon.toFixed(1).replace('.', ',') + ' pts de margen'}</b>
-        <p>${colchon == null ? 'No se pierde concejal ni bajando a cero.' : 'Puedes bajar eso antes de perder un concejal. ' + (
-          colchon <= 1 ? 'Al filo: cualquier bajada cuesta un concejal.' : 'Margen cómodo.') }</p></div>
+        <p>${colchon == null ? 'No se pierde concejal ni bajando a cero.' :
+          'Puedes bajar eso antes de perder un concejal. ' +
+          (colchon <= 1 ? 'Al filo.' : 'Margen cómodo.')}</p></div>
       <div class="margen"><span>Mayoría absoluta</span>
         <b>${mayoria} de ${pleno}</b>
         <p>En ${esc(m.pueblo)} hacen falta ${mayoria} concejales para gobernar en solitario.</p></div>`;
   }
-  pintar();
+  sel.addEventListener('change', cargarPueblo);
+  cargarPueblo();
 }
+
 
 // ---- Comparar ----
 function initComparar(d){
