@@ -992,8 +992,8 @@ function dhondt(partidos, pleno, barrera = 5){
 }
 
 function hemiciclo(svg, reparto, colores, pleno){
-  const filas = pleno <= 7 ? 2 : pleno <= 13 ? 3 : pleno <= 21 ? 4 : 5;
-  const radios = Array.from({length:filas}, (_, f) => filas === 1 ? 110 : 54 + f * (96 / (filas - 1)));
+  const filas = pleno <= 9 ? 1 : pleno <= 13 ? 2 : pleno <= 21 ? 3 : 4;
+  const radios = Array.from({length:filas}, (_, f) => filas === 1 ? 132 : 62 + f * (88 / (filas - 1)));
   const totalR = radios.reduce((a, b) => a + b, 0);
   const porFila = radios.map(r => Math.max(1, Math.round(pleno * r / totalR)));
   while (porFila.reduce((a, b) => a + b, 0) > pleno) porFila[porFila.indexOf(Math.max(...porFila))]--;
