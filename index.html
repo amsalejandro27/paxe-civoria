@@ -507,7 +507,7 @@ details p{color:var(--muted);line-height:1.6;margin-top:.6rem}
 .nav-links{align-items:center;gap:1.1rem}
 
 /* ---- Marquesina de novedades + selector de idioma ---- */
-.marquee-novedades{background:var(--lime);color:var(--ink);overflow:hidden;font-weight:800;font-size:.88rem;padding:.42rem 0;position:relative;z-index:60}
+.marquee-novedades{background:var(--lime);color:var(--ink);overflow:hidden;font-weight:800;font-size:.88rem;padding:.42rem 0;position:fixed;top:0;left:0;right:0;z-index:70}
 .marquee-novedades-track{display:flex;gap:3rem;white-space:nowrap;width:max-content;animation:marqueeNov 36s linear infinite}
 @keyframes marqueeNov{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.marquee-novedades-track{animation:none}}
@@ -516,6 +516,9 @@ details p{color:var(--muted);line-height:1.6;margin-top:.6rem}
 #selectorIdioma button[aria-pressed="true"]{background:var(--lime);color:var(--ink)}
 #selectorIdioma svg{width:20px;height:14px;border-radius:3px;display:block}
 .cuenta-atras,.banda-hito{display:none}
+.nav{top:33px}
+#selectorIdioma{top:2.7rem}
+.hero{background:#0a2418}
 </style>
 </head>
 <body>
@@ -2490,7 +2493,7 @@ async function initObjetivos(d){
     <datalist id="listaObjetivos"></datalist>
     <label class="check-comarcas"><input type="checkbox" id="verComarcas"> Ver comarcas</label>
     <p class="nota" id="comarcaInfo"></p>`;
-  svg.before(controles);
+  document.querySelector('.objetivos-grid').before(controles);
   let feats = [], provinciaActual = provincias[0];
   const pintarLista = () => {
     const nombres = todas.filter(f => prioritarios.has(norm(f.properties.name)))
