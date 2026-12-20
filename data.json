@@ -17,11 +17,11 @@
       "lat": 40.9305,
       "lon": -4.96447,
       "cifras": {
-        "satisfaccion": 86,
-        "vecinos": 832,
+        "satisfaccion": 85,
+        "vecinos": 843,
         "obras": 7,
-        "reputacion": 47,
-        "mandatos": 0,
+        "reputacion": 88,
+        "mandatos": 1,
         "comarca": "1.º"
       }
     },
@@ -36,10 +36,10 @@
       "lon": -4.82304,
       "cifras": {
         "satisfaccion": 69,
-        "vecinos": 113,
-        "obras": 3,
-        "reputacion": 13,
-        "mandatos": 0,
+        "vecinos": 131,
+        "obras": 4,
+        "reputacion": 78,
+        "mandatos": 1,
         "comarca": "1.º"
       }
     },
@@ -86,126 +86,112 @@
       "titulo": "Primera semana: 2266.º del ranking"
     }
   ],
-  "historial": [
-    {
-      "fecha": "2026-12-14",
-      "ranking": null,
-      "afiliados": 1,
-      "alcaldias": 0,
-      "oposicion": 0
-    },
-    {
-      "fecha": "2026-12-20",
-      "ranking": 2266,
-      "afiliados": 5,
-      "alcaldias": 2,
-      "oposicion": 2
-    }
-  ],
   "fuerzas": {
     "Fontiveros": {
       "fecha": "20-12-2026",
-      "nota": "gobierna el PAXE en funciones, sin porcentaje público; la oposición no se muestra fuera de la partida.",
+      "nota": "Resultado oficial 20-12-2026: PAXE 51 %. Resto de porcentajes: estimación propia, el desglose por candidatura no es público.",
       "partidos": [
         {
           "nombre": "PAXE",
           "color": "#7fb800",
-          "voto": 38
+          "voto": 51,
+          "real": true
         },
         {
           "nombre": "Fuerza local A",
           "color": "#2563eb",
-          "voto": 27
+          "voto": 21.3
         },
         {
           "nombre": "Fuerza local B",
           "color": "#c0392b",
-          "voto": 21
+          "voto": 16.6
         },
         {
           "nombre": "Fuerza local C",
           "color": "#8a8f7a",
-          "voto": 14
+          "voto": 11.1
         }
       ]
     },
     "Mironcillo": {
       "fecha": "20-12-2026",
-      "nota": "gobierna el PAXE en funciones, sin porcentaje público; la oposición no se muestra fuera de la partida.",
+      "nota": "Resultado oficial 20-12-2026: PAXE 46 %. Resto de porcentajes: estimación propia, el desglose por candidatura no es público.",
       "partidos": [
         {
           "nombre": "PAXE",
           "color": "#7fb800",
-          "voto": 38
+          "voto": 46,
+          "real": true
         },
         {
           "nombre": "Fuerza local A",
           "color": "#2563eb",
-          "voto": 27
+          "voto": 23.5
         },
         {
           "nombre": "Fuerza local B",
           "color": "#c0392b",
-          "voto": 21
+          "voto": 18.3
         },
         {
           "nombre": "Fuerza local C",
           "color": "#8a8f7a",
-          "voto": 14
+          "voto": 12.2
         }
       ]
     },
     "Ávila": {
       "fecha": "20-12-2026",
-      "nota": "gobierna ACD (21 % oficial) en coalición con el PDR; hay 7 candidaturas de jugadores y el PAXE está en la oposición.",
+      "nota": "Resultado oficial 20-12-2026: ACD 46 %. Resto de porcentajes: estimación propia, el desglose por candidatura no es público.",
       "partidos": [
         {
           "nombre": "ACD",
           "color": "#2563eb",
-          "voto": 21,
+          "voto": 46,
           "real": true
         },
         {
           "nombre": "PAXE",
           "color": "#7fb800",
-          "voto": 18
+          "voto": 12.3
         },
         {
           "nombre": "PDR",
           "color": "#0e7c86",
-          "voto": 14
+          "voto": 9.6
         },
         {
           "nombre": "Otras fuerzas",
           "color": "#8a8f7a",
-          "voto": 47
+          "voto": 32.1
         }
       ]
     },
     "Allariz": {
       "fecha": "20-12-2026",
-      "nota": "gobierna el PFES (27 % oficial) en coalición con el BN; hay 5 candidaturas de jugadores y el PAXE está en la oposición.",
+      "nota": "Resultado oficial 20-12-2026: PFES 44 %. Resto de porcentajes: estimación propia, el desglose por candidatura no es público.",
       "partidos": [
         {
           "nombre": "PFES",
           "color": "#c0392b",
-          "voto": 27,
+          "voto": 44,
           "real": true
         },
         {
           "nombre": "PAXE",
           "color": "#7fb800",
-          "voto": 18
+          "voto": 13.8
         },
         {
           "nombre": "BN",
           "color": "#5b8dd9",
-          "voto": 15
+          "voto": 11.5
         },
         {
           "nombre": "Otras fuerzas",
           "color": "#8a8f7a",
-          "voto": 40
+          "voto": 30.7
         }
       ]
     }
@@ -242,130 +228,6 @@
       "fecha": "20-12-2026"
     }
   ],
-  "sondeos": {
-    "Fontiveros": {
-      "fecha": "20-12-2026",
-      "nota": "Gobierna el PAXE en funciones, sin porcentaje público; la oposición no se muestra fuera de la partida.",
-      "partidos": [
-        {
-          "nombre": "PAXE",
-          "color": "#7fb800",
-          "voto": 38,
-          "horquilla": 3.0
-        },
-        {
-          "nombre": "Fuerza local A",
-          "color": "#2563eb",
-          "voto": 27,
-          "horquilla": 3.0
-        },
-        {
-          "nombre": "Fuerza local B",
-          "color": "#c0392b",
-          "voto": 21,
-          "horquilla": 3.0
-        },
-        {
-          "nombre": "Fuerza local C",
-          "color": "#8a8f7a",
-          "voto": 14,
-          "horquilla": 3.0
-        }
-      ]
-    },
-    "Mironcillo": {
-      "fecha": "20-12-2026",
-      "nota": "Gobierna el PAXE en funciones, sin porcentaje público; la oposición no se muestra fuera de la partida.",
-      "partidos": [
-        {
-          "nombre": "PAXE",
-          "color": "#7fb800",
-          "voto": 38,
-          "horquilla": 3.0
-        },
-        {
-          "nombre": "Fuerza local A",
-          "color": "#2563eb",
-          "voto": 27,
-          "horquilla": 3.0
-        },
-        {
-          "nombre": "Fuerza local B",
-          "color": "#c0392b",
-          "voto": 21,
-          "horquilla": 3.0
-        },
-        {
-          "nombre": "Fuerza local C",
-          "color": "#8a8f7a",
-          "voto": 14,
-          "horquilla": 3.0
-        }
-      ]
-    },
-    "Ávila": {
-      "fecha": "20-12-2026",
-      "nota": "Gobierna ACD (21 % oficial) en coalición con el PDR; hay 7 candidaturas de jugadores y el PAXE está en la oposición.",
-      "partidos": [
-        {
-          "nombre": "ACD",
-          "color": "#2563eb",
-          "voto": 21,
-          "real": true,
-          "horquilla": 3.0
-        },
-        {
-          "nombre": "PAXE",
-          "color": "#7fb800",
-          "voto": 18,
-          "horquilla": 3.0
-        },
-        {
-          "nombre": "PDR",
-          "color": "#0e7c86",
-          "voto": 14,
-          "horquilla": 3.0
-        },
-        {
-          "nombre": "Otras fuerzas",
-          "color": "#8a8f7a",
-          "voto": 47,
-          "horquilla": 3.0
-        }
-      ]
-    },
-    "Allariz": {
-      "fecha": "20-12-2026",
-      "nota": "Gobierna el PFES (27 % oficial) en coalición con el BN; hay 5 candidaturas de jugadores y el PAXE está en la oposición.",
-      "partidos": [
-        {
-          "nombre": "PFES",
-          "color": "#c0392b",
-          "voto": 27,
-          "real": true,
-          "horquilla": 3.0
-        },
-        {
-          "nombre": "PAXE",
-          "color": "#7fb800",
-          "voto": 18,
-          "horquilla": 3.0
-        },
-        {
-          "nombre": "BN",
-          "color": "#5b8dd9",
-          "voto": 15,
-          "horquilla": 3.0
-        },
-        {
-          "nombre": "Otras fuerzas",
-          "color": "#8a8f7a",
-          "voto": 40,
-          "horquilla": 3.0
-        }
-      ]
-    }
-  },
   "ranking_vecinos": [
     {
       "puesto": 18,
@@ -436,6 +298,148 @@
       "afiliados": 3,
       "propio": false,
       "fecha": "20-12-2026"
+    }
+  ],
+  "sondeos": {
+    "Fontiveros": {
+      "fecha": "20-12-2026",
+      "nota": "Resultado oficial 20-12-2026: PAXE 51 %. Resto de porcentajes: estimación propia, el desglose por candidatura no es público.",
+      "partidos": [
+        {
+          "nombre": "PAXE",
+          "color": "#7fb800",
+          "voto": 51,
+          "horquilla": 3.0,
+          "real": true
+        },
+        {
+          "nombre": "Fuerza local A",
+          "color": "#2563eb",
+          "voto": 21.3,
+          "horquilla": 3.0
+        },
+        {
+          "nombre": "Fuerza local B",
+          "color": "#c0392b",
+          "voto": 16.6,
+          "horquilla": 3.0
+        },
+        {
+          "nombre": "Fuerza local C",
+          "color": "#8a8f7a",
+          "voto": 11.1,
+          "horquilla": 3.0
+        }
+      ]
+    },
+    "Mironcillo": {
+      "fecha": "20-12-2026",
+      "nota": "Resultado oficial 20-12-2026: PAXE 46 %. Resto de porcentajes: estimación propia, el desglose por candidatura no es público.",
+      "partidos": [
+        {
+          "nombre": "PAXE",
+          "color": "#7fb800",
+          "voto": 46,
+          "horquilla": 3.0,
+          "real": true
+        },
+        {
+          "nombre": "Fuerza local A",
+          "color": "#2563eb",
+          "voto": 23.5,
+          "horquilla": 3.0
+        },
+        {
+          "nombre": "Fuerza local B",
+          "color": "#c0392b",
+          "voto": 18.3,
+          "horquilla": 3.0
+        },
+        {
+          "nombre": "Fuerza local C",
+          "color": "#8a8f7a",
+          "voto": 12.2,
+          "horquilla": 3.0
+        }
+      ]
+    },
+    "Ávila": {
+      "fecha": "20-12-2026",
+      "nota": "Resultado oficial 20-12-2026: ACD 46 %. Resto de porcentajes: estimación propia, el desglose por candidatura no es público.",
+      "partidos": [
+        {
+          "nombre": "ACD",
+          "color": "#2563eb",
+          "voto": 46,
+          "real": true,
+          "horquilla": 3.0
+        },
+        {
+          "nombre": "PAXE",
+          "color": "#7fb800",
+          "voto": 12.3,
+          "horquilla": 3.0
+        },
+        {
+          "nombre": "PDR",
+          "color": "#0e7c86",
+          "voto": 9.6,
+          "horquilla": 3.0
+        },
+        {
+          "nombre": "Otras fuerzas",
+          "color": "#8a8f7a",
+          "voto": 32.1,
+          "horquilla": 3.0
+        }
+      ]
+    },
+    "Allariz": {
+      "fecha": "20-12-2026",
+      "nota": "Resultado oficial 20-12-2026: PFES 44 %. Resto de porcentajes: estimación propia, el desglose por candidatura no es público.",
+      "partidos": [
+        {
+          "nombre": "PFES",
+          "color": "#c0392b",
+          "voto": 44,
+          "real": true,
+          "horquilla": 3.0
+        },
+        {
+          "nombre": "PAXE",
+          "color": "#7fb800",
+          "voto": 13.8,
+          "horquilla": 3.0
+        },
+        {
+          "nombre": "BN",
+          "color": "#5b8dd9",
+          "voto": 11.5,
+          "horquilla": 3.0
+        },
+        {
+          "nombre": "Otras fuerzas",
+          "color": "#8a8f7a",
+          "voto": 30.7,
+          "horquilla": 3.0
+        }
+      ]
+    }
+  },
+  "historial": [
+    {
+      "fecha": "2026-12-14",
+      "ranking": null,
+      "afiliados": 1,
+      "alcaldias": 0,
+      "oposicion": 0
+    },
+    {
+      "fecha": "2026-12-20",
+      "ranking": 2266,
+      "afiliados": 5,
+      "alcaldias": 2,
+      "oposicion": 2
     }
   ]
 }
