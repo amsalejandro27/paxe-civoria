@@ -993,31 +993,46 @@ function dhondt(partidos, pleno, barrera = 5){
   return res;
 }
 
-function hemiciclo(svg, reparto, colores, pleno){
-  const filas = pleno <= 9 ? 1 : pleno <= 13 ? 2 : pleno <= 21 ? 3 : 4;
-  const radios = Array.from({length:filas}, (_, f) => filas === 1 ? 132 : 62 + f * (88 / (filas - 1)));
-  const totalR = radios.reduce((a, b) => a + b, 0);
-  const porFila = radios.map(r => Math.max(1, Math.round(pleno * r / totalR)));
-  while (porFila.reduce((a, b) => a + b, 0) > pleno) porFila[porFila.indexOf(Math.max(...porFila))]--;
-  while (porFila.reduce((a, b) => a + b, 0) < pleno) porFila[filas - 1]++;
-  const posiciones = [];
-  porFila.forEach((n, f) => {
-    for (let i = 0; i < n; i++){
-      const ang = Math.PI * (1 - (i + 0.5) / n);
-      posiciones.push({ang, x:200 + radios[f] * Math.cos(ang), y:176 - radios[f] * Math.sin(ang)});
-    }
-  });
-  posiciones.sort((a, b) => b.ang - a.ang);
-  const secuencia = [];
-  reparto.forEach(p => { for (let i = 0; i < p.concejales; i++) secuencia.push(p.nombre); });
-  const r = pleno > 17 ? 9 : pleno > 11 ? 10.5 : 12;
-  const puntos = posiciones.map((pos, i) =>
-    `<circle cx="${pos.x.toFixed(1)}" cy="${pos.y.toFixed(1)}" r="${r}" fill="${colores[secuencia[i]] || '#ccc'}"
-      stroke="#fff" stroke-width="2"><title>${esc(secuencia[i])}</title></circle>`).join('');
+// ---- Arco de concejales (segmentos, estilo encuesta) ----
+function hemiciclo(svg, reparto, colores, pleno, foco = 'PAXE'){
+  const cx = 210, cy = 205, rOut = 178, rIn = 96;
   const mayoria = Math.floor(pleno / 2) + 1;
-  svg.innerHTML = puntos +
-    `<text x="200" y="198" text-anchor="middle" font-family="Fraunces,serif" font-weight="900" font-size="28" fill="#0a2418">${pleno}</text>
-     <text x="200" y="210" text-anchor="middle" font-size="10.5" font-weight="700" letter-spacing="1.6" fill="#5c665c">CONCEJALES · MAYORÍA ${mayoria}</text>`;
+  const punto = (r, ang) => [cx + r * Math.cos(ang), cy - r * Math.sin(ang)];
+  const orden = reparto.filter(p => p.concejales > 0)
+    .sort((a, b) => (a.nombre === foco) - (b.nombre === foco) || b.concejales - a.concejales);
+  let acumulado = 0, html = '';
+  const hueco = 0.012;
+  for (const p of orden){
+    const a0 = Math.PI - (acumulado / pleno) * Math.PI;
+    acumulado += p.concejales;
+    const a1 = Math.PI - (acumulado / pleno) * Math.PI;
+    const ini = a0 - hueco, fin = a1 + hueco;
+    if (ini <= fin) continue;
+    const [x0,y0] = punto(rOut, ini), [x1,y1] = punto(rOut, fin);
+    const [x2,y2] = punto(rIn, fin), [x3,y3] = punto(rIn, ini);
+    html += `<path d="M${x0.toFixed(1)} ${y0.toFixed(1)} A${rOut} ${rOut} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)} ` +
+      `L${x2.toFixed(1)} ${y2.toFixed(1)} A${rIn} ${rIn} 0 0 0 ${x3.toFixed(1)} ${y3.toFixed(1)} Z" ` +
+      `fill="${colores[p.nombre] || '#888'}"><title>${esc(p.nombre)}: ${p.concejales} concejal${p.concejales === 1 ? '' : 'es'}</title></path>`;
+    const mid = (ini + fin) / 2;
+    if (ini - fin > 0.09){
+      const [tx, ty] = punto((rOut + rIn) / 2, mid);
+      html += `<text x="${tx.toFixed(1)}" y="${(ty + 9).toFixed(1)}" text-anchor="middle" ` +
+        `font-size="27" font-weight="900" fill="#fff" style="paint-order:stroke;stroke:rgba(0,0,0,.25);stroke-width:3px">${p.concejales}</text>`;
+    }
+  }
+  if (!orden.length)
+    html = `<path d="M${cx-rOut} ${cy} A${rOut} ${rOut} 0 0 1 ${cx+rOut} ${cy} L${cx+rIn} ${cy} ` +
+      `A${rIn} ${rIn} 0 0 0 ${cx-rIn} ${cy} Z" fill="rgba(255,255,255,.08)"/>`;
+  const angMay = Math.PI - (mayoria / pleno) * Math.PI;
+  const [mx0,my0] = punto(rIn - 12, angMay), [mx1,my1] = punto(rOut + 16, angMay);
+  const focoP = reparto.find(p => p.nombre === foco);
+  html += `<line x1="${mx0.toFixed(1)}" y1="${my0.toFixed(1)}" x2="${mx1.toFixed(1)}" y2="${my1.toFixed(1)}" ` +
+      `stroke="#e8f3da" stroke-width="3" stroke-dasharray="6 6"/>` +
+    `<text x="${cx}" y="20" text-anchor="middle" font-size="19" font-weight="800" fill="#b9c8ab">Mayoría ${mayoria}</text>` +
+    `<text x="${cx}" y="${cy - 16}" text-anchor="middle" font-size="76" font-weight="900" fill="#b8e62e">${focoP ? focoP.concejales : 0}</text>` +
+    `<text x="${cx}" y="${cy + 14}" text-anchor="middle" font-size="19" font-weight="700" fill="#b9c8ab">de ${pleno} · ${esc(foco)}</text>`;
+  svg.setAttribute('viewBox', '0 0 420 232');
+  svg.innerHTML = html;
 }
 
 function abrirFicha(m){
