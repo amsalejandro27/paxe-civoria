@@ -477,6 +477,16 @@ details p{color:var(--muted);line-height:1.6;margin-top:.6rem}
 #mapaAvila path.nuestro{fill:#7fb800;cursor:default}
 #mapaAvila path.prioritario{fill:#b8e62e;stroke:#0a2418;stroke-width:1.4}
 #mapaAvila path.libre{fill:#e7e2cf}
+
+/* ---- Tanda 4 ---- */
+.cuenta-atras{display:inline-block;background:rgba(10,36,24,.72);border:1.5px solid rgba(184,230,46,.6);color:#e8f3da;border-radius:999px;padding:.6rem 1.2rem;font-weight:800;margin:0 0 2.4rem}
+.banda-hito{background:var(--lime);color:var(--ink);border-radius:14px;padding:.9rem 1.2rem;font-weight:800;max-width:640px;margin:0 0 2.4rem}
+.objetivos-controles{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;margin-bottom:1.1rem}
+.objetivos-controles input[type=search]{min-height:44px;border:1.5px solid var(--line);border-radius:999px;padding:.55rem 1.1rem;font:inherit;min-width:240px}
+.check-comarcas{font-weight:700;display:inline-flex;gap:.45rem;align-items:center;min-height:44px}
+#mapaAvila path.comarca-linea{fill:rgba(201,154,60,.08);stroke:#c99a3c;stroke-width:1.6;stroke-dasharray:6 4;cursor:pointer}
+#mapaAvila path.buscado{stroke:#0a2418;stroke-width:3}
+#btnGallego{min-height:40px}
 </style>
 </head>
 <body>
@@ -1060,6 +1070,17 @@ details p{color:var(--muted);line-height:1.6;margin-top:.6rem}
 </section>
 
 
+<!-- ARCHIVO DE NOCHES -->
+<section id="archivo" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">Archivo</span>
+      <h2>Noches electorales, <em>guardadas.</em></h2>
+    </div>
+    <div id="archivoNoches"></div>
+  </div>
+</section>
+
 <!-- TABLÓN DEL PARTIDO -->
 <section id="tablon" style="padding-top:0">
   <div class="wrap">
@@ -1308,6 +1329,9 @@ async function cargarDatos(){
   initObjetivos(d);
   initCronologia(d);
   initNocheElectoral(d);
+  initPortada(d);
+  initArchivoNoches(d);
+  initFichasCargo(d);
 }
 
 // ===== Herramientas y mapa vectorial =====
@@ -2377,12 +2401,15 @@ function initGobierno(d){
 
 // ---- Pueblos objetivo de Ávila ----
 
+
 async function initObjetivos(d){
   const svg = document.getElementById('mapaAvila');
   const nota = document.getElementById('objetivosNota');
   const lista = document.getElementById('objetivosPrioritarios');
   if (!svg || typeof d3 === 'undefined' || typeof topojson === 'undefined') return;
   const norm = t => String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  const CODIGOS = {'Ávila':'05','Ourense':'32','Segovia':'40','Salamanca':'37','Valladolid':'47'};
+  const provincias = [...new Set(d.miembros.map(m => m.provincia).filter(p => CODIGOS[p]))];
   const nuestros = new Set(d.miembros.map(m => m.pueblo && norm(m.pueblo)));
   let prioritarios = new Set();
   try {
@@ -2394,50 +2421,110 @@ async function initObjetivos(d){
           .filter(Boolean).forEach(n => prioritarios.add(norm(n)));
     }
   } catch (e) {}
+  let topo, comarcas;
   try {
-    const t = await (await fetch(
+    topo = await (await fetch(
       'https://cdn.jsdelivr.net/npm/es-atlas@0.6.0/es/municipalities.json')).json();
-    const feats = topojson.feature(t, t.objects.municipalities).features
-      .filter(f => String(f.id).padStart(5, '0').startsWith('05'));
+    comarcas = await (await fetch('assets/comarcas.json')).json();
+  } catch (e) {
+    nota.textContent = 'No se pudo cargar el mapa provincial ahora mismo.';
+    return;
+  }
+  const todas = topojson.feature(topo, topo.objects.municipalities).features;
+  // Controles: provincias, buscador y comarcas
+  const controles = document.createElement('div');
+  controles.className = 'objetivos-controles';
+  controles.innerHTML = `
+    <div class="tabs" role="tablist" aria-label="Provincia">
+      ${provincias.map((p,i) => `<button class="tab" role="tab" aria-selected="${i===0}"
+        data-provincia="${esc(p)}">${esc(p)}</button>`).join('')}
+    </div>
+    <input type="search" id="buscaObjetivo" list="listaObjetivos"
+      placeholder="Busca un pueblo… (p. ej. Arévalo)" aria-label="Buscar pueblo objetivo">
+    <datalist id="listaObjetivos"></datalist>
+    <label class="check-comarcas"><input type="checkbox" id="verComarcas"> Ver comarcas</label>
+    <p class="nota" id="comarcaInfo"></p>`;
+  svg.before(controles);
+  let feats = [], provinciaActual = provincias[0];
+  const pintarLista = () => {
+    const nombres = todas.filter(f => prioritarios.has(norm(f.properties.name)))
+      .map(f => f.properties.name).sort((a,b) => a.localeCompare(b, 'es'));
+    lista.innerHTML = nombres.length
+      ? nombres.map(n => `<a class="chip objetivo" href="https://civoria.es/prensa/${slugPueblo(n)}"
+          target="_blank" rel="noopener">★ ${esc(n)}</a>`).join('')
+      : '<p class="nota">Aún ninguno marcado. Pulsa municipios en el mapa.</p>';
+  };
+  function dibujar(provincia){
+    provinciaActual = provincia;
+    feats = todas.filter(f => String(f.id).padStart(5, '0').startsWith(CODIGOS[provincia]));
     const proy = d3.geoMercator().fitExtent([[18,18],[702,602]],
       {type:'FeatureCollection', features:feats});
     const path = d3.geoPath(proy);
-    const pintarLista = () => {
-      const nombres = feats.filter(f => prioritarios.has(norm(f.properties.name)))
-        .map(f => f.properties.name).sort((a,b) => a.localeCompare(b, 'es'));
-      lista.innerHTML = nombres.length
-        ? nombres.map(n => `<a class="chip objetivo" href="https://civoria.es/prensa/${slugPueblo(n)}"
-            target="_blank" rel="noopener">★ ${esc(n)}</a>`).join('')
-        : '<p class="nota">Aún ninguno marcado. Pulsa municipios en el mapa.</p>';
-    };
-    d3.select(svg).selectAll('path').data(feats).join('path')
+    const sel = d3.select(svg);
+    sel.selectAll('*').remove();
+    sel.selectAll('path.muni').data(feats).join('path')
+      .attr('class', f => 'muni ' + (nuestros.has(norm(f.properties.name)) ? 'nuestro'
+        : prioritarios.has(norm(f.properties.name)) ? 'prioritario' : 'libre'))
       .attr('d', path)
-      .attr('class', f => nuestros.has(norm(f.properties.name)) ? 'nuestro'
-        : prioritarios.has(norm(f.properties.name)) ? 'prioritario' : 'libre')
       .on('click', (ev, f) => {
         const n = norm(f.properties.name);
         if (nuestros.has(n)) return;
         prioritarios.has(n) ? prioritarios.delete(n) : prioritarios.add(n);
-        d3.select(ev.currentTarget).attr('class', prioritarios.has(n) ? 'prioritario' : 'libre');
+        d3.select(ev.currentTarget)
+          .attr('class', 'muni ' + (prioritarios.has(n) ? 'prioritario' : 'libre'));
         pintarLista();
       })
       .append('title')
       .text(f => f.properties.name + (nuestros.has(norm(f.properties.name)) ? ' · ya estamos'
-        : prioritarios.has(norm(f.properties.name)) ? ' · objetivo prioritario' : ' · pulsa para marcar objetivo'));
-    nota.textContent = `${feats.filter(f => !nuestros.has(norm(f.properties.name))).length} de ${feats.length} municipios abulenses sin ` +
-      'agrupación del PAXE. La presidencia marca los prioritarios en el mapa.';
+        : ' · pulsa para marcar objetivo'));
+    const comProv = comarcas.features.filter(c => c.properties.cpro === CODIGOS[provincia]);
+    sel.append('g').attr('class', 'comarcas-g').style('display', 'none')
+      .selectAll('path').data(comProv).join('path')
+      .attr('d', path)
+      .attr('class', 'comarca-linea')
+      .on('click', (ev, c) => {
+        const dentro = feats.filter(f =>
+          d3.geoContains(c, d3.geoCentroid(f)) && !nuestros.has(norm(f.properties.name)));
+        document.getElementById('comarcaInfo').textContent =
+          `Comarca de ${c.properties.name}: ${dentro.length} pueblos objetivo` +
+          (dentro.length ? ` (${dentro.slice(0,6).map(f => f.properties.name).join(', ')}…)` : '') + '.';
+      })
+      .append('title').text(c => 'Comarca de ' + c.properties.name);
+    document.getElementById('listaObjetivos').innerHTML =
+      feats.map(f => `<option value="${esc(f.properties.name)}">`).join('');
+    nota.textContent = `${feats.filter(f => !nuestros.has(norm(f.properties.name))).length} de ` +
+      `${feats.length} municipios de ${provincia} sin agrupación del PAXE. ` +
+      'La presidencia marca los prioritarios en el mapa.';
     pintarLista();
-    document.getElementById('guardarObjetivos').onclick = () => {
-      const nombres = feats.filter(f => prioritarios.has(norm(f.properties.name)))
-        .map(f => f.properties.name).sort((a,b) => a.localeCompare(b, 'es'));
-      const cuerpo = nombres.map(n => '- ' + n).join('\n') || '- (ninguno)';
-      window.open('https://github.com/amsalejandro27/paxe-civoria/issues/new?labels=objetivos' +
-        '&title=' + encodeURIComponent('Objetivos prioritarios del PAXE') +
-        '&body=' + encodeURIComponent(cuerpo), '_blank', 'noopener');
-    };
-  } catch (e) {
-    nota.textContent = 'No se pudo cargar el mapa de la provincia ahora mismo.';
   }
+  controles.querySelectorAll('[data-provincia]').forEach(b => b.onclick = () => {
+    controles.querySelectorAll('[data-provincia]')
+      .forEach(x => x.setAttribute('aria-selected', String(x === b)));
+    dibujar(b.dataset.provincia);
+  });
+  controles.querySelector('#verComarcas').onchange = ev => {
+    d3.select(svg).select('.comarcas-g').style('display', ev.target.checked ? null : 'none');
+  };
+  controles.querySelector('#buscaObjetivo').addEventListener('change', ev => {
+    const f = feats.find(x => norm(x.properties.name) === norm(ev.target.value));
+    if (!f) return;
+    const n = norm(f.properties.name);
+    if (!nuestros.has(n) && !prioritarios.has(n)) prioritarios.add(n);
+    dibujar(provinciaActual);
+    d3.select(svg).selectAll('path.muni')
+      .filter(x => norm(x.properties.name) === n)
+      .attr('class', 'muni prioritario buscado');
+    pintarLista();
+  });
+  document.getElementById('guardarObjetivos').onclick = () => {
+    const nombres = todas.filter(f => prioritarios.has(norm(f.properties.name)))
+      .map(f => f.properties.name).sort((a,b) => a.localeCompare(b, 'es'));
+    const cuerpo = nombres.map(n => '- ' + n).join('\n') || '- (ninguno)';
+    window.open('https://github.com/amsalejandro27/paxe-civoria/issues/new?labels=objetivos' +
+      '&title=' + encodeURIComponent('Objetivos prioritarios del PAXE') +
+      '&body=' + encodeURIComponent(cuerpo), '_blank', 'noopener');
+  };
+  dibujar(provinciaActual);
 }
 
 // ---- Cronología del partido ----
@@ -2505,7 +2592,147 @@ async function initTablon(){
   }
 }
 
+
+// ---- Cuenta atrás dominical + hitos + resultados en portada ----
+function proximoDomingo21(){
+  const ahora = new Date(new Date().toLocaleString('en-US', {timeZone:'Europe/Madrid'}));
+  const objetivo = new Date(ahora);
+  objetivo.setHours(21, 0, 0, 0);
+  let dias = (7 - ahora.getDay()) % 7;
+  if (dias === 0 && ahora >= objetivo) dias = 7;
+  objetivo.setDate(objetivo.getDate() + dias);
+  return {ahora, objetivo};
+}
+function initPortada(d){
+  const cta = document.querySelector('.hero-cta');
+  if (cta && !document.getElementById('cuentaAtras')){
+    const chip = document.createElement('p');
+    chip.id = 'cuentaAtras'; chip.className = 'cuenta-atras';
+    cta.after(chip);
+    const tick = () => {
+      const {ahora, objetivo} = proximoDomingo21();
+      const ms = objetivo - ahora;
+      const h = Math.floor(ms / 3.6e6), m = Math.floor(ms % 3.6e6 / 6e4),
+            s = Math.floor(ms % 6e4 / 1e3);
+      chip.textContent = ahora.getDay() === 0 && ahora.getHours() < 21
+        ? `🔴 Hoy hay municipales · faltan ${h}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`
+        : `Municipales cada domingo a las 21:00 · faltan ${Math.floor(h/24)} días y ${h%24} h`;
+    };
+    tick(); setInterval(tick, 1000);
+  }
+  const h = (d.historial || []).slice().sort((a,b) => a.fecha.localeCompare(b.fecha));
+  if (h.length >= 2){
+    const ult = h[h.length-1], ant = h[h.length-2];
+    const cambios = [];
+    if (ult.afiliados > ant.afiliados) cambios.push(`+${ult.afiliados-ant.afiliados} afiliados`);
+    if (ult.alcaldias > ant.alcaldias) cambios.push(`+${ult.alcaldias-ant.alcaldias} alcaldías`);
+    if (ult.ranking && ant.ranking && ult.ranking < ant.ranking)
+      cambios.push(`ranking ${ant.ranking}.º → ${ult.ranking}.º`);
+    if (cambios.length && cta){
+      const banda = document.createElement('p');
+      banda.className = 'banda-hito';
+      banda.textContent = '🎉 Hito de la semana: ' + cambios.join(' · ');
+      document.getElementById('cuentaAtras')?.after(banda);
+    }
+    const ahora = new Date(new Date().toLocaleString('en-US', {timeZone:'Europe/Madrid'}));
+    if ((ahora.getDay() === 1 || ahora.getDay() === 2) && cta){
+      const res = document.createElement('p');
+      res.className = 'banda-hito';
+      res.textContent = `Resultados del domingo: ${ult.alcaldias} alcaldías, ${ult.oposicion} en ` +
+        `oposición, ${ult.afiliados} afiliados${ult.ranking ? ', ranking ' + ult.ranking + '.º' : ''}.`;
+      document.getElementById('cuentaAtras')?.after(res);
+    }
+  }
+}
+
+// ---- Archivo de noches electorales ----
+function initArchivoNoches(d){
+  const cont = document.getElementById('archivoNoches');
+  if (!cont) return;
+  const domingos = (d.historial || []).filter(x => {
+    const f = new Date(x.fecha + 'T12:00:00');
+    return f.getDay() === 0 || x.fecha === '2026-12-20';
+  }).sort((a,b) => b.fecha.localeCompare(a.fecha));
+  cont.innerHTML = domingos.length ? '<div class="tablon-grid">' + domingos.map(x => `
+    <article class="publicacion">
+      <span class="meta">Noche electoral · ${esc(x.fecha.split('-').reverse().join('-'))}</span>
+      <h3>${x.alcaldias} alcaldías, ${x.oposicion} en oposición</h3>
+      <p>${x.afiliados} afiliados${x.ranking ? ' · ranking nacional ' + x.ranking + '.º' : ''}.
+      El PAXE defiende Fontiveros y Mironcillo y asalta Ávila y Allariz.</p>
+    </article>`).join('') + '</div>'
+    : '<p class="nota">La primera noche electoral se archivará este domingo.</p>';
+}
+
+// ---- Gallego (secciones principales) ----
+const GL = {
+  'Manifiesto':'Manifesto','Ideario':'Ideario','Equipo':'Equipo','Mapa':'Mapa',
+  'Herramientas':'Ferramentas','Actualidad':'Actualidade',
+  'Ávila, en el mapa.':'Ávila, no mapa.',
+  'Conoce el ideario':'Coñece o ideario','Ver la ficha oficial':'Ver a ficha oficial',
+  'Afiliados':'Afiliados','Alcaldías':'Alcaldías','En la oposición':'Na oposición',
+  'Ranking nacional':'Clasificación nacional'
+};
+function initGallego(){
+  const nav = document.getElementById('navLinks');
+  if (!nav || document.getElementById('btnGallego')) return;
+  const btn = document.createElement('button');
+  btn.id = 'btnGallego'; btn.className = 'tab'; btn.textContent = 'GL';
+  btn.setAttribute('aria-pressed', 'false');
+  btn.title = 'Versión en galego das seccións principais';
+  nav.appendChild(btn);
+  let activo = false;
+  const originales = new Map();
+  btn.onclick = () => {
+    activo = !activo;
+    btn.setAttribute('aria-pressed', String(activo));
+    btn.textContent = activo ? 'ES' : 'GL';
+    document.querySelectorAll('a,button,h1,span,b').forEach(el => {
+      if (el.children.length) return;
+      const t = el.textContent.trim();
+      if (activo && GL[t]){ originales.set(el, el.textContent); el.textContent = GL[t]; }
+      else if (!activo && originales.has(el)) el.textContent = originales.get(el);
+    });
+  };
+}
+
+// ---- Ficha de cargo ----
+function initFichasCargo(d){
+  document.querySelectorAll('#equipo .persona, #equipo article').forEach(card => {
+    card.style.cursor = 'pointer';
+    card.title = 'Ver ficha del cargo';
+    card.onclick = async () => {
+      const nombre = card.querySelector('h3')?.textContent.trim();
+      const m = d.miembros.find(x => x.nombre === nombre);
+      if (!m) return;
+      const dlg = document.getElementById('fichaDialog');
+      document.getElementById('fichaContenido').innerHTML = `
+        <button class="cerrar" id="fichaCerrar" aria-label="Cerrar ficha">✕</button>
+        <span class="kicker" style="color:#4d7c0f">${esc(m.cargo || 'Afiliado/a')}</span>
+        <h3>${esc(m.nombre)}</h3>
+        <p>${m.pueblo ? esc(m.etiqueta || '') + ' · ' + esc(m.pueblo) + ' (' + esc(m.provincia || '') + ')'
+          : 'Busca su pueblo todavía.'}</p>
+        ${m.pueblo ? `<p><a href="https://civoria.es/prensa/${slugPueblo(m.pueblo)}"
+          target="_blank" rel="noopener">🗞 Prensa local de ${esc(m.pueblo)}</a></p>` : ''}
+        <h4 style="margin-top:1.2rem">Sus publicaciones en el tablón</h4>
+        <div id="fichaPublicaciones"><p class="nota">Buscando…</p></div>`;
+      document.getElementById('fichaCerrar').onclick = () => dlg.close();
+      dlg.showModal();
+      try {
+        const r = await fetch('https://api.github.com/repos/amsalejandro27/paxe-civoria/issues?labels=publicacion&state=all&per_page=20');
+        const issues = (await r.json()).filter(i =>
+          i.user.login === m.nombre || (i.body || '').includes(m.nombre));
+        document.getElementById('fichaPublicaciones').innerHTML = issues.length
+          ? issues.map(i => `<p><a href="${i.html_url}" target="_blank" rel="noopener">${esc(i.title)}</a></p>`).join('')
+          : '<p class="nota">Aún sin publicaciones.</p>';
+      } catch (e) {
+        document.getElementById('fichaPublicaciones').innerHTML = '<p class="nota">No se pudo cargar.</p>';
+      }
+    };
+  });
+}
+
 initSimulador();
+initGallego();
 initTablon();
 initCalculadora();
 initCalendario();
