@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PAXE · Partido Abulense por España — Ávila, en el mapa</title>
+<meta name="description" content="Web oficial del Partido Abulense por España (PAXE) en Civoria: centro conservador y municipalista. Vivienda, transporte y mundo rural. Ávila, en el mapa.">
+<meta name="theme-color" content="#0a2418">
+<meta property="og:type" content="website">
+<meta property="og:title" content="PAXE · Partido Abulense por España">
+<meta property="og:description" content="Centro conservador, municipalista. Vivienda, transporte y mundo rural. Ávila, en el mapa.">
+<meta property="og:image" content="assets/avila-muralla.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='47' fill='%23b8e62e' stroke='%230a2418' stroke-width='4'/%3E%3Ctext x='50' y='60' font-family='Arial Black,Arial' font-size='26' font-weight='900' text-anchor='middle' fill='%230a2418'%3EPAXE%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,600&family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0a2418; --ink-2:#0f3320; --lime:#b8e62e; --lime-soft:#d9f59a;
+  --cream:#f4efe2; --paper:#faf7ee; --stone:#d9cfb6; --gold:#c99a3c;
+  --muted:#5c665c; --line:rgba(10,36,24,.14);
+  --serif:"Fraunces",Georgia,serif; --sans:"Archivo",system-ui,sans-serif;
+  --wrap:min(1240px,92vw);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--paper);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{width:var(--wrap);margin-inline:auto}
+.skip{position:absolute;left:-9999px;top:0;background:var(--lime);color:var(--ink);padding:.6rem 1rem;font-weight:700;z-index:99}
+.skip:focus{left:1rem;top:1rem}
+:focus-visible{outline:3px solid var(--lime);outline-offset:3px;border-radius:4px}
+
+/* ---------- Nav ---------- */
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s,box-shadow .3s}
+.nav.scrolled{background:rgba(10,36,24,.92);backdrop-filter:blur(12px);box-shadow:0 8px 30px rgba(0,0,0,.25)}
+.nav-in{display:flex;align-items:center;gap:2rem;padding:.85rem 0}
+.brand{display:flex;align-items:center;gap:.7rem;text-decoration:none;color:#fff}
+.emblem{width:46px;height:46px;border-radius:50%;background:var(--lime);border:2px solid var(--ink);
+  display:grid;place-items:center;font-weight:900;font-size:.72rem;letter-spacing:.04em;color:var(--ink);flex:none}
+.brand b{font-size:1.05rem;letter-spacing:.02em;display:block;line-height:1.1}
+.brand small{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--lime-soft)}
+.nav-links{display:flex;gap:1.6rem;margin-left:auto}
+.nav-links a{color:#fff;text-decoration:none;font-weight:600;font-size:.92rem;position:relative;padding:.3rem 0}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--lime);transition:width .25s}
+.nav-links a:hover::after{width:100%}
+.btn{display:inline-flex;align-items:center;gap:.5rem;background:var(--lime);color:var(--ink);font-weight:800;
+  text-decoration:none;padding:.8rem 1.5rem;border-radius:999px;border:2px solid var(--ink);
+  transition:transform .15s,box-shadow .15s;box-shadow:0 0 0 rgba(0,0,0,0)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.28)}
+.btn:active{transform:translateY(0)}
+.btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.7)}
+.btn.ghost:hover{border-color:#fff}
+.btn.small{padding:.55rem 1.1rem;font-size:.9rem}
+.menu-btn{display:none;margin-left:auto;background:none;border:2px solid rgba(255,255,255,.7);color:#fff;
+  border-radius:10px;padding:.45rem .8rem;font-weight:700;cursor:pointer;font-family:var(--sans)}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;overflow:hidden}
+.hero-bg{position:absolute;inset:0}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center 62%}
+.hero-bg::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(100deg,rgba(6,26,16,.88) 0%,rgba(6,26,16,.62) 46%,rgba(6,26,16,.18) 78%),
+             linear-gradient(to top,rgba(6,26,16,.92),transparent 46%)}
+.hero-in{position:relative;z-index:2;padding:9rem 0 0}
+.kicker{display:inline-flex;align-items:center;gap:.6rem;font-size:.78rem;font-weight:800;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--lime)}
+.kicker::before{content:"";width:2.2rem;height:3px;background:var(--lime)}
+.hero h1{font-family:var(--serif);font-weight:900;font-size:clamp(3.4rem,10.5vw,8.6rem);line-height:.94;
+  letter-spacing:-.015em;margin:1.1rem 0 1.2rem;max-width:11ch}
+.hero h1 em{font-style:italic;color:var(--lime)}
+.hero-sub{font-size:clamp(1.05rem,2vw,1.35rem);max-width:56ch;color:#eef3e4}
+.hero-sub b{color:#fff}
+.hero-cta{display:flex;gap:1rem;flex-wrap:wrap;margin:2rem 0 3rem}
+.stats{position:relative;z-index:2;border-top:1px solid rgba(255,255,255,.28);
+  background:rgba(6,26,16,.55);backdrop-filter:blur(10px)}
+.stats-in{display:grid;grid-template-columns:repeat(4,1fr)}
+.stat{padding:1.3rem 1.2rem;border-left:1px solid rgba(255,255,255,.18)}
+.stat:first-child{border-left:none;padding-left:0}
+.stat b{font-family:var(--serif);font-size:clamp(1.9rem,4vw,3rem);font-weight:900;color:var(--lime);line-height:1;display:block}
+.stat span{font-size:.78rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#dfe8d2}
+.almenas{height:18px;background:
+  linear-gradient(to right,var(--lime) 0 34px,transparent 34px 58px) repeat-x left bottom/58px 18px;
+  clip-path:polygon(0 100%,0 0,34px 0,34px 55%,58px 55%,58px 0,100% 0,100% 100%)}
+
+/* ---------- Marquee ---------- */
+.marquee{background:var(--lime);color:var(--ink);overflow:hidden;padding:.7rem 0;border-block:2px solid var(--ink)}
+.marquee-track{display:flex;gap:2.5rem;width:max-content;animation:slide 26s linear infinite;
+  font-weight:900;letter-spacing:.14em;text-transform:uppercase;font-size:.95rem;white-space:nowrap}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* ---------- Sections ---------- */
+section{padding:6.5rem 0}
+.sec-head{max-width:820px;margin-bottom:3.2rem}
+.sec-head .kicker{color:#4d7c0f}
+.sec-head .kicker::before{background:#4d7c0f}
+h2{font-family:var(--serif);font-weight:900;font-size:clamp(2.2rem,5vw,3.6rem);line-height:1.04;letter-spacing:-.01em;margin:.8rem 0 1rem}
+h2 em{font-style:italic;color:#4d7c0f}
+.lead{font-size:1.14rem;color:#33413a;max-width:62ch}
+
+/* Manifiesto */
+.manifiesto-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:4rem;align-items:start}
+.big-quote{font-family:var(--serif);font-size:clamp(1.6rem,3.2vw,2.4rem);font-weight:600;line-height:1.25}
+.big-quote em{color:#4d7c0f}
+.manifiesto-grid p+p{margin-top:1.1rem;color:#33413a}
+.principios{list-style:none;border-top:2px solid var(--ink)}
+.principios li{display:flex;gap:1.1rem;padding:1.15rem .2rem;border-bottom:1px solid var(--line);align-items:baseline}
+.principios .n{font-family:var(--serif);font-weight:900;color:#4d7c0f;font-size:1.1rem}
+.principios b{display:block;font-size:1.05rem}
+.principios span{color:var(--muted);font-size:.95rem}
+
+/* Ideario */
+.ideario{background:var(--ink);color:var(--cream);position:relative;overflow:hidden}
+.ideario .sec-head .kicker{color:var(--lime)}
+.ideario .sec-head .kicker::before{background:var(--lime)}
+.ideario h2 em{color:var(--lime)}
+.ideario .lead{color:#cfdcc4}
+.pilares{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.pilar{background:var(--ink-2);border:1px solid rgba(184,230,46,.28);border-radius:20px;padding:2.2rem 2rem;
+  transition:transform .25s,border-color .25s}
+.pilar:hover{transform:translateY(-6px);border-color:var(--lime)}
+.pilar .num{font-family:var(--serif);font-size:3.4rem;font-weight:900;color:transparent;
+  -webkit-text-stroke:2px var(--lime);line-height:1}
+.pilar h3{font-family:var(--serif);font-size:1.9rem;font-weight:900;margin:1rem 0 .6rem}
+.pilar>p{color:#cfdcc4;margin-bottom:1.3rem}
+.pilar ul{list-style:none}
+.pilar li{padding:.55rem 0 .55rem 1.5rem;position:relative;border-top:1px solid rgba(255,255,255,.12);font-size:.98rem}
+.pilar li::before{content:"";position:absolute;left:0;top:1.05rem;width:.65rem;height:.65rem;background:var(--lime);
+  clip-path:polygon(0 100%,0 0,55% 0,55% 45%,100% 45%,100% 100%)}
+
+/* Hoja de ruta */
+.ruta{display:grid;grid-template-columns:repeat(5,1fr);gap:0;border-top:2px solid var(--ink)}
+.paso{padding:1.8rem 1.3rem 0 0;position:relative}
+.paso::before{content:"";position:absolute;top:-9px;left:0;width:16px;height:16px;border-radius:50%;
+  background:var(--paper);border:4px solid var(--ink)}
+.paso.hecho::before{background:var(--lime)}
+.paso .fase{font-size:.72rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:#4d7c0f}
+.paso h3{font-family:var(--serif);font-size:1.35rem;font-weight:900;margin:.4rem 0 .5rem;line-height:1.15}
+.paso p{color:var(--muted);font-size:.94rem}
+.paso .estado{display:inline-block;margin-top:.8rem;font-size:.72rem;font-weight:800;letter-spacing:.14em;
+  text-transform:uppercase;padding:.28rem .7rem;border-radius:999px;border:1.5px solid var(--ink)}
+.paso.hecho .estado{background:var(--lime)}
+
+/* Ejecutiva */
+.ejecutiva{background:var(--cream)}
+.equipo{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:1.4rem}
+.persona{background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:1.8rem 1.6rem;
+  transition:transform .25s,box-shadow .25s}
+.persona:hover{transform:translateY(-6px);box-shadow:0 18px 36px rgba(10,36,24,.14)}
+.avatar{width:64px;height:64px;border-radius:50%;background:var(--lime);border:2.5px solid var(--ink);
+  display:grid;place-items:center;font-family:var(--serif);font-weight:900;font-size:1.5rem;margin-bottom:1.1rem}
+.persona h3{font-size:1.18rem;font-weight:800;line-height:1.2;word-break:break-word}
+.cargo{color:#4d7c0f;font-weight:700;font-size:.92rem;margin:.25rem 0 .9rem}
+.pueblo{display:flex;align-items:center;gap:.45rem;font-weight:600;font-size:.95rem}
+.pueblo svg{flex:none}
+.badge{display:inline-block;margin-top:.9rem;font-size:.7rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;
+  padding:.3rem .75rem;border-radius:999px}
+.badge.alcaldia{background:var(--ink);color:var(--lime)}
+.badge.oposicion{background:#fff;border:1.5px solid var(--ink)}
+.badge.sinpueblo{background:var(--stone);color:var(--ink)}
+.nota{margin-top:2rem;color:var(--muted);font-size:.92rem;max-width:75ch}
+.nota a{font-weight:700}
+
+/* Presencia */
+.presencia-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:1.4rem}
+.muni{border-radius:22px;overflow:hidden;border:1.5px solid var(--line);background:#fff}
+.muni-foto{height:260px;overflow:hidden}
+.muni-foto img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.muni:hover .muni-foto img{transform:scale(1.04)}
+.muni-body{padding:1.8rem 2rem 2rem}
+.muni-top{display:flex;align-items:baseline;gap:1rem;flex-wrap:wrap}
+.muni h3{font-family:var(--serif);font-size:2.1rem;font-weight:900}
+.muni .quien{font-weight:700;color:#4d7c0f}
+.muni-cifras{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.4rem;
+  border-top:1px solid var(--line);padding-top:1.3rem}
+.muni-cifras b{font-family:var(--serif);font-size:1.7rem;font-weight:900;display:block;line-height:1}
+.muni-cifras span{font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.mini-lista{display:flex;flex-direction:column;gap:1.4rem}
+.mini{background:var(--ink);color:var(--cream);border-radius:22px;padding:1.8rem 2rem;flex:1}
+.mini h3{font-family:var(--serif);font-size:1.7rem;font-weight:900}
+.mini .quien{color:var(--lime);font-weight:700}
+.mini .muni-cifras{border-top-color:rgba(255,255,255,.18)}
+.mini .muni-cifras span{color:#b9c8ab}
+.fila-oposicion{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;
+  border:1.5px dashed rgba(10,36,24,.4);border-radius:22px;padding:1.4rem 2rem;margin-top:1.4rem;background:#fff}
+.fila-oposicion b{font-family:var(--serif);font-size:1.3rem}
+.fila-oposicion span{color:var(--muted)}
+
+/* Actualidad */
+.noticias{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem}
+.noticia{border-top:3px solid var(--ink);padding-top:1.4rem}
+.noticia time{font-size:.78rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:#4d7c0f}
+.noticia h3{font-family:var(--serif);font-size:1.55rem;font-weight:900;margin:.5rem 0;line-height:1.2}
+.noticia p{color:var(--muted)}
+
+/* Únete */
+.unete{padding:0}
+.unete-grid{display:grid;grid-template-columns:1fr 1fr;min-height:560px}
+.unete-foto{position:relative;overflow:hidden}
+.unete-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.unete-body{background:var(--ink);color:var(--cream);display:flex;flex-direction:column;justify-content:center;
+  padding:5rem clamp(2rem,6vw,5.5rem)}
+.unete-body .kicker{color:var(--lime)}
+.unete-body h2{color:#fff}
+.unete-body h2 em{color:var(--lime)}
+.unete-body p{color:#cfdcc4;max-width:52ch}
+.unete-cta{display:flex;gap:1rem;flex-wrap:wrap;margin-top:2.2rem}
+
+/* Footer */
+footer{background:#061a10;color:#b9c8ab;padding:3.5rem 0 2.5rem;font-size:.92rem}
+.foot-grid{display:flex;justify-content:space-between;gap:2.5rem;flex-wrap:wrap;margin-bottom:2.5rem}
+footer .brand b{color:#fff}
+.foot-links{display:flex;gap:1.6rem;flex-wrap:wrap;align-items:center}
+.foot-links a{color:#e6efda;text-decoration:none;font-weight:600}
+.foot-links a:hover{color:var(--lime)}
+.legal{border-top:1px solid rgba(255,255,255,.14);padding-top:1.6rem;display:grid;gap:.5rem;color:#8fa184}
+
+/* Reveal */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  .marquee-track{animation:none}
+  *{transition:none!important}
+}
+@media (max-width:1020px){
+  .pilares{grid-template-columns:1fr}
+  .ruta{grid-template-columns:1fr 1fr;gap:2rem}
+  .manifiesto-grid,.presencia-grid,.unete-grid{grid-template-columns:1fr}
+  .unete-foto{min-height:340px}
+  .noticias{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  section{padding:4.2rem 0}
+  .nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:rgba(10,36,24,.97);
+    flex-direction:column;padding:1.2rem 4vw 1.6rem;gap:1rem}
+  .nav-links.open{display:flex}
+  .menu-btn{display:block}
+  .nav .btn.small{display:none}
+  .stats-in{grid-template-columns:1fr 1fr}
+  .stat{padding:1rem .9rem}
+  .stat:nth-child(3){border-left:none;padding-left:0}
+  .ruta{grid-template-columns:1fr}
+  .muni-cifras{grid-template-columns:repeat(3,1fr)}
+  .hero-in{padding-top:7.5rem}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#inicio" aria-label="PAXE, inicio">
+      <span class="emblem" aria-hidden="true">PAXE</span>
+      <span><b>PAXE</b><small>Ávila, en el mapa</small></span>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks">Menú</button>
+    <nav class="nav-links" id="navLinks" aria-label="Principal">
+      <a href="#manifiesto">Manifiesto</a>
+      <a href="#ideario">Ideario</a>
+      <a href="#objetivos">Objetivos</a>
+      <a href="#equipo">Equipo</a>
+      <a href="#presencia">Presencia</a>
+      <a href="#actualidad">Actualidad</a>
+    </nav>
+    <a class="btn small" href="https://civoria.es/partido/p_UYa1BA7Cit88" target="_blank" rel="noopener">Ficha en Civoria</a>
+  </div>
+</header>
+
+<main id="contenido">
+<!-- HERO -->
+<div class="hero" id="inicio">
+  <div class="hero-bg"><img src="assets/avila-muralla.webp" alt="La muralla de Ávila al atardecer, con la sierra nevada al fondo" fetchpriority="high"></div>
+  <div class="wrap hero-in">
+    <span class="kicker">Partido fundado el 14 de diciembre de 2026 · Civoria</span>
+    <h1>Ávila, <em>en el mapa.</em></h1>
+    <p class="hero-sub">Somos el <b>Partido Abulense por España (PAXE)</b>: centro conservador y municipalista.
+      Nacemos en los pueblos de Ávila para defender tres cosas muy concretas:
+      <b>vivienda, transporte y mundo rural</b>.</p>
+    <div class="hero-cta">
+      <a class="btn" href="#ideario">Conoce el ideario</a>
+      <a class="btn ghost" href="https://civoria.es/partido/p_UYa1BA7Cit88" target="_blank" rel="noopener">Ver la ficha oficial</a>
+    </div>
+  </div>
+  <div class="stats">
+    <div class="wrap stats-in">
+      <div class="stat"><b data-count="5">5</b><span>Afiliados</span></div>
+      <div class="stat"><b data-count="2">2</b><span>Alcaldías</span></div>
+      <div class="stat"><b data-count="2">2</b><span>En la oposición</span></div>
+      <div class="stat"><b>2266.º</b><span>Ranking nacional</span></div>
+    </div>
+    <div class="almenas" aria-hidden="true"></div>
+  </div>
+</div>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track" id="marqueeTrack">
+    <span>Vivienda</span><span>·</span><span>Transporte</span><span>·</span><span>Mundo rural</span><span>·</span>
+    <span>Ávila, en el mapa</span><span>·</span><span>Fontiveros</span><span>·</span><span>Mironcillo</span><span>·</span>
+  </div>
+</div>
+
+<!-- MANIFIESTO -->
+<section id="manifiesto">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">Manifiesto</span>
+      <h2>Un partido de pueblo, <em>con ambición de provincia.</em></h2>
+    </div>
+    <div class="manifiesto-grid">
+      <div class="reveal">
+        <p class="big-quote">«Ávila no necesita que la descubran. Necesita que la <em>escuchen</em>:
+          en cada pueblo, en cada carretera y en cada casa vacía que espera una familia.»</p>
+        <p style="margin-top:1.6rem">El PAXE nace el 14 de diciembre de 2026 dentro de Civoria, fundado por
+          <b>amsalejandro27</b>, alcalde de Fontiveros. Somos un partido de <b>centro conservador y municipalista</b>:
+          creemos en la gestión seria, en gastar bien cada euro y en que las decisiones se tomen lo más cerca
+          posible de quien las vive.</p>
+        <p>Hoy gobernamos <b>Fontiveros</b> y <b>Mironcillo</b>, hacemos oposición en otros dos municipios y
+          sumamos cinco afiliados. Es un comienzo modesto, y lo decimos sin complejos: cada alcaldía se gana
+          pueblo a pueblo, domingo a domingo.</p>
+      </div>
+      <ul class="principios reveal">
+        <li><span class="n">01</span><div><b>Municipalismo de verdad</b>
+          <span>El ayuntamiento primero: obras útiles, impuestos justos y cuentas claras.</span></div></li>
+        <li><span class="n">02</span><div><b>Sentido común conservador</b>
+          <span>Proteger lo que funciona, reformar lo que no, sin experimentos con el dinero de todos.</span></div></li>
+        <li><span class="n">03</span><div><b>Provincia, no periferia</b>
+          <span>Ávila no es un lugar de paso entre Madrid y Salamanca: es un destino.</span></div></li>
+        <li><span class="n">04</span><div><b>España desde lo local</b>
+          <span>Defender España empieza por defender tu pueblo.</span></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- IDEARIO -->
+<section class="ideario" id="ideario">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">Ideario</span>
+      <h2>Tres pilares, <em>sin letra pequeña.</em></h2>
+      <p class="lead">Nuestro programa en Civoria se resume en tres ámbitos. Esto es lo que defendemos en cada
+        ayuntamiento donde gobernamos o hacemos oposición.</p>
+    </div>
+    <div class="pilares">
+      <article class="pilar reveal">
+        <div class="num">01</div>
+        <h3>Vivienda</h3>
+        <p>Que un joven de Ávila pueda quedarse en Ávila. Casas habitadas, pueblos vivos.</p>
+        <ul>
+          <li>Rehabilitar vivienda vacía en los cascos de los pueblos antes que construir en las afueras.</li>
+          <li>Ayudas a la primera vivienda para jóvenes que se empadronen y trabajen en la provincia.</li>
+          <li>Agilizar licencias: menos papeles, plazos claros y respuesta en semanas, no en años.</li>
+          <li>Proteger el patrimonio: la muralla y nuestros cascos históricos, cuidados y habitados.</li>
+        </ul>
+      </article>
+      <article class="pilar reveal">
+        <div class="num">02</div>
+        <h3>Transporte</h3>
+        <p>Sin conexiones no hay futuro. Ávila tiene que estar bien comunicada por carretera y por tren.</p>
+        <ul>
+          <li>Autobuses comarcales con horarios útiles para trabajar, estudiar e ir al médico.</li>
+          <li>Defender el tren convencional y las estaciones de los pueblos frente a los recortes.</li>
+          <li>Carreteras provinciales seguras: firme, señalización y quitanieves cuando toca.</li>
+          <li>Transporte a demanda para los pueblos pequeños y las personas mayores.</li>
+        </ul>
+      </article>
+      <article class="pilar reveal">
+        <div class="num">03</div>
+        <h3>Mundo rural</h3>
+        <p>El campo no es un decorado: es trabajo, comida y paisaje. Y merece respeto y servicios.</p>
+        <ul>
+          <li>Apoyo al agricultor y al ganadero: menos burocracia y precios justos.</li>
+          <li>Servicios básicos en cada pueblo: médico, escuela, tienda y buena cobertura.</li>
+          <li>Fibra y 5G en todo el territorio para teletrabajar desde el pueblo.</li>
+          <li>Fiestas, tradiciones y patrimonio rural como orgullo, no como folclore.</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- OBJETIVOS -->
+<section id="objetivos">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">Objetivos</span>
+      <h2>La hoja de ruta: <em>de Fontiveros a La Moncloa.</em></h2>
+      <p class="lead">En Civoria se sube institución a institución. Estos son nuestros objetivos, en orden,
+        sin saltarnos ningún peldaño.</p>
+    </div>
+    <div class="ruta reveal">
+      <div class="paso hecho">
+        <span class="fase">Fase 1 · Hecho</span>
+        <h3>Fundar el partido</h3>
+        <p>PAXE se constituye el 14 de diciembre de 2026 con ejecutiva, ideario y presencia en cuatro municipios.</p>
+        <span class="estado">Cumplido</span>
+      </div>
+      <div class="paso hecho">
+        <span class="fase">Fase 2 · En marcha</span>
+        <h3>Gobernar bien</h3>
+        <p>Consolidar Fontiveros y Mironcillo: satisfacción vecinal alta, obras útiles y cuentas saneadas cada domingo electoral.</p>
+        <span class="estado">2 alcaldías</span>
+      </div>
+      <div class="paso">
+        <span class="fase">Fase 3</span>
+        <h3>Ganar la oposición</h3>
+        <p>Convertir nuestra presencia en Ávila capital y Allariz en alcaldías, y sumar afiliados en nuevos pueblos de la provincia.</p>
+        <span class="estado">Objetivo</span>
+      </div>
+      <div class="paso">
+        <span class="fase">Fase 4</span>
+        <h3>Diputación y Cortes</h3>
+        <p>Llevar la voz de los pueblos abulenses a la Diputación de Ávila y a las Cortes de Castilla y León.</p>
+        <span class="estado">Objetivo</span>
+      </div>
+      <div class="paso">
+        <span class="fase">Fase 5</span>
+        <h3>Congreso</h3>
+        <p>Que Ávila tenga diputados que hablen de vivienda, transporte y mundo rural porque lo viven cada día.</p>
+        <span class="estado">Objetivo</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EQUIPO -->
+<section class="ejecutiva" id="equipo">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">Ejecutiva y afiliados</span>
+      <h2>Cinco personas, <em>cuatro pueblos y un proyecto.</em></h2>
+      <p class="lead">La ejecutiva del PAXE según la ficha oficial del partido en Civoria, con el pueblo
+        de cada afiliado.</p>
+    </div>
+    <div class="equipo">
+      <article class="persona reveal">
+        <div class="avatar" aria-hidden="true">A</div>
+        <h3>amsalejandro27</h3>
+        <p class="cargo">Secretaría general · Fundador</p>
+        <p class="pueblo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4d7c0f" stroke-width="2.4"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>Fontiveros (Ávila)</p>
+        <span class="badge alcaldia">Alcalde de Fontiveros</span>
+      </article>
+      <article class="persona reveal">
+        <div class="avatar" aria-hidden="true">L</div>
+        <h3>Laplace</h3>
+        <p class="cargo">Comunicación</p>
+        <p class="pueblo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4d7c0f" stroke-width="2.4"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>Mironcillo (Ávila)</p>
+        <span class="badge alcaldia">Alcalde de Mironcillo</span>
+      </article>
+      <article class="persona reveal">
+        <div class="avatar" aria-hidden="true">B</div>
+        <h3>Boloncho</h3>
+        <p class="cargo">Secretaría de organización</p>
+        <p class="pueblo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4d7c0f" stroke-width="2.4"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>Allariz (Ourense)</p>
+        <span class="badge oposicion">En la oposición</span>
+      </article>
+      <article class="persona reveal">
+        <div class="avatar" aria-hidden="true">A</div>
+        <h3>Anotop At</h3>
+        <p class="cargo">Portavoz</p>
+        <p class="pueblo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4d7c0f" stroke-width="2.4"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>Ávila capital</p>
+        <span class="badge oposicion">En la oposición</span>
+      </article>
+      <article class="persona reveal">
+        <div class="avatar" aria-hidden="true">I</div>
+        <h3>Isabel I</h3>
+        <p class="cargo">Afiliada</p>
+        <p class="pueblo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4d7c0f" stroke-width="2.4"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>Sin pueblo todavía</p>
+        <span class="badge sinpueblo">Busca su pueblo</span>
+      </article>
+    </div>
+    <p class="nota">Datos de afiliación, cargos y pueblos tomados de la
+      <a href="https://civoria.es/partido/p_UYa1BA7Cit88" target="_blank" rel="noopener">ficha oficial del PAXE en Civoria</a>
+      a 20 de diciembre de 2026. En el juego, cada cuenta gobierna o disputa un solo pueblo: por eso cada
+      afiliado aparece ligado al suyo.</p>
+  </div>
+</section>
+
+<!-- PRESENCIA -->
+<section id="presencia">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">Presencia municipal</span>
+      <h2>Dónde gobernamos, <em>y cómo lo hacemos.</em></h2>
+      <p class="lead">Dos alcaldías en la provincia de Ávila, ambas primeras de su comarca, y oposición en
+        Ávila capital y Allariz.</p>
+    </div>
+    <div class="presencia-grid">
+      <article class="muni reveal">
+        <div class="muni-foto"><img src="assets/fontiveros.jpg" alt="Iglesia de San Juan Bautista de Fontiveros, Ávila" loading="lazy"></div>
+        <div class="muni-body">
+          <div class="muni-top"><h3>Fontiveros</h3><span class="quien">amsalejandro27 · en funciones</span></div>
+          <div class="muni-cifras">
+            <div><b>86</b><span>Satisfacción</span></div>
+            <div><b>832</b><span>Vecinos</span></div>
+            <div><b>7</b><span>Obras</span></div>
+            <div><b>1.º</b><span>De 12 en la comarca</span></div>
+            <div><b>47</b><span>Reputación</span></div>
+            <div><b>0</b><span>Mandatos</span></div>
+          </div>
+        </div>
+      </article>
+      <div class="mini-lista">
+        <article class="mini reveal">
+          <h3>Mironcillo</h3>
+          <p class="quien">Laplace · en funciones</p>
+          <div class="muni-cifras">
+            <div><b>69</b><span>Satisfacción</span></div>
+            <div><b>113</b><span>Vecinos</span></div>
+            <div><b>3</b><span>Obras</span></div>
+            <div><b>1.º</b><span>De 12 en la comarca</span></div>
+            <div><b>13</b><span>Reputación</span></div>
+            <div><b>0</b><span>Mandatos</span></div>
+          </div>
+        </article>
+        <article class="mini reveal" style="background:var(--lime);color:var(--ink)">
+          <h3>La provincia, en cifras</h3>
+          <p style="color:#33413a;margin-top:.5rem">2 alcaldías y 2 oposiciones en nuestra primera semana de vida,
+            con los dos ayuntamientos que gobernamos liderando su comarca. El objetivo inmediato:
+            que el mapa de Ávila se tiña de verde lima, pueblo a pueblo.</p>
+        </article>
+      </div>
+    </div>
+    <div class="fila-oposicion reveal">
+      <div><b>Ávila capital</b> <span>— Anotop At, portavoz, en la oposición</span></div>
+      <div><b>Allariz</b> <span>— Boloncho, secretaría de organización, en la oposición</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ACTUALIDAD -->
+<section id="actualidad" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">Actualidad</span>
+      <h2>Últimas noticias <em>del partido.</em></h2>
+    </div>
+    <div class="noticias">
+      <article class="noticia reveal">
+        <time datetime="2026-12-14">14 dic 2026</time>
+        <h3>Nace el Partido Abulense por España</h3>
+        <p>amsalejandro27 funda el PAXE en Civoria con un ideario claro: centro conservador, municipalista,
+          y tres pilares —vivienda, transporte y mundo rural— bajo el lema «Ávila, en el mapa».</p>
+      </article>
+      <article class="noticia reveal">
+        <time datetime="2026-12-14">14 dic 2026</time>
+        <h3>Primera semana: 2266.º del ranking</h3>
+        <p>El partido entra en el ranking nacional en el puesto 2266.º, con dos alcaldías en la provincia
+          de Ávila y presencia en cuatro municipios. Esto acaba de empezar.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ÚNETE -->
+<section class="unete" id="unete">
+  <div class="unete-grid">
+    <div class="unete-foto"><img src="assets/avila-noche.jpg" alt="La muralla de Ávila iluminada al anochecer" loading="lazy"></div>
+    <div class="unete-body">
+      <span class="kicker">Únete al PAXE</span>
+      <h2>Tu pueblo te está <em>esperando.</em></h2>
+      <p>En Civoria hay 8.133 municipios reales y cada uno puede tener su alcalde. Si compartes nuestro
+        ideario —vivienda, transporte y mundo rural— afíliate al PAXE, elige tu pueblo y ayúdanos a poner
+        Ávila en el mapa. Las municipales son cada domingo a las 21:00.</p>
+      <div class="unete-cta">
+        <a class="btn" href="https://civoria.es/partido/p_UYa1BA7Cit88" target="_blank" rel="noopener">Afiliarme en Civoria</a>
+        <a class="btn ghost" href="https://www.instagram.com/paxe_es" target="_blank" rel="noopener">Instagram @PAXE_ES</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <a class="brand" href="#inicio">
+        <span class="emblem" aria-hidden="true">PAXE</span>
+        <span><b>PAXE</b><small>Partido Abulense por España</small></span>
+      </a>
+      <nav class="foot-links" aria-label="Pie de página">
+        <a href="#manifiesto">Manifiesto</a>
+        <a href="#ideario">Ideario</a>
+        <a href="#equipo">Equipo</a>
+        <a href="https://civoria.es/partido/p_UYa1BA7Cit88" target="_blank" rel="noopener">Ficha en Civoria</a>
+        <a href="https://www.instagram.com/paxe_es" target="_blank" rel="noopener">@PAXE_ES</a>
+        <a href="#inicio">Volver arriba ↑</a>
+      </nav>
+    </div>
+    <div class="legal">
+      <p>Web informativa del Partido Abulense por España dentro del juego <b>Civoria</b>. Partidos, personas y
+        cifras de gestión son ficticios; los pueblos y sus calles, reales.</p>
+      <p>Datos oficiales del partido a 20 de diciembre de 2026, según su ficha en Civoria. Fotografías de la
+        muralla de Ávila y de Fontiveros con fines ilustrativos.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Nav al hacer scroll
+const nav = document.getElementById('nav');
+addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 40), {passive:true});
+nav.classList.toggle('scrolled', scrollY > 40);
+
+// Menú móvil
+const menuBtn = document.getElementById('menuBtn');
+const navLinks = document.getElementById('navLinks');
+menuBtn.addEventListener('click', () => {
+  const open = navLinks.classList.toggle('open');
+  menuBtn.setAttribute('aria-expanded', open);
+});
+navLinks.addEventListener('click', e => {
+  if (e.target.tagName === 'A') { navLinks.classList.remove('open'); menuBtn.setAttribute('aria-expanded','false'); }
+});
+
+// Marquee infinito (duplica el contenido)
+const track = document.getElementById('marqueeTrack');
+track.innerHTML += track.innerHTML;
+
+// Aparición al hacer scroll
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (!reduced && 'IntersectionObserver' in window) {
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+  }, {threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+} else {
+  document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
+}
+
+// Contadores del hero
+if (!reduced) {
+  document.querySelectorAll('[data-count]').forEach(el => {
+    const target = +el.dataset.count, t0 = performance.now(), dur = 1100;
+    const tick = t => {
+      const p = Math.min((t - t0) / dur, 1);
+      el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+      if (p < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  });
+}
+</script>
+</body>
+</html>
