@@ -2363,8 +2363,9 @@ async function initObjetivos(d){
     const todos = topojson.feature(t, t.objects.municipalities).features
       .filter(f => String(f.id).padStart(5, '0').startsWith('05'))
       .map(f => f.properties.name).sort((a,b) => a.localeCompare(b, 'es'));
-    const nuestros = new Set(d.miembros.map(m => m.pueblo && normaliza(m.pueblo)));
-    const objetivos = todos.filter(n => !nuestros.has(normaliza(n)));
+    const norm = t => String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    const nuestros = new Set(d.miembros.map(m => m.pueblo && norm(m.pueblo)));
+    const objetivos = todos.filter(n => !nuestros.has(norm(n)));
     nota.textContent = `${objetivos.length} de ${todos.length} municipios abulenses sin agrupación del PAXE. ` +
       'Pulsa uno para ver su prensa local y pensar tu candidatura.';
     chips.innerHTML = objetivos.map(n =>
