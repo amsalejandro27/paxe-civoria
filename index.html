@@ -519,13 +519,14 @@ details p{color:var(--muted);line-height:1.6;margin-top:.6rem}
 .nav{top:33px}
 #selectorIdioma{top:2.7rem}
 .hero{background:#0a2418}
+.nav{background:rgba(10,36,24,.88);backdrop-filter:blur(12px)}
 </style>
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
 
 <div class="marquee-novedades" id="marqueeNovedades" aria-label="Novedades del partido">
-  <div class="marquee-novedades-track" id="marqueeNovedadesTrack"></div>
+  <div class="marquee-novedades-track" id="marqueeNovedadesTrack"><span>🔴 Municipales cada domingo a las 21:00 · Ávila, en el mapa</span><span>🔴 Municipales cada domingo a las 21:00 · Ávila, en el mapa</span><span>🔴 Municipales cada domingo a las 21:00 · Ávila, en el mapa</span><span>🔴 Municipales cada domingo a las 21:00 · Ávila, en el mapa</span></div>
 </div>
 <header class="nav" id="nav">
   <div class="wrap nav-in">
@@ -2763,13 +2764,16 @@ const GL = {
   });
 
 function initGallego(){
-  const nav = document.getElementById('navLinks');
-  if (!nav || document.getElementById('btnGallego')) return;
-  const btn = document.createElement('button');
-  btn.id = 'btnGallego'; btn.textContent = 'GL';
-  btn.setAttribute('aria-pressed', 'false');
-  btn.title = 'Versión en galego das seccións principais';
-  nav.appendChild(btn);
+  if (document.getElementById('selectorIdioma')) return;
+  const banderaES = '<svg viewBox="0 0 20 14"><rect width="20" height="14" fill="#AA151B"/><rect y="3.5" width="20" height="7" fill="#F1BF00"/></svg>';
+  const banderaGL = '<svg viewBox="0 0 20 14"><rect width="20" height="14" fill="#fff"/><path d="M0 11 L20 3 L20 6.5 L0 14 Z" fill="#009BDB"/></svg>';
+  const sel = document.createElement('div');
+  sel.id = 'selectorIdioma';
+  sel.innerHTML = `<button type="button" data-idioma="es" aria-pressed="true">${banderaES}ES</button>
+    <button type="button" data-idioma="gl" aria-pressed="false">${banderaGL}GL</button>`;
+  document.body.appendChild(sel);
+  const btn = sel.querySelector('[data-idioma="gl"]');
+  const btnES = sel.querySelector('[data-idioma="es"]');
   let activo = false;
   const originales = new Map();
   const aplicar = () => {
