@@ -1,8 +1,8 @@
 {
-  "actualizado": "2026-12-20",
+  "actualizado": "2026-12-21",
   "fuente": "https://civoria.es/partido/p_UYa1BA7Cit88",
   "ranking": 2266,
-  "alcaldias": 2,
+  "alcaldias": 3,
   "oposicion": 2,
   "parlamentos": 0,
   "congreso": 0,
@@ -35,10 +35,10 @@
       "lat": 40.55544,
       "lon": -4.82304,
       "cifras": {
-        "satisfaccion": 69,
+        "satisfaccion": 71,
         "vecinos": 131,
-        "obras": 4,
-        "reputacion": 78,
+        "obras": 6,
+        "reputacion": 79,
         "mandatos": 1,
         "comarca": "1.º"
       }
@@ -62,6 +62,24 @@
       "provincia": "Ávila",
       "lat": 40.65786,
       "lon": -4.69226
+    },
+    {
+      "nombre": "ALCALDES",
+      "cargo": "Afiliado/a",
+      "pueblo": "San Martín del Pimpollar",
+      "estado": "alcaldia",
+      "etiqueta": "Alcalde de San Martín del Pimpollar",
+      "lat": 40.3684174,
+      "lon": -5.0549407,
+      "provincia": "Castilla y León",
+      "cifras": {
+        "satisfaccion": 52,
+        "vecinos": 221,
+        "obras": 0,
+        "reputacion": 0,
+        "mandatos": 0,
+        "comarca": "5.º"
+      }
     },
     {
       "nombre": "Isabel I",
@@ -517,6 +535,13 @@
       "ranking": 2266,
       "afiliados": 5,
       "alcaldias": 2,
+      "oposicion": 2
+    },
+    {
+      "fecha": "2026-12-21",
+      "ranking": 2266,
+      "afiliados": 6,
+      "alcaldias": 3,
       "oposicion": 2
     }
   ]
