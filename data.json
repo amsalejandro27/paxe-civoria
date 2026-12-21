@@ -1,548 +1,548 @@
 {
- "actualizado": "2026-12-21",
- "fuente": "https://civoria.es/partido/p_UYa1BA7Cit88",
- "ranking": 85,
- "alcaldias": 3,
- "oposicion": 2,
- "parlamentos": 0,
- "congreso": 0,
- "miembros": [
-  {
-   "nombre": "amsalejandro27",
-   "cargo": "Secretaría general · Fundador",
-   "pueblo": "Fontiveros",
-   "estado": "alcaldia",
-   "etiqueta": "Alcalde de Fontiveros",
-   "provincia": "Ávila",
-   "lat": 40.9305,
-   "lon": -4.96447,
-   "cifras": {
-    "satisfaccion": 87,
-    "vecinos": 867,
-    "obras": 7,
-    "reputacion": 90,
-    "mandatos": 1,
-    "comarca": "1.º"
-   }
-  },
-  {
-   "nombre": "Laplace",
-   "cargo": "Comunicación",
-   "pueblo": "Mironcillo",
-   "estado": "alcaldia",
-   "etiqueta": "Alcalde de Mironcillo",
-   "provincia": "Ávila",
-   "lat": 40.55544,
-   "lon": -4.82304,
-   "cifras": {
-    "satisfaccion": 85,
-    "vecinos": 132,
-    "obras": 7,
-    "reputacion": 80,
-    "mandatos": 1,
-    "comarca": "1.º"
-   }
-  },
-  {
-   "nombre": "Boloncho",
-   "cargo": "Secretaría de organización",
-   "pueblo": "Allariz",
-   "estado": "oposicion",
-   "etiqueta": "En la oposición",
-   "provincia": "Ourense",
-   "lat": 42.18967,
-   "lon": -7.80336
-  },
-  {
-   "nombre": "Anotop At",
-   "cargo": "Portavoz",
-   "pueblo": "Ávila",
-   "estado": "oposicion",
-   "etiqueta": "En la oposición",
-   "provincia": "Ávila",
-   "lat": 40.65786,
-   "lon": -4.69226
-  },
-  {
-   "nombre": "ALCALDES",
-   "cargo": "Afiliado/a",
-   "pueblo": "San Martín del Pimpollar",
-   "estado": "alcaldia",
-   "etiqueta": "Alcalde de San Martín del Pimpollar",
-   "lat": 40.3684174,
-   "lon": -5.0549407,
-   "provincia": "Ávila",
-   "cifras": {
-    "satisfaccion": 60,
-    "vecinos": 222,
-    "obras": 1,
-    "reputacion": 5,
-    "mandatos": 0,
-    "comarca": "2.º"
-   }
-  },
-  {
-   "nombre": "Isabel I",
-   "cargo": "Afiliada",
-   "pueblo": null,
-   "estado": "sin_pueblo",
-   "etiqueta": "Busca su pueblo",
-   "provincia": null,
-   "lat": null,
-   "lon": null
-  }
- ],
- "noticias": [
-  {
-   "fecha": "2026-12-14",
-   "texto": "amsalejandro27 funda el PAXE en Civoria con un ideario claro: centro conservador, municipalista, y tres pilares —vivienda, transporte y mundo rural— bajo el lema «Ávila, en el mapa».",
-   "titulo": "Nace el Partido Abulense por España"
-  },
-  {
-   "fecha": "2026-12-20",
-   "texto": "El partido entra en el ranking nacional en el puesto 2266.º, con dos alcaldías en la provincia de Ávila y presencia en cuatro municipios. Esto acaba de empezar.",
-   "titulo": "Primera semana: 2266.º del ranking"
-  }
- ],
- "fuerzas": {
-  "Fontiveros": {
-   "fecha": "20-12-2026",
-   "pleno": 7,
-   "nota": "Resultado oficial 20-12-2026: PAXE 51 % y 4 de 7 concejales, mayoría absoluta. Resto de porcentajes: estimación propia.",
-   "partidos": [
+  "actualizado": "2026-12-21",
+  "fuente": "https://civoria.es/partido/p_UYa1BA7Cit88",
+  "ranking": 85,
+  "alcaldias": 3,
+  "oposicion": 2,
+  "parlamentos": 0,
+  "congreso": 0,
+  "miembros": [
     {
-     "nombre": "PAXE",
-     "color": "#7fb800",
-     "voto": 51,
-     "real": true,
-     "concejales": 4
+      "nombre": "amsalejandro27",
+      "cargo": "Secretaría general · Fundador",
+      "pueblo": "Fontiveros",
+      "estado": "alcaldia",
+      "etiqueta": "Alcalde de Fontiveros",
+      "provincia": "Ávila",
+      "lat": 40.9305,
+      "lon": -4.96447,
+      "cifras": {
+        "satisfaccion": 89,
+        "vecinos": 867,
+        "obras": 7,
+        "reputacion": 92,
+        "mandatos": 1,
+        "comarca": "1.º"
+      }
     },
     {
-     "nombre": "IF",
-     "color": "#c0392b",
-     "voto": 27,
-     "concejales": 2
+      "nombre": "Laplace",
+      "cargo": "Comunicación",
+      "pueblo": "Mironcillo",
+      "estado": "alcaldia",
+      "etiqueta": "Alcalde de Mironcillo",
+      "provincia": "Ávila",
+      "lat": 40.55544,
+      "lon": -4.82304,
+      "cifras": {
+        "satisfaccion": 85,
+        "vecinos": 132,
+        "obras": 7,
+        "reputacion": 80,
+        "mandatos": 1,
+        "comarca": "1.º"
+      }
     },
     {
-     "nombre": "VF",
-     "color": "#5b8dd9",
-     "voto": 22,
-     "concejales": 1
+      "nombre": "Boloncho",
+      "cargo": "Secretaría de organización",
+      "pueblo": "Allariz",
+      "estado": "oposicion",
+      "etiqueta": "En la oposición",
+      "provincia": "Ourense",
+      "lat": 42.18967,
+      "lon": -7.80336
+    },
+    {
+      "nombre": "Anotop At",
+      "cargo": "Portavoz",
+      "pueblo": "Ávila",
+      "estado": "oposicion",
+      "etiqueta": "En la oposición",
+      "provincia": "Ávila",
+      "lat": 40.65786,
+      "lon": -4.69226
+    },
+    {
+      "nombre": "ALCALDES",
+      "cargo": "Afiliado/a",
+      "pueblo": "San Martín del Pimpollar",
+      "estado": "alcaldia",
+      "etiqueta": "Alcalde de San Martín del Pimpollar",
+      "provincia": "Ávila",
+      "lat": 40.3684174,
+      "lon": -5.0549407,
+      "cifras": {
+        "satisfaccion": 61,
+        "vecinos": 222,
+        "obras": 1,
+        "reputacion": 6,
+        "mandatos": 0,
+        "comarca": "2.º"
+      }
+    },
+    {
+      "nombre": "Isabel I",
+      "cargo": "Afiliada",
+      "pueblo": null,
+      "estado": "sin_pueblo",
+      "etiqueta": "Busca su pueblo",
+      "provincia": null,
+      "lat": null,
+      "lon": null
     }
-   ]
-  },
-  "Mironcillo": {
-   "fecha": "20-12-2026",
-   "pleno": 5,
-   "nota": "Resultado oficial 20-12-2026: PAXE 46 % y concejales por fuerza según el pleno. Resto de porcentajes: estimación propia.",
-   "partidos": [
+  ],
+  "noticias": [
     {
-     "nombre": "PAXE",
-     "color": "#7fb800",
-     "voto": 46,
-     "concejales": 3,
-     "real": true
+      "fecha": "2026-12-14",
+      "texto": "amsalejandro27 funda el PAXE en Civoria con un ideario claro: centro conservador, municipalista, y tres pilares —vivienda, transporte y mundo rural— bajo el lema «Ávila, en el mapa».",
+      "titulo": "Nace el Partido Abulense por España"
     },
     {
-     "nombre": "VM",
-     "color": "#5b8dd9",
-     "voto": 27.0,
-     "concejales": 1
-    },
-    {
-     "nombre": "IM",
-     "color": "#c0392b",
-     "voto": 27.0,
-     "concejales": 1
+      "fecha": "2026-12-20",
+      "texto": "El partido entra en el ranking nacional en el puesto 2266.º, con dos alcaldías en la provincia de Ávila y presencia en cuatro municipios. Esto acaba de empezar.",
+      "titulo": "Primera semana: 2266.º del ranking"
     }
-   ]
-  },
-  "Ávila": {
-   "fecha": "20-12-2026",
-   "pleno": 25,
-   "nota": "Resultado oficial 20-12-2026: ACD 46 % y concejales por fuerza según el pleno. Resto de porcentajes: estimación propia.",
-   "partidos": [
-    {
-     "nombre": "ACD",
-     "color": "#2563eb",
-     "voto": 46,
-     "concejales": 14,
-     "real": true
+  ],
+  "fuerzas": {
+    "Fontiveros": {
+      "fecha": "20-12-2026",
+      "pleno": 7,
+      "nota": "Resultado oficial 20-12-2026: PAXE 51 % y 4 de 7 concejales, mayoría absoluta. Resto de porcentajes: estimación propia.",
+      "partidos": [
+        {
+          "nombre": "PAXE",
+          "color": "#7fb800",
+          "voto": 51,
+          "real": true,
+          "concejales": 4
+        },
+        {
+          "nombre": "IF",
+          "color": "#c0392b",
+          "voto": 27,
+          "concejales": 2
+        },
+        {
+          "nombre": "VF",
+          "color": "#5b8dd9",
+          "voto": 22,
+          "concejales": 1
+        }
+      ]
     },
-    {
-     "nombre": "PDR",
-     "color": "#0e7c86",
-     "voto": 14.7,
-     "concejales": 3
+    "Mironcillo": {
+      "fecha": "20-12-2026",
+      "pleno": 5,
+      "nota": "Resultado oficial 20-12-2026: PAXE 46 % y concejales por fuerza según el pleno. Resto de porcentajes: estimación propia.",
+      "partidos": [
+        {
+          "nombre": "PAXE",
+          "color": "#7fb800",
+          "voto": 46,
+          "concejales": 3,
+          "real": true
+        },
+        {
+          "nombre": "VM",
+          "color": "#5b8dd9",
+          "voto": 27.0,
+          "concejales": 1
+        },
+        {
+          "nombre": "IM",
+          "color": "#c0392b",
+          "voto": 27.0,
+          "concejales": 1
+        }
+      ]
     },
-    {
-     "nombre": "TPNP",
-     "color": "#14b8a6",
-     "voto": 14.7,
-     "concejales": 3
+    "Ávila": {
+      "fecha": "20-12-2026",
+      "pleno": 25,
+      "nota": "Resultado oficial 20-12-2026: ACD 46 % y concejales por fuerza según el pleno. Resto de porcentajes: estimación propia.",
+      "partidos": [
+        {
+          "nombre": "ACD",
+          "color": "#2563eb",
+          "voto": 46,
+          "concejales": 14,
+          "real": true
+        },
+        {
+          "nombre": "PDR",
+          "color": "#0e7c86",
+          "voto": 14.7,
+          "concejales": 3
+        },
+        {
+          "nombre": "TPNP",
+          "color": "#14b8a6",
+          "voto": 14.7,
+          "concejales": 3
+        },
+        {
+          "nombre": "PAXE",
+          "color": "#7fb800",
+          "voto": 4.9,
+          "concejales": 1
+        },
+        {
+          "nombre": "PE",
+          "color": "#65a30d",
+          "voto": 4.9,
+          "concejales": 1
+        },
+        {
+          "nombre": "FOA",
+          "color": "#9333ea",
+          "voto": 4.9,
+          "concejales": 1
+        },
+        {
+          "nombre": "VA",
+          "color": "#5b8dd9",
+          "voto": 4.9,
+          "concejales": 1
+        },
+        {
+          "nombre": "IA",
+          "color": "#c0392b",
+          "voto": 4.9,
+          "concejales": 1
+        }
+      ]
     },
-    {
-     "nombre": "PAXE",
-     "color": "#7fb800",
-     "voto": 4.9,
-     "concejales": 1
-    },
-    {
-     "nombre": "PE",
-     "color": "#65a30d",
-     "voto": 4.9,
-     "concejales": 1
-    },
-    {
-     "nombre": "FOA",
-     "color": "#9333ea",
-     "voto": 4.9,
-     "concejales": 1
-    },
-    {
-     "nombre": "VA",
-     "color": "#5b8dd9",
-     "voto": 4.9,
-     "concejales": 1
-    },
-    {
-     "nombre": "IA",
-     "color": "#c0392b",
-     "voto": 4.9,
-     "concejales": 1
+    "Allariz": {
+      "fecha": "20-12-2026",
+      "pleno": 13,
+      "nota": "Resultado oficial 20-12-2026: PFES + PAXE 44 % y concejales por fuerza según el pleno. Resto de porcentajes: estimación propia.",
+      "partidos": [
+        {
+          "nombre": "PFES + PAXE",
+          "color": "#c0392b",
+          "voto": 44,
+          "concejales": 7,
+          "real": true
+        },
+        {
+          "nombre": "BN",
+          "color": "#5b8dd9",
+          "voto": 37.3,
+          "concejales": 4
+        },
+        {
+          "nombre": "FC",
+          "color": "#e0a800",
+          "voto": 9.3,
+          "concejales": 1
+        },
+        {
+          "nombre": "IA",
+          "color": "#c0392b",
+          "voto": 9.3,
+          "concejales": 1
+        }
+      ]
     }
-   ]
   },
-  "Allariz": {
-   "fecha": "20-12-2026",
-   "pleno": 13,
-   "nota": "Resultado oficial 20-12-2026: PFES + PAXE 44 % y concejales por fuerza según el pleno. Resto de porcentajes: estimación propia.",
-   "partidos": [
+  "partidos_rivales": [
     {
-     "nombre": "PFES + PAXE",
-     "color": "#c0392b",
-     "voto": 44,
-     "concejales": 7,
-     "real": true
+      "siglas": "ACD",
+      "nombre": "Alianza Centro Derecha",
+      "ideologia": "Centroderecha, estatal",
+      "pilares": "Sanidad · Empleo · Vivienda",
+      "fundacion": "08-12-2026",
+      "afiliados": 1,
+      "alcaldias": 1,
+      "oposicion": 0,
+      "parlamentos": 0,
+      "congreso": 0,
+      "ranking": 295,
+      "color": "#2563eb",
+      "fecha": "20-12-2026"
     },
     {
-     "nombre": "BN",
-     "color": "#5b8dd9",
-     "voto": 37.3,
-     "concejales": 4
-    },
-    {
-     "nombre": "FC",
-     "color": "#e0a800",
-     "voto": 9.3,
-     "concejales": 1
-    },
-    {
-     "nombre": "IA",
-     "color": "#c0392b",
-     "voto": 9.3,
-     "concejales": 1
+      "siglas": "PFES",
+      "nombre": "Partido Federal Español",
+      "ideologia": "Izquierda progresista, autonomista",
+      "pilares": "Vivienda · Educación · Sanidad",
+      "fundacion": "08-12-2026",
+      "afiliados": 10,
+      "alcaldias": 5,
+      "oposicion": 5,
+      "parlamentos": 0,
+      "congreso": 0,
+      "ranking": 49,
+      "color": "#c0392b",
+      "fecha": "20-12-2026"
     }
-   ]
-  }
- },
- "partidos_rivales": [
-  {
-   "siglas": "ACD",
-   "nombre": "Alianza Centro Derecha",
-   "ideologia": "Centroderecha, estatal",
-   "pilares": "Sanidad · Empleo · Vivienda",
-   "fundacion": "08-12-2026",
-   "afiliados": 1,
-   "alcaldias": 1,
-   "oposicion": 0,
-   "parlamentos": 0,
-   "congreso": 0,
-   "ranking": 295,
-   "color": "#2563eb",
-   "fecha": "20-12-2026"
-  },
-  {
-   "siglas": "PFES",
-   "nombre": "Partido Federal Español",
-   "ideologia": "Izquierda progresista, autonomista",
-   "pilares": "Vivienda · Educación · Sanidad",
-   "fundacion": "08-12-2026",
-   "afiliados": 10,
-   "alcaldias": 5,
-   "oposicion": 5,
-   "parlamentos": 0,
-   "congreso": 0,
-   "ranking": 49,
-   "color": "#c0392b",
-   "fecha": "20-12-2026"
-  }
- ],
- "ranking_vecinos": [
-  {
-   "puesto": 18,
-   "nombre": "AHR — AHORA REFORMA",
-   "puntos": 23,
-   "alcaldias": 3,
-   "oposicion": 7,
-   "afiliados": 10,
-   "propio": false,
-   "fecha": "20-12-2026"
-  },
-  {
-   "puesto": 19,
-   "nombre": "PLM — Partido Liberal Moralista",
-   "puntos": 21,
-   "alcaldias": 39,
-   "oposicion": 34,
-   "afiliados": 77,
-   "propio": false,
-   "fecha": "20-12-2026"
-  },
-  {
-   "puesto": 20,
-   "nombre": "PDMS — Podiamos",
-   "puntos": 21,
-   "alcaldias": 4,
-   "oposicion": 4,
-   "afiliados": 8,
-   "propio": false,
-   "fecha": "20-12-2026"
-  },
-  {
-   "puesto": 21,
-   "nombre": "PAXE — Partido Abulense por España",
-   "puntos": 21,
-   "alcaldias": 2,
-   "oposicion": 2,
-   "afiliados": 5,
-   "propio": true,
-   "fecha": "20-12-2026"
-  },
-  {
-   "puesto": 22,
-   "nombre": "VU — Vecinos Unidos",
-   "puntos": 21,
-   "alcaldias": 2,
-   "oposicion": 1,
-   "afiliados": 3,
-   "propio": false,
-   "fecha": "20-12-2026"
-  },
-  {
-   "puesto": 23,
-   "nombre": "PSL — Partido Socialdemócrata Leonés",
-   "puntos": 21,
-   "alcaldias": 2,
-   "oposicion": 1,
-   "afiliados": 3,
-   "propio": false,
-   "fecha": "20-12-2026"
-  },
-  {
-   "puesto": 24,
-   "nombre": "PPP — POR Y PARA EL PUEBLO",
-   "puntos": 21,
-   "alcaldias": 2,
-   "oposicion": 1,
-   "afiliados": 3,
-   "propio": false,
-   "fecha": "20-12-2026"
-  }
- ],
- "sondeos": {
-  "Fontiveros": {
-   "fecha": "20-12-2026",
-   "nota": "Encuesta publicada en Civoria tras las elecciones del 20-12-2026: intención de voto por grupos.",
-   "partidos": [
+  ],
+  "ranking_vecinos": [
     {
-     "nombre": "PAXE",
-     "color": "#7fb800",
-     "voto": 53,
-     "horquilla": 3.0,
-     "real": true
+      "puesto": 18,
+      "nombre": "AHR — AHORA REFORMA",
+      "puntos": 23,
+      "alcaldias": 3,
+      "oposicion": 7,
+      "afiliados": 10,
+      "propio": false,
+      "fecha": "20-12-2026"
     },
     {
-     "nombre": "VF",
-     "color": "#5b8dd9",
-     "voto": 18,
-     "horquilla": 3.0,
-     "real": true
+      "puesto": 19,
+      "nombre": "PLM — Partido Liberal Moralista",
+      "puntos": 21,
+      "alcaldias": 39,
+      "oposicion": 34,
+      "afiliados": 77,
+      "propio": false,
+      "fecha": "20-12-2026"
     },
     {
-     "nombre": "IF",
-     "color": "#c0392b",
-     "voto": 14,
-     "horquilla": 3.0,
-     "real": true
+      "puesto": 20,
+      "nombre": "PDMS — Podiamos",
+      "puntos": 21,
+      "alcaldias": 4,
+      "oposicion": 4,
+      "afiliados": 8,
+      "propio": false,
+      "fecha": "20-12-2026"
     },
     {
-     "nombre": "RF",
-     "color": "#9333ea",
-     "voto": 8,
-     "horquilla": 3.0,
-     "real": true
+      "puesto": 21,
+      "nombre": "PAXE — Partido Abulense por España",
+      "puntos": 21,
+      "alcaldias": 2,
+      "oposicion": 2,
+      "afiliados": 5,
+      "propio": true,
+      "fecha": "20-12-2026"
     },
     {
-     "nombre": "VDF",
-     "color": "#65a30d",
-     "voto": 7,
-     "horquilla": 3.0,
-     "real": true
+      "puesto": 22,
+      "nombre": "VU — Vecinos Unidos",
+      "puntos": 21,
+      "alcaldias": 2,
+      "oposicion": 1,
+      "afiliados": 3,
+      "propio": false,
+      "fecha": "20-12-2026"
+    },
+    {
+      "puesto": 23,
+      "nombre": "PSL — Partido Socialdemócrata Leonés",
+      "puntos": 21,
+      "alcaldias": 2,
+      "oposicion": 1,
+      "afiliados": 3,
+      "propio": false,
+      "fecha": "20-12-2026"
+    },
+    {
+      "puesto": 24,
+      "nombre": "PPP — POR Y PARA EL PUEBLO",
+      "puntos": 21,
+      "alcaldias": 2,
+      "oposicion": 1,
+      "afiliados": 3,
+      "propio": false,
+      "fecha": "20-12-2026"
     }
-   ]
-  },
-  "Mironcillo": {
-   "fecha": "20-12-2026",
-   "pleno": 5,
-   "nota": "Resultado oficial 20-12-2026: PAXE 46 % y concejales por fuerza según el pleno. Resto de porcentajes: estimación propia.",
-   "partidos": [
-    {
-     "nombre": "PAXE",
-     "color": "#7fb800",
-     "voto": 46,
-     "concejales": 3,
-     "real": true,
-     "horquilla": 3.0
+  ],
+  "sondeos": {
+    "Fontiveros": {
+      "fecha": "20-12-2026",
+      "nota": "Encuesta publicada en Civoria tras las elecciones del 20-12-2026: intención de voto por grupos.",
+      "partidos": [
+        {
+          "nombre": "PAXE",
+          "color": "#7fb800",
+          "voto": 53,
+          "horquilla": 3.0,
+          "real": true
+        },
+        {
+          "nombre": "VF",
+          "color": "#5b8dd9",
+          "voto": 18,
+          "horquilla": 3.0,
+          "real": true
+        },
+        {
+          "nombre": "IF",
+          "color": "#c0392b",
+          "voto": 14,
+          "horquilla": 3.0,
+          "real": true
+        },
+        {
+          "nombre": "RF",
+          "color": "#9333ea",
+          "voto": 8,
+          "horquilla": 3.0,
+          "real": true
+        },
+        {
+          "nombre": "VDF",
+          "color": "#65a30d",
+          "voto": 7,
+          "horquilla": 3.0,
+          "real": true
+        }
+      ]
     },
-    {
-     "nombre": "VM",
-     "color": "#5b8dd9",
-     "voto": 27.0,
-     "concejales": 1,
-     "horquilla": 3.0
+    "Mironcillo": {
+      "fecha": "20-12-2026",
+      "pleno": 5,
+      "nota": "Resultado oficial 20-12-2026: PAXE 46 % y concejales por fuerza según el pleno. Resto de porcentajes: estimación propia.",
+      "partidos": [
+        {
+          "nombre": "PAXE",
+          "color": "#7fb800",
+          "voto": 46,
+          "concejales": 3,
+          "real": true,
+          "horquilla": 3.0
+        },
+        {
+          "nombre": "VM",
+          "color": "#5b8dd9",
+          "voto": 27.0,
+          "concejales": 1,
+          "horquilla": 3.0
+        },
+        {
+          "nombre": "IM",
+          "color": "#c0392b",
+          "voto": 27.0,
+          "concejales": 1,
+          "horquilla": 3.0
+        }
+      ]
     },
-    {
-     "nombre": "IM",
-     "color": "#c0392b",
-     "voto": 27.0,
-     "concejales": 1,
-     "horquilla": 3.0
+    "Ávila": {
+      "fecha": "20-12-2026",
+      "pleno": 25,
+      "nota": "Resultado oficial 20-12-2026: ACD 46 % y concejales por fuerza según el pleno. Resto de porcentajes: estimación propia.",
+      "partidos": [
+        {
+          "nombre": "ACD",
+          "color": "#2563eb",
+          "voto": 46,
+          "concejales": 14,
+          "real": true,
+          "horquilla": 3.0
+        },
+        {
+          "nombre": "PDR",
+          "color": "#0e7c86",
+          "voto": 14.7,
+          "concejales": 3,
+          "horquilla": 3.0
+        },
+        {
+          "nombre": "TPNP",
+          "color": "#14b8a6",
+          "voto": 14.7,
+          "concejales": 3,
+          "horquilla": 3.0
+        },
+        {
+          "nombre": "PAXE",
+          "color": "#7fb800",
+          "voto": 4.9,
+          "concejales": 1,
+          "horquilla": 3.0
+        },
+        {
+          "nombre": "PE",
+          "color": "#65a30d",
+          "voto": 4.9,
+          "concejales": 1,
+          "horquilla": 3.0
+        },
+        {
+          "nombre": "FOA",
+          "color": "#9333ea",
+          "voto": 4.9,
+          "concejales": 1,
+          "horquilla": 3.0
+        },
+        {
+          "nombre": "VA",
+          "color": "#5b8dd9",
+          "voto": 4.9,
+          "concejales": 1,
+          "horquilla": 3.0
+        },
+        {
+          "nombre": "IA",
+          "color": "#c0392b",
+          "voto": 4.9,
+          "concejales": 1,
+          "horquilla": 3.0
+        }
+      ]
+    },
+    "Allariz": {
+      "fecha": "20-12-2026",
+      "pleno": 13,
+      "nota": "Resultado oficial 20-12-2026: PFES + PAXE 44 % y concejales por fuerza según el pleno. Resto de porcentajes: estimación propia.",
+      "partidos": [
+        {
+          "nombre": "PFES + PAXE",
+          "color": "#c0392b",
+          "voto": 44,
+          "concejales": 7,
+          "real": true,
+          "horquilla": 3.0
+        },
+        {
+          "nombre": "BN",
+          "color": "#5b8dd9",
+          "voto": 37.3,
+          "concejales": 4,
+          "horquilla": 3.0
+        },
+        {
+          "nombre": "FC",
+          "color": "#e0a800",
+          "voto": 9.3,
+          "concejales": 1,
+          "horquilla": 3.0
+        },
+        {
+          "nombre": "IA",
+          "color": "#c0392b",
+          "voto": 9.3,
+          "concejales": 1,
+          "horquilla": 3.0
+        }
+      ]
     }
-   ]
   },
-  "Ávila": {
-   "fecha": "20-12-2026",
-   "pleno": 25,
-   "nota": "Resultado oficial 20-12-2026: ACD 46 % y concejales por fuerza según el pleno. Resto de porcentajes: estimación propia.",
-   "partidos": [
+  "historial": [
     {
-     "nombre": "ACD",
-     "color": "#2563eb",
-     "voto": 46,
-     "concejales": 14,
-     "real": true,
-     "horquilla": 3.0
+      "fecha": "2026-12-14",
+      "ranking": null,
+      "afiliados": 1,
+      "alcaldias": 0,
+      "oposicion": 0
     },
     {
-     "nombre": "PDR",
-     "color": "#0e7c86",
-     "voto": 14.7,
-     "concejales": 3,
-     "horquilla": 3.0
+      "fecha": "2026-12-20",
+      "ranking": 2266,
+      "afiliados": 5,
+      "alcaldias": 2,
+      "oposicion": 2
     },
     {
-     "nombre": "TPNP",
-     "color": "#14b8a6",
-     "voto": 14.7,
-     "concejales": 3,
-     "horquilla": 3.0
-    },
-    {
-     "nombre": "PAXE",
-     "color": "#7fb800",
-     "voto": 4.9,
-     "concejales": 1,
-     "horquilla": 3.0
-    },
-    {
-     "nombre": "PE",
-     "color": "#65a30d",
-     "voto": 4.9,
-     "concejales": 1,
-     "horquilla": 3.0
-    },
-    {
-     "nombre": "FOA",
-     "color": "#9333ea",
-     "voto": 4.9,
-     "concejales": 1,
-     "horquilla": 3.0
-    },
-    {
-     "nombre": "VA",
-     "color": "#5b8dd9",
-     "voto": 4.9,
-     "concejales": 1,
-     "horquilla": 3.0
-    },
-    {
-     "nombre": "IA",
-     "color": "#c0392b",
-     "voto": 4.9,
-     "concejales": 1,
-     "horquilla": 3.0
+      "fecha": "2026-12-21",
+      "ranking": 85,
+      "afiliados": 6,
+      "alcaldias": 3,
+      "oposicion": 2
     }
-   ]
-  },
-  "Allariz": {
-   "fecha": "20-12-2026",
-   "pleno": 13,
-   "nota": "Resultado oficial 20-12-2026: PFES + PAXE 44 % y concejales por fuerza según el pleno. Resto de porcentajes: estimación propia.",
-   "partidos": [
-    {
-     "nombre": "PFES + PAXE",
-     "color": "#c0392b",
-     "voto": 44,
-     "concejales": 7,
-     "real": true,
-     "horquilla": 3.0
-    },
-    {
-     "nombre": "BN",
-     "color": "#5b8dd9",
-     "voto": 37.3,
-     "concejales": 4,
-     "horquilla": 3.0
-    },
-    {
-     "nombre": "FC",
-     "color": "#e0a800",
-     "voto": 9.3,
-     "concejales": 1,
-     "horquilla": 3.0
-    },
-    {
-     "nombre": "IA",
-     "color": "#c0392b",
-     "voto": 9.3,
-     "concejales": 1,
-     "horquilla": 3.0
-    }
-   ]
-  }
- },
- "historial": [
-  {
-   "fecha": "2026-12-14",
-   "ranking": null,
-   "afiliados": 1,
-   "alcaldias": 0,
-   "oposicion": 0
-  },
-  {
-   "fecha": "2026-12-20",
-   "ranking": 2266,
-   "afiliados": 5,
-   "alcaldias": 2,
-   "oposicion": 2
-  },
-  {
-   "fecha": "2026-12-21",
-   "ranking": 85,
-   "afiliados": 6,
-   "alcaldias": 3,
-   "oposicion": 2
-  }
- ]
+  ]
 }
