@@ -2613,6 +2613,9 @@ async function initTablon(){
         <div class="pub-acciones"><a href="tablon.html#pub-${i.number}">Leer en La Almena →</a>
         <button class="btn small" type="button" data-pdf="${i.number}">Descargar PDF</button></div>
       </article>`).join('') + '</div>';
+    cont.querySelectorAll('[data-pub]').forEach(card => card.onclick = ev => {
+      if (!ev.target.closest('button,a')) location.href = 'tablon.html#pub-' + card.dataset.pub;
+    });
   } catch (e) {
     cont.innerHTML = '<p class="nota">No se pudo cargar el tablón ahora mismo; las publicaciones están en ' +
       '<a href="https://github.com/amsalejandro27/paxe-civoria/issues?q=label%3Apublicacion" target="_blank" rel="noopener">GitHub</a>.</p>';
