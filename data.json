@@ -17,10 +17,10 @@
       "lat": 40.9305,
       "lon": -4.96447,
       "cifras": {
-        "satisfaccion": 89,
-        "vecinos": 867,
+        "satisfaccion": 91,
+        "vecinos": 881,
         "obras": 7,
-        "reputacion": 92,
+        "reputacion": 94,
         "mandatos": 1,
         "comarca": "1.º"
       }
@@ -84,6 +84,16 @@
     {
       "nombre": "Isabel I",
       "cargo": "Afiliada",
+      "pueblo": null,
+      "estado": "sin_pueblo",
+      "etiqueta": "Busca su pueblo",
+      "provincia": null,
+      "lat": null,
+      "lon": null
+    },
+    {
+      "nombre": "Jorgeitor",
+      "cargo": "Afiliado/a",
       "pueblo": null,
       "estado": "sin_pueblo",
       "etiqueta": "Busca su pueblo",
@@ -540,7 +550,7 @@
     {
       "fecha": "2026-12-21",
       "ranking": 85,
-      "afiliados": 6,
+      "afiliados": 7,
       "alcaldias": 3,
       "oposicion": 2
     }
