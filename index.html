@@ -2605,12 +2605,12 @@ async function initTablon(){
     const issues = (await r.json()).filter(i => !i.pull_request);
     if (!issues.length){ cont.innerHTML = '<p class="nota">Aún no hay publicaciones. La primera puede ser la tuya.</p>'; return; }
     cont.innerHTML = '<div class="tablon-grid">' + issues.map(i => `
-      <article class="publicacion">
+      <article class="publicacion" data-pub="${i.number}" style="cursor:pointer">
         <span class="meta">${esc(i.user.login)} · ${new Date(i.created_at).toLocaleDateString('es-ES',
           {day:'numeric',month:'long',year:'numeric'})}</span>
         <h3>${esc(i.title)}</h3>
-        ${(i.body || '').split(/\n{2,}/).map(p => `<p>${esc(p.trim())}</p>`).join('')}
-        <div class="pub-acciones"><a href="tablon.html">Leer en La Almena →</a>
+        ${(i.body || '').split(/\n{2,}/).slice(0,2).map(p => `<p>${esc(p.trim())}</p>`).join('')}
+        <div class="pub-acciones"><a href="tablon.html#pub-${i.number}">Leer en La Almena →</a>
         <button class="btn small" type="button" data-pdf="${i.number}">Descargar PDF</button></div>
       </article>`).join('') + '</div>';
   } catch (e) {
@@ -2662,7 +2662,7 @@ function initArchivoNoches(d){
     return f.getDay() === 0 && (!esHoy || hoy.getHours() >= 21);
   }).sort((a,b) => b.fecha.localeCompare(a.fecha));
   cont.innerHTML = domingos.length ? '<div class="tablon-grid">' + domingos.map(x => `
-    <article class="publicacion">
+    <article class="publicacion" data-pub="${i.number}" style="cursor:pointer">
       <span class="meta">Noche electoral · ${esc(x.fecha.split('-').reverse().join('-'))}</span>
       <h3>${x.alcaldias} alcaldías, ${x.oposicion} en oposición</h3>
       <p>${x.afiliados} afiliados${x.ranking ? ' · ranking nacional ' + x.ranking + '.º' : ''}.
@@ -2789,7 +2789,7 @@ function initFichasCargo(d){
           : 'Busca su pueblo todavía.'}</p>
         ${m.pueblo ? `<p><a href="https://civoria.es/prensa/${slugPueblo(m.pueblo)}"
           target="_blank" rel="noopener">🗞 Prensa local de ${esc(m.pueblo)}</a></p>` : ''}
-        <h4 style="margin-top:1.2rem">Sus publicaciones en el tablón</h4>
+        <h4 style="margin-top:1.2rem">Sus publicaciones en La Almena</h4>
         <div id="fichaPublicaciones"><p class="nota">Buscando…</p></div>`;
       document.getElementById('fichaCerrar').onclick = () => dlg.close();
       dlg.showModal();
@@ -2798,7 +2798,7 @@ function initFichasCargo(d){
         const issues = (await r.json()).filter(i =>
           i.user.login === m.nombre || (i.body || '').includes(m.nombre));
         document.getElementById('fichaPublicaciones').innerHTML = issues.length
-          ? issues.map(i => `<p><a href="${i.html_url}" target="_blank" rel="noopener">${esc(i.title)}</a></p>`).join('')
+          ? issues.map(i => `<p><a href="tablon.html#pub-${i.number}">${esc(i.title)}</a></p>`).join('')
           : '<p class="nota">Aún sin publicaciones.</p>';
       } catch (e) {
         document.getElementById('fichaPublicaciones').innerHTML = '<p class="nota">No se pudo cargar.</p>';

@@ -198,7 +198,7 @@ const descargarPdf = i => {
       ${botonPdf(primera)}`;
     document.querySelector('#destacada [data-pdf]').onclick = () => descargarPdf(primera);
     document.getElementById('ultimaHora').innerHTML = issues.slice(0, 5).map(i => `
-      <article><h4>${esc(i.title)}</h4>
+      <article data-ir="pub-${i.number}" style="cursor:pointer"><h4>${esc(i.title)}</h4>
       <p>${esc((parrafos(i)[0] || '').slice(0, 140))}…</p>
       <p class="meta">${esc(i.user.login)} · ${fecha(i)}</p></article>`).join('');
     const pintar = lista => {
@@ -219,6 +219,14 @@ const descargarPdf = i => {
       });
     };
     pintar(issues);
+    const irA = id => document.getElementById(id)?.scrollIntoView({behavior:'smooth', block:'start'});
+    document.querySelectorAll('[data-ir]').forEach(el => el.onclick = () => irA(el.dataset.ir));
+    document.getElementById('destacada').style.cursor = 'pointer';
+    document.getElementById('destacada').onclick = ev => {
+      if (!ev.target.closest('[data-pdf]')) irA('pub-' + primera.number);
+    };
+    if (location.hash.startsWith('#pub-'))
+      setTimeout(() => irA(location.hash.slice(1)), 350);
     document.querySelectorAll('[data-seccion]').forEach(btn => btn.onclick = () => {
       document.querySelectorAll('[data-seccion]').forEach(b => b.classList.toggle('activa', b === btn));
       const sec = btn.dataset.seccion.toLowerCase();
