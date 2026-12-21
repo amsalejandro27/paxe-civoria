@@ -604,8 +604,9 @@ details p{color:var(--muted);line-height:1.6;margin-top:.6rem}
           <b>amsalejandro27</b>, alcalde de Fontiveros. Somos un partido de <b>centro conservador y municipalista</b>:
           creemos en la gestión seria, en gastar bien cada euro y en que las decisiones se tomen lo más cerca
           posible de quien las vive.</p>
-        <p>Hoy gobernamos <b>Fontiveros</b> y <b>Mironcillo</b>, hacemos oposición en otros dos municipios y
-          sumamos cinco afiliados. Es un comienzo modesto, y lo decimos sin complejos: cada alcaldía se gana
+        <p id="manifiestoCifras">Hoy gobernamos <b>Fontiveros</b>, <b>Mironcillo</b> y
+          <b>San Martín del Pimpollar</b>, hacemos oposición en otros dos municipios y
+          sumamos seis afiliados. Es un comienzo modesto, y lo decimos sin complejos: cada alcaldía se gana
           pueblo a pueblo, domingo a domingo.</p>
         <p>Nuestro nombre lo dice todo, y lo decimos en serio: <b>Abulense</b> y <b>por España</b>. Amamos
           España, y precisamente por eso creemos que un país se construye desde abajo: desde sus municipios
@@ -782,7 +783,7 @@ details p{color:var(--muted);line-height:1.6;margin-top:.6rem}
     <div class="sec-head reveal">
       <span class="kicker">Presencia municipal</span>
       <h2>Dónde gobernamos, <em>y cómo lo hacemos.</em></h2>
-      <p class="lead">Dos alcaldías en la provincia de Ávila, ambas primeras de su comarca, y oposición en
+      <p class="lead" id="presenciaLead">Tres alcaldías en la provincia de Ávila y oposición en
         Ávila capital y Allariz.</p>
     </div>
     <div class="presencia-grid" id="presenciaGrid">
@@ -1195,6 +1196,22 @@ async function cargarDatos(){
       <p class="pueblo">${pinSvg}${m.pueblo ? esc(m.pueblo) + (m.provincia && m.provincia!==m.pueblo ? ' ('+esc(m.provincia)+')' : '') : 'Sin pueblo todavía'}</p>
       <span class="badge ${badgeCls(m.estado)}">${esc(m.etiqueta || CARGOS[m.estado]?.label || '')}</span>
     </article>`).join('');
+
+  // Manifiesto y entradilla de presencia, con las cifras de hoy
+  const listaPueblos = ms => ms.map(m => '<b>' + esc(m.pueblo) + '</b>').join(', ')
+    .replace(/, ([^,]*)$/, ' y $1');
+  const alcaldesTxt = d.miembros.filter(m => m.estado === 'alcaldia');
+  const oposTxt = d.miembros.filter(m => m.estado === 'oposicion');
+  const mc = document.getElementById('manifiestoCifras');
+  if (mc && alcaldesTxt.length) mc.innerHTML =
+    'Hoy gobernamos ' + listaPueblos(alcaldesTxt) +
+    (oposTxt.length ? ', hacemos oposición en ' + (oposTxt.length === 1 ? 'otro municipio' : 'otros ' + oposTxt.length + ' municipios') : '') +
+    ' y sumamos ' + d.miembros.length + ' afiliados. Es un comienzo modesto, y lo decimos sin complejos: ' +
+    'cada alcaldía se gana pueblo a pueblo, domingo a domingo.';
+  const pl = document.getElementById('presenciaLead');
+  if (pl && alcaldesTxt.length) pl.textContent =
+    d.alcaldias + (d.alcaldias === 1 ? ' alcaldía' : ' alcaldías') + ' en la provincia de Ávila' +
+    (oposTxt.length ? ' y oposición en ' + oposTxt.map(m => m.pueblo).join(' y ') + '.' : '.');
 
   // Presencia municipal (alcaldías con cifras + fila de oposición)
   const alcaldes = d.miembros.filter(m => m.estado === 'alcaldia');
@@ -2122,7 +2139,7 @@ function initProgreso(d){
   const enOposicion = pueblos.filter(m => m.estado === 'oposicion');
   const barra = (pct, txt) => `<div class="prog"><div class="barra"><i style="width:${Math.min(100,pct)}%"></i></div><span>${txt}</span></div>`;
   cont.innerHTML = `<h3>Progreso real, con datos de hoy</h3>` +
-    barra(d.alcaldias / 2 * 100, `Fase 2 · ${d.alcaldias} de 2 alcaldías consolidadas`) +
+    barra(Math.min(100, d.alcaldias / 2 * 100), `Fase 2 · ${d.alcaldias} alcaldía${d.alcaldias===1?'':'s'} consolidada${d.alcaldias===1?'':'s'}`) +
     barra(enOposicion.length ? 50 : 100, enOposicion.length
       ? `Fase 3 · en la oposición en ${enOposicion.map(m => esc(m.pueblo)).join(' y ')}: a por esas alcaldías`
       : 'Fase 3 · sin oposición pendiente') +
@@ -2322,7 +2339,7 @@ function initRankingContexto(d){
   const vecinos = d.ranking_vecinos || [];
   if (!vecinos.length){ cont.innerHTML = ''; return; }
   cont.innerHTML = `<h3>El PAXE en el ranking de Castilla y León</h3>
-    <p class="nota">Quién va justo por encima y por debajo de nosotros en Castilla y León a ${esc(vecinos[0].fecha || '')}. En el ranking nacional somos el 2266.º y el 98.º por afiliados; el ranking público de Civoria solo muestra los 100 primeros, así que los vecinos nacionales no son visibles.</p>
+    <p class="nota">Quién va justo por encima y por debajo de nosotros en Castilla y León a ${esc(vecinos[0].fecha || '')}. En el ranking nacional somos ahora el ${d.ranking}.º; la tabla es la foto de esa fecha. El ranking público de Civoria solo muestra los 100 primeros, así que los vecinos nacionales no son visibles.</p>
     <div class="tabla-scroll"><table class="comparador">
       <tr><th>Puesto CyL</th><th>Partido</th><th>Puntos</th><th>Alcaldías</th><th>Oposición</th><th>Afiliados</th></tr>
       ${vecinos.map(v => `<tr${v.propio ? ' style="background:rgba(184,230,46,.25);font-weight:800"' : ''}>
@@ -2665,11 +2682,10 @@ function initArchivoNoches(d){
     return f.getDay() === 0 && (!esHoy || hoy.getHours() >= 21);
   }).sort((a,b) => b.fecha.localeCompare(a.fecha));
   cont.innerHTML = domingos.length ? '<div class="tablon-grid">' + domingos.map(x => `
-    <article class="publicacion" data-pub="${i.number}" style="cursor:pointer">
+    <article class="publicacion">
       <span class="meta">Noche electoral · ${esc(x.fecha.split('-').reverse().join('-'))}</span>
       <h3>${x.alcaldias} alcaldías, ${x.oposicion} en oposición</h3>
-      <p>${x.afiliados} afiliados${x.ranking ? ' · ranking nacional ' + x.ranking + '.º' : ''}.
-      El PAXE defiende Fontiveros y Mironcillo y asalta Ávila y Allariz.</p>
+      <p>${x.afiliados} afiliados${x.ranking ? ' · ranking nacional ' + x.ranking + '.º' : ''}.</p>
     </article>`).join('') + '</div>'
     : '<p class="nota">La primera noche electoral se archivará este domingo.</p>';
 }
