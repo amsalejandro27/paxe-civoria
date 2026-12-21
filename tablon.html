@@ -88,6 +88,7 @@ footer img{height:52px;width:auto}
   font-weight:800;font-size:.92rem;text-decoration:none;border:2px solid #0a2418;border-radius:999px;
   padding:.55rem 1.2rem;transition:background .18s ease,color .18s ease,transform .18s ease}
 .volver-portada:hover{background:#b8e62e;color:#0a2418;transform:translateX(-3px)}
+.cuerpo.solo-articulo article:first-of-type{border-top:none;padding-top:.6rem}
 </style>
 </head>
 <body>
@@ -95,7 +96,7 @@ footer img{height:52px;width:auto}
   <a href="./">← Web del PAXE</a><span>Edición de Civoria</span>
   <span class="fecha" id="fechaHoy"></span>
 </div></div>
-<header class="masthead wrap">
+<header class="masthead wrap" id="cabeceraAlmena" title="Portada de La Almena" style="cursor:pointer">
   <img class="simbolo" src="assets/logo-simbolo-oscuro.png" alt="">
   <h1>La <em>Almena</em></h1>
   <p class="lema">Ávila, en el mapa · Desde los pueblos, por España</p>
@@ -229,6 +230,7 @@ const descargarPdf = i => {
       document.title = i.title + ' · La Almena';
       pintar([i]);
       const sec = document.getElementById('publicaciones');
+      sec.classList.add('solo-articulo');
       sec.insertAdjacentHTML('afterbegin',
         '<p style="padding-top:1.5rem"><a class="volver-portada" href="tablon.html">← Portada de La Almena</a></p>');
       const otras = issues.filter(x => x.number !== i.number).slice(0, 3);
@@ -263,6 +265,7 @@ const descargarPdf = i => {
       else {
         document.querySelector('.portada').style.display = '';
         document.querySelector('.secciones').style.display = '';
+        document.getElementById('publicaciones').classList.remove('solo-articulo');
         pintar(issues);
       }
     };
@@ -273,6 +276,10 @@ const descargarPdf = i => {
     document.getElementById('destacada').style.cursor = 'pointer';
     document.getElementById('destacada').onclick = ev => {
       if (!ev.target.closest('[data-pdf]')) location.hash = 'pub-' + primera.number;
+    };
+    document.getElementById('cabeceraAlmena').onclick = () => {
+      if (location.hash) location.hash = '';
+      else window.scrollTo({top: 0, behavior: 'smooth'});
     };
     addEventListener('hashchange', abrirDesdeHash);
     abrirDesdeHash();
