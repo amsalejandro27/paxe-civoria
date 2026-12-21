@@ -84,6 +84,10 @@ footer img{height:52px;width:auto}
   .nota-imprimible{display:block!important}
   .nota-membrete,.nota-pie{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
+.volver-portada{display:inline-flex;align-items:center;gap:.5rem;background:#0a2418;color:#b8e62e;
+  font-weight:800;font-size:.92rem;text-decoration:none;border:2px solid #0a2418;border-radius:999px;
+  padding:.55rem 1.2rem;transition:background .18s ease,color .18s ease,transform .18s ease}
+.volver-portada:hover{background:#b8e62e;color:#0a2418;transform:translateX(-3px)}
 </style>
 </head>
 <body>
@@ -224,7 +228,7 @@ const descargarPdf = i => {
       pintar([i]);
       const sec = document.getElementById('publicaciones');
       sec.insertAdjacentHTML('afterbegin',
-        '<p style="padding-top:1.5rem"><a href="tablon.html">← Volver a la portada de La Almena</a></p>');
+        '<p style="padding-top:1.5rem"><a class="volver-portada" href="tablon.html">← Portada de La Almena</a></p>');
       const otras = issues.filter(x => x.number !== i.number).slice(0, 3);
       if (otras.length) sec.insertAdjacentHTML('beforeend',
         '<h3 style="font-family:Fraunces,serif;font-size:1.6rem;margin:2rem 0 1rem">Más en La Almena</h3>' +
