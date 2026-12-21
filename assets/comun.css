@@ -562,3 +562,12 @@ html.oscuro .mapa-tooltip{background:#123524;color:#eef3e4}
 html.oscuro .aviso-dato,html.oscuro .sello-estimacion,html.oscuro .sello.estimacion,
 html.oscuro .tag-dato.est{background:#3a2f08;color:#ffe9a8}
 html.oscuro p,html.oscuro li{color:inherit}
+
+/* Selector de provincia compacto y tarjetas alineadas */
+.provincia-selector{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.provincia-selector select{min-height:46px;border-radius:999px;border:2px solid var(--ink);padding:.55rem 1rem;font:inherit;font-weight:800;background:#fff;color:#0a2418}
+html.oscuro .provincia-selector select{background:#123524;color:#eef3e4;border-color:rgba(184,230,46,.45)}
+.publicaciones,.grid{align-items:stretch}
+.publicacion{display:flex;flex-direction:column}
+.publicacion .acciones,.publicacion p:last-child{margin-top:auto}
+.card{display:flex;flex-direction:column}

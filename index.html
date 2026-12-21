@@ -2406,9 +2406,14 @@ const CODIGOS = {'Álava':'01','Albacete':'02','Alicante':'03','Almería':'04','
   const controles = document.createElement('div');
   controles.className = 'objetivos-controles';
   controles.innerHTML = `
-    <div class="tabs" role="tablist" aria-label="Provincia">
-      ${provincias.map((p,i) => `<button class="tab" role="tab" aria-selected="${i===0}"
+    <div class="provincia-selector">
+      ${conPresencia.map((p,i) => `<button class="tab" aria-pressed="${i===0}"
         data-provincia="${esc(p)}">${esc(p)}</button>`).join('')}
+      <select id="provinciaSelect" aria-label="Otra provincia">
+        <option value="">Otra provincia…</option>
+        ${provincias.filter(p => !conPresencia.includes(p)).map(p =>
+          `<option value="${esc(p)}">${esc(p)}</option>`).join('')}
+      </select>
     </div>
     <div class="objetivos-buscar">
       <input type="search" id="buscaObjetivo" list="listaObjetivos"
@@ -2479,11 +2484,21 @@ const CODIGOS = {'Álava':'01','Albacete':'02','Alicante':'03','Almería':'04','
       'La presidencia marca los prioritarios en el mapa.';
     pintarLista();
   }
+  const marcarProvincia = prov => {
+    controles.querySelectorAll('[data-provincia]').forEach(x =>
+      x.setAttribute('aria-pressed', String(x.dataset.provincia === prov)));
+    const sel = controles.querySelector('#provinciaSelect');
+    if (sel) sel.value = conPresencia.includes(prov) ? '' : prov;
+  };
   controles.querySelectorAll('[data-provincia]').forEach(b => b.onclick = () => {
-    controles.querySelectorAll('[data-provincia]')
-      .forEach(x => x.setAttribute('aria-selected', String(x === b)));
+    marcarProvincia(b.dataset.provincia);
     dibujar(b.dataset.provincia);
   });
+  controles.querySelector('#provinciaSelect').onchange = ev => {
+    if (!ev.target.value) return;
+    marcarProvincia(ev.target.value);
+    dibujar(ev.target.value);
+  };
   controles.querySelector('#verComarcas').onchange = ev => {
     d3.select(svg).select('.comarcas-g').style('display', ev.target.checked ? null : 'none');
   };
@@ -2493,8 +2508,7 @@ const CODIGOS = {'Álava':'01','Albacete':'02','Alicante':'03','Almería':'04','
     const cod = String(f.id).padStart(5, '0').slice(0, 2);
     const prov = Object.keys(CODIGOS).find(p => CODIGOS[p] === cod);
     if (prov && prov !== provinciaActual){
-      controles.querySelectorAll('[data-provincia]').forEach(x =>
-        x.setAttribute('aria-selected', String(x.dataset.provincia === prov)));
+      marcarProvincia(prov);
       dibujar(prov);
     }
     const n = norm(f.properties.name);
