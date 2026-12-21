@@ -1,18 +1,6 @@
 // PAXE · código común de subpáginas: nav, pie, modo oscuro, idiomas, datos
 (function(){
-  // Modo oscuro persistente (antes de pintar el resto)
-  try { if (localStorage.getItem('paxe-oscuro') === '1') document.documentElement.classList.add('oscuro'); } catch(e){}
-  const btnOscuro = document.createElement('button');
-  btnOscuro.id = 'toggleOscuro'; btnOscuro.type = 'button'; btnOscuro.title = 'Modo claro/oscuro'; btnOscuro.setAttribute('aria-label','Modo claro/oscuro');
-  const pintarOscuro = () => btnOscuro.textContent =
-    document.documentElement.classList.contains('oscuro') ? '☀' : '☾';
-  pintarOscuro();
-  btnOscuro.onclick = () => {
-    const activo = document.documentElement.classList.toggle('oscuro');
-    try { localStorage.setItem('paxe-oscuro', activo ? '1' : '0'); } catch(e){}
-    pintarOscuro();
-  };
-  document.addEventListener('DOMContentLoaded', () => document.body.appendChild(btnOscuro));
+  try { localStorage.removeItem('paxe-oscuro'); } catch(e){}
 
   // Navegación y pie comunes
   const PAGINAS = [

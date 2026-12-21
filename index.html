@@ -573,10 +573,10 @@ details p{color:var(--muted);line-height:1.6;margin-top:.6rem}
   </div>
   <div class="stats">
     <div class="wrap stats-in">
-      <div class="stat"><b id="statAfiliados" data-count="5">5</b><span>Afiliados</span></div>
-      <div class="stat"><b id="statAlcaldias" data-count="2">2</b><span>Alcaldías</span></div>
+      <div class="stat"><b id="statAfiliados" data-count="6">6</b><span>Afiliados</span></div>
+      <div class="stat"><b id="statAlcaldias" data-count="3">3</b><span>Alcaldías</span></div>
       <div class="stat"><b id="statOposicion" data-count="2">2</b><span>En la oposición</span></div>
-      <div class="stat"><b id="statRanking">2266.º</b><span>Ranking nacional</span></div>
+      <div class="stat"><b id="statRanking">85.º</b><span>Ranking nacional</span></div>
     </div>
     <div class="almenas" aria-hidden="true"></div>
   </div>
@@ -2855,26 +2855,6 @@ document.addEventListener('click', ev => {
 });
 
 
-// ---- Modo oscuro persistente ----
-try { if (localStorage.getItem('paxe-oscuro') === '1') document.documentElement.classList.add('oscuro'); } catch(e){}
-const btnOscuro = document.createElement('button');
-btnOscuro.id = 'toggleOscuro'; btnOscuro.type = 'button'; btnOscuro.title = 'Modo claro/oscuro'; btnOscuro.setAttribute('aria-label','Modo claro/oscuro');
-const pintarOscuro = () => btnOscuro.textContent =
-  document.documentElement.classList.contains('oscuro') ? '☀' : '☾';
-pintarOscuro();
-btnOscuro.onclick = () => {
-  const activo = document.documentElement.classList.toggle('oscuro');
-  try { localStorage.setItem('paxe-oscuro', activo ? '1' : '0'); } catch(e){}
-  pintarOscuro();
-};
-document.body.appendChild(btnOscuro);
-
-initSimulador();
-initGallego();
-initTablon();
-initCalculadora();
-initCalendario();
-cargarDatos();
 
 // Nav al hacer scroll
 const nav = document.getElementById('nav');
