@@ -2844,9 +2844,9 @@ document.addEventListener('click', ev => {
 // ---- Modo oscuro persistente ----
 try { if (localStorage.getItem('paxe-oscuro') === '1') document.documentElement.classList.add('oscuro'); } catch(e){}
 const btnOscuro = document.createElement('button');
-btnOscuro.id = 'toggleOscuro'; btnOscuro.type = 'button';
+btnOscuro.id = 'toggleOscuro'; btnOscuro.type = 'button'; btnOscuro.title = 'Modo claro/oscuro'; btnOscuro.setAttribute('aria-label','Modo claro/oscuro');
 const pintarOscuro = () => btnOscuro.textContent =
-  document.documentElement.classList.contains('oscuro') ? '☀ Claro' : '☾ Oscuro';
+  document.documentElement.classList.contains('oscuro') ? '☀' : '☾';
 pintarOscuro();
 btnOscuro.onclick = () => {
   const activo = document.documentElement.classList.toggle('oscuro');
