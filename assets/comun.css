@@ -547,3 +547,18 @@ html.oscuro .ideario,html.oscuro .subhero{background:#04120a}
   .nota-imprimible{display:block!important}
 }
 .nota-imprimible{display:none}
+
+/* Accesibilidad claro/oscuro: superficies blancas pasan a verde oscuro con texto claro */
+.programa .card{background:#123524;color:#f4efe2;border-color:rgba(184,230,46,.28)}
+html.oscuro .persona,html.oscuro .muni,html.oscuro .panel,html.oscuro details,
+html.oscuro .gobierno-card,html.oscuro .titular-auto,html.oscuro .publicacion,
+html.oscuro .tabla-scroll,html.oscuro .card{background:#0d2a1a;color:#eef3e4}
+html.oscuro .tab,html.oscuro .pacto-chip,html.oscuro .chip.objetivo,html.oscuro .cociente,
+html.oscuro .toggle-comarcas,html.oscuro .check-comarcas,html.oscuro .btn.secundario,
+html.oscuro .badge.oposicion{background:#123524;color:#eef3e4;border-color:rgba(184,230,46,.45)}
+html.oscuro .tab[aria-selected="true"]{background:var(--lime);color:#0a2418}
+html.oscuro #mapaAvila{background:#0d2a1a}
+html.oscuro .mapa-tooltip{background:#123524;color:#eef3e4}
+html.oscuro .aviso-dato,html.oscuro .sello-estimacion,html.oscuro .sello.estimacion,
+html.oscuro .tag-dato.est{background:#3a2f08;color:#ffe9a8}
+html.oscuro p,html.oscuro li{color:inherit}
