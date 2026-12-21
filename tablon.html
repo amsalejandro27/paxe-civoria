@@ -214,8 +214,10 @@ const descargarPdf = i => {
         ${botonPdf(i)}
       </article>`).join('')
       : '<p style="padding:2rem 0">Aún no hay publicaciones en esta sección.</p>';
-      document.querySelectorAll('[data-autor]').forEach(el => el.onclick = () =>
-        pintar(issues.filter(i => i.user.login === el.dataset.autor)));
+      document.querySelectorAll('[data-autor]').forEach(el => el.onclick = ev => {
+        ev.stopPropagation();
+        location.hash = 'autor-' + el.dataset.autor;
+      });
       document.querySelectorAll('#publicaciones [data-pdf]').forEach(el => el.onclick = () => {
         const articulo = issues.find(i => String(i.id) === el.dataset.pdf);
         if (articulo) descargarPdf(articulo);
@@ -240,7 +242,21 @@ const descargarPdf = i => {
       });
       window.scrollTo({top: 0});
     };
+    const vistaAutor = autor => {
+      const suyas = issues.filter(i => i.user.login === autor);
+      document.querySelector('.portada').style.display = 'none';
+      document.querySelector('.secciones').style.display = 'none';
+      document.title = autor + ' · La Almena';
+      pintar(suyas);
+      document.getElementById('publicaciones').insertAdjacentHTML('afterbegin',
+        '<p style="padding-top:1.5rem"><a class="volver-portada" href="tablon.html">← Portada de La Almena</a></p>' +
+        `<h2 style="font-family:Fraunces,serif;font-size:2.2rem;margin:1.4rem 0 .4rem">Publicaciones de ${esc(autor)}</h2>` +
+        `<p class="meta">${suyas.length} en La Almena</p>`);
+      window.scrollTo({top: 0});
+    };
     const abrirDesdeHash = () => {
+      const ma = location.hash.match(/^#autor-(.+)$/);
+      if (ma) { vistaAutor(decodeURIComponent(ma[1])); return; }
       const m = location.hash.match(/^#pub-(\d+)$/);
       const i = m && issues.find(x => x.number === +m[1]);
       if (i) vistaArticulo(i);
