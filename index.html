@@ -1448,13 +1448,14 @@ function fichaCompleta(m){
   });
   cocientes.sort((a,b) => b.q - a.q);
   const reparto = dhondt(partidos, pleno);
+  const propio = partidos.find(p => p.nombre.includes('PAXE'));
   const escenario = delta => {
-    const votoPaxe = Math.max(0, Math.min(95,
-      partidos.find(p => p.nombre === 'PAXE').voto + delta));
+    if (!propio) return '—';
+    const votoPaxe = Math.max(0, Math.min(95, propio.voto + delta));
     const resto = 100 - votoPaxe;
-    const sumaOtros = partidos.filter(p => p.nombre !== 'PAXE').reduce((s,p) => s + p.voto, 0) || 1;
-    return dhondt(partidos.map(p => p.nombre === 'PAXE' ? {...p, voto:votoPaxe}
-      : {...p, voto:p.voto / sumaOtros * resto}), pleno)['PAXE'];
+    const sumaOtros = partidos.filter(p => p !== propio).reduce((s,p) => s + p.voto, 0) || 1;
+    return dhondt(partidos.map(p => p === propio ? {...p, voto:votoPaxe}
+      : {...p, voto:p.voto / sumaOtros * resto}), pleno)[propio.nombre];
   };
   const maxVoto = Math.max(...partidos.map(p => p.voto));
   return `<h4 style="margin-top:1.4rem">Reparto D'Hondt · pleno de ${pleno}</h4>
@@ -1477,7 +1478,7 @@ function fichaCompleta(m){
           ${c.q.toFixed(1).replace('.', ',')} <small>÷${c.divisor}</small></span>`).join('')}
     </div>
     <p style="margin-top:1rem"><b>¿Y si el PAXE sube o baja 5 puntos?</b>
-    Con +5: ${escenario(5)} concejales · con −5: ${escenario(-5)} concejales (ahora ${reparto['PAXE']}).</p>`;
+    Con +5: ${escenario(5)} concejales · con −5: ${escenario(-5)} concejales (ahora ${propio ? (propio.concejales ?? reparto[propio.nombre]) : '—'}).</p>`;
 }
 
 function abrirFicha(m){
