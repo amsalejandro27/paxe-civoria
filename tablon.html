@@ -231,8 +231,6 @@ const descargarPdf = i => {
       pintar([i]);
       const sec = document.getElementById('publicaciones');
       sec.classList.add('solo-articulo');
-      sec.insertAdjacentHTML('afterbegin',
-        '<p style="padding-top:1.5rem"><a class="volver-portada" href="tablon.html">← Portada de La Almena</a></p>');
       const otras = issues.filter(x => x.number !== i.number).slice(0, 3);
       if (otras.length) sec.insertAdjacentHTML('beforeend',
         '<h3 style="font-family:Fraunces,serif;font-size:1.6rem;margin:2rem 0 1rem">Más en La Almena</h3>' +
@@ -251,7 +249,6 @@ const descargarPdf = i => {
       document.title = autor + ' · La Almena';
       pintar(suyas);
       document.getElementById('publicaciones').insertAdjacentHTML('afterbegin',
-        '<p style="padding-top:1.5rem"><a class="volver-portada" href="tablon.html">← Portada de La Almena</a></p>' +
         `<h2 style="font-family:Fraunces,serif;font-size:2.2rem;margin:1.4rem 0 .4rem">Publicaciones de ${esc(autor)}</h2>` +
         `<p class="meta">${suyas.length} en La Almena</p>`);
       window.scrollTo({top: 0});
