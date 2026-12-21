@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Candidatura · PAXE — Ávila en las Cortes de Castilla y León</title>
+<meta name="description" content="amsalejandro27, secretario general del PAXE y alcalde de Fontiveros, se presenta a procurador en las Cortes de Castilla y León por Ávila. Programa: vivienda, transporte y mundo rural.">
+<meta name="theme-color" content="#0a2418">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Candidatura del PAXE · Ávila en las Cortes">
+<meta property="og:description" content="De Fontiveros a las Cortes de Castilla y León: vivienda, transporte y mundo rural para la provincia de Ávila.">
+<meta property="og:image" content="assets/muralla-real.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,600;1,9..144,900&family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/comun.css">
+<style>
+/* Candidatura: ajustes propios sobre comun.css */
+.cand-hero{padding:10.5rem 0 0}
+.cand-hero .foto-fondo{position:absolute;inset:0}
+.cand-hero .foto-fondo img{width:100%;height:100%;object-fit:cover;object-position:center 58%}
+.cand-hero .foto-fondo::after{content:"";position:absolute;inset:0;background:
+  linear-gradient(100deg,rgba(6,26,16,.92) 0%,rgba(6,26,16,.72) 48%,rgba(6,26,16,.30) 82%),
+  linear-gradient(to top,rgba(6,26,16,.94),transparent 48%)}
+.cand-hero .wrap{position:relative;z-index:2}
+.cand-hero h1{max-width:13ch}
+.cand-chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.6rem 0 0}
+.cand-chips .chip{background:rgba(184,230,46,.16);color:#eaf6cf;border:1px solid rgba(184,230,46,.55);margin:0}
+.cand-cta{display:flex;gap:1rem;flex-wrap:wrap;margin:2rem 0 3.2rem}
+.cand-stats{position:relative;z-index:2;border-top:1px solid rgba(255,255,255,.28);
+  background:rgba(6,26,16,.55);backdrop-filter:blur(10px)}
+.cand-stats-in{display:grid;grid-template-columns:repeat(4,1fr)}
+.cand-stat{padding:1.25rem 1.2rem;border-left:1px solid rgba(255,255,255,.18)}
+.cand-stat:first-child{border-left:none;padding-left:0}
+.cand-stat b{font-family:var(--serif);font-size:clamp(1.9rem,4vw,3rem);font-weight:900;color:var(--lime);line-height:1;display:block}
+.cand-stat span{font-size:.78rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#dfe8d2}
+.credito-foto{position:absolute;right:1rem;bottom:.6rem;z-index:2;font-size:.72rem;color:rgba(255,255,255,.65)}
+@media(max-width:760px){.cand-stats-in{grid-template-columns:1fr 1fr}
+  .cand-stat:nth-child(3){border-left:none;padding-left:0}.cand-hero{padding-top:8.5rem}}
+
+.candidato-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:3.2rem;align-items:center}
+@media(max-width:900px){.candidato-grid{grid-template-columns:1fr}}
+.candidato-foto{border-radius:24px;overflow:hidden;border:2px solid #0a2418;box-shadow:0 24px 48px rgba(10,36,24,.22)}
+.candidato-foto img{width:100%;height:100%;min-height:340px;object-fit:cover}
+.candidato-foto figcaption{background:#0a2418;color:#cfdcc4;padding:.9rem 1.2rem;font-size:.92rem}
+.candidato-foto figcaption b{color:var(--lime)}
+.candidato-txt p+p{margin-top:1.1rem}
+.candidato-txt .big-quote{font-family:var(--serif);font-size:clamp(1.45rem,2.8vw,2rem);font-weight:600;line-height:1.3;margin-bottom:1.4rem}
+.candidato-txt .big-quote em{color:#4d7c0f}
+html.oscuro .candidato-txt .big-quote em{color:var(--lime)}
+.datos-gestion{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.6rem}
+.datos-gestion .chip{margin:0}
+
+.programa{background:#0a2418;color:var(--cream)}
+.programa .sec-head .kicker{color:var(--lime)}
+.programa .sec-head .kicker::before{background:var(--lime)}
+.programa h2 em{color:var(--lime)}
+.programa .lead{color:#cfdcc4}
+.programa .card{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.programa .card img{width:100%;height:190px;object-fit:cover}
+.programa .card .card-in{padding:1.7rem 1.7rem 1.9rem}
+.programa .card .num{font-family:var(--serif);font-size:2.6rem;font-weight:900;line-height:1;color:transparent;
+  -webkit-text-stroke:2px #7fb800}
+.programa .card ul{list-style:none;margin-top:1rem}
+.programa .card li{padding:.6rem 0 .6rem 1.5rem;position:relative;border-top:1px solid var(--line);font-size:.98rem;line-height:1.55}
+.programa .card li::before{content:"";position:absolute;left:0;top:1.1rem;width:.65rem;height:.65rem;background:var(--lime);
+  clip-path:polygon(0 100%,0 0,55% 0,55% 45%,100% 45%,100% 100%)}
+html.oscuro .programa{background:#04120a}
+
+.calc-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:2.6rem;align-items:start}
+@media(max-width:900px){.calc-grid{grid-template-columns:1fr}}
+.calc-voto{font-family:var(--serif);font-size:clamp(3.4rem,7vw,5rem);font-weight:900;line-height:1;color:#4d7c0f}
+html.oscuro .calc-voto{color:var(--lime)}
+.calc-voto small{font-size:.42em;font-weight:900}
+.calc-resultado{font-family:var(--serif);font-size:clamp(1.5rem,3vw,2.1rem);font-weight:900;line-height:1.2;margin:.9rem 0 .4rem}
+.calc-resultado em{font-style:italic;color:#4d7c0f}
+html.oscuro .calc-resultado em{color:var(--lime)}
+.fuerza{padding:.65rem 0;border-bottom:1px solid var(--line)}
+.fuerza:last-child{border-bottom:none}
+.fuerza-top{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;font-weight:800}
+.fuerza-top .esc{font-family:var(--serif);font-size:1.35rem;font-weight:900;white-space:nowrap}
+.fuerza-top .esc small{font-family:var(--sans);font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.fuerza .barra{margin:.35rem 0 .15rem}
+.fuerza .barra i{transition:width .35s ease}
+.fuerza.paxe .barra i{background:linear-gradient(90deg,#7fb800,var(--lime))}
+.fuerza:not(.paxe) .barra i{background:#9db3a4}
+.umbral{background:rgba(184,230,46,.18);border:1.5px solid #7fb800;border-radius:16px;padding:1.1rem 1.3rem;margin-top:1.4rem}
+.umbral b{font-family:var(--serif);font-size:1.5rem;font-weight:900}
+
+.cierre{background:#0a2418;color:var(--cream);border-radius:28px;padding:clamp(2rem,5vw,3.6rem);position:relative;overflow:hidden}
+.cierre h2{color:#fff;margin-top:.8rem}
+.cierre h2 em{color:var(--lime)}
+.cierre .kicker{color:var(--lime)}
+.cierre .lead{color:#cfdcc4}
+.cierre .cuenta-atras div{background:rgba(255,255,255,.07);border:1px solid rgba(184,230,46,.4)}
+.cierre .nota{color:#a9bda0}
+.cierre .nota a{color:var(--lime)}
+html.oscuro .cierre{background:#04120a}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<div id="navComun"></div>
+
+<main id="contenido">
+<!-- Portada de la candidatura -->
+<header class="subhero cand-hero">
+  <div class="foto-fondo" aria-hidden="true"><img src="assets/muralla-real.jpg" alt="" fetchpriority="high"></div>
+  <div class="wrap">
+    <span class="kicker">Candidatura · Cortes de Castilla y León · Ávila</span>
+    <h1>Ávila merece una voz <em>en las Cortes.</em></h1>
+    <p class="lead"><b>amsalejandro27</b>, secretario general del PAXE y alcalde de Fontiveros, se presenta a
+      <b>procurador en las Cortes de Castilla y León por Ávila</b>, en un buen puesto de la lista.
+      De gobernar un pueblo a defender una provincia entera: vivienda, transporte y mundo rural.</p>
+    <div class="cand-chips">
+      <span class="chip">Secretario general del PAXE</span>
+      <span class="chip">Alcalde de Fontiveros</span>
+      <span class="chip">Lista por Ávila</span>
+    </div>
+    <div class="cand-cta">
+      <a class="btn" href="https://civoria.es/u/5qydanc" target="_blank" rel="noopener">Afíliate al PAXE</a>
+      <a class="btn ghost" href="#programa">Ver el programa</a>
+    </div>
+  </div>
+  <div class="cand-stats">
+    <div class="wrap cand-stats-in">
+      <div class="cand-stat"><b id="statAfiliados">6</b><span>Afiliados</span></div>
+      <div class="cand-stat"><b id="statAlcaldias">3</b><span>Alcaldías</span></div>
+      <div class="cand-stat"><b id="statOposicion">2</b><span>En la oposición</span></div>
+      <div class="cand-stat"><b id="statRanking">85.º</b><span>Ranking nacional</span></div>
+    </div>
+  </div>
+  <p class="credito-foto">Foto: muralla de Ávila, Carlos Delgado (Wikimedia Commons, CC BY-SA 3.0)</p>
+</header>
+
+<!-- El candidato -->
+<section id="candidato">
+  <div class="wrap candidato-grid">
+    <figure class="candidato-foto">
+      <img src="assets/fontiveros-real.jpg" alt="Fontiveros, el pueblo que gobierna amsalejandro27">
+      <figcaption><b>Fontiveros (Ávila)</b> — donde empezó todo: mayoría absoluta en las municipales
+        y un ayuntamiento que rinde cuentas.</figcaption>
+    </figure>
+    <div class="candidato-txt">
+      <span class="kicker">El candidato</span>
+      <h2>De Fontiveros <em>a las Cortes.</em></h2>
+      <p class="big-quote">«Quien ha gobernado un pueblo sabe lo que cuesta cada autobús que no pasa,
+        cada casa que se vacía y cada papel que tarda un año. Eso es lo que quiero llevar a Valladolid.»</p>
+      <p>amsalejandro27 fundó el PAXE el 14 de diciembre de 2026 y gobierna Fontiveros con mayoría
+        absoluta. El partido ya suma tres alcaldías en la provincia —Fontiveros, Mironcillo y San Martín
+        del Pimpollar— y presencia en la oposición de Ávila capital. El siguiente peldaño de la hoja de
+        ruta es claro: <b>las Cortes de Castilla y León</b>.</p>
+      <p>Y sin humo: va en un buen puesto de la lista por Ávila, pero <b>encabezarla exige 170 de
+        reputación</b> y todavía no estamos ahí. El objetivo de esta candidatura es que el PAXE entre en
+        las Cortes y que Ávila tenga por fin un procurador que hable de sus pueblos porque los gobierna.</p>
+      <div class="datos-gestion" id="datosGestion">
+        <span class="chip">Fontiveros · 51 % y mayoría absoluta</span>
+        <span class="chip">Satisfacción vecinal 89/100</span>
+        <span class="chip">Reputación 92</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Programa para Ávila -->
+<section class="programa" id="programa">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Programa para Ávila</span>
+      <h2>Tres pilares, <em>medidas concretas.</em></h2>
+      <p class="lead">El mismo ideario con el que gobernamos nuestros pueblos, llevado a escala provincial.
+        Nada de promesas imposibles: esto es lo que defenderemos en las Cortes.</p>
+    </div>
+    <div class="grid">
+      <article class="card">
+        <img src="assets/arevalo.jpg" alt="Casco histórico de Arévalo">
+        <div class="card-in">
+          <div class="num">01</div>
+          <h3>Vivienda</h3>
+          <p>Que un joven de Ávila pueda quedarse en Ávila: casas habitadas, pueblos vivos.</p>
+          <ul>
+            <li>Censo provincial de vivienda vacía y plan de rehabilitación de cascos históricos antes que construir en las afueras.</li>
+            <li>Ayudas a la primera vivienda y al alquiler para jóvenes que se empadronen y trabajen en la provincia.</li>
+            <li>Licencias ágiles: plazos claros y respuesta en semanas, no en años, para rehabilitar y construir.</li>
+            <li>Bolsa pública de alquiler rural: casas vacías recuperadas para familias y nuevos vecinos.</li>
+          </ul>
+        </div>
+      </article>
+      <article class="card">
+        <img src="assets/avila-noche.jpg" alt="Ávila de noche">
+        <div class="card-in">
+          <div class="num">02</div>
+          <h3>Transporte</h3>
+          <p>Sin conexiones no hay futuro: Ávila, bien comunicada por carretera y por tren.</p>
+          <ul>
+            <li>Autobuses comarcales con horarios útiles para trabajar, estudiar e ir al médico, también en fin de semana.</li>
+            <li>Defensa del tren convencional y de las estaciones de los pueblos frente a cualquier recorte.</li>
+            <li>Transporte a demanda para los pueblos pequeños y las personas mayores, con reserva sencilla.</li>
+            <li>Carreteras provinciales seguras: firme, señalización y quitanieves cuando toca, sin esperar a la queja.</li>
+          </ul>
+        </div>
+      </article>
+      <article class="card">
+        <img src="assets/trigo.jpg" alt="Campo de trigo en la provincia de Ávila">
+        <div class="card-in">
+          <div class="num">03</div>
+          <h3>Mundo rural</h3>
+          <p>El campo no es un decorado: es trabajo, comida y paisaje. Y merece servicios.</p>
+          <ul>
+            <li>Fibra y 5G en todo el territorio para teletrabajar y emprender desde el pueblo.</li>
+            <li>Servicios básicos garantizados: médico, escuela, tienda y farmacia, con servicios itinerantes donde no lleguen.</li>
+            <li>Menos burocracia para agricultores y ganaderos, precios justos y relevo generacional en el campo.</li>
+            <li>Apoyo a fiestas, tradiciones y patrimonio rural como orgullo de provincia, no como folclore.</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Calculadora de escaños -->
+<section id="calculadora">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Calculadora de escaños</span>
+      <h2>¿Cuánto voto necesita Ávila <em>para entrar?</em></h2>
+      <p class="lead">La circunscripción de Ávila reparte <b>7 escaños</b> en las Cortes por la ley D'Hondt,
+        con barrera del <b>3 %</b>. Mueve el voto provincial del PAXE y mira el reparto en directo.</p>
+    </div>
+    <div class="card">
+      <div class="calc-grid">
+        <div>
+          <label for="votoPaxe"><b>Voto provincial del PAXE</b></label>
+          <p class="calc-voto"><span id="votoValor">12,0</span><small> %</small></p>
+          <input type="range" id="votoPaxe" min="0" max="40" step="0.1" value="12"
+            aria-describedby="calcNota">
+          <p class="calc-resultado" id="calcResultado" aria-live="polite"></p>
+          <div class="umbral">
+            <span>Umbral del primer escaño, calculado en vivo:</span>
+            <b id="umbralValor">…</b>
+            <p id="umbralTexto" style="margin-top:.3rem"></p>
+          </div>
+          <p class="nota" id="calcNota">Simulación propia, no una encuesta: el voto restante se reparte
+            entre tres fuerzas (48,5 % / 33,5 % / 18 % del resto) y se aplica D'Hondt con barrera del 3 %.
+            El umbral real dependerá del reparto final entre todas las candidaturas.</p>
+        </div>
+        <div id="calcFuerzas" aria-label="Reparto de los 7 escaños de Ávila"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Cuenta atrás y afiliación -->
+<section id="unete">
+  <div class="wrap">
+    <div class="cierre">
+      <span class="kicker">Elecciones autonómicas</span>
+      <h2>La cita es el miércoles. <em>Ávila, en el mapa.</em></h2>
+      <p class="lead">Las autonómicas de Civoria se celebran los miércoles a las 21:00 (hora peninsular).
+        Próxima cita: <b id="fechaCita">miércoles a las 21:00</b>. Cada afiliado suma: cada pueblo que
+        gobernamos es un argumento más en las Cortes.</p>
+      <div class="cuenta-atras" id="cuentaAtras" aria-label="Cuenta atrás para las autonómicas"></div>
+      <p style="display:flex;gap:1rem;flex-wrap:wrap;margin-top:1.6rem">
+        <a class="btn" href="https://civoria.es/u/5qydanc" target="_blank" rel="noopener">Afíliate al PAXE</a>
+        <a class="btn ghost" href="tablon.html">Lee La Almena</a>
+      </p>
+      <p class="nota">El PAXE es un partido ficticio dentro de
+        <a href="https://civoria.es/u/5qydanc" target="_blank" rel="noopener">Civoria</a>, juego de
+        simulación política. Instituciones reales; partidos, candidatos y resultados ficticios.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<div id="pieComun"></div>
+
+<script>
+window.PAXE_I18N_EXTRA = {
+  gl: {
+    'Candidatura · Cortes de Castilla y León · Ávila':'Candidatura · Cortes de Castela e León · Ávila',
+    'Ávila merece una voz':'Ávila merece unha voz','en las Cortes.':'nas Cortes.',
+    'Secretario general del PAXE':'Secretario xeral do PAXE','Alcalde de Fontiveros':'Alcalde de Fontiveros',
+    'Lista por Ávila':'Lista por Ávila','Afíliate al PAXE':'Afíliate ao PAXE','Ver el programa':'Ver o programa',
+    'El candidato':'O candidato','De Fontiveros':'De Fontiveros','a las Cortes.':'ás Cortes.',
+    'Programa para Ávila':'Programa para Ávila','Tres pilares,':'Tres piares,','medidas concretas.':'medidas concretas.',
+    'Calculadora de escaños':'Calculadora de escanos','¿Cuánto voto necesita Ávila':'Canto voto necesita Ávila',
+    'para entrar?':'para entrar?','Voto provincial del PAXE':'Voto provincial do PAXE',
+    'Elecciones autonómicas':'Eleccións autonómicas','La cita es el miércoles.':'A cita é o mércores.',
+    'Ávila, en el mapa.':'Ávila, no mapa.','Lee La Almena':'Le A Almena'
+  },
+  ca: {
+    'Candidatura · Cortes de Castilla y León · Ávila':'Candidatura · Corts de Castella i Lleó · Àvila',
+    'Ávila merece una voz':'Àvila mereix una veu','en las Cortes.':'a les Corts.',
+    'Secretario general del PAXE':'Secretari general del PAXE','Alcalde de Fontiveros':'Alcalde de Fontiveros',
+    'Lista por Ávila':'Llista per Àvila','Afíliate al PAXE':'Afilia’t al PAXE','Ver el programa':'Veure el programa',
+    'El candidato':'El candidat','De Fontiveros':'De Fontiveros','a las Cortes.':'a les Corts.',
+    'Programa para Ávila':'Programa per a Àvila','Tres pilares,':'Tres pilars,','medidas concretas.':'mesures concretes.',
+    'Calculadora de escaños':'Calculadora d’escons','¿Cuánto voto necesita Ávila':'Quant vot necessita Àvila',
+    'para entrar?':'per entrar?','Voto provincial del PAXE':'Vot provincial del PAXE',
+    'Elecciones autonómicas':'Eleccions autonòmiques','La cita es el miércoles.':'La cita és el dimecres.',
+    'Ávila, en el mapa.':'Àvila, al mapa.','Lee La Almena':'Llegeix La Almena'
+  },
+  va: {
+    'Candidatura · Cortes de Castilla y León · Ávila':'Candidatura · Corts de Castella i Lleó · Àvila',
+    'Ávila merece una voz':'Àvila mereix una veu','en las Cortes.':'en les Corts.',
+    'Secretario general del PAXE':'Secretari general del PAXE','Alcalde de Fontiveros':'Alcalde de Fontiveros',
+    'Lista por Ávila':'Llista per Àvila',"Afíliate al PAXE":"Afilia't al PAXE",'Ver el programa':'Vore el programa',
+    'El candidato':'El candidat','De Fontiveros':'De Fontiveros','a las Cortes.':'a les Corts.',
+    'Programa para Ávila':'Programa per a Àvila','Tres pilares,':'Tres pilars,','medidas concretas.':'mesures concretes.',
+    'Calculadora de escaños':"Calculadora d'escons",'¿Cuánto voto necesita Ávila':'Quant vot necessita Àvila',
+    'para entrar?':'per a entrar?','Voto provincial del PAXE':'Vot provincial del PAXE',
+    'Elecciones autonómicas':'Eleccions autonòmiques','La cita es el miércoles.':'La cita és el dimecres.',
+    'Ávila, en el mapa.':'Àvila, en el mapa.','Lee La Almena':'Llig La Almena'
+  },
+  eu: {
+    'Candidatura · Cortes de Castilla y León · Ávila':'Hautagaitza · Gaztela eta Leongo Gorteak · Ávila',
+    'Ávila merece una voz':'Ávilak ahots bat merezi du','en las Cortes.':'Gorteetan.',
+    'Secretario general del PAXE':'PAXEko idazkari nagusia','Alcalde de Fontiveros':'Fontiverosko alkatea',
+    'Lista por Ávila':'Ávilako zerrenda','Afíliate al PAXE':'Afiliatu PAXEra','Ver el programa':'Ikusi programa',
+    'El candidato':'Hautagaia','De Fontiveros':'Fontiverostik','a las Cortes.':'Gorteetara.',
+    'Programa para Ávila':'Ávilarako programa','Tres pilares,':'Hiru zutabe,','medidas concretas.':'neurri zehatzak.',
+    'Calculadora de escaños':'Aulki-kalkulagailua','¿Cuánto voto necesita Ávila':'Zenbat boto behar du Ávilak',
+    'para entrar?':'sartzeko?','Voto provincial del PAXE':'PAXEren probintzia-botoa',
+    'Elecciones autonómicas':'Autonomia-hauteskundeak','La cita es el miércoles.':'Hitzordua asteazkena da.',
+    'Ávila, en el mapa.':'Ávila, mapan.','Lee La Almena':'Irakurri La Almena'
+  }
+};
+</script>
+<script src="assets/comun.js"></script>
+<script>
+(function () {
+  var ESCANOS = 7, BARRERA = 3;
+  // Reparto supuesto del voto restante entre tres fuerzas (simulación propia).
+  var RESTO = [
+    { nombre: 'Fuerza A', parte: 0.485 },
+    { nombre: 'Fuerza B', parte: 0.335 },
+    { nombre: 'Fuerza C', parte: 0.18 }
+  ];
+  var fmt = function (n) { return n.toFixed(1).replace('.', ','); };
+
+  function reparto(votoPaxe) {
+    var resto = 100 - votoPaxe;
+    var partidos = [{ nombre: 'PAXE', voto: votoPaxe }].concat(
+      RESTO.map(function (f) { return { nombre: f.nombre, voto: resto * f.parte }; }));
+    return { partidos: partidos, escanos: window.PAXE.dhondt(partidos, ESCANOS, BARRERA) };
+  }
+
+  // Umbral del primer escaño: barrido en vivo con la misma D'Hondt de la calculadora.
+  function umbralPrimerEscano() {
+    for (var v = 0; v <= 4000; v++) {
+      if (reparto(v / 100).escanos.PAXE >= 1) return v / 100;
+    }
+    return null;
+  }
+  var umbral = umbralPrimerEscano();
+
+  var slider = document.getElementById('votoPaxe');
+  var votoValor = document.getElementById('votoValor');
+  var resultado = document.getElementById('calcResultado');
+  var fuerzasEl = document.getElementById('calcFuerzas');
+  var umbralValor = document.getElementById('umbralValor');
+  var umbralTexto = document.getElementById('umbralTexto');
+
+  function pintar() {
+    var voto = parseFloat(slider.value);
+    var r = reparto(voto);
+    var escPaxe = r.escanos.PAXE || 0;
+    votoValor.textContent = fmt(voto);
+    resultado.innerHTML = escPaxe === 0
+      ? 'Con el ' + fmt(voto) + ' % el PAXE <em>se queda fuera</em> de las Cortes por Ávila.'
+      : 'Con el ' + fmt(voto) + ' % el PAXE entra en las Cortes con <em>' + escPaxe +
+        (escPaxe === 1 ? ' escaño' : ' escaños') + '</em> por Ávila.';
+    fuerzasEl.innerHTML = r.partidos.map(function (p) {
+      var esc = r.escanos[p.nombre] || 0;
+      return '<div class="fuerza' + (p.nombre === 'PAXE' ? ' paxe' : '') + '">' +
+        '<div class="fuerza-top"><span>' + window.PAXE.esc(p.nombre) + ' · ' + fmt(p.voto) + ' %</span>' +
+        '<span class="esc">' + esc + ' <small>' + (esc === 1 ? 'escaño' : 'escaños') + '</small></span></div>' +
+        '<div class="barra"><i style="width:' + Math.max(0, Math.min(100, p.voto)) + '%"></i></div></div>';
+    }).join('');
+    if (umbral !== null) {
+      umbralValor.textContent = '≈ ' + fmt(umbral) + ' % del voto provincial';
+      umbralTexto.textContent = voto >= umbral
+        ? 'Estás ' + fmt(voto - umbral) + ' puntos por encima del umbral: el escaño entra en el reparto.'
+        : (umbral - voto < 0.1
+          ? 'Estás a las puertas del primer escaño: un empujón más y entra en el reparto.'
+          : 'Faltan ' + fmt(umbral - voto) + ' puntos para alcanzar el primer escaño con este reparto del resto.');
+    }
+  }
+  slider.addEventListener('input', pintar);
+  pintar();
+
+  // Cuenta atrás a las autonómicas: miércoles 21:00 peninsular.
+  var cita = window.PAXE.proximaCita(3, 21);
+  var fechaCita = document.getElementById('fechaCita');
+  if (fechaCita) {
+    fechaCita.textContent = cita.toLocaleDateString('es-ES',
+      { weekday: 'long', day: 'numeric', month: 'long' }) + ' a las 21:00';
+  }
+  window.PAXE.cuentaAtras(document.getElementById('cuentaAtras'), cita);
+
+  // Datos dinámicos del partido (con los valores actuales como respaldo en el HTML).
+  window.PAXE.datos().then(function (d) {
+    if (Array.isArray(d.miembros)) {
+      document.getElementById('statAfiliados').textContent = d.miembros.length;
+      var el = d.miembros.filter(function (m) { return m.nombre === 'amsalejandro27'; })[0];
+      if (el && el.cifras) {
+        var chips = ['Fontiveros · 51 % y mayoría absoluta'];
+        if (el.cifras.satisfaccion != null) chips.push('Satisfacción vecinal ' + el.cifras.satisfaccion + '/100');
+        if (el.cifras.reputacion != null) chips.push('Reputación ' + el.cifras.reputacion);
+        document.getElementById('datosGestion').innerHTML = chips.map(function (c) {
+          return '<span class="chip">' + window.PAXE.esc(c) + '</span>';
+        }).join('');
+      }
+    }
+    if (d.alcaldias != null) document.getElementById('statAlcaldias').textContent = d.alcaldias;
+    if (d.oposicion != null) document.getElementById('statOposicion').textContent = d.oposicion;
+    if (d.ranking != null) document.getElementById('statRanking').textContent = d.ranking + '.º';
+  }).catch(function () { /* quedan las cifras de respaldo del HTML */ });
+})();
+</script>
+</body>
+</html>

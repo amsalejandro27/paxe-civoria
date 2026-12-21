@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elecciones · PAXE — Partido Abulense por España</title>
+<meta name="description" content="Escrutinio y resultados del PAXE en Civoria: municipales los domingos y autonómicas los miércoles, a las 21:00. Ávila, en el mapa.">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,600;1,9..144,900&family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/comun.css">
+<style>
+  .subhero{isolation:isolate}
+  .subhero-foto{position:absolute;inset:0;z-index:-1}
+  .subhero-foto img{width:100%;height:100%;object-fit:cover;object-position:center 62%}
+  .subhero-foto::after{content:"";position:absolute;inset:0;
+    background:linear-gradient(100deg,rgba(6,26,16,.94) 0%,rgba(6,26,16,.78) 52%,rgba(6,26,16,.34) 100%),
+               linear-gradient(to top,rgba(6,26,16,.92),transparent 55%)}
+  .subhero .kicker{color:var(--lime)}
+  .citas-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem}
+  .cita-card{border-top:8px solid var(--lime)}
+  .cita-card h3{font-size:1.9rem}
+  .cita-fecha{font-weight:800;color:#4d7c0f}
+  html.oscuro .cita-fecha{color:var(--lime)}
+  .cita-card .cuenta-atras div{min-width:82px;padding:.85rem 1rem}
+  .cita-card .cuenta-atras b{font-size:1.8rem}
+  /* Escrutinio */
+  .escrutinio-sec{background:var(--ink);color:var(--cream)}
+  .escrutinio-sec .sec-head .kicker{color:var(--lime)}
+  .escrutinio-sec .sec-head .kicker::before{background:var(--lime)}
+  .escrutinio-sec h2 em{color:var(--lime)}
+  .escrutinio-sec .lead{color:#cfdcc4}
+  .escrutinio-totales{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4rem;margin-bottom:2.2rem;
+    border-block:1px solid rgba(255,255,255,.22);padding:1.6rem 0}
+  .escrutinio-totales b{font-family:var(--serif);font-size:clamp(2.2rem,5vw,3.4rem);font-weight:900;
+    color:var(--lime);display:block;line-height:1}
+  .escrutinio-totales span{font-size:.74rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:#dfe8d2}
+  .escrutinio-totales small{display:block;color:#b9c8ab;font-size:.88rem;margin-top:.35rem;line-height:1.45}
+  .escrutinio-card{background:var(--ink-2);border:1px solid rgba(184,230,46,.3);border-radius:22px;
+    padding:1.7rem 1.8rem;color:var(--cream);transition:transform .25s,border-color .25s}
+  .escrutinio-card:hover{transform:translateY(-4px);border-color:var(--lime)}
+  .escrutinio-card .meta{color:var(--lime)}
+  .escrutinio-top{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap}
+  .escrutinio-top h3{font-family:var(--serif);font-size:2rem;font-weight:900;line-height:1.1}
+  .escrutinio-concejales{font-family:var(--serif);font-weight:900;font-size:1.15rem;color:var(--lime);white-space:nowrap}
+  .escrutinio-concejales small{color:#b9c8ab;font-family:var(--sans);font-weight:700;font-size:.8rem}
+  .barra-pleno{display:flex;height:20px;border-radius:999px;overflow:hidden;margin:1.1rem 0 .7rem;
+    background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25)}
+  .barra-pleno i{display:block;height:100%}
+  .barra-pleno.sin-desglose{background:repeating-linear-gradient(45deg,rgba(255,255,255,.14) 0 10px,transparent 10px 20px)}
+  .leyenda-pleno{display:flex;flex-wrap:wrap;gap:.35rem 1.1rem;font-size:.9rem;font-weight:700;color:#e6efda}
+  .leyenda-pleno span{display:inline-flex;align-items:center;gap:.45rem}
+  .leyenda-pleno i{width:12px;height:12px;border-radius:50%;border:2px solid #fff;display:inline-block}
+  .escrutinio-lectura{color:#cfdcc4;margin-top:1rem;line-height:1.6}
+  .escrutinio-card .chip{margin-top:1rem}
+  .escrutinio-card .chip.oposicion{background:var(--cream)}
+  .escrutinio-card .chip.coalicion{background:#f3d27a}
+  .escrutinio-sec .nota{color:#b9c8ab}
+  /* Resultados */
+  .resultado-card{transition:transform .25s,box-shadow .25s}
+  .resultado-card:hover{transform:translateY(-4px);box-shadow:0 18px 36px rgba(10,36,24,.14)}
+  .resultado-top{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap;margin-bottom:1rem}
+  .resultado-top h3{font-size:1.9rem;margin:0}
+  .partido-fila-r{margin-top:.85rem}
+  .partido-top{display:flex;justify-content:space-between;align-items:baseline;gap:.8rem;font-weight:800}
+  .partido-top .voto{font-family:var(--serif);font-size:1.25rem;font-weight:900;white-space:nowrap}
+  .partido-top .detalle{color:var(--muted);font-weight:700;font-size:.88rem}
+  .sello{font-size:.66rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase;
+    padding:.18rem .6rem;border-radius:999px;vertical-align:middle;margin-left:.45rem;white-space:nowrap}
+  .sello.oficial{background:var(--lime);border:1.5px solid var(--ink);color:var(--ink)}
+  .sello.estimacion{background:#fff3c4;border:1.5px solid var(--gold);color:#6b4e12}
+  html.oscuro .sello.estimacion{background:#3a2f10;color:#f3d27a}
+  .resultado-card .nota{margin-top:1.2rem;font-size:.88rem}
+  /* Archivo */
+  .archivo-lista{list-style:none;border-top:2px solid var(--ink)}
+  html.oscuro .archivo-lista{border-top-color:var(--lime)}
+  .archivo-lista li{display:grid;grid-template-columns:1.2fr repeat(4,.8fr);gap:1rem;align-items:baseline;
+    padding:1.15rem .2rem;border-bottom:1px solid var(--line)}
+  .archivo-lista time{font-family:var(--serif);font-size:1.25rem;font-weight:900}
+  .archivo-lista .hito{display:block;font-family:var(--sans);font-size:.72rem;font-weight:800;
+    letter-spacing:.14em;text-transform:uppercase;color:#4d7c0f;margin-top:.2rem}
+  html.oscuro .archivo-lista .hito{color:var(--lime)}
+  .archivo-lista b{font-family:var(--serif);font-size:1.5rem;font-weight:900;display:block;line-height:1.1}
+  .archivo-lista span{font-size:.7rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+  .cta-sec{padding:0}
+  .cta-grid{display:grid;grid-template-columns:1fr 1fr;min-height:480px}
+  .cta-foto{position:relative;overflow:hidden}
+  .cta-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .cta-body{background:var(--ink);color:var(--cream);display:flex;flex-direction:column;justify-content:center;
+    padding:4.5rem clamp(2rem,6vw,5rem)}
+  .cta-body .kicker{color:var(--lime)}
+  .cta-body h2{color:#fff}
+  .cta-body h2 em{color:var(--lime)}
+  .cta-body p{color:#cfdcc4;max-width:52ch}
+  .cta-botones{display:flex;gap:1rem;flex-wrap:wrap;margin-top:2rem}
+  @media (max-width:900px){
+    .citas-grid,.cta-grid{grid-template-columns:1fr}
+    .escrutinio-totales{grid-template-columns:1fr 1fr}
+    .archivo-lista li{grid-template-columns:1fr 1fr}
+    .cta-foto{min-height:300px}
+  }
+  @media (prefers-reduced-motion:reduce){.escrutinio-card,.resultado-card{transition:none}
+    .escrutinio-card:hover,.resultado-card:hover{transform:none}}
+</style>
+</head>
+<body>
+<div id="navComun"></div>
+<main>
+  <header class="subhero">
+    <div class="subhero-foto" aria-hidden="true"><img src="assets/avila-noche.jpg" alt=""></div>
+    <div class="wrap">
+      <span class="kicker">Domingos y miércoles, 21:00</span>
+      <h1><em>Elecciones</em></h1>
+      <p class="lead">En Civoria se vota cada semana: municipales los domingos y autonómicas los
+      miércoles, siempre a las 21:00. Aquí están la cuenta atrás, el escrutinio de la última noche
+      electoral y el archivo completo del PAXE.</p>
+    </div>
+  </header>
+
+  <section aria-labelledby="citas-titulo">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Próximas citas</span>
+        <h2 id="citas-titulo">Cuenta <em>atrás</em></h2>
+        <p class="lead">Hora peninsular. Cuando el reloj llega a cero, se abren las urnas.</p>
+      </div>
+      <div class="citas-grid">
+        <article class="card cita-card">
+          <p class="meta">Domingo · 21:00</p>
+          <h3>Municipales</h3>
+          <p class="cita-fecha" id="fechaMunicipales"></p>
+          <div class="cuenta-atras" id="cuentaMunicipales" aria-label="Cuenta atrás para las municipales"></div>
+          <p>Defendemos Fontiveros, Mironcillo y San Martín del Pimpollar, y peleamos cada
+          concejal en Ávila y Allariz.</p>
+        </article>
+        <article class="card cita-card">
+          <p class="meta">Miércoles · 21:00</p>
+          <h3>Autonómicas</h3>
+          <p class="cita-fecha" id="fechaAutonomicas"></p>
+          <div class="cuenta-atras" id="cuentaAutonomicas" aria-label="Cuenta atrás para las autonómicas"></div>
+          <p>El siguiente escalón: llevar la voz de los pueblos a las Cortes de Castilla y León.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="escrutinio-sec" aria-labelledby="escrutinio-titulo">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker" id="escrutinioFecha">Últimas municipales</span>
+        <h2 id="escrutinio-titulo">Escrutinio · <em>100 % escrutado</em></h2>
+        <p class="lead">El recuento, municipio a municipio: concejales de cada pleno y la lectura
+        de la noche. Los porcentajes que se muestran son solo los oficiales publicados por Civoria.</p>
+      </div>
+      <div class="escrutinio-totales" id="escrutinioTotales"></div>
+      <div class="grid" id="escrutinioTarjetas"><p class="nota">Cargando el escrutinio…</p></div>
+      <p class="nota">Fuente: resultados oficiales de Civoria recogidos en la ficha del partido.
+      Donde no hay desglose público de concejales, se dice tal cual: no se inventa ningún reparto.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="resultados-titulo">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Pleno a pleno</span>
+        <h2 id="resultados-titulo">Resultados <em>por pueblo</em></h2>
+        <p class="lead">Voto y concejales por fuerza en cada municipio con presencia del PAXE.
+        Lo oficial va sellado como oficial; el resto es estimación propia y va etiquetada como tal.</p>
+      </div>
+      <div class="grid" id="resultados"><p class="nota">Cargando los resultados…</p></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="parte-titulo" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Cada semana</span>
+        <h2 id="parte-titulo">Parte <em>semanal</em></h2>
+      </div>
+      <div id="parteSemanal"><p class="nota">Cargando el parte…</p></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="archivo-titulo" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Memoria electoral</span>
+        <h2 id="archivo-titulo">Archivo de <em>noches electorales</em></h2>
+        <p class="lead">Todos los hitos registrados del partido: afiliados, alcaldías, oposición
+        y ranking nacional en cada fecha.</p>
+      </div>
+      <ul class="archivo-lista" id="archivo"><li><span>Cargando el archivo…</span></li></ul>
+      <p class="nota" id="notaFuente"></p>
+    </div>
+  </section>
+
+  <section class="cta-sec" aria-labelledby="cta-titulo">
+    <div class="cta-grid">
+      <div class="cta-foto"><img src="assets/muralla-real.jpg" alt="La muralla de Ávila" loading="lazy"></div>
+      <div class="cta-body">
+        <span class="kicker">La próxima noche electoral</span>
+        <h2 id="cta-titulo">Preséntate <em>por tu pueblo</em></h2>
+        <p>La candidatura se prepara con tiempo y los pactos se calculan antes de que cierren las
+        urnas. Mira cómo presentarte y prueba el pactómetro con los plenos actuales.</p>
+        <div class="cta-botones">
+          <a class="btn" href="candidatura.html">Candidatura</a>
+          <a class="btn ghost" href="herramientas.html#pactometro">Pactómetro</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<div id="pieComun"></div>
+
+<script>
+window.PAXE_I18N_EXTRA = {
+  gl:{'Domingos y miércoles, 21:00':'Domingos e mércores, 21:00','Próximas citas':'Próximas citas',
+    'Cuenta':'Conta','atrás':'atrás','Municipales':'Municipais','Autonómicas':'Autonómicas',
+    'Domingo · 21:00':'Domingo · 21:00','Miércoles · 21:00':'Mércores · 21:00',
+    'Últimas municipales':'Últimas municipais','Escrutinio ·':'Escrutinio ·','100 % escrutado':'100 % escrutado',
+    'Alcaldías ganadas':'Alcaldías gañadas','Concejales del PAXE':'Concelleiros do PAXE',
+    'Municipios con representación':'Municipios con representación','En la oposición':'Na oposición',
+    'Pleno a pleno':'Pleno a pleno','Resultados':'Resultados','por pueblo':'por pobo',
+    'Cada semana':'Cada semana','Parte':'Parte','semanal':'semanal',
+    'Memoria electoral':'Memoria electoral','Archivo de':'Arquivo de','noches electorales':'noites electorais',
+    'La próxima noche electoral':'A próxima noite electoral','Preséntate':'Preséntate','por tu pueblo':'polo teu pobo',
+    'Pactómetro':'Pactómetro','Alcaldía':'Alcaldía','Mayoría absoluta':'Maioría absoluta',
+    'Oficial':'Oficial','Estimación propia':'Estimación propia','concejales':'concelleiros',
+    'Sin desglose público':'Sen desglose público','Noche electoral':'Noite electoral','Hito':'Fito'},
+  ca:{'Domingos y miércoles, 21:00':'Diumenges i dimecres, 21:00','Próximas citas':'Pròximes cites',
+    'Cuenta':'Compte','atrás':'enrere','Municipales':'Municipals','Autonómicas':'Autonòmiques',
+    'Domingo · 21:00':'Diumenge · 21:00','Miércoles · 21:00':'Dimecres · 21:00',
+    'Últimas municipales':'Últimes municipals','Escrutinio ·':'Escrutini ·','100 % escrutado':'100 % escrutat',
+    'Alcaldías ganadas':'Alcaldies guanyades','Concejales del PAXE':'Regidors del PAXE',
+    'Municipios con representación':'Municipis amb representació',
+    'Pleno a pleno':'Ple a ple','Resultados':'Resultats','por pueblo':'per poble',
+    'Cada semana':'Cada setmana','Parte':'Part','semanal':'setmanal',
+    'Memoria electoral':'Memòria electoral','Archivo de':'Arxiu de','noches electorales':'nits electorals',
+    'La próxima noche electoral':'La pròxima nit electoral','Preséntate':'Presenta’t','por tu pueblo':'pel teu poble',
+    'Pactómetro':'Pactòmetre','Alcaldía':'Alcaldia','Mayoría absoluta':'Majoria absoluta',
+    'Oficial':'Oficial','Estimación propia':'Estimació pròpia','concejales':'regidors',
+    'Sin desglose público':'Sense desglossament públic','Noche electoral':'Nit electoral','Hito':'Fita'},
+  va:{'Domingos y miércoles, 21:00':'Diumenges i dimecres, 21:00','Próximas citas':'Pròximes cites',
+    'Cuenta':'Compte','atrás':'arrere','Municipales':'Municipals','Autonómicas':'Autonòmiques',
+    'Domingo · 21:00':'Diumenge · 21:00','Miércoles · 21:00':'Dimecres · 21:00',
+    'Últimas municipales':'Últimes municipals','Escrutinio ·':'Escrutini ·','100 % escrutado':'100 % escrutat',
+    'Alcaldías ganadas':'Alcaldies guanyades','Concejales del PAXE':'Regidors del PAXE',
+    'Municipios con representación':'Municipis amb representació',
+    'Pleno a pleno':'Ple a ple','Resultados':'Resultats','por pueblo':'per poble',
+    'Cada semana':'Cada setmana','Parte':'Part','semanal':'setmanal',
+    'Memoria electoral':'Memòria electoral','Archivo de':'Arxiu de','noches electorales':'nits electorals',
+    'La próxima noche electoral':'La pròxima nit electoral','Preséntate':'Presenta’t','por tu pueblo':'pel teu poble',
+    'Pactómetro':'Pactòmetre','Alcaldía':'Alcaldia','Mayoría absoluta':'Majoria absoluta',
+    'Oficial':'Oficial','Estimación propia':'Estimació pròpia','concejales':'regidors',
+    'Sin desglose público':'Sense desglossament públic','Noche electoral':'Nit electoral','Hito':'Fita'},
+  eu:{'Domingos y miércoles, 21:00':'Igande eta asteazkenetan, 21:00','Próximas citas':'Hurrengo hitzorduak',
+    'Cuenta':'Atzera','atrás':'kontaketa','Municipales':'Udal hauteskundeak','Autonómicas':'Autonomikoak',
+    'Domingo · 21:00':'Igandea · 21:00','Miércoles · 21:00':'Asteazkena · 21:00',
+    'Últimas municipales':'Azken udal hauteskundeak','Escrutinio ·':'Zenbaketa ·','100 % escrutado':'% 100 zenbatuta',
+    'Alcaldías ganadas':'Irabazitako alkatetzak','Concejales del PAXE':'PAXEren zinegotziak',
+    'Municipios con representación':'Ordezkaritza duten udalerriak',
+    'Pleno a pleno':'Osokoz osoko','Resultados':'Emaitzak','por pueblo':'herriz herri',
+    'Cada semana':'Astero','Parte':'Asteko','semanal':'partea',
+    'Memoria electoral':'Hauteskunde-memoria','Archivo de':'Artxiboa:','noches electorales':'hauteskunde-gauak',
+    'La próxima noche electoral':'Hurrengo hauteskunde-gaua','Preséntate':'Aurkeztu','por tu pueblo':'zure herriaren alde',
+    'Pactómetro':'Paktometroa','Alcaldía':'Alkatetza','Mayoría absoluta':'Gehiengo absolutua',
+    'Oficial':'Ofiziala','Estimación propia':'Estimazio propioa','concejales':'zinegotzi',
+    'Sin desglose público':'Banaketa publikorik gabe','Noche electoral':'Hauteskunde-gaua','Hito':'Mugarria'}
+};
+</script>
+<script src="assets/comun.js"></script>
+<script>
+(function(){
+  const {esc, slug, datos, proximaCita, cuentaAtras} = window.PAXE;
+  const num = n => Number(n).toLocaleString('es-ES');
+  const pct = v => Number(v).toLocaleString('es-ES',{maximumFractionDigits:1}) + ' %';
+  const fechaLarga = iso => new Date(iso + 'T12:00:00')
+    .toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  const fechaCorta = iso => new Date(iso + 'T12:00:00')
+    .toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'});
+  // data.json mezcla ISO (historial) y dd-mm-aaaa (fuerzas)
+  const aISO = f => /^\d{4}-\d{2}-\d{2}$/.test(f || '') ? f
+    : (f || '').split('-').reverse().join('-');
+
+  // ---- Cuenta atrás: municipales domingo 21:00, autonómicas miércoles 21:00 ----
+  const municipales = proximaCita(0, 21), autonomicas = proximaCita(3, 21);
+  const isoLocal = f => f.getFullYear() + '-' + String(f.getMonth() + 1).padStart(2,'0') +
+    '-' + String(f.getDate()).padStart(2,'0');
+  document.getElementById('fechaMunicipales').textContent =
+    fechaLarga(isoLocal(municipales)) + ' · 21:00';
+  document.getElementById('fechaAutonomicas').textContent =
+    fechaLarga(isoLocal(autonomicas)) + ' · 21:00';
+  cuentaAtras(document.getElementById('cuentaMunicipales'), municipales);
+  cuentaAtras(document.getElementById('cuentaAutonomicas'), autonomicas);
+
+  function parteSemanal(historial){
+    const h = [...(historial || [])].filter(r => r && r.fecha)
+      .sort((a,b) => a.fecha.localeCompare(b.fecha));
+    if (h.length < 2) return '<p class="nota">Aún no hay historial suficiente para el parte semanal.</p>';
+    const ult = h[h.length - 1];
+    const objetivo = new Date(ult.fecha + 'T12:00:00'); objetivo.setDate(objetivo.getDate() - 7);
+    const previos = h.slice(0, -1);
+    let ref = previos[0];
+    for (const r of previos) if (new Date(r.fecha + 'T12:00:00') <= objetivo) ref = r;
+    const delta = (a,b) => (a == null || b == null) ? '—'
+      : (a - b > 0 ? '+' : '') + num(a - b);
+    const ranking = (ult.ranking == null) ? '—'
+      : (ref.ranking == null ? 'Entra en el ' + num(ult.ranking) + '.º'
+        : num(ult.ranking) + '.º (' + delta(ref.ranking, ult.ranking) + ' puestos)');
+    return `<div class="parte-semanal">
+      <p class="meta" style="color:var(--lime)">${esc(fechaCorta(ref.fecha))} → ${esc(fechaCorta(ult.fecha))}</p>
+      <h3>La semana del PAXE, en cifras</h3>
+      <p>Variación entre el último registro y el de hace una semana (o el anterior disponible).</p>
+      <div class="cifras">
+        <div><b>${delta(ult.afiliados, ref.afiliados)}</b><span>Afiliados (${num(ult.afiliados ?? 0)})</span></div>
+        <div><b>${delta(ult.alcaldias, ref.alcaldias)}</b><span>Alcaldías (${num(ult.alcaldias ?? 0)})</span></div>
+        <div><b>${delta(ult.oposicion, ref.oposicion)}</b><span>En la oposición (${num(ult.oposicion ?? 0)})</span></div>
+        <div><b>${esc(ranking)}</b><span>Ranking nacional</span></div>
+      </div></div>`;
+  }
+
+  // ---- Escrutinio ----
+  function escrutinio(d){
+    const fuerzas = d.fuerzas || {};
+    const miembros = (d.miembros || []).filter(m => m.pueblo);
+    const fechas = Object.values(fuerzas).map(f => aISO(f.fecha)).filter(Boolean).sort();
+    if (fechas.length) document.getElementById('escrutinioFecha').textContent =
+      'Municipales · ' + fechaCorta(fechas[fechas.length - 1]);
+
+    // Concejales propios: solo listas del PAXE en solitario; la conjunta va aparte.
+    let propios = 0, conjunta = null;
+    for (const [pueblo, f] of Object.entries(fuerzas))
+      for (const p of (f.partidos || [])) {
+        if (p.nombre === 'PAXE') propios += p.concejales || 0;
+        else if (/PAXE/.test(p.nombre)) conjunta = {pueblo, nombre:p.nombre, concejales:p.concejales || 0};
+      }
+    const municipios = new Set([...miembros.map(m => m.pueblo), ...Object.keys(fuerzas)]).size;
+    document.getElementById('escrutinioTotales').innerHTML = [
+      [num(d.alcaldias ?? miembros.filter(m => m.estado === 'alcaldia').length), 'Alcaldías ganadas', ''],
+      [num(propios), 'Concejales del PAXE', conjunta
+        ? 'Más ' + num(conjunta.concejales) + ' en la lista conjunta ' + conjunta.nombre + ' de ' + conjunta.pueblo + '.'
+        : 'Sumando las listas propias.'],
+      [num(municipios), 'Municipios con representación', ''],
+      [num(d.oposicion ?? miembros.filter(m => m.estado === 'oposicion').length), 'En la oposición', '']
+    ].map(([v,etiqueta,pie]) =>
+      `<div><b>${esc(v)}</b><span>${etiqueta}</span>${pie ? `<small>${esc(pie)}</small>` : ''}</div>`).join('');
+
+    const orden = {alcaldia:0, oposicion:1};
+    document.getElementById('escrutinioTarjetas').innerHTML = [...miembros]
+      .sort((a,b) => (orden[a.estado] ?? 2) - (orden[b.estado] ?? 2))
+      .map(m => {
+        const f = fuerzas[m.pueblo];
+        const meta = [m.provincia, m.nombre].filter(Boolean).join(' · ');
+        if (!f || !(f.partidos || []).length) {
+          // Sin fuerzas registradas: alcaldía sí, concejales no se inventan.
+          return `<article class="escrutinio-card">
+            <p class="meta">${esc(meta)}</p>
+            <div class="escrutinio-top"><h3>${esc(m.pueblo)}</h3></div>
+            <div class="barra-pleno sin-desglose" role="img"
+              aria-label="Sin desglose público de concejales"></div>
+            <p class="leyenda-pleno"><span>Sin desglose público</span></p>
+            <span class="chip">${esc(m.etiqueta || 'Alcaldía')}</span>
+            <p class="escrutinio-lectura">Alcaldía del PAXE sin desglose público de concejales
+            en los datos registrados: no se inventa ningún reparto.</p>
+          </article>`;
+        }
+        const pleno = f.pleno || (f.partidos || []).reduce((s,p) => s + (p.concejales || 0), 0);
+        const propia = f.partidos.find(p => p.nombre === 'PAXE');
+        const coal = f.partidos.find(p => p.nombre !== 'PAXE' && /PAXE/.test(p.nombre));
+        const referencia = propia || coal;
+        const mayoria = referencia && referencia.concejales * 2 > pleno;
+        const etiqueta = coal ? ['Gobierno en coalición · ' + coal.nombre, 'coalicion']
+          : m.estado === 'alcaldia'
+            ? [mayoria ? 'Alcaldía · mayoría absoluta' : 'Alcaldía', '']
+            : ['En la oposición', 'oposicion'];
+        const barra = f.partidos.map(p =>
+          `<i style="width:${pleno ? (p.concejales || 0) / pleno * 100 : 0}%;background:${esc(p.color || '#7fb800')}"
+              title="${esc(p.nombre)}: ${num(p.concejales || 0)}"></i>`).join('');
+        const leyenda = f.partidos.map(p =>
+          `<span><i style="background:${esc(p.color || '#7fb800')}"></i>${esc(p.nombre)}
+           · ${num(p.concejales || 0)}${p.real && p.voto != null ? ' · ' + pct(p.voto) : ''}</span>`).join('');
+        const lectura = coal
+          ? 'La lista conjunta ' + coal.nombre + ' ganó el pleno con ' + num(coal.concejales) +
+            ' de ' + num(pleno) + ' concejales' + (coal.real && coal.voto != null
+              ? ' y el ' + pct(coal.voto) + ' oficial del voto' : '') +
+            ': gobierno en coalición, con ' + m.nombre + ' por el PAXE.'
+          : m.estado === 'alcaldia'
+            ? (mayoria ? 'Mayoría absoluta: ' : 'Alcaldía con ') + num(propia.concejales) + ' de ' +
+              num(pleno) + ' concejales' + (propia.real && propia.voto != null
+                ? ' y el ' + pct(propia.voto) + ' oficial del voto' : '') +
+              '. ' + m.nombre + ' gobierna ' + m.pueblo + '.'
+            : 'Primer concejal del PAXE en un pleno de ' + num(pleno) + ': ' + m.nombre +
+              ' entra en la oposición y pone a ' + m.pueblo + ' en el mapa.';
+        return `<article class="escrutinio-card">
+          <p class="meta">${esc(meta)}</p>
+          <div class="escrutinio-top">
+            <h3>${esc(m.pueblo)}</h3>
+            <p class="escrutinio-concejales">${num(referencia ? referencia.concejales : 0)}/${num(pleno)}
+              <small>concejales</small></p>
+          </div>
+          <div class="barra-pleno" role="img"
+            aria-label="Reparto de concejales del pleno de ${esc(m.pueblo)}">${barra}</div>
+          <p class="leyenda-pleno">${leyenda}</p>
+          <span class="chip ${etiqueta[1]}">${esc(etiqueta[0])}</span>
+          <p class="escrutinio-lectura">${esc(lectura)}</p>
+        </article>`;
+      }).join('');
+  }
+
+  // ---- Resultados por pueblo ----
+  function resultados(d){
+    const fuerzas = d.fuerzas || {};
+    const provincias = {};
+    (d.miembros || []).forEach(m => { if (m.pueblo) provincias[m.pueblo] = m.provincia; });
+    const pueblos = Object.keys(fuerzas);
+    document.getElementById('resultados').innerHTML = pueblos.length ? pueblos.map(pueblo => {
+      const f = fuerzas[pueblo];
+      const filas = [...(f.partidos || [])].sort((a,b) => (b.voto || 0) - (a.voto || 0)).map(p => `
+        <div class="partido-fila-r">
+          <div class="partido-top">
+            <span>${esc(p.nombre)}<span class="sello ${p.real ? 'oficial' : 'estimacion'}">${p.real ? 'Oficial' : 'Estimación propia'}</span></span>
+            <span class="voto">${p.voto != null ? pct(p.voto) : '—'}</span>
+          </div>
+          <div class="barra"><i style="width:${Math.min(100, p.voto || 0)}%;background:${esc(p.color || '#7fb800')}"></i></div>
+          <p class="detalle">${p.concejales != null ? num(p.concejales) + ' concejales' : 'Sin concejales registrados'}</p>
+        </div>`).join('');
+      return `<article class="card resultado-card">
+        <div class="resultado-top">
+          <div><p class="meta">${esc([provincias[pueblo], f.fecha ? fechaCorta(aISO(f.fecha)) : ''].filter(Boolean).join(' · '))}</p>
+          <h3>${esc(pueblo)}</h3></div>
+          ${f.pleno ? `<span class="chip">Pleno de ${num(f.pleno)}</span>` : ''}
+        </div>
+        ${filas}
+        ${f.nota ? `<p class="nota">${esc(f.nota)}</p>` : ''}
+        <p class="nota"><a href="https://civoria.es/prensa/${slug(pueblo)}" target="_blank" rel="noopener">Prensa local de ${esc(pueblo)}</a></p>
+      </article>`;
+    }).join('') : '<p class="nota">Aún no hay resultados registrados.</p>';
+  }
+
+  // ---- Archivo ----
+  function archivo(d){
+    const h = [...(d.historial || [])].filter(r => r && r.fecha)
+      .sort((a,b) => b.fecha.localeCompare(a.fecha));
+    document.getElementById('archivo').innerHTML = h.length ? h.map(r => {
+      const domingo = new Date(r.fecha + 'T12:00:00').getDay() === 0;
+      return `<li>
+        <time datetime="${esc(r.fecha)}">${esc(fechaCorta(r.fecha))}
+          <span class="hito">${domingo ? 'Noche electoral' : 'Hito'}</span></time>
+        <div><b>${r.afiliados != null ? num(r.afiliados) : '—'}</b><span>Afiliados</span></div>
+        <div><b>${r.alcaldias != null ? num(r.alcaldias) : '—'}</b><span>Alcaldías</span></div>
+        <div><b>${r.oposicion != null ? num(r.oposicion) : '—'}</b><span>En la oposición</span></div>
+        <div><b>${r.ranking != null ? num(r.ranking) + '.º' : '—'}</b><span>Ranking nacional</span></div>
+      </li>`;
+    }).join('') : '<li><span>Aún no hay hitos registrados.</span></li>';
+  }
+
+  datos().then(d => {
+    escrutinio(d);
+    resultados(d);
+    archivo(d);
+    document.getElementById('parteSemanal').innerHTML = parteSemanal(d.historial);
+    document.getElementById('notaFuente').innerHTML =
+      'Fuente: ficha oficial del partido en Civoria' +
+      (d.actualizado ? ', actualizada el ' + esc(fechaCorta(d.actualizado)) : '') +
+      (d.fuente ? '. <a href="' + esc(d.fuente) + '" target="_blank" rel="noopener">Ver la ficha oficial</a>.' : '.');
+    if (window.PAXE_APLICAR_IDIOMA) window.PAXE_APLICAR_IDIOMA();
+  }).catch(() => {
+    document.getElementById('escrutinioTarjetas').innerHTML =
+      '<p class="nota">No se han podido cargar los datos ahora mismo. Vuelve a intentarlo en unos minutos.</p>';
+    document.getElementById('resultados').innerHTML = '';
+    document.getElementById('archivo').innerHTML = '';
+    document.getElementById('parteSemanal').innerHTML = '';
+  });
+})();
+</script>
+</body>
+</html>

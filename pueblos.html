@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nuestros pueblos · PAXE — Partido Abulense por España</title>
+<meta name="description" content="Los pueblos del PAXE en Civoria: alcaldías, oposición, cifras de gestión y objetivos prioritarios. Ávila, en el mapa.">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,600;1,9..144,900&family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/comun.css">
+<style>
+  .subhero{isolation:isolate}
+  .subhero-foto{position:absolute;inset:0;z-index:-1}
+  .subhero-foto img{width:100%;height:100%;object-fit:cover;object-position:center 58%}
+  .subhero-foto::after{content:"";position:absolute;inset:0;
+    background:linear-gradient(100deg,rgba(6,26,16,.94) 0%,rgba(6,26,16,.78) 52%,rgba(6,26,16,.34) 100%),
+               linear-gradient(to top,rgba(6,26,16,.92),transparent 55%)}
+  .subhero .kicker{color:var(--lime)}
+  .resumen{display:flex;gap:2.6rem;flex-wrap:wrap;margin-top:2.6rem;border-top:1px solid rgba(255,255,255,.28);padding-top:1.5rem}
+  .resumen div b{font-family:var(--serif);font-size:2.3rem;font-weight:900;color:var(--lime);display:block;line-height:1}
+  .resumen div span{font-size:.74rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#dfe8d2}
+  .pueblo-card{padding:0;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+  .pueblo-card:hover{transform:translateY(-5px);box-shadow:0 20px 40px rgba(10,36,24,.16)}
+  .pueblo-foto{height:210px;overflow:hidden;position:relative;flex:none}
+  .pueblo-foto img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+  .pueblo-card:hover .pueblo-foto img{transform:scale(1.05)}
+  .pueblo-foto .chip{position:absolute;left:1rem;bottom:1rem;margin:0;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+  .pueblo-foto .chip.oposicion{background:var(--cream)}
+  .pueblo-foto .chip.sinpueblo{background:var(--stone)}
+  .pueblo-body{padding:1.6rem 1.7rem 1.8rem;display:flex;flex-direction:column;flex:1}
+  .pueblo-body h3{font-size:1.85rem;margin:.35rem 0 .2rem}
+  .pueblo-quien{font-weight:800}
+  .pueblo-cargo{color:#4d7c0f;font-weight:700;font-size:.94rem;margin-bottom:.4rem}
+  html.oscuro .pueblo-cargo{color:var(--lime)}
+  .cifras-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem .8rem;margin-top:1.3rem;
+    border-top:1px solid var(--line);padding-top:1.2rem}
+  .cifras-grid b{font-family:var(--serif);font-size:1.55rem;font-weight:900;display:block;line-height:1}
+  .cifras-grid span{font-size:.68rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+  .sin-cifras{margin-top:1.3rem;border-top:1px solid var(--line);padding-top:1.1rem;color:var(--muted);font-size:.95rem}
+  .pueblo-enlaces{display:flex;gap:1.2rem;flex-wrap:wrap;margin-top:auto;padding-top:1.4rem}
+  .pueblo-enlaces a{font-weight:800;text-decoration:none;border-bottom:3px solid var(--lime);padding-bottom:.1rem}
+  .pueblo-enlaces a:hover{color:#4d7c0f}
+  .objetivos-sec{background:var(--ink);color:var(--cream)}
+  .objetivos-sec .sec-head .kicker{color:var(--lime)}
+  .objetivos-sec .sec-head .kicker::before{background:var(--lime)}
+  .objetivos-sec h2 em{color:var(--lime)}
+  .objetivos-sec .lead{color:#cfdcc4}
+  .objetivos-grid-p{display:grid;grid-template-columns:1.05fr .95fr;gap:3rem;align-items:center}
+  .objetivos-foto{border-radius:24px;overflow:hidden;border:1px solid rgba(184,230,46,.35)}
+  .objetivos-foto img{width:100%;height:100%;min-height:340px;object-fit:cover}
+  .objetivo-lista{list-style:none;border-top:1px solid rgba(255,255,255,.2);margin:1.6rem 0}
+  .objetivo-lista li{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;
+    padding:.95rem .2rem;border-bottom:1px solid rgba(255,255,255,.2)}
+  .objetivo-lista b{font-family:var(--serif);font-size:1.45rem;font-weight:900}
+  .objetivo-lista a{color:var(--lime);font-weight:800;text-decoration:none;white-space:nowrap}
+  .objetivo-lista a:hover{text-decoration:underline}
+  .objetivos-cta{display:flex;gap:1rem;flex-wrap:wrap;margin-top:1.8rem}
+  .cta-sec{padding:0}
+  .cta-grid{display:grid;grid-template-columns:1fr 1fr;min-height:480px}
+  .cta-foto{position:relative;overflow:hidden}
+  .cta-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .cta-body{background:var(--ink);color:var(--cream);display:flex;flex-direction:column;justify-content:center;
+    padding:4.5rem clamp(2rem,6vw,5rem)}
+  .cta-body .kicker{color:var(--lime)}
+  .cta-body h2{color:#fff}
+  .cta-body h2 em{color:var(--lime)}
+  .cta-body p{color:#cfdcc4;max-width:52ch}
+  @media (max-width:900px){.objetivos-grid-p,.cta-grid{grid-template-columns:1fr}.cta-foto{min-height:300px}}
+  @media (prefers-reduced-motion:reduce){.pueblo-card,.pueblo-foto img{transition:none}.pueblo-card:hover{transform:none}}
+</style>
+</head>
+<body>
+<div id="navComun"></div>
+<main>
+  <header class="subhero">
+    <div class="subhero-foto" aria-hidden="true"><img src="assets/muralla-real.jpg" alt=""></div>
+    <div class="wrap">
+      <span class="kicker">Presencia municipal</span>
+      <h1>Nuestros <em>pueblos</em></h1>
+      <p class="lead">Pueblo a pueblo, institución a institución. Estas son las fichas de cada
+      afiliado con su municipio, su cargo y —donde gobernamos— las cifras de gestión que publica Civoria.</p>
+      <div class="resumen" id="resumen" aria-label="Resumen del partido"></div>
+    </div>
+  </header>
+
+  <section aria-labelledby="fichas-titulo">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Ficha por ficha</span>
+        <h2 id="fichas-titulo">Dónde estamos <em>ya</em></h2>
+        <p class="lead">Alcaldías con mayoría, oposición que vigila y una afiliada buscando su pueblo.
+        Datos de la ficha oficial del partido en Civoria, actualizados a diario.</p>
+      </div>
+      <div class="grid" id="fichas"><p class="nota">Cargando las fichas…</p></div>
+      <p class="nota" id="notaFuente"></p>
+    </div>
+  </section>
+
+  <section class="objetivos-sec" aria-labelledby="objetivos-titulo">
+    <div class="wrap">
+      <div class="objetivos-grid-p">
+        <div>
+          <div class="sec-head" style="margin-bottom:0">
+            <span class="kicker">Mapa de objetivos</span>
+            <h2 id="objetivos-titulo">Los próximos <em>en el mapa</em></h2>
+            <p class="lead">La presidencia marca los objetivos prioritarios en el mapa de la página
+            principal: en verde, donde ya estamos; en lima, los siguientes. Estos son los conocidos:</p>
+          </div>
+          <ul class="objetivo-lista" id="objetivosLista"></ul>
+          <p class="lead">¿Vives en uno de ellos —o en cualquier otro pueblo— y quieres fundar la
+          agrupación? En Civoria se sube institución a institución, y la primera es tu ayuntamiento.</p>
+          <div class="objetivos-cta">
+            <a class="btn" href="index.html#funda">Ver el mapa de objetivos</a>
+            <a class="btn ghost" href="herramientas.html">Herramientas</a>
+          </div>
+        </div>
+        <figure class="objetivos-foto">
+          <img src="assets/arevalo.jpg" alt="Arévalo, uno de los pueblos objetivo del PAXE" loading="lazy">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="parte-titulo">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Cada semana</span>
+        <h2 id="parte-titulo">Parte <em>semanal</em></h2>
+      </div>
+      <div id="parteSemanal"><p class="nota">Cargando el parte…</p></div>
+    </div>
+  </section>
+
+  <section class="cta-sec" aria-labelledby="cta-titulo">
+    <div class="cta-grid">
+      <div class="cta-foto"><img src="assets/trigo.jpg" alt="Campo de trigo en la provincia de Ávila" loading="lazy"></div>
+      <div class="cta-body">
+        <span class="kicker">Tu pueblo también</span>
+        <h2 id="cta-titulo">El siguiente punto lima <em>puedes ser tú</em></h2>
+        <p>Afíliate, elige tu municipio y preséntate a las próximas municipales. Vivienda,
+        transporte y mundo rural: el programa se defiende desde el ayuntamiento.</p>
+        <div class="objetivos-cta">
+          <a class="btn" href="elecciones.html">Ver elecciones</a>
+          <a class="btn ghost" href="herramientas.html">Herramientas</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<div id="pieComun"></div>
+
+<script>
+window.PAXE_I18N_EXTRA = {
+  gl:{'Presencia municipal':'Presenza municipal','Nuestros':'Os nosos','pueblos':'pobos',
+    'Ficha por ficha':'Ficha a ficha','Dónde estamos':'Onde estamos','ya':'xa',
+    'Mapa de objetivos':'Mapa de obxectivos','Los próximos':'Os próximos','en el mapa':'no mapa',
+    'Ver el mapa de objetivos':'Ver o mapa de obxectivos','Cada semana':'Cada semana',
+    'Parte':'Parte','semanal':'semanal','Tu pueblo también':'O teu pobo tamén',
+    'El siguiente punto lima':'O seguinte punto lima','puedes ser tú':'podes ser ti',
+    'Ver elecciones':'Ver eleccións','Prensa local':'Prensa local','Resultados':'Resultados',
+    'Satisfacción':'Satisfacción','Vecinos':'Veciños','Obras':'Obras','Reputación':'Reputación',
+    'Mandatos':'Mandatos','Comarca':'Comarca','Alcaldía':'Alcaldía','Busca su pueblo':'Busca o seu pobo',
+    'Objetivos prioritarios':'Obxectivos prioritarios','Prioritario':'Prioritario'},
+  ca:{'Presencia municipal':'Presència municipal','Nuestros':'Els nostres','pueblos':'pobles',
+    'Ficha por ficha':'Fitxa a fitxa','Dónde estamos':'On som','ya':'ja',
+    'Mapa de objetivos':'Mapa d’objectius','Los próximos':'Els pròxims','en el mapa':'al mapa',
+    'Ver el mapa de objetivos':'Veure el mapa d’objectius','Cada semana':'Cada setmana',
+    'Parte':'Part','semanal':'setmanal','Tu pueblo también':'El teu poble també',
+    'El siguiente punto lima':'El següent punt llima','puedes ser tú':'pots ser tu',
+    'Ver elecciones':'Veure eleccions','Prensa local':'Premsa local','Resultados':'Resultats',
+    'Satisfacción':'Satisfacció','Vecinos':'Veïns','Obras':'Obres','Reputación':'Reputació',
+    'Mandatos':'Mandats','Comarca':'Comarca','Alcaldía':'Alcaldia','Busca su pueblo':'Busca el seu poble',
+    'Objetivos prioritarios':'Objectius prioritaris','Prioritario':'Prioritari'},
+  va:{'Presencia municipal':'Presència municipal','Nuestros':'Els nostres','pueblos':'pobles',
+    'Ficha por ficha':'Fitxa a fitxa','Dónde estamos':'On estem','ya':'ja',
+    'Mapa de objetivos':'Mapa d’objectius','Los próximos':'Els pròxims','en el mapa':'en el mapa',
+    'Ver el mapa de objetivos':'Vore el mapa d’objectius','Cada semana':'Cada setmana',
+    'Parte':'Part','semanal':'setmanal','Tu pueblo también':'El teu poble també',
+    'El siguiente punto lima':'El següent punt llima','puedes ser tú':'pots ser tu',
+    'Ver elecciones':'Vore eleccions','Prensa local':'Premsa local','Resultados':'Resultats',
+    'Satisfacción':'Satisfacció','Vecinos':'Veïns','Obras':'Obres','Reputación':'Reputació',
+    'Mandatos':'Mandats','Comarca':'Comarca','Alcaldía':'Alcaldia','Busca su pueblo':'Busca el seu poble',
+    'Objetivos prioritarios':'Objectius prioritaris','Prioritario':'Prioritari'},
+  eu:{'Presencia municipal':'Udal presentzia','Nuestros':'Gure','pueblos':'herriak',
+    'Ficha por ficha':'Fitxaz fitxa','Dónde estamos':'Non gauden','ya':'dagoeneko',
+    'Mapa de objetivos':'Helburuen mapa','Los próximos':'Hurrengoak','en el mapa':'mapan',
+    'Ver el mapa de objetivos':'Ikusi helburuen mapa','Cada semana':'Astero',
+    'Parte':'Asteko','semanal':'partea','Tu pueblo también':'Zure herria ere',
+    'El siguiente punto lima':'Hurrengo puntu lima','puedes ser tú':'zu izan zaitezke',
+    'Ver elecciones':'Ikusi hauteskundeak','Prensa local':'Tokiko prentsa','Resultados':'Emaitzak',
+    'Satisfacción':'Asegin-maila','Vecinos':'Biztanleak','Obras':'Obrak','Reputación':'Ospea',
+    'Mandatos':'Agintaldiak','Comarca':'Eskualdea','Alcaldía':'Alkatetza','Busca su pueblo':'Bere herria bilatzen du',
+    'Objetivos prioritarios':'Lehentasunezko helburuak','Prioritario':'Lehentasunezkoa'}
+};
+</script>
+<script src="assets/comun.js"></script>
+<script>
+(function(){
+  const {esc, slug, datos} = window.PAXE;
+  const FOTOS = {
+    'Fontiveros':'assets/fontiveros-real.jpg',
+    'Mironcillo':'assets/mironcillo.jpg',
+    'Allariz':'assets/allariz.jpg',
+    'Ávila':'assets/avila-noche.jpg',
+    'San Martín del Pimpollar':'assets/pimpollar.jpg',
+    'Arévalo':'assets/arevalo.jpg'
+  };
+  const OBJETIVOS_CONOCIDOS = ['Arévalo','Candeleda','Cebreros','San Pedro del Arroyo'];
+  const num = n => Number(n).toLocaleString('es-ES');
+  const fechaLarga = iso => new Date(iso + 'T12:00:00')
+    .toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'});
+
+  function parteSemanal(historial){
+    const h = [...(historial || [])].filter(r => r && r.fecha)
+      .sort((a,b) => a.fecha.localeCompare(b.fecha));
+    if (h.length < 2) return '<p class="nota">Aún no hay historial suficiente para el parte semanal.</p>';
+    const ult = h[h.length - 1];
+    const objetivo = new Date(ult.fecha + 'T12:00:00'); objetivo.setDate(objetivo.getDate() - 7);
+    const previos = h.slice(0, -1);
+    let ref = previos[0];
+    for (const r of previos) if (new Date(r.fecha + 'T12:00:00') <= objetivo) ref = r;
+    const delta = (a,b) => (a == null || b == null) ? '—'
+      : (a - b > 0 ? '+' : '') + num(a - b);
+    const ranking = (ult.ranking == null) ? '—'
+      : (ref.ranking == null ? 'Entra en el ' + num(ult.ranking) + '.º'
+        : num(ult.ranking) + '.º (' + delta(ref.ranking, ult.ranking) + ' puestos)');
+    return `<div class="parte-semanal">
+      <p class="meta" style="color:var(--lime)">${esc(fechaLarga(ref.fecha))} → ${esc(fechaLarga(ult.fecha))}</p>
+      <h3>La semana del PAXE, en cifras</h3>
+      <p>Variación entre el último registro y el de hace una semana (o el anterior disponible).</p>
+      <div class="cifras">
+        <div><b>${delta(ult.afiliados, ref.afiliados)}</b><span>Afiliados (${num(ult.afiliados ?? 0)})</span></div>
+        <div><b>${delta(ult.alcaldias, ref.alcaldias)}</b><span>Alcaldías (${num(ult.alcaldias ?? 0)})</span></div>
+        <div><b>${delta(ult.oposicion, ref.oposicion)}</b><span>En la oposición (${num(ult.oposicion ?? 0)})</span></div>
+        <div><b>${esc(ranking)}</b><span>Ranking nacional</span></div>
+      </div></div>`;
+  }
+
+  function ficha(m){
+    const foto = FOTOS[m.pueblo] || 'assets/trigo.jpg';
+    const estado = m.estado === 'alcaldia' ? ['Alcaldía','']
+      : m.estado === 'oposicion' ? ['En la oposición','oposicion']
+      : ['Busca su pueblo','sinpueblo'];
+    const titulo = m.pueblo || 'Busca su pueblo';
+    const meta = [m.provincia, estado[0]].filter(Boolean).join(' · ');
+    const c = m.cifras || {};
+    const celdas = [
+      ['satisfaccion','Satisfacción', v => num(v) + '/100'],
+      ['vecinos','Vecinos', num],
+      ['obras','Obras', num],
+      ['reputacion','Reputación', num],
+      ['mandatos','Mandatos', num],
+      ['comarca','Comarca', v => esc(v)]
+    ].filter(([k]) => c[k] != null)
+     .map(([k,etiqueta,fmt]) => `<div><b>${fmt(c[k])}</b><span>${etiqueta}</span></div>`).join('');
+    const cifras = celdas
+      ? `<div class="cifras-grid">${celdas}</div>`
+      : `<p class="sin-cifras">${m.pueblo
+          ? 'Sin cifras de gestión publicadas todavía: el objetivo, ganar las próximas municipales.'
+          : 'Aún sin municipio asignado. El siguiente punto lima del mapa puede llevar su nombre.'}</p>`;
+    const prensa = m.pueblo
+      ? `<a href="https://civoria.es/prensa/${slug(m.pueblo)}" target="_blank" rel="noopener">Prensa local</a>` : '';
+    return `<article class="card pueblo-card">
+      <div class="pueblo-foto">
+        <img src="${foto}" alt="${esc(titulo)}" loading="lazy">
+        <span class="chip ${estado[1]}">${esc(m.etiqueta || estado[0])}</span>
+      </div>
+      <div class="pueblo-body">
+        <p class="meta">${esc(meta)}</p>
+        <h3>${esc(titulo)}</h3>
+        <p class="pueblo-quien">${esc(m.nombre)}</p>
+        <p class="pueblo-cargo">${esc(m.cargo || '')}</p>
+        ${cifras}
+        <div class="pueblo-enlaces">${prensa}
+          <a href="elecciones.html">Resultados</a>
+          <a href="herramientas.html">Herramientas</a>
+        </div>
+      </div>
+    </article>`;
+  }
+
+  function objetivos(d){
+    const bruto = d.objetivos_prioritarios || d.objetivos || d.prioritarios || null;
+    const lista = Array.isArray(bruto) && bruto.length
+      ? bruto.map(o => typeof o === 'string' ? o : (o.nombre || o.pueblo)).filter(Boolean)
+      : OBJETIVOS_CONOCIDOS;
+    document.getElementById('objetivosLista').innerHTML = lista.map(nombre =>
+      `<li><b>${esc(nombre)}</b>
+       <a href="https://civoria.es/prensa/${slug(nombre)}" target="_blank" rel="noopener">Prensa local</a></li>`
+    ).join('');
+  }
+
+  datos().then(d => {
+    const miembros = d.miembros || [];
+    document.getElementById('resumen').innerHTML = [
+      [miembros.length,'Afiliados'],
+      [d.alcaldias ?? miembros.filter(m => m.estado === 'alcaldia').length,'Alcaldías'],
+      [d.oposicion ?? miembros.filter(m => m.estado === 'oposicion').length,'En la oposición'],
+      [d.ranking != null ? num(d.ranking) + '.º' : '—','Ranking nacional']
+    ].map(([v,etiqueta]) => `<div><b>${esc(v)}</b><span>${etiqueta}</span></div>`).join('');
+
+    const orden = {alcaldia:0, oposicion:1, sin_pueblo:2};
+    document.getElementById('fichas').innerHTML = [...miembros]
+      .sort((a,b) => (orden[a.estado] ?? 3) - (orden[b.estado] ?? 3))
+      .map(ficha).join('');
+
+    document.getElementById('notaFuente').innerHTML =
+      'Fuente: ficha oficial del partido en Civoria' +
+      (d.actualizado ? ', actualizada el ' + esc(fechaLarga(d.actualizado)) : '') +
+      (d.fuente ? '. <a href="' + esc(d.fuente) + '" target="_blank" rel="noopener">Ver la ficha oficial</a>.' : '.');
+
+    objetivos(d);
+    document.getElementById('parteSemanal').innerHTML = parteSemanal(d.historial);
+    if (window.PAXE_APLICAR_IDIOMA) window.PAXE_APLICAR_IDIOMA();
+  }).catch(() => {
+    document.getElementById('fichas').innerHTML =
+      '<p class="nota">No se han podido cargar los datos ahora mismo. Vuelve a intentarlo en unos minutos.</p>';
+    document.getElementById('parteSemanal').innerHTML = '';
+    objetivos({});
+  });
+})();
+</script>
+</body>
+</html>

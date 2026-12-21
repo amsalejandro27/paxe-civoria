@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Herramientas · PAXE — Partido Abulense por España</title>
+<meta name="description" content="Pactómetro, sondeo semanal, simuladores de escaños, calendario electoral, comparador de pueblos y buscador de tu pueblo del PAXE en Civoria.">
+<meta name="theme-color" content="#0a2418">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Herramientas · PAXE">
+<meta property="og:description" content="Haz tus cuentas: pactos, sondeos, escaños y próximas citas del Partido Abulense por España.">
+<meta property="og:image" content="assets/muralla-real.jpg">
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,600;1,9..144,900&family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/comun.css">
+<style>
+  /* Herramientas · estilos propios de la página */
+  .subhero{isolation:isolate}
+  .subhero-foto{position:absolute;inset:0;z-index:-1}
+  .subhero-foto img{width:100%;height:100%;object-fit:cover;object-position:center 58%}
+  .subhero-foto::after{content:"";position:absolute;inset:0;background:
+    linear-gradient(100deg,rgba(6,26,16,.93) 0%,rgba(6,26,16,.78) 52%,rgba(6,26,16,.42) 100%),
+    linear-gradient(to top,rgba(6,26,16,.9),transparent 55%)}
+  .subhero .kicker{color:var(--lime)}
+  .subhero-accesos{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:2rem}
+  .subhero-accesos a{color:#eef3e4;text-decoration:none;font-weight:800;font-size:.9rem;
+    border:1.5px solid rgba(184,230,46,.55);border-radius:999px;padding:.5rem 1rem;
+    background:rgba(6,26,16,.45);backdrop-filter:blur(6px);transition:background .18s,color .18s,transform .18s}
+  .subhero-accesos a:hover{background:var(--lime);color:var(--ink);transform:translateY(-2px)}
+
+  .herramientas-sec{padding-top:4.5rem}
+  .tabs{position:sticky;top:76px;z-index:20;background:color-mix(in srgb,var(--paper) 88%,transparent);
+    backdrop-filter:blur(10px);padding:.7rem;border:1.5px solid var(--line);border-radius:22px}
+  .panel{scroll-margin-top:170px}
+  .panel-cab{display:flex;justify-content:space-between;gap:1.5rem;align-items:start;flex-wrap:wrap}
+  .sello-estimacion{display:inline-block;background:#fff3c4;border:1.5px solid var(--gold);color:#5c4300;
+    border-radius:999px;padding:.32rem .85rem;font-size:.8rem;font-weight:800;white-space:nowrap}
+  .acciones{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.4rem}
+  button.btn{font:inherit;cursor:pointer}
+  .btn.secundario{background:#fff}
+  .btn:disabled{opacity:.55;cursor:wait;transform:none;box-shadow:none}
+  .campo-grupo{margin-bottom:1.3rem}
+  .valor-grande{font-family:var(--serif);font-weight:900;font-size:clamp(2.4rem,6vw,4rem);line-height:1;color:#4d7c0f}
+  .valor-grande small{font-size:1.1rem;color:var(--muted);font-family:var(--sans);font-weight:800}
+
+  /* Pactómetro */
+  .arco-caja{background:linear-gradient(160deg,#0f3320,#0a2418);border-radius:22px;padding:1.4rem 1.4rem .6rem;color:var(--cream)}
+  .arco-caja svg{width:100%;height:auto;display:block}
+  .arco-leyenda{display:flex;flex-wrap:wrap;gap:.45rem 1.1rem;justify-content:center;padding:.4rem 0 1rem;font-weight:700;font-size:.92rem}
+  .arco-leyenda span{display:inline-flex;align-items:center;gap:.45rem}
+  .arco-leyenda i{width:13px;height:13px;border-radius:4px;border:1.5px solid rgba(255,255,255,.75);display:inline-block}
+  .coalicion-caja{margin-top:1.6rem;border-top:2px solid var(--ink);padding-top:1.3rem}
+  .coalicion-caja h4,.minimas-caja h4{font-family:var(--serif);font-size:1.35rem;font-weight:900}
+  .coalicion-resultado{font-weight:800;font-size:1.05rem}
+  .coalicion-resultado .ok{color:#4d7c0f}
+  .coalicion-resultado .no{color:#b3541e}
+  .minimas{list-style:none;margin-top:.8rem;display:grid;gap:.55rem}
+  .minimas li{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;background:var(--paper);
+    border:1.5px solid var(--line);border-radius:14px;padding:.7rem 1rem}
+  .minimas b{font-family:var(--serif)}
+  .suma-voto{font-size:.88rem;color:var(--muted);font-weight:700;margin-top:.6rem}
+
+  /* Sondeo */
+  .sondeo-fila{padding:.85rem 0;border-bottom:1px solid var(--line)}
+  .sondeo-top{display:flex;justify-content:space-between;gap:1rem;align-items:baseline;flex-wrap:wrap}
+  .sondeo-top b{font-size:1.05rem}
+  .sondeo-top output{font-family:var(--serif);font-weight:900;font-size:1.25rem}
+  .sondeo-top output small{font-family:var(--sans);font-size:.82rem;color:var(--muted);font-weight:700}
+  .pista{position:relative;height:20px;background:rgba(10,36,24,.09);border-radius:999px;margin-top:.45rem}
+  .pista .horquilla{position:absolute;top:0;height:100%;border-radius:999px;opacity:.32}
+  .pista .voto{position:absolute;top:0;left:0;height:100%;border-radius:999px;min-width:6px;transition:width .5s ease}
+  .pista .marca{position:absolute;top:-4px;width:3px;height:28px;background:var(--ink);border-radius:2px}
+  .tag-dato{font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;border-radius:999px;padding:.18rem .6rem;vertical-align:middle}
+  .tag-dato.real{background:var(--lime-soft);color:var(--ink)}
+  .tag-dato.est{background:#fff3c4;color:#5c4300;border:1px solid var(--gold)}
+
+  /* Simuladores */
+  .resultado-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem;margin-top:1.4rem}
+  .resultado-card{border:1.5px solid var(--line);border-radius:18px;padding:1.2rem;background:var(--paper)}
+  .resultado-card .meta{font-size:.75rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#4d7c0f}
+  .resultado-card b{font-family:var(--serif);font-size:2.4rem;font-weight:900;line-height:1.05;display:block}
+  .resultado-card p{color:var(--muted);font-size:.92rem}
+  .resultado-card.destacada{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+  .resultado-card.destacada b{color:var(--lime)}
+  .resultado-card.destacada p{color:#cfdcc4}
+  .resultado-card.destacada .meta{color:var(--lime-soft)}
+  .reparto-lista{margin-top:1.2rem}
+
+  /* Calendario */
+  .cita-card{background:var(--ink);color:var(--cream);border-radius:22px;padding:1.8rem}
+  .cita-card h4{font-family:var(--serif);font-size:1.7rem;font-weight:900;color:#fff}
+  .cita-card .cuando{color:var(--lime-soft);font-weight:800;margin:.3rem 0 .4rem}
+  .cita-card p{color:#cfdcc4}
+  .cita-card .cuenta-atras div{background:rgba(244,239,226,.1);border:1px solid rgba(184,230,46,.35)}
+
+  /* Comparador */
+  .comp-foto{height:190px;border-radius:16px;overflow:hidden;margin:-.4rem -.4rem 1.2rem}
+  .comp-foto img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+  .card:hover .comp-foto img{transform:scale(1.045)}
+  .cifra-fila{margin-top:.95rem}
+  .cifra-top{display:flex;justify-content:space-between;gap:1rem;font-size:.9rem;font-weight:700}
+  .cifra-top output{font-family:var(--serif);font-weight:900;font-size:1.05rem}
+  .cifra-fila .barra{margin:.3rem 0 0}
+  .cifra-fila .barra i{transition:width .6s ease}
+
+  /* Tu pueblo */
+  .buscador{display:flex;gap:.8rem;flex-wrap:wrap}
+  .buscador input[type=text]{flex:1 1 260px;min-height:52px}
+  .buscador .btn{min-height:52px}
+  .resultados-busqueda{display:grid;gap:.6rem;margin-top:1.1rem}
+  .resultado-lugar{text-align:left;font:inherit;font-weight:700;background:var(--paper);color:inherit;
+    border:1.5px solid var(--line);border-radius:14px;padding:.85rem 1.1rem;cursor:pointer;transition:border-color .18s,transform .18s}
+  .resultado-lugar:hover{border-color:#7fb800;transform:translateY(-2px)}
+  .resultado-lugar small{display:block;color:var(--muted);font-weight:600}
+  .distancias{list-style:none;margin-top:1rem;border-top:2px solid var(--ink)}
+  .distancias li{display:flex;justify-content:space-between;gap:1rem;align-items:baseline;flex-wrap:wrap;
+    padding:.85rem .2rem;border-bottom:1px solid var(--line)}
+  .distancias b{font-family:var(--serif);font-size:1.2rem}
+  .distancias .km{font-family:var(--serif);font-weight:900;font-size:1.3rem;color:#4d7c0f;white-space:nowrap}
+  .distancias small{color:var(--muted);font-weight:700}
+  .foto-lateral{border-radius:22px;overflow:hidden;min-height:100%}
+  .foto-lateral img{width:100%;height:100%;min-height:320px;object-fit:cover}
+
+  /* Tabla rivales */
+  .tabla-scroll{overflow-x:auto;border:1.5px solid var(--line);border-radius:20px;background:#fff}
+  table.rivales{width:100%;border-collapse:collapse;min-width:860px}
+  table.rivales th{background:var(--ink);color:var(--lime);text-align:left;padding:.85rem .9rem;
+    font-size:.8rem;letter-spacing:.08em;text-transform:uppercase}
+  table.rivales td{padding:.85rem .9rem;border-bottom:1px solid var(--line);vertical-align:top}
+  table.rivales tr:nth-child(even) td{background:rgba(10,36,24,.04)}
+  table.rivales tr.propio td{background:rgba(184,230,46,.22);font-weight:700}
+  table.rivales .siglas{font-family:var(--serif);font-weight:900;font-size:1.25rem;white-space:nowrap}
+  table.rivales .punto{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:.5rem;border:1.5px solid var(--ink)}
+  .cargando{color:var(--muted);font-weight:700;padding:1rem 0}
+  .error-caja{background:#fdecea;border:1.5px solid #c0392b;color:#7b1d12;border-radius:14px;padding:1rem 1.2rem;font-weight:700}
+
+  html.oscuro .panel,html.oscuro .tabla-scroll{background:#0d2a1a;color:#eef3e4}
+  html.oscuro .tab,html.oscuro .btn.secundario,html.oscuro .pacto-chip,html.oscuro .resultado-lugar{background:#0d2a1a;color:#eef3e4}
+  html.oscuro .tab[aria-selected="true"]{background:var(--lime);color:#0a2418}
+  html.oscuro .resultado-card,html.oscuro .minimas li{background:#123524}
+  html.oscuro .resultado-card.destacada{background:#04120a}
+  html.oscuro table.rivales tr:nth-child(even) td{background:rgba(184,230,46,.06)}
+  html.oscuro .pista{background:rgba(184,230,46,.14)}
+  html.oscuro .pista .marca{background:var(--lime)}
+  html.oscuro .tabs{background:rgba(7,26,16,.88)}
+  @media (max-width:760px){
+    .tabs{top:64px;padding:.55rem}
+    .panel{scroll-margin-top:190px}
+    .arco-caja{padding:1rem .6rem .4rem}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .subhero-accesos a,.comp-foto img,.resultado-lugar,.pista .voto,.cifra-fila .barra i{transition:none}
+  }
+</style>
+</head>
+<body>
+<div id="navComun"></div>
+
+<header class="subhero">
+  <div class="subhero-foto" aria-hidden="true"><img src="assets/muralla-real.jpg" alt=""></div>
+  <div class="wrap">
+    <span class="kicker">PAXE · Civoria</span>
+    <h1>Herramientas <em>para decidir</em></h1>
+    <p class="lead">Pactos, sondeos, escaños y calendario en un solo sitio. Todo lo que sale de una simulación va etiquetado como estimación propia: los datos reales son los que marca cada herramienta.</p>
+    <nav class="subhero-accesos" aria-label="Accesos rápidos a las herramientas">
+      <a href="#pactometro" data-ir="pactometro">Pactómetro</a>
+      <a href="#sondeo" data-ir="sondeo">Sondeo semanal</a>
+      <a href="#simulador" data-ir="simulador">Simulador</a>
+      <a href="#escanos" data-ir="escanos">Calculadora de escaños</a>
+      <a href="#calendario" data-ir="calendario">Calendario</a>
+      <a href="#comparador" data-ir="comparador">Comparador de pueblos</a>
+      <a href="#tu-pueblo" data-ir="tu-pueblo">Tu pueblo</a>
+      <a href="#rivales" data-ir="rivales">Contra otros partidos</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="herramientas-sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">La caja de herramientas</span>
+      <h2>Haz tus <em>cuentas</em></h2>
+      <p class="lead">Mueve los deslizadores, prueba coaliciones y mira qué pasaría en cada pleno. Sin registro y sin enviar nada a ningún servidor: las cuentas se hacen en tu navegador.</p>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Herramientas del PAXE">
+      <button class="tab" role="tab" id="tab-pactometro" aria-controls="pactometro" aria-selected="true" data-panel="pactometro">Pactómetro</button>
+      <button class="tab" role="tab" id="tab-sondeo" aria-controls="sondeo" aria-selected="false" data-panel="sondeo">Sondeo semanal</button>
+      <button class="tab" role="tab" id="tab-simulador" aria-controls="simulador" aria-selected="false" data-panel="simulador">Simulador</button>
+      <button class="tab" role="tab" id="tab-escanos" aria-controls="escanos" aria-selected="false" data-panel="escanos">Calculadora de escaños</button>
+      <button class="tab" role="tab" id="tab-calendario" aria-controls="calendario" aria-selected="false" data-panel="calendario">Calendario</button>
+      <button class="tab" role="tab" id="tab-comparador" aria-controls="comparador" aria-selected="false" data-panel="comparador">Comparador de pueblos</button>
+      <button class="tab" role="tab" id="tab-tu-pueblo" aria-controls="tu-pueblo" aria-selected="false" data-panel="tu-pueblo">Tu pueblo</button>
+      <button class="tab" role="tab" id="tab-rivales" aria-controls="rivales" aria-selected="false" data-panel="rivales">Contra otros partidos</button>
+    </div>
+
+    <!-- 1 · Pactómetro -->
+    <div class="panel activo" role="tabpanel" id="pactometro" aria-labelledby="tab-pactometro">
+      <div class="panel-cab">
+        <div>
+          <h3>Pactómetro</h3>
+          <p class="sub">Elige un pueblo, mueve el voto de cada fuerza —los demás se reescalan para que siempre sume 100— y comprueba qué mayorías salen con D'Hondt y barrera del 5&nbsp;%.</p>
+        </div>
+        <span class="sello-estimacion">Simulación · estimación propia</span>
+      </div>
+      <div class="grid-2">
+        <div>
+          <div class="campo-grupo">
+            <label class="campo" for="pactoPueblo">Pueblo</label>
+            <select id="pactoPueblo"><option value="">Cargando pueblos…</option></select>
+            <p class="nota" id="pactoNota"></p>
+          </div>
+          <div id="pactoDeslizadores"><p class="cargando">Cargando fuerzas…</p></div>
+          <p class="suma-voto" id="pactoSuma" aria-live="polite"></p>
+          <div class="acciones">
+            <button class="btn secundario small" type="button" id="pactoReiniciar">Volver a los datos</button>
+            <button class="btn small" type="button" id="pactoDescargar">Descargar imagen PNG</button>
+          </div>
+        </div>
+        <div>
+          <div class="arco-caja">
+            <div id="pactoArco" role="img" aria-label="Arco de concejales del pleno"></div>
+            <div class="arco-leyenda" id="pactoLeyenda"></div>
+          </div>
+          <p class="mayoria-txt" id="pactoMayoria" aria-live="polite"></p>
+          <div class="coalicion-caja">
+            <h4>Prueba una coalición</h4>
+            <p class="sub" style="margin-bottom:.4rem">Toca las fuerzas que pactarían y mira si llegan a la mayoría.</p>
+            <div class="pacto-chips" id="pactoChips"></div>
+            <p class="coalicion-resultado" id="pactoCoalicion" aria-live="polite"></p>
+          </div>
+          <div class="minimas-caja" style="margin-top:1.6rem">
+            <h4>Mayorías mínimas con el PAXE</h4>
+            <ul class="minimas" id="pactoMinimas"></ul>
+          </div>
+        </div>
+      </div>
+      <p class="nota">Reparto D'Hondt con barrera del 5&nbsp;% sobre el pleno de cada pueblo. Los porcentajes de partida mezclan resultados reales y estimación propia según la nota de cada pueblo; en cuanto mueves un deslizador, todo el escenario es una simulación tuya.</p>
+    </div>
+
+    <!-- 2 · Sondeo semanal -->
+    <div class="panel" role="tabpanel" id="sondeo" aria-labelledby="tab-sondeo" hidden>
+      <div class="panel-cab">
+        <div>
+          <h3>Sondeo semanal</h3>
+          <p class="sub">Intención de voto por pueblo con su horquilla. La barra llena es el voto estimado; la franja clara marca el margen de error.</p>
+        </div>
+        <span class="sello-estimacion">Estimación no oficial donde no sea real</span>
+      </div>
+      <div class="campo-grupo" style="max-width:420px">
+        <label class="campo" for="sondeoPueblo">Pueblo</label>
+        <select id="sondeoPueblo"><option value="">Cargando pueblos…</option></select>
+      </div>
+      <p class="aviso-dato" id="sondeoAviso" hidden></p>
+      <div id="sondeoBarras"><p class="cargando">Cargando sondeo…</p></div>
+      <p class="nota" id="sondeoNota"></p>
+      <div class="acciones">
+        <button class="btn" type="button" id="sondeoAlPactometro">Llevar al pactómetro</button>
+      </div>
+    </div>
+
+    <!-- 3 · Simulador -->
+    <div class="panel" role="tabpanel" id="simulador" aria-labelledby="tab-simulador" hidden>
+      <div class="panel-cab">
+        <div>
+          <h3>Simulador de pleno</h3>
+          <p class="sub">¿Cuánto voto necesita el PAXE en un pueblo nuevo? Elige el tamaño del pleno, mueve nuestro voto y el resto se reparte entre tres rivales.</p>
+        </div>
+        <span class="sello-estimacion">Simulación · estimación propia</span>
+      </div>
+      <div class="grid-2">
+        <div>
+          <div class="campo-grupo">
+            <label class="campo" for="simPleno">Tamaño del pleno</label>
+            <select id="simPleno">
+              <option value="5">5 concejales</option>
+              <option value="7" selected>7 concejales</option>
+              <option value="9">9 concejales</option>
+              <option value="11">11 concejales</option>
+              <option value="13">13 concejales</option>
+              <option value="17">17 concejales</option>
+              <option value="21">21 concejales</option>
+              <option value="25">25 concejales</option>
+            </select>
+          </div>
+          <div class="campo-grupo">
+            <label class="campo" for="simReparto">Reparto del voto rival</label>
+            <select id="simReparto">
+              <option value="50,30,20" selected>Un rival fuerte (50 · 30 · 20)</option>
+              <option value="34,33,33">Tres rivales parejos (34 · 33 · 33)</option>
+              <option value="70,20,10">Rival dominante (70 · 20 · 10)</option>
+              <option value="45,45,10">Dos bloques (45 · 45 · 10)</option>
+            </select>
+          </div>
+          <label class="campo" for="simVoto">Voto del PAXE</label>
+          <p class="valor-grande"><span id="simVotoValor">35</span><small> %</small></p>
+          <input type="range" id="simVoto" min="0" max="80" step="0.5" value="35">
+        </div>
+        <div>
+          <div class="resultado-grid" id="simResultado" aria-live="polite"></div>
+          <div class="reparto-lista" id="simRepartoLista"></div>
+          <p class="nota" id="simVeredicto"></p>
+        </div>
+      </div>
+      <p class="nota">Reparto D'Hondt con barrera del 5&nbsp;%. Los rivales son genéricos: sirve para hacerse una idea del umbral de cada pleno, no es una predicción sobre ningún pueblo concreto.</p>
+    </div>
+
+    <!-- 4 · Calculadora de escaños -->
+    <div class="panel" role="tabpanel" id="escanos" aria-labelledby="tab-escanos" hidden>
+      <div class="panel-cab">
+        <div>
+          <h3>Calculadora de escaños</h3>
+          <p class="sub">El salto a las instituciones: Cortes de Castilla y León por Ávila (7 escaños) y Congreso por Ávila (3 escaños), con barrera del 3&nbsp;%.</p>
+        </div>
+        <span class="sello-estimacion">Simulación · estimación propia</span>
+      </div>
+      <div class="grid-2">
+        <div>
+          <label class="campo" for="escVoto">Voto del PAXE en la provincia de Ávila</label>
+          <p class="valor-grande"><span id="escVotoValor">18</span><small> %</small></p>
+          <input type="range" id="escVoto" min="0" max="70" step="0.5" value="18">
+          <div class="reparto-lista" id="escRepartoLista"></div>
+          <p class="nota">El resto del voto se reparte entre tres rivales genéricos (45 · 35 · 20). Con circunscripciones tan pequeñas, cada punto cuenta: en Ávila el Congreso reparte solo 3 escaños.</p>
+        </div>
+        <div>
+          <div class="resultado-grid" id="escResultado" aria-live="polite"></div>
+          <p class="nota" id="escVeredicto"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5 · Calendario -->
+    <div class="panel" role="tabpanel" id="calendario" aria-labelledby="tab-calendario" hidden>
+      <div class="panel-cab">
+        <div>
+          <h3>Calendario electoral</h3>
+          <p class="sub">Las citas semanales de Civoria: municipales los domingos y autonómicas los miércoles, siempre a las 21:00 (hora peninsular).</p>
+        </div>
+        <span class="sello-estimacion">Hora peninsular</span>
+      </div>
+      <div class="grid-2">
+        <article class="cita-card">
+          <span class="chip">Domingos · 21:00</span>
+          <h4>Elecciones municipales</h4>
+          <p class="cuando" id="citaMunicipalFecha"></p>
+          <p>Se renuevan los plenos de nuestros pueblos: Fontiveros, Mironcillo, San Martín del Pimpollar, Ávila y Allariz.</p>
+          <div class="cuenta-atras" id="cuentaMunicipal" aria-label="Cuenta atrás para las municipales"></div>
+        </article>
+        <article class="cita-card">
+          <span class="chip">Miércoles · 21:00</span>
+          <h4>Elecciones autonómicas</h4>
+          <p class="cuando" id="citaAutonomicaFecha"></p>
+          <p>La cita con las Cortes de Castilla y León: 7 escaños por Ávila en juego cada semana.</p>
+          <div class="cuenta-atras" id="cuentaAutonomica" aria-label="Cuenta atrás para las autonómicas"></div>
+        </article>
+      </div>
+      <h4 class="subtitulo">Próximas citas</h4>
+      <ul class="citas" id="proximasCitas"></ul>
+      <p class="nota">Fechas calculadas desde tu navegador con el ritmo semanal del juego. Si Civoria cambia el calendario, manda el juego.</p>
+    </div>
+
+    <!-- 6 · Comparador de pueblos -->
+    <div class="panel" role="tabpanel" id="comparador" aria-labelledby="tab-comparador" hidden>
+      <div class="panel-cab">
+        <div>
+          <h3>Comparador de pueblos</h3>
+          <p class="sub">Cómo va la gestión donde gobernamos: satisfacción, reputación, obras y vecinos, con barras escaladas al mejor de cada cifra.</p>
+        </div>
+        <span class="sello-estimacion">Datos de la ficha del partido</span>
+      </div>
+      <div class="grid" id="comparadorGrid"><p class="cargando">Cargando pueblos…</p></div>
+      <p class="nota" id="comparadorNota"></p>
+    </div>
+
+    <!-- 7 · Tu pueblo -->
+    <div class="panel" role="tabpanel" id="tu-pueblo" aria-labelledby="tab-tu-pueblo" hidden>
+      <div class="panel-cab">
+        <div>
+          <h3>Tu pueblo</h3>
+          <p class="sub">Busca tu pueblo y mira a qué distancia quedan las plazas donde ya está el PAXE. Si no hay nadie cerca, esa alcaldía puede ser la tuya.</p>
+        </div>
+        <span class="sello-estimacion">Buscador de OpenStreetMap</span>
+      </div>
+      <div class="grid-2">
+        <div>
+          <form class="buscador" id="buscadorPueblo">
+            <label class="campo" for="inputPueblo" style="flex-basis:100%">Nombre de tu pueblo</label>
+            <input type="text" id="inputPueblo" name="pueblo" placeholder="Ej.: Arévalo, Cebreros, Candeleda…" autocomplete="off" required>
+            <button class="btn" type="submit" id="btnBuscarPueblo">Buscar</button>
+          </form>
+          <div class="resultados-busqueda" id="resultadosBusqueda" aria-live="polite"></div>
+          <div id="distanciasPueblo" aria-live="polite"></div>
+        </div>
+        <div class="foto-lateral">
+          <img src="assets/arevalo.jpg" alt="Arévalo, uno de los pueblos objetivo del PAXE en la provincia de Ávila" loading="lazy">
+        </div>
+      </div>
+      <p class="nota">La búsqueda usa Nominatim (OpenStreetMap), limitada a España; las distancias son en línea recta desde el centro del pueblo elegido. Tu búsqueda no se guarda en esta web.</p>
+    </div>
+
+    <!-- 8 · Contra otros partidos -->
+    <div class="panel" role="tabpanel" id="rivales" aria-labelledby="tab-rivales" hidden>
+      <div class="panel-cab">
+        <div>
+          <h3>Contra otros partidos</h3>
+          <p class="sub">El PAXE frente a los partidos con los que ya nos hemos cruzado en los plenos. Sin maquillaje: las cifras son las de cada ficha.</p>
+        </div>
+        <span class="sello-estimacion">Datos de las fichas del juego</span>
+      </div>
+      <div class="tabla-scroll">
+        <table class="rivales" id="tablaRivales">
+          <thead>
+            <tr>
+              <th scope="col">Partido</th><th scope="col">Ideología</th><th scope="col">Pilares</th>
+              <th scope="col">Fundación</th><th scope="col">Afiliados</th><th scope="col">Alcaldías</th>
+              <th scope="col">Oposición</th><th scope="col">Parlamentos</th><th scope="col">Congreso</th>
+              <th scope="col">Ranking</th>
+            </tr>
+          </thead>
+          <tbody><tr><td colspan="10" class="cargando">Cargando partidos…</td></tr></tbody>
+        </table>
+      </div>
+      <p class="nota" id="rivalesNota"></p>
+    </div>
+
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="parte-semanal">
+      <span class="kicker" style="color:var(--lime)">¿Te salen las cuentas?</span>
+      <h3>El siguiente pueblo puede ser el tuyo</h3>
+      <p style="color:#cfdcc4;max-width:62ch">Cada afiliado nuevo es una plaza que se puede ganar. Afíliate al PAXE en Civoria y trae tu pueblo al mapa.</p>
+      <div class="acciones">
+        <a class="btn" href="https://civoria.es/u/5qydanc" target="_blank" rel="noopener">Afíliate al PAXE</a>
+        <a class="btn ghost" href="pueblos.html">Ver nuestros pueblos</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<div id="pieComun"></div>
+
+<script>
+window.PAXE_I18N_EXTRA = {
+  gl: {
+    'Herramientas':'Ferramentas','para decidir':'para decidir','Pactómetro':'Pactómetro',
+    'Sondeo semanal':'Sondaxe semanal','Simulador':'Simulador',
+    'Calculadora de escaños':'Calculadora de escanos','Calendario':'Calendario',
+    'Comparador de pueblos':'Comparador de pobos','Tu pueblo':'O teu pobo',
+    'Contra otros partidos':'Contra outros partidos','Haz tus':'Fai as túas','cuentas':'contas',
+    'Simulador de pleno':'Simulador de pleno','Calendario electoral':'Calendario electoral',
+    'Descargar imagen PNG':'Descargar imaxe PNG','Volver a los datos':'Volver aos datos',
+    'Llevar al pactómetro':'Levar ao pactómetro','Buscar':'Buscar',
+    'Afíliate al PAXE':'Afíliate ao PAXE','Ver nuestros pueblos':'Ver os nosos pobos',
+    'Prueba una coalición':'Proba unha coalición','Mayorías mínimas con el PAXE':'Maiorías mínimas co PAXE',
+    'Próximas citas':'Próximas citas','Elecciones municipales':'Eleccións municipais',
+    'Elecciones autonómicas':'Eleccións autonómicas','Pueblo':'Pobo'
+  },
+  ca: {
+    'Herramientas':'Eines','para decidir':'per decidir','Pactómetro':'Pactòmetre',
+    'Sondeo semanal':'Sondeig setmanal','Simulador':'Simulador',
+    'Calculadora de escaños':'Calculadora d\'escons','Calendario':'Calendari',
+    'Comparador de pueblos':'Comparador de pobles','Tu pueblo':'El teu poble',
+    'Contra otros partidos':'Contra altres partits','Haz tus':'Fes els teus','cuentas':'comptes',
+    'Simulador de pleno':'Simulador de ple','Calendario electoral':'Calendari electoral',
+    'Descargar imagen PNG':'Descarregar imatge PNG','Volver a los datos':'Tornar a les dades',
+    'Llevar al pactómetro':'Portar al pactòmetre','Buscar':'Cercar',
+    'Afíliate al PAXE':'Afilia\'t al PAXE','Ver nuestros pueblos':'Veure els nostres pobles',
+    'Prueba una coalición':'Prova una coalició','Mayorías mínimas con el PAXE':'Majories mínimes amb el PAXE',
+    'Próximas citas':'Properes cites','Elecciones municipales':'Eleccions municipals',
+    'Elecciones autonómicas':'Eleccions autonòmiques','Pueblo':'Poble'
+  },
+  va: {
+    'Herramientas':'Ferramentes','para decidir':'per a decidir','Pactómetro':'Pactòmetre',
+    'Sondeo semanal':'Sondeig setmanal','Simulador':'Simulador',
+    'Calculadora de escaños':'Calculadora d\'escons','Calendario':'Calendari',
+    'Comparador de pueblos':'Comparador de pobles','Tu pueblo':'El teu poble',
+    'Contra otros partidos':'Contra atres partits','Haz tus':'Fes els teus','cuentas':'contes',
+    'Simulador de pleno':'Simulador de ple','Calendario electoral':'Calendari electoral',
+    'Descargar imagen PNG':'Descarregar image PNG','Volver a los datos':'Tornar a les dades',
+    'Llevar al pactómetro':'Portar al pactòmetre','Buscar':'Buscar',
+    'Afíliate al PAXE':'Afilia\'t al PAXE','Ver nuestros pueblos':'Vore els nostres pobles',
+    'Prueba una coalición':'Prova una coalició',
+    'Mayorías mínimas con el PAXE':'Majories mínimes amb el PAXE',
+    'Próximas citas':'Pròximes cites','Elecciones municipales':'Eleccions municipals',
+    'Elecciones autonómicas':'Eleccions autonòmiques','Pueblo':'Poble'
+  },
+  eu: {
+    'Herramientas':'Tresnak','para decidir':'erabakitzeko','Pactómetro':'Itun-neurgailua',
+    'Sondeo semanal':'Asteko inkesta','Simulador':'Simulatzailea',
+    'Calculadora de escaños':'Aulki-kalkulagailua','Calendario':'Egutegia',
+    'Comparador de pueblos':'Herri-konparatzailea','Tu pueblo':'Zure herria',
+    'Contra otros partidos':'Beste alderdien aurka','Haz tus':'Egin zure','cuentas':'kontuak',
+    'Simulador de pleno':'Osoko bilkuraren simulatzailea','Calendario electoral':'Hauteskunde-egutegia',
+    'Descargar imagen PNG':'Deskargatu PNG irudia','Volver a los datos':'Itzuli datuetara',
+    'Llevar al pactómetro':'Eraman itun-neurgailura','Buscar':'Bilatu',
+    'Afíliate al PAXE':'Afiliatu PAXEra','Ver nuestros pueblos':'Ikusi gure herriak',
+    'Prueba una coalición':'Probatu koalizio bat','Mayorías mínimas con el PAXE':'Gehiengo minimoak PAXErekin',
+    'Próximas citas':'Hurrengo hitzorduak','Elecciones municipales':'Udal hauteskundeak',
+    'Elecciones autonómicas':'Hauteskunde autonomikoak','Pueblo':'Herria'
+  }
+};
+</script>
+<script src="assets/comun.js"></script>
+<script>
+(function(){
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const esc = window.PAXE.esc;
+  const fmt = (n, dec) => Number(n).toLocaleString('es-ES', {
+    minimumFractionDigits: dec || 0, maximumFractionDigits: dec == null ? 1 : dec
+  });
+  const COLORES_RIVALES = ['#5b8dd9', '#c0392b', '#e0a800'];
+  let DATOS = null;
+
+  /* ---------- Pestañas ---------- */
+  const tabs = Array.from(document.querySelectorAll('.tab[data-panel]'));
+  function mostrarPanel(id, moverFoco){
+    tabs.forEach(t => {
+      const activo = t.dataset.panel === id;
+      t.setAttribute('aria-selected', String(activo));
+      const panel = $(t.dataset.panel);
+      panel.classList.toggle('activo', activo);
+      panel.hidden = !activo;
+    });
+    if (moverFoco) $(id).scrollIntoView({behavior:'smooth', block:'start'});
+    try { history.replaceState(null, '', '#' + id); } catch(e){}
+  }
+  tabs.forEach(t => t.addEventListener('click', () => mostrarPanel(t.dataset.panel, false)));
+  document.querySelectorAll('[data-ir]').forEach(a =>
+    a.addEventListener('click', ev => { ev.preventDefault(); mostrarPanel(a.dataset.ir, true); }));
+  if (location.hash && $(location.hash.slice(1)) &&
+      $(location.hash.slice(1)).classList.contains('panel')) {
+    mostrarPanel(location.hash.slice(1), false);
+  }
+
+  /* ---------- 1 · Pactómetro ---------- */
+  const pacto = { pueblo:'', pleno:0, partidos:[], coalicion:new Set(), origen:null };
+
+  function normalizar(partidos){
+    const suma = partidos.reduce((s,p) => s + p.voto, 0) || 1;
+    partidos.forEach(p => p.voto = p.voto * 100 / suma);
+    return partidos;
+  }
+  function cargarPactometro(pueblo, partidos, pleno, nota){
+    pacto.pueblo = pueblo;
+    pacto.pleno = pleno;
+    pacto.partidos = normalizar(partidos.map(p => ({
+      nombre:p.nombre, color:p.color || '#888', voto:Number(p.voto) || 0
+    })));
+    pacto.origen = pacto.partidos.map(p => ({...p}));
+    pacto.coalicion = new Set();
+    $('pactoPueblo').value = pueblo;
+    $('pactoNota').textContent = nota || '';
+    pintarDeslizadores();
+    actualizarPactometro();
+  }
+  function pintarDeslizadores(){
+    $('pactoDeslizadores').innerHTML = pacto.partidos.map((p,i) => `
+      <div class="partido-fila">
+        <span class="punto" style="background:${esc(p.color)}" aria-hidden="true"></span>
+        <div>
+          <b>${esc(p.nombre)}</b>
+          <input type="range" min="0" max="100" step="0.1" value="${p.voto}"
+                 data-indice="${i}" aria-label="Voto de ${esc(p.nombre)} en porcentaje">
+        </div>
+        <output data-salida="${i}">${fmt(p.voto)} %</output>
+      </div>`).join('');
+    $('pactoDeslizadores').querySelectorAll('input[type=range]').forEach(r =>
+      r.addEventListener('input', () => moverDeslizador(Number(r.dataset.indice), Number(r.value))));
+  }
+  function moverDeslizador(indice, valor){
+    valor = Math.max(0, Math.min(100, valor));
+    const resto = 100 - valor;
+    const otros = pacto.partidos.filter((_,i) => i !== indice);
+    const sumaOtros = otros.reduce((s,p) => s + p.voto, 0);
+    pacto.partidos[indice].voto = valor;
+    otros.forEach(p => p.voto = sumaOtros > 0 ? p.voto * resto / sumaOtros : resto / otros.length);
+    pacto.partidos.forEach((p,i) => {
+      const r = $('pactoDeslizadores').querySelector(`input[data-indice="${i}"]`);
+      const o = $('pactoDeslizadores').querySelector(`output[data-salida="${i}"]`);
+      if (r && i !== indice) r.value = p.voto;
+      if (o) o.textContent = fmt(p.voto) + ' %';
+    });
+    actualizarPactometro();
+  }
+  function polar(cx, cy, r, grados){
+    const rad = grados * Math.PI / 180;
+    return [cx + r * Math.cos(rad), cy - r * Math.sin(rad)];
+  }
+  function sector(cx, cy, rExt, rInt, desde, hasta){
+    const [x1,y1] = polar(cx,cy,rExt,desde), [x2,y2] = polar(cx,cy,rExt,hasta);
+    const [x3,y3] = polar(cx,cy,rInt,hasta), [x4,y4] = polar(cx,cy,rInt,desde);
+    const grande = (desde - hasta) > 180 ? 1 : 0;
+    return `M${x1.toFixed(1)} ${y1.toFixed(1)} A${rExt} ${rExt} 0 ${grande} 1 ${x2.toFixed(1)} ${y2.toFixed(1)} ` +
+           `L${x3.toFixed(1)} ${y3.toFixed(1)} A${rInt} ${rInt} 0 ${grande} 0 ${x4.toFixed(1)} ${y4.toFixed(1)} Z`;
+  }
+  function repartoActual(){
+    return window.PAXE.dhondt(pacto.partidos, pacto.pleno, 5);
+  }
+  function actualizarPactometro(){
+    if (!pacto.pleno) return;
+    const reparto = repartoActual();
+    const mayoria = Math.floor(pacto.pleno / 2) + 1;
+    const suma = pacto.partidos.reduce((s,p) => s + p.voto, 0);
+    $('pactoSuma').textContent =
+      `Pleno de ${pacto.pleno} · mayoría en ${mayoria} · el voto suma ${fmt(suma)} % · barrera del 5 %`;
+
+    // Arco SVG
+    const cx = 320, cy = 300, rExt = 270, rInt = 168;
+    let acumulado = 0, piezas = '';
+    pacto.partidos.forEach(p => {
+      const esc2 = reparto[p.nombre] || 0;
+      if (!esc2) return;
+      const desde = 180 - acumulado / pacto.pleno * 180;
+      acumulado += esc2;
+      const hasta = 180 - acumulado / pacto.pleno * 180;
+      piezas += `<path d="${sector(cx,cy,rExt,rInt,desde,hasta)}" fill="${esc(p.color)}" stroke="#0a2418" stroke-width="2.5"><title>${esc(p.nombre)}: ${esc2} concejales</title></path>`;
+      const medio = (desde + hasta) / 2;
+      const [tx,ty] = polar(cx,cy,(rExt+rInt)/2,medio);
+      if (desde - hasta >= 13) {
+        piezas += `<text x="${tx.toFixed(1)}" y="${(ty-4).toFixed(1)}" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="19" fill="#fff" style="paint-order:stroke" stroke="rgba(6,26,16,.55)" stroke-width="3">${esc(p.nombre)}</text>`;
+        piezas += `<text x="${tx.toFixed(1)}" y="${(ty+24).toFixed(1)}" text-anchor="middle" font-family="Fraunces,serif" font-weight="900" font-size="30" fill="#fff" style="paint-order:stroke" stroke="rgba(6,26,16,.55)" stroke-width="3">${esc2}</text>`;
+      } else if (desde - hasta >= 6) {
+        piezas += `<text x="${tx.toFixed(1)}" y="${(ty+9).toFixed(1)}" text-anchor="middle" font-family="Fraunces,serif" font-weight="900" font-size="26" fill="#fff" style="paint-order:stroke" stroke="rgba(6,26,16,.55)" stroke-width="3">${esc2}</text>`;
+      }
+    });
+    if (!piezas) {
+      piezas = `<path d="${sector(cx,cy,rExt,rInt,180,0)}" fill="rgba(244,239,226,.18)"></path>`;
+    }
+    const [mx1,my1] = polar(cx,cy,rInt-26,90), [mx2,my2] = polar(cx,cy,rExt+22,90);
+    $('pactoArco').innerHTML = `
+      <svg viewBox="0 0 640 360" aria-hidden="true">
+        ${piezas}
+        <line x1="${mx1}" y1="${my1}" x2="${mx2}" y2="${my2}" stroke="#b8e62e" stroke-width="4" stroke-dasharray="8 6" stroke-linecap="round"></line>
+        <text x="${cx}" y="${cy-rExt-30}" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="17" fill="#b8e62e">MAYORÍA · ${mayoria}</text>
+        <text x="${cx}" y="${cy-58}" text-anchor="middle" font-family="Fraunces,serif" font-weight="900" font-size="64" fill="#f4efe2">${pacto.pleno}</text>
+        <text x="${cx}" y="${cy-24}" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="700" font-size="17" fill="#cfdcc4">concejales en ${esc(pacto.pueblo)}</text>
+      </svg>`;
+    $('pactoArco').setAttribute('aria-label',
+      'Arco de ' + pacto.pueblo + ': ' + pacto.partidos.map(p =>
+        `${p.nombre} ${reparto[p.nombre] || 0}`).join(', ') + `. Mayoría en ${mayoria}.`);
+    $('pactoLeyenda').innerHTML = pacto.partidos.map(p =>
+      `<span><i style="background:${esc(p.color)}"></i>${esc(p.nombre)} · ${reparto[p.nombre] || 0}</span>`).join('');
+
+    const propia = pacto.partidos.find(p => p.nombre.toUpperCase().includes('PAXE'));
+    const escPropios = propia ? (reparto[propia.nombre] || 0) : 0;
+    $('pactoMayoria').innerHTML = propia
+      ? (escPropios >= mayoria
+          ? `<span class="ok">${esc(propia.nombre)} tiene mayoría absoluta</span> con ${escPropios} de ${pacto.pleno}.`
+          : `${esc(propia.nombre)} suma ${escPropios} de ${pacto.pleno}: <span class="no">le faltan ${mayoria - escPropios} para la mayoría</span>.`)
+      : 'Sin fuerza del PAXE en este escenario.';
+
+    // Chips de coalición
+    $('pactoChips').innerHTML = pacto.partidos.map(p => `
+      <button type="button" class="pacto-chip" data-nombre="${esc(p.nombre)}"
+              aria-pressed="${pacto.coalicion.has(p.nombre)}">
+        ${esc(p.nombre)} · ${reparto[p.nombre] || 0}
+      </button>`).join('');
+    $('pactoChips').querySelectorAll('.pacto-chip').forEach(ch =>
+      ch.addEventListener('click', () => {
+        const n = ch.dataset.nombre;
+        pacto.coalicion.has(n) ? pacto.coalicion.delete(n) : pacto.coalicion.add(n);
+        actualizarPactometro();
+      }));
+    const sumaCoalicion = Array.from(pacto.coalicion)
+      .reduce((s,n) => s + (reparto[n] || 0), 0);
+    $('pactoCoalicion').innerHTML = pacto.coalicion.size === 0
+      ? 'Todavía no has elegido ninguna fuerza.'
+      : sumaCoalicion >= mayoria
+        ? `<span class="ok">Mayoría alcanzada:</span> ${sumaCoalicion} concejales (${sumaCoalicion - mayoria} por encima de los ${mayoria} necesarios).`
+        : `<span class="no">No llega:</span> ${sumaCoalicion} concejales, faltan ${mayoria - sumaCoalicion} para los ${mayoria} de la mayoría.`;
+
+    // Mayorías mínimas con la fuerza propia
+    const lista = $('pactoMinimas');
+    if (!propia) {
+      lista.innerHTML = '<li>Este escenario no incluye ninguna fuerza del PAXE.</li>';
+    } else if (escPropios === 0) {
+      lista.innerHTML = `<li>${esc(propia.nombre)} no entra en el reparto con este voto: sin concejales no hay pacto posible.</li>`;
+    } else if (escPropios >= mayoria) {
+      lista.innerHTML = `<li><span><b>${esc(propia.nombre)}</b> en solitario</span><b>${escPropios} concejales</b></li>`;
+    } else {
+      const otras = pacto.partidos.filter(p => p.nombre !== propia.nombre && (reparto[p.nombre] || 0) > 0);
+      const minimas = [];
+      for (let mascara = 1; mascara < (1 << otras.length); mascara++) {
+        const grupo = otras.filter((_,i) => mascara & (1 << i));
+        const total = escPropios + grupo.reduce((s,p) => s + reparto[p.nombre], 0);
+        if (total < mayoria) continue;
+        const esMinima = grupo.every(p => total - reparto[p.nombre] < mayoria);
+        if (esMinima) minimas.push({grupo, total});
+      }
+      minimas.sort((a,b) => a.total - b.total || a.grupo.length - b.grupo.length);
+      lista.innerHTML = minimas.length
+        ? minimas.slice(0, 8).map(m =>
+            `<li><span><b>${esc(propia.nombre)}</b> + ${m.grupo.map(p => esc(p.nombre)).join(' + ')}</span><b>${m.total} concejales</b></li>`).join('')
+        : '<li>Ni sumando a todas las demás fuerzas se alcanza la mayoría.</li>';
+    }
+  }
+  $('pactoReiniciar').addEventListener('click', () => {
+    if (!pacto.origen) return;
+    pacto.partidos = pacto.origen.map(p => ({...p}));
+    pacto.coalicion = new Set();
+    pintarDeslizadores();
+    actualizarPactometro();
+  });
+  $('pactoDescargar').addEventListener('click', () => {
+    if (!pacto.pleno) return;
+    const reparto = repartoActual();
+    const mayoria = Math.floor(pacto.pleno / 2) + 1;
+    const lienzo = document.createElement('canvas');
+    lienzo.width = 1400; lienzo.height = 920;
+    let ctx = lienzo.getContext('2d');
+    // Altura según las filas que ocupe la leyenda (Ávila tiene 8 fuerzas)
+    ctx.font = '700 29px Archivo, sans-serif';
+    let filasLeyenda = 1, anchoFila = 70;
+    pacto.partidos.forEach(p => {
+      const ancho = ctx.measureText(`${p.nombre} ${fmt(p.voto)} % · ${reparto[p.nombre] || 0}`).width + 64;
+      if (anchoFila + ancho > 1330) { filasLeyenda++; anchoFila = 70; }
+      anchoFila += ancho;
+    });
+    lienzo.height = 920 + (filasLeyenda - 1) * 48;
+    ctx = lienzo.getContext('2d');
+    ctx.fillStyle = '#0a2418'; ctx.fillRect(0,0,1400,lienzo.height);
+    ctx.fillStyle = '#b8e62e'; ctx.fillRect(0,0,1400,14);
+    ctx.fillStyle = '#b8e62e';
+    ctx.font = '800 30px Archivo, sans-serif';
+    ctx.fillText('PAXE · PACTÓMETRO', 70, 92);
+    ctx.fillStyle = '#f4efe2';
+    ctx.font = '900 76px Fraunces, Georgia, serif';
+    ctx.fillText(pacto.pueblo, 70, 178);
+    ctx.font = '600 30px Archivo, sans-serif';
+    ctx.fillStyle = '#cfdcc4';
+    ctx.fillText(`Pleno de ${pacto.pleno} · mayoría en ${mayoria} · D'Hondt, barrera del 5 %`, 70, 228);
+
+    const cx = 700, cy = 760, rExt = 470, rInt = 295;
+    let acumulado = 0;
+    pacto.partidos.forEach(p => {
+      const n = reparto[p.nombre] || 0;
+      if (!n) return;
+      const desde = Math.PI - acumulado / pacto.pleno * Math.PI;
+      acumulado += n;
+      const hasta = Math.PI - acumulado / pacto.pleno * Math.PI;
+      ctx.beginPath();
+      ctx.arc(cx, cy, rExt, -desde, -hasta, false);
+      ctx.arc(cx, cy, rInt, -hasta, -desde, true);
+      ctx.closePath();
+      ctx.fillStyle = p.color; ctx.fill();
+      ctx.lineWidth = 5; ctx.strokeStyle = '#0a2418'; ctx.stroke();
+      const medio = (desde + hasta) / 2;
+      const tx = cx + (rExt + rInt) / 2 * Math.cos(medio);
+      const ty = cy - (rExt + rInt) / 2 * Math.sin(medio);
+      ctx.fillStyle = '#ffffff'; ctx.textAlign = 'center';
+      ctx.font = '900 54px Fraunces, Georgia, serif';
+      ctx.fillText(String(n), tx, ty + 18);
+      ctx.textAlign = 'left';
+    });
+    ctx.strokeStyle = '#b8e62e'; ctx.lineWidth = 6; ctx.setLineDash([14,10]);
+    ctx.beginPath(); ctx.moveTo(cx, cy - rInt + 40); ctx.lineTo(cx, cy - rExt - 36); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = '#b8e62e'; ctx.textAlign = 'center';
+    ctx.font = '800 28px Archivo, sans-serif';
+    ctx.fillText('MAYORÍA · ' + mayoria, cx, cy - rExt - 52);
+    ctx.fillStyle = '#f4efe2';
+    ctx.font = '900 110px Fraunces, Georgia, serif';
+    ctx.fillText(String(pacto.pleno), cx, cy - 96);
+    ctx.font = '700 30px Archivo, sans-serif'; ctx.fillStyle = '#cfdcc4';
+    ctx.fillText('concejales', cx, cy - 48);
+
+    let lx = 70, ly = 838;
+    ctx.font = '700 29px Archivo, sans-serif';
+    pacto.partidos.forEach(p => {
+      const texto = `${p.nombre} ${fmt(p.voto)} % · ${reparto[p.nombre] || 0}`;
+      const ancho = ctx.measureText(texto).width + 64;
+      if (lx + ancho > 1330) { lx = 70; ly += 48; }
+      ctx.fillStyle = p.color;
+      ctx.beginPath(); ctx.arc(lx + 13, ly, 13, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#f4efe2';
+      ctx.textAlign = 'left';
+      ctx.fillText(texto, lx + 40, ly + 11);
+      lx += ancho;
+    });
+    ctx.fillStyle = '#8fa184'; ctx.font = '600 24px Archivo, sans-serif';
+    ctx.fillText('Simulación del PAXE · estimación propia · Ávila, en el mapa', 70, lienzo.height - 28);
+
+    lienzo.toBlob(blob => {
+      if (!blob) return;
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'pactometro-' + window.PAXE.slug(pacto.pueblo) + '.png';
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    }, 'image/png');
+  });
+
+  /* ---------- 2 · Sondeo semanal ---------- */
+  function pintarSondeo(pueblo){
+    const sondeo = DATOS.sondeos[pueblo];
+    if (!sondeo) return;
+    const partidos = [...sondeo.partidos].sort((a,b) => b.voto - a.voto);
+    const escala = Math.max(...partidos.map(p => p.voto + (p.horquilla || 0))) * 1.12 || 100;
+    const hayEstimacion = partidos.some(p => !p.real);
+    const aviso = $('sondeoAviso');
+    aviso.hidden = !hayEstimacion;
+    aviso.textContent = hayEstimacion
+      ? 'Ojo: parte de este sondeo es estimación propia, no un dato oficial del juego. Las fuerzas estimadas van marcadas.'
+      : '';
+    $('sondeoBarras').innerHTML = partidos.map(p => {
+      const h = p.horquilla || 0;
+      const izq = Math.max(0, p.voto - h) / escala * 100;
+      const anchoH = (Math.min(escala, p.voto + h) - Math.max(0, p.voto - h)) / escala * 100;
+      return `<div class="sondeo-fila">
+        <div class="sondeo-top">
+          <b><span class="punto" style="display:inline-block;width:13px;height:13px;border-radius:50%;border:2px solid var(--ink);background:${esc(p.color)};margin-right:.5rem"></span>${esc(p.nombre)}
+            <span class="tag-dato ${p.real ? 'real' : 'est'}">${p.real ? 'Dato real' : 'Estimación propia'}</span></b>
+          <output>${fmt(p.voto)} % <small>± ${fmt(h)} puntos</small></output>
+        </div>
+        <div class="pista" role="img" aria-label="${esc(p.nombre)}: ${fmt(p.voto)} por ciento, horquilla de ${fmt(Math.max(0,p.voto-h))} a ${fmt(p.voto+h)}">
+          <span class="horquilla" style="left:${izq}%;width:${anchoH}%;background:${esc(p.color)}"></span>
+          <span class="voto" style="width:${p.voto / escala * 100}%;background:${esc(p.color)}"></span>
+          <span class="marca" style="left:calc(${p.voto / escala * 100}% - 1px)"></span>
+        </div>
+      </div>`;
+    }).join('');
+    $('sondeoNota').textContent =
+      [sondeo.fecha ? 'Fecha: ' + sondeo.fecha + '.' : '', sondeo.nota || ''].join(' ').trim();
+  }
+  $('sondeoPueblo').addEventListener('change', e => pintarSondeo(e.target.value));
+  $('sondeoAlPactometro').addEventListener('click', () => {
+    const pueblo = $('sondeoPueblo').value;
+    const sondeo = DATOS.sondeos[pueblo];
+    if (!sondeo) return;
+    const pleno = sondeo.pleno || (DATOS.fuerzas[pueblo] && DATOS.fuerzas[pueblo].pleno) || 7;
+    cargarPactometro(pueblo, sondeo.partidos, pleno,
+      'Escenario cargado desde el sondeo semanal. ' + (sondeo.nota || ''));
+    mostrarPanel('pactometro', true);
+  });
+
+  /* ---------- 3 · Simulador de pleno ---------- */
+  function partidosSimulados(votoPaxe, pesos){
+    const resto = 100 - votoPaxe;
+    const sumaPesos = pesos.reduce((s,p) => s + p, 0);
+    return [
+      {nombre:'PAXE', color:'#7fb800', voto:votoPaxe},
+      ...pesos.map((peso,i) => ({
+        nombre:'Rival ' + 'ABC'[i], color:COLORES_RIVALES[i],
+        voto:resto * peso / sumaPesos
+      }))
+    ];
+  }
+  function filaReparto(p, concejales, unidad){
+    return `<div class="partido-fila">
+      <span class="punto" style="background:${esc(p.color)}" aria-hidden="true"></span>
+      <div><b>${esc(p.nombre)}</b>
+        <div class="barra"><i style="width:${Math.min(100,p.voto)}%;background:${esc(p.color)}"></i></div>
+      </div>
+      <output>${fmt(p.voto)} % · ${concejales} ${unidad}</output>
+    </div>`;
+  }
+  function pintarSimulador(){
+    const pleno = Number($('simPleno').value);
+    const voto = Number($('simVoto').value);
+    const pesos = $('simReparto').value.split(',').map(Number);
+    $('simVotoValor').textContent = fmt(voto);
+    const partidos = partidosSimulados(voto, pesos);
+    const reparto = window.PAXE.dhondt(partidos, pleno, 5);
+    const mayoria = Math.floor(pleno / 2) + 1;
+    const nuestros = reparto['PAXE'] || 0;
+    $('simResultado').innerHTML = `
+      <div class="resultado-card destacada"><span class="meta">PAXE</span>
+        <b>${nuestros}</b><p>concejales de ${pleno}</p></div>
+      <div class="resultado-card"><span class="meta">Mayoría</span>
+        <b>${mayoria}</b><p>concejales para gobernar en solitario</p></div>
+      <div class="resultado-card"><span class="meta">Distancia</span>
+        <b>${nuestros >= mayoria ? '0' : mayoria - nuestros}</b>
+        <p>${nuestros >= mayoria ? 'mayoría absoluta conseguida' : 'concejales hasta la mayoría'}</p></div>`;
+    $('simRepartoLista').innerHTML = partidos
+      .map(p => filaReparto(p, reparto[p.nombre] || 0, 'conc.')).join('');
+    $('simVeredicto').textContent = nuestros >= mayoria
+      ? `Con el ${fmt(voto)} % y este reparto rival, el PAXE gobernaría en solitario un pleno de ${pleno}.`
+      : nuestros === 0
+        ? `Con el ${fmt(voto)} % el PAXE se quedaría fuera del pleno de ${pleno}: toca empujar el voto o buscar un pueblo más pequeño.`
+        : `Con el ${fmt(voto)} % entraríamos con ${nuestros} concejales en un pleno de ${pleno}: haría falta pactar ${mayoria - nuestros} más para la mayoría.`;
+  }
+  ['simPleno','simReparto','simVoto'].forEach(id =>
+    $(id).addEventListener('input', pintarSimulador));
+
+  /* ---------- 4 · Calculadora de escaños ---------- */
+  function pintarEscanos(){
+    const voto = Number($('escVoto').value);
+    $('escVotoValor').textContent = fmt(voto);
+    const partidos = partidosSimulados(voto, [45,35,20]);
+    const cortes = window.PAXE.dhondt(partidos, 7, 3);
+    const congreso = window.PAXE.dhondt(partidos, 3, 3);
+    $('escResultado').innerHTML = `
+      <div class="resultado-card destacada"><span class="meta">Cortes de CyL · Ávila</span>
+        <b>${cortes['PAXE'] || 0} <small style="font-size:1.1rem">de 7</small></b>
+        <p>escaños con el ${fmt(voto)} % provincial</p></div>
+      <div class="resultado-card destacada"><span class="meta">Congreso · Ávila</span>
+        <b>${congreso['PAXE'] || 0} <small style="font-size:1.1rem">de 3</small></b>
+        <p>escaños con el ${fmt(voto)} % provincial</p></div>`;
+    $('escRepartoLista').innerHTML = partidos.map(p =>
+      filaReparto(p, cortes[p.nombre] || 0, 'en Cortes')).join('');
+    const primerEscano = pleno => {
+      for (let v = 0; v <= 70; v += 0.1) {
+        const r = window.PAXE.dhondt(partidosSimulados(v, [45,35,20]), pleno, 3);
+        if ((r['PAXE'] || 0) >= 1) return v;
+      }
+      return null;
+    };
+    const umbralCortes = primerEscano(7), umbralCongreso = primerEscano(3);
+    $('escVeredicto').textContent =
+      `Con este reparto rival, el primer escaño en las Cortes llegaría hacia el ${fmt(umbralCortes)} % ` +
+      `y el del Congreso hacia el ${fmt(umbralCongreso)} %: la circunscripción pequeña castiga mucho. ` +
+      'Es una simulación con rivales genéricos, no una predicción.';
+  }
+  $('escVoto').addEventListener('input', pintarEscanos);
+
+  /* ---------- 5 · Calendario ---------- */
+  const DIAS = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+  const MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto',
+                 'septiembre','octubre','noviembre','diciembre'];
+  function fechaLarga(d){
+    return `${DIAS[d.getDay()]} ${d.getDate()} de ${MESES[d.getMonth()]} de ${d.getFullYear()} · 21:00`;
+  }
+  function pintarCalendario(){
+    const municipal = window.PAXE.proximaCita(0, 21);
+    const autonomica = window.PAXE.proximaCita(3, 21);
+    $('citaMunicipalFecha').textContent = 'Próxima cita: ' + fechaLarga(municipal);
+    $('citaAutonomicaFecha').textContent = 'Próxima cita: ' + fechaLarga(autonomica);
+    window.PAXE.cuentaAtras($('cuentaMunicipal'), municipal);
+    window.PAXE.cuentaAtras($('cuentaAutonomica'), autonomica);
+    const citas = [];
+    for (let i = 0; i < 4; i++) {
+      citas.push({tipo:'Municipales', fecha:new Date(municipal.getTime() + i * 7 * 864e5)});
+      citas.push({tipo:'Autonómicas', fecha:new Date(autonomica.getTime() + i * 7 * 864e5)});
+    }
+    citas.sort((a,b) => a.fecha - b.fecha);
+    $('proximasCitas').innerHTML = citas.slice(0, 6).map(c =>
+      `<li><b>${c.tipo}</b><span>${fechaLarga(c.fecha)} (hora peninsular)</span></li>`).join('');
+  }
+
+  /* ---------- 6 · Comparador de pueblos ---------- */
+  const FOTOS = {
+    'Fontiveros':'assets/fontiveros-real.jpg',
+    'Mironcillo':'assets/mironcillo.jpg',
+    'San Martín del Pimpollar':'assets/pimpollar.jpg',
+    'Ávila':'assets/muralla-real.jpg',
+    'Allariz':'assets/allariz.jpg'
+  };
+  function pintarComparador(){
+    const conCifras = DATOS.miembros.filter(m => m.pueblo && m.cifras);
+    if (!conCifras.length) {
+      $('comparadorGrid').innerHTML = '<p class="cargando">Todavía no hay cifras de gestión publicadas.</p>';
+      return;
+    }
+    const maxObras = Math.max(...conCifras.map(m => m.cifras.obras || 0), 1);
+    const maxVecinos = Math.max(...conCifras.map(m => m.cifras.vecinos || 0), 1);
+    const ordenados = [...conCifras].sort((a,b) =>
+      (b.cifras.satisfaccion || 0) - (a.cifras.satisfaccion || 0));
+    const cifra = (etiqueta, valor, porcentaje, sufijo) => `
+      <div class="cifra-fila">
+        <div class="cifra-top"><span>${etiqueta}</span><output>${fmt(valor, 0)}${sufijo || ''}</output></div>
+        <div class="barra"><i style="width:${Math.max(2, Math.min(100, porcentaje))}%"></i></div>
+      </div>`;
+    $('comparadorGrid').innerHTML = ordenados.map(m => {
+      const c = m.cifras;
+      return `<article class="card">
+        ${FOTOS[m.pueblo] ? `<div class="comp-foto"><img src="${FOTOS[m.pueblo]}" alt="${esc(m.pueblo)}" loading="lazy"></div>` : ''}
+        <span class="meta">${esc(m.etiqueta || '')} · ${esc(m.provincia || '')}</span>
+        <h3>${esc(m.pueblo)}</h3>
+        <p style="color:var(--muted)">Con <b>${esc(m.nombre)}</b>${c.comarca ? ` · ${esc(c.comarca)} de su comarca` : ''}${c.mandatos != null ? ` · ${c.mandatos} mandato${c.mandatos === 1 ? '' : 's'}` : ''}</p>
+        ${cifra('Satisfacción', c.satisfaccion, c.satisfaccion, ' / 100')}
+        ${cifra('Reputación', c.reputacion, c.reputacion, ' / 100')}
+        ${cifra('Obras', c.obras, (c.obras || 0) / maxObras * 100)}
+        ${cifra('Vecinos', c.vecinos, (c.vecinos || 0) / maxVecinos * 100)}
+      </article>`;
+    }).join('');
+    $('comparadorNota').textContent =
+      'Satisfacción y reputación van sobre 100; obras y vecinos se escalan al pueblo con la cifra más alta. ' +
+      'Solo aparecen los pueblos con cifras publicadas en la ficha del partido' +
+      (DATOS.actualizado ? ` (datos a ${DATOS.actualizado})` : '') + '.';
+  }
+
+  /* ---------- 7 · Tu pueblo ---------- */
+  function haversine(lat1, lon1, lat2, lon2){
+    const R = 6371, rad = Math.PI / 180;
+    const dLat = (lat2 - lat1) * rad, dLon = (lon2 - lon1) * rad;
+    const a = Math.sin(dLat/2) ** 2 +
+              Math.cos(lat1 * rad) * Math.cos(lat2 * rad) * Math.sin(dLon/2) ** 2;
+    return 2 * R * Math.asin(Math.sqrt(a));
+  }
+  function presencia(){
+    const vistos = new Map();
+    (DATOS ? DATOS.miembros : []).forEach(m => {
+      if (m.pueblo && m.lat != null && m.lon != null && !vistos.has(m.pueblo)) {
+        vistos.set(m.pueblo, m);
+      }
+    });
+    return Array.from(vistos.values());
+  }
+  function pintarDistancias(lugar){
+    const lat = Number(lugar.lat), lon = Number(lugar.lon);
+    const nombre = (lugar.display_name || '').split(',')[0];
+    const distancias = presencia()
+      .map(m => ({miembro:m, km:haversine(lat, lon, m.lat, m.lon)}))
+      .sort((a,b) => a.km - b.km);
+    if (!distancias.length) {
+      $('distanciasPueblo').innerHTML =
+        '<div class="resultado-pueblo"><p>Todavía no hay plazas con coordenadas para comparar.</p></div>';
+      return;
+    }
+    const cercana = distancias[0];
+    $('distanciasPueblo').innerHTML = `
+      <div class="resultado-pueblo">
+        <h4 style="font-family:var(--serif);font-size:1.5rem;font-weight:900">${esc(nombre)}</h4>
+        <p>${cercana.km < 2
+          ? `Ya estamos en tu pueblo: ${esc(cercana.miembro.pueblo)} tiene presencia del PAXE. Súmate y ayúdanos a crecer.`
+          : `La plaza del PAXE más cercana es <b>${esc(cercana.miembro.pueblo)}</b>, a ${fmt(cercana.km, cercana.km < 10 ? 1 : 0)} km en línea recta. ${cercana.km > 40 ? 'Queda lejos: tu pueblo está libre para fundar la siguiente alcaldía.' : 'Está cerca: puedes echar una mano allí o abrir plaza en tu pueblo.'}`}
+        </p>
+        <ul class="distancias">
+          ${distancias.map(d => `<li>
+            <span><b>${esc(d.miembro.pueblo)}</b><br>
+              <small>${esc(d.miembro.etiqueta || '')} · ${esc(d.miembro.nombre)} · ${esc(d.miembro.provincia || '')}</small></span>
+            <span class="km">${fmt(d.km, d.km < 10 ? 1 : 0)} km</span>
+          </li>`).join('')}
+        </ul>
+        <div class="acciones">
+          <a class="btn" href="https://civoria.es/u/5qydanc" target="_blank" rel="noopener">Afíliate y trae tu pueblo</a>
+        </div>
+      </div>`;
+  }
+  $('buscadorPueblo').addEventListener('submit', async ev => {
+    ev.preventDefault();
+    const consulta = $('inputPueblo').value.trim();
+    if (!consulta) return;
+    const boton = $('btnBuscarPueblo');
+    boton.disabled = true;
+    boton.textContent = 'Buscando…';
+    $('resultadosBusqueda').innerHTML = '<p class="cargando">Buscando en OpenStreetMap…</p>';
+    $('distanciasPueblo').innerHTML = '';
+    try {
+      const url = 'https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&countrycodes=es&q=' +
+                  encodeURIComponent(consulta);
+      const respuesta = await fetch(url, {headers:{'Accept':'application/json'}});
+      if (!respuesta.ok) throw new Error(respuesta.status);
+      const lugares = await respuesta.json();
+      if (!lugares.length) {
+        $('resultadosBusqueda').innerHTML =
+          `<div class="error-caja">No hemos encontrado «${esc(consulta)}» en España. Prueba con el nombre oficial o añade la provincia, por ejemplo «${esc(consulta)}, Ávila».</div>`;
+        return;
+      }
+      $('resultadosBusqueda').innerHTML =
+        '<p style="font-weight:800">Elige tu pueblo:</p>' + lugares.map((l,i) => `
+          <button type="button" class="resultado-lugar" data-indice="${i}">
+            ${esc((l.display_name || '').split(',')[0])}
+            <small>${esc(l.display_name || '')}</small>
+          </button>`).join('');
+      $('resultadosBusqueda').querySelectorAll('.resultado-lugar').forEach(b =>
+        b.addEventListener('click', () => pintarDistancias(lugares[Number(b.dataset.indice)])));
+      if (lugares.length === 1) pintarDistancias(lugares[0]);
+    } catch(e) {
+      $('resultadosBusqueda').innerHTML =
+        '<div class="error-caja">El buscador de pueblos no responde ahora mismo. Inténtalo otra vez en un momento.</div>';
+    } finally {
+      boton.disabled = false;
+      boton.textContent = 'Buscar';
+    }
+  });
+
+  /* ---------- 8 · Contra otros partidos ---------- */
+  function pintarRivales(){
+    const fundacionPaxe = (DATOS.noticias && DATOS.noticias[0] && DATOS.noticias[0].fecha)
+      ? DATOS.noticias[0].fecha.split('-').reverse().join('-') : '—';
+    const propio = {
+      siglas:'PAXE', nombre:'Partido Abulense por España',
+      ideologia:'Centro conservador, municipalista',
+      pilares:'Vivienda · Transporte · Mundo rural',
+      fundacion:fundacionPaxe,
+      afiliados:DATOS.miembros.length,
+      alcaldias:DATOS.alcaldias, oposicion:DATOS.oposicion,
+      parlamentos:DATOS.parlamentos, congreso:DATOS.congreso,
+      ranking:DATOS.ranking, color:'#7fb800', propio:true
+    };
+    const filas = [propio, ...(DATOS.partidos_rivales || [])];
+    $('tablaRivales').querySelector('tbody').innerHTML = filas.map(p => `
+      <tr${p.propio ? ' class="propio"' : ''}>
+        <td><span class="siglas"><span class="punto" style="background:${esc(p.color || '#888')}"></span>${esc(p.siglas)}</span><br>${esc(p.nombre)}</td>
+        <td>${esc(p.ideologia || '—')}</td>
+        <td>${esc(p.pilares || '—')}</td>
+        <td>${esc(p.fundacion || '—')}</td>
+        <td>${fmt(p.afiliados, 0)}</td>
+        <td>${fmt(p.alcaldias, 0)}</td>
+        <td>${fmt(p.oposicion, 0)}</td>
+        <td>${fmt(p.parlamentos, 0)}</td>
+        <td>${fmt(p.congreso, 0)}</td>
+        <td>${p.ranking ? fmt(p.ranking, 0) + '.º' : '—'}</td>
+      </tr>`).join('');
+    const fechas = (DATOS.partidos_rivales || []).map(p => p.fecha).filter(Boolean);
+    $('rivalesNota').textContent =
+      'Cifras de las fichas de Civoria' +
+      (fechas.length ? ` (rivales a ${fechas[0]}` : '') +
+      (DATOS.actualizado ? `, PAXE a ${DATOS.actualizado})` : fechas.length ? ')' : '') +
+      '. Solo aparecen los partidos con los que ya nos hemos cruzado; la tabla crecerá con cada pleno.';
+  }
+
+  /* ---------- Arranque ---------- */
+  pintarCalendario();
+  pintarSimulador();
+  pintarEscanos();
+
+  window.PAXE.datos().then(datos => {
+    DATOS = datos;
+    const pueblosFuerzas = Object.keys(datos.fuerzas || {});
+    $('pactoPueblo').innerHTML = pueblosFuerzas
+      .map(p => `<option value="${esc(p)}">${esc(p)}</option>`).join('');
+    $('pactoPueblo').addEventListener('change', e => {
+      const f = datos.fuerzas[e.target.value];
+      if (f) cargarPactometro(e.target.value, f.partidos, f.pleno, f.nota);
+    });
+    if (pueblosFuerzas.length) {
+      const primero = pueblosFuerzas[0], f = datos.fuerzas[primero];
+      cargarPactometro(primero, f.partidos, f.pleno, f.nota);
+    }
+    const pueblosSondeo = Object.keys(datos.sondeos || {});
+    $('sondeoPueblo').innerHTML = pueblosSondeo
+      .map(p => `<option value="${esc(p)}">${esc(p)}</option>`).join('');
+    if (pueblosSondeo.length) pintarSondeo(pueblosSondeo[0]);
+    pintarComparador();
+    pintarRivales();
+  }).catch(() => {
+    const aviso = '<div class="error-caja">No se han podido cargar los datos del partido (data.json). Recarga la página en un momento; el simulador, la calculadora y el calendario siguen funcionando.</div>';
+    $('pactoDeslizadores').innerHTML = aviso;
+    $('sondeoBarras').innerHTML = aviso;
+    $('comparadorGrid').innerHTML = aviso;
+    $('tablaRivales').querySelector('tbody').innerHTML =
+      '<tr><td colspan="10">' + aviso + '</td></tr>';
+  });
+})();
+</script>
+</body>
+</html>
