@@ -573,3 +573,6 @@ html.oscuro .provincia-selector select{background:#123524;color:#eef3e4;border-c
 .card{display:flex;flex-direction:column}
 .provincia-selector .tab[aria-pressed="true"]{background:var(--ink);color:var(--lime)}
 html.oscuro .provincia-selector .tab[aria-pressed="true"]{background:var(--lime);color:#0a2418}
+.kit-grid{align-items:stretch}
+.kit-card{display:flex;flex-direction:column}
+.kit-card .btn{margin-top:auto;align-self:flex-start}
