@@ -1466,8 +1466,8 @@ async function renderMapa(d){
   if (btnMas) btnMas.onclick = () => svg.transition().duration(350).call(zoomLibre.scaleBy, 1.6);
   if (btnMenos) btnMenos.onclick = () => svg.transition().duration(350).call(zoomLibre.scaleBy, 1/1.6);
   if (btnReset) btnReset.onclick = () => {
-    svg.transition().duration(450).call(zoomLibre.transform, d3.zoomIdentity);
     document.getElementById('migaEspana')?.click();
+    svg.call(zoomLibre.transform, d3.zoomIdentity);
   };
   const pen = provincias.filter(f => !['35','38'].includes(String(f.id).padStart(2,'0')));
   const can = provincias.filter(f => ['35','38'].includes(String(f.id).padStart(2,'0')));
