@@ -56,7 +56,7 @@ def geocodificar(pueblo):
             return None
         d = datos[0]
         dir_ = d.get("address", {})
-        provincia = dir_.get("county") or dir_.get("state")
+        provincia = dir_.get("province") or dir_.get("county") or dir_.get("state")
         return {"lat": float(d["lat"]), "lon": float(d["lon"]), "provincia": provincia}
     except Exception as e:  # sin coordenadas: el miembro sale en la lista, no en el mapa
         print(f"aviso: no se pudo geocodificar {pueblo}: {e}", file=sys.stderr)
