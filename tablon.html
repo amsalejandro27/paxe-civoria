@@ -217,15 +217,45 @@ const descargarPdf = i => {
         if (articulo) descargarPdf(articulo);
       });
     };
+    const vistaArticulo = i => {
+      document.querySelector('.portada').style.display = 'none';
+      document.querySelector('.secciones').style.display = 'none';
+      document.title = i.title + ' · La Almena';
+      pintar([i]);
+      const sec = document.getElementById('publicaciones');
+      sec.insertAdjacentHTML('afterbegin',
+        '<p style="padding-top:1.5rem"><a href="tablon.html">← Volver a la portada de La Almena</a></p>');
+      const otras = issues.filter(x => x.number !== i.number).slice(0, 3);
+      if (otras.length) sec.insertAdjacentHTML('beforeend',
+        '<h3 style="font-family:Fraunces,serif;font-size:1.6rem;margin:2rem 0 1rem">Más en La Almena</h3>' +
+        otras.map(x => `<article data-ir="pub-${x.number}" style="cursor:pointer;padding:1rem 0">
+          <h4 style="font-family:Fraunces,serif;font-size:1.25rem">${esc(x.title)}</h4>
+          <p class="meta">${esc(x.user.login)} · ${fecha(x)}</p></article>`).join(''));
+      sec.querySelectorAll('[data-ir]').forEach(el => el.onclick = () => {
+        location.hash = el.dataset.ir;
+      });
+      window.scrollTo({top: 0});
+    };
+    const abrirDesdeHash = () => {
+      const m = location.hash.match(/^#pub-(\d+)$/);
+      const i = m && issues.find(x => x.number === +m[1]);
+      if (i) vistaArticulo(i);
+      else {
+        document.querySelector('.portada').style.display = '';
+        document.querySelector('.secciones').style.display = '';
+        pintar(issues);
+      }
+    };
     pintar(issues);
-    const irA = id => document.getElementById(id)?.scrollIntoView({behavior:'smooth', block:'start'});
-    document.querySelectorAll('[data-ir]').forEach(el => el.onclick = () => irA(el.dataset.ir));
+    document.querySelectorAll('[data-ir]').forEach(el => el.onclick = () => {
+      location.hash = el.dataset.ir;
+    });
     document.getElementById('destacada').style.cursor = 'pointer';
     document.getElementById('destacada').onclick = ev => {
-      if (!ev.target.closest('[data-pdf]')) irA('pub-' + primera.number);
+      if (!ev.target.closest('[data-pdf]')) location.hash = 'pub-' + primera.number;
     };
-    if (location.hash.startsWith('#pub-'))
-      setTimeout(() => irA(location.hash.slice(1)), 350);
+    addEventListener('hashchange', abrirDesdeHash);
+    abrirDesdeHash();
     document.querySelectorAll('[data-seccion]').forEach(btn => btn.onclick = () => {
       document.querySelectorAll('[data-seccion]').forEach(b => b.classList.toggle('activa', b === btn));
       const sec = btn.dataset.seccion.toLowerCase();
