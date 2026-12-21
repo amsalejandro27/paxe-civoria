@@ -576,3 +576,5 @@ html.oscuro .provincia-selector .tab[aria-pressed="true"]{background:var(--lime)
 .kit-grid{align-items:stretch}
 .kit-card{display:flex;flex-direction:column}
 .kit-card .btn{margin-top:auto;align-self:flex-start}
+.tablon-grid{align-items:stretch}
+.pub-acciones{margin-top:auto;padding-top:1.2rem;display:flex;flex-direction:column;align-items:flex-start;gap:.7rem}

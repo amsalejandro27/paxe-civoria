@@ -2610,8 +2610,8 @@ async function initTablon(){
           {day:'numeric',month:'long',year:'numeric'})}</span>
         <h3>${esc(i.title)}</h3>
         ${(i.body || '').split(/\n{2,}/).map(p => `<p>${esc(p.trim())}</p>`).join('')}
-        <a href="tablon.html">Leer en La Almena →</a>
-        <button class="btn small" type="button" data-pdf="${i.number}">Descargar PDF</button>
+        <div class="pub-acciones"><a href="tablon.html">Leer en La Almena →</a>
+        <button class="btn small" type="button" data-pdf="${i.number}">Descargar PDF</button></div>
       </article>`).join('') + '</div>';
   } catch (e) {
     cont.innerHTML = '<p class="nota">No se pudo cargar el tablón ahora mismo; las publicaciones están en ' +
