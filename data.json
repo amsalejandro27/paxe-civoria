@@ -1,7 +1,7 @@
 {
   "actualizado": "2026-12-21",
   "fuente": "https://civoria.es/partido/p_UYa1BA7Cit88",
-  "ranking": 2266,
+  "ranking": 85,
   "alcaldias": 3,
   "oposicion": 2,
   "parlamentos": 0,
@@ -17,10 +17,10 @@
       "lat": 40.9305,
       "lon": -4.96447,
       "cifras": {
-        "satisfaccion": 85,
-        "vecinos": 843,
+        "satisfaccion": 87,
+        "vecinos": 867,
         "obras": 7,
-        "reputacion": 88,
+        "reputacion": 90,
         "mandatos": 1,
         "comarca": "1.º"
       }
@@ -35,10 +35,10 @@
       "lat": 40.55544,
       "lon": -4.82304,
       "cifras": {
-        "satisfaccion": 71,
-        "vecinos": 131,
-        "obras": 6,
-        "reputacion": 79,
+        "satisfaccion": 85,
+        "vecinos": 132,
+        "obras": 7,
+        "reputacion": 80,
         "mandatos": 1,
         "comarca": "1.º"
       }
@@ -73,12 +73,12 @@
       "lon": -5.0549407,
       "provincia": "Castilla y León",
       "cifras": {
-        "satisfaccion": 52,
-        "vecinos": 221,
-        "obras": 0,
-        "reputacion": 0,
+        "satisfaccion": 60,
+        "vecinos": 222,
+        "obras": 1,
+        "reputacion": 5,
         "mandatos": 0,
-        "comarca": "5.º"
+        "comarca": "2.º"
       }
     },
     {
@@ -539,7 +539,7 @@
     },
     {
       "fecha": "2026-12-21",
-      "ranking": 2266,
+      "ranking": 85,
       "afiliados": 6,
       "alcaldias": 3,
       "oposicion": 2
