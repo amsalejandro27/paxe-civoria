@@ -759,6 +759,144 @@
      "horquilla": 3.0
     }
    ]
+  },
+  "Arévalo": {
+   "fecha": "22-12-2026",
+   "pleno": 11,
+   "oficial": true,
+   "fuente": "Encuesta de Civoria enviada por Bomboclat",
+   "remitente": "Bomboclat",
+   "nota": "Encuesta oficial de Civoria (intención de voto por grupos) enviada por Bomboclat el 22-12-2026 y validada automáticamente.",
+   "partidos": [
+    {
+     "nombre": "PAXE",
+     "color": "#7fb800",
+     "voto": 20,
+     "concejales": 2,
+     "concejales_min": 2,
+     "concejales_max": 3,
+     "real": true,
+     "horquilla": 0
+    },
+    {
+     "nombre": "PA",
+     "color": "#5b8dd9",
+     "voto": 32,
+     "concejales": 4,
+     "concejales_min": 4,
+     "concejales_max": 5,
+     "real": true,
+     "horquilla": 0
+    },
+    {
+     "nombre": "MIO",
+     "color": "#c0392b",
+     "voto": 14,
+     "concejales": 2,
+     "concejales_min": 1,
+     "concejales_max": 2,
+     "real": true,
+     "horquilla": 0
+    },
+    {
+     "nombre": "PLEE",
+     "color": "#e0a800",
+     "voto": 14,
+     "concejales": 2,
+     "concejales_min": 1,
+     "concejales_max": 2,
+     "real": true,
+     "horquilla": 0
+    },
+    {
+     "nombre": "VA",
+     "color": "#9333ea",
+     "voto": 9,
+     "concejales": 0,
+     "concejales_min": 0,
+     "concejales_max": 1,
+     "real": true,
+     "horquilla": 0
+    },
+    {
+     "nombre": "IA",
+     "color": "#65a30d",
+     "voto": 6,
+     "concejales": 0,
+     "concejales_min": 0,
+     "concejales_max": 1,
+     "real": true,
+     "horquilla": 0
+    },
+    {
+     "nombre": "VDA",
+     "color": "#0e7c86",
+     "voto": 2,
+     "concejales": 0,
+     "real": true,
+     "horquilla": 0
+    },
+    {
+     "nombre": "RA",
+     "color": "#14b8a6",
+     "voto": 2,
+     "concejales": 0,
+     "real": true,
+     "horquilla": 0
+    }
+   ],
+   "grupos": {
+    "Jóvenes": {
+     "PAXE": 31,
+     "PA": 11,
+     "MIO": 22,
+     "PLEE": 21,
+     "VA": 7,
+     "IA": 2,
+     "VDA": 4,
+     "RA": 1
+    },
+    "Familias": {
+     "PAXE": 17,
+     "PA": 37,
+     "MIO": 13,
+     "PLEE": 11,
+     "VA": 12,
+     "IA": 6,
+     "VDA": 3,
+     "RA": 1
+    },
+    "Mayores": {
+     "PAXE": 15,
+     "PA": 43,
+     "MIO": 11,
+     "PLEE": 12,
+     "VA": 8,
+     "IA": 7,
+     "VDA": 1,
+     "RA": 3
+    },
+    "Comercio": {
+     "PAXE": 20,
+     "PA": 33,
+     "MIO": 13,
+     "PLEE": 15,
+     "VA": 4,
+     "IA": 10,
+     "VDA": 1,
+     "RA": 3
+    },
+    "Total": {
+     "PAXE": 20,
+     "PA": 32,
+     "MIO": 14,
+     "PLEE": 14,
+     "VA": 9,
+     "IA": 6,
+     "VDA": 2,
+     "RA": 2
+    }
+   }
   }
  },
  "historial": [
