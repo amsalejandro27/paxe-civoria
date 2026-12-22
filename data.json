@@ -542,68 +542,187 @@
    ]
   },
   "Ávila": {
-   "fecha": "20-12-2026",
+   "fecha": "22-12-2026",
    "pleno": 25,
-   "nota": "Resultado oficial 20-12-2026: ACD 46 % y concejales por fuerza según el pleno. Resto de porcentajes: estimación propia.",
+   "oficial": true,
+   "fuente": "Encuesta de Civoria enviada por DVargasss",
+   "remitente": "DVargasss",
+   "nota": "Encuesta oficial de Civoria (intención de voto por grupos) enviada por DVargasss el 22-12-2026 y validada automáticamente.",
    "partidos": [
     {
-     "nombre": "ACD",
-     "color": "#2563eb",
-     "voto": 46,
-     "concejales": 14,
+     "nombre": "PAXE",
+     "color": "#7fb800",
+     "voto": 11,
+     "concejales": 3,
+     "concejales_min": 2,
+     "concejales_max": 4,
      "real": true,
-     "horquilla": 3.0
+     "horquilla": 0
+    },
+    {
+     "nombre": "ACD + CUDS",
+     "color": "#5b8dd9",
+     "voto": 39,
+     "concejales": 12,
+     "concejales_min": 11,
+     "concejales_max": 14,
+     "real": true,
+     "horquilla": 0
+    },
+    {
+     "nombre": "NOX",
+     "color": "#c0392b",
+     "voto": 13,
+     "concejales": 4,
+     "concejales_min": 3,
+     "concejales_max": 5,
+     "real": true,
+     "horquilla": 0
     },
     {
      "nombre": "PDR",
      "color": "#0e7c86",
-     "voto": 14.7,
+     "voto": 10,
      "concejales": 3,
-     "horquilla": 3.0
-    },
-    {
-     "nombre": "TPNP",
-     "color": "#14b8a6",
-     "voto": 14.7,
-     "concejales": 3,
-     "horquilla": 3.0
-    },
-    {
-     "nombre": "PAXE",
-     "color": "#7fb800",
-     "voto": 4.9,
-     "concejales": 1,
-     "horquilla": 3.0
+     "concejales_min": 2,
+     "concejales_max": 4,
+     "real": true,
+     "horquilla": 0
     },
     {
      "nombre": "PE",
      "color": "#65a30d",
-     "voto": 4.9,
+     "voto": 6,
      "concejales": 1,
-     "horquilla": 3.0
+     "concejales_min": 0,
+     "concejales_max": 2,
+     "real": true,
+     "horquilla": 0
+    },
+    {
+     "nombre": "TPNP",
+     "color": "#14b8a6",
+     "voto": 6,
+     "concejales": 1,
+     "concejales_min": 0,
+     "concejales_max": 2,
+     "real": true,
+     "horquilla": 0
     },
     {
      "nombre": "FOA",
      "color": "#9333ea",
-     "voto": 4.9,
+     "voto": 5,
      "concejales": 1,
-     "horquilla": 3.0
+     "concejales_min": 0,
+     "concejales_max": 2,
+     "real": true,
+     "horquilla": 0
     },
     {
      "nombre": "VA",
      "color": "#5b8dd9",
-     "voto": 4.9,
+     "voto": 4,
      "concejales": 1,
-     "horquilla": 3.0
+     "concejales_min": 0,
+     "concejales_max": 2,
+     "real": true,
+     "horquilla": 0
     },
     {
      "nombre": "IA",
      "color": "#c0392b",
-     "voto": 4.9,
-     "concejales": 1,
-     "horquilla": 3.0
+     "voto": 3,
+     "concejales": 0,
+     "concejales_min": 0,
+     "concejales_max": 1,
+     "real": true,
+     "horquilla": 0
+    },
+    {
+     "nombre": "RA",
+     "color": "#d97706",
+     "voto": 1,
+     "concejales": 0,
+     "real": true,
+     "horquilla": 0
+    },
+    {
+     "nombre": "VDA",
+     "color": "#db2777",
+     "voto": 1,
+     "concejales": 0,
+     "real": true,
+     "horquilla": 0
     }
-   ]
+   ],
+   "grupos": {
+    "Jóvenes": {
+     "PAXE": 12,
+     "ACD + CUDS": 38,
+     "NOX": 12,
+     "PDR": 11,
+     "PE": 5,
+     "TPNP": 6,
+     "FOA": 6,
+     "VA": 4,
+     "IA": 2,
+     "RA": 1,
+     "VDA": 3
+    },
+    "Familias": {
+     "PAXE": 9,
+     "ACD + CUDS": 42,
+     "NOX": 13,
+     "PDR": 9,
+     "PE": 5,
+     "TPNP": 6,
+     "FOA": 7,
+     "VA": 5,
+     "IA": 2,
+     "RA": 1,
+     "VDA": 2
+    },
+    "Mayores": {
+     "PAXE": 11,
+     "ACD + CUDS": 42,
+     "NOX": 12,
+     "PDR": 8,
+     "PE": 6,
+     "TPNP": 4,
+     "FOA": 4,
+     "VA": 4,
+     "IA": 3,
+     "RA": 2,
+     "VDA": 0
+    },
+    "Comercio": {
+     "PAXE": 13,
+     "ACD + CUDS": 32,
+     "NOX": 15,
+     "PDR": 12,
+     "PE": 6,
+     "TPNP": 6,
+     "FOA": 5,
+     "VA": 2,
+     "IA": 5,
+     "RA": 1,
+     "VDA": 1
+    },
+    "Total": {
+     "PAXE": 11,
+     "ACD + CUDS": 39,
+     "NOX": 13,
+     "PDR": 10,
+     "PE": 6,
+     "TPNP": 6,
+     "FOA": 5,
+     "VA": 4,
+     "IA": 3,
+     "RA": 1,
+     "VDA": 1
+    }
+   }
   },
   "Allariz": {
    "fecha": "20-12-2026",
