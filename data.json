@@ -324,74 +324,74 @@
   ],
   "ranking_vecinos": [
     {
-      "puesto": 18,
-      "nombre": "AHR — AHORA REFORMA",
-      "puntos": 23,
-      "alcaldias": 3,
-      "oposicion": 7,
-      "afiliados": 10,
+      "puesto": 7,
+      "nombre": "PRCE — P.Republicano Comunista Español",
+      "puntos": 80,
+      "alcaldias": 8,
+      "oposicion": 1,
+      "afiliados": 9,
       "propio": false,
-      "fecha": "20-12-2026"
+      "fecha": "22-12-2026"
     },
     {
-      "puesto": 19,
-      "nombre": "PLM — Partido Liberal Moralista",
-      "puntos": 21,
-      "alcaldias": 39,
-      "oposicion": 34,
-      "afiliados": 77,
+      "puesto": 8,
+      "nombre": "FNVA — Fuerza Nueva",
+      "puntos": 73,
+      "alcaldias": 16,
+      "oposicion": 33,
+      "afiliados": 50,
       "propio": false,
-      "fecha": "20-12-2026"
+      "fecha": "22-12-2026"
     },
     {
-      "puesto": 20,
-      "nombre": "PDMS — Podiamos",
-      "puntos": 21,
+      "puesto": 9,
+      "nombre": "FA — FRENTE ANTIFA",
+      "puntos": 72,
+      "alcaldias": 78,
+      "oposicion": 39,
+      "afiliados": 125,
+      "propio": false,
+      "fecha": "22-12-2026"
+    },
+    {
+      "puesto": 10,
+      "nombre": "PAXE — Partido Abulense por España",
+      "puntos": 61,
+      "alcaldias": 6,
+      "oposicion": 2,
+      "afiliados": 8,
+      "propio": true,
+      "fecha": "22-12-2026"
+    },
+    {
+      "puesto": 11,
+      "nombre": "PSDM — Partido Socialdemócrata",
+      "puntos": 45,
+      "alcaldias": 42,
+      "oposicion": 47,
+      "afiliados": 92,
+      "propio": false,
+      "fecha": "22-12-2026"
+    },
+    {
+      "puesto": 12,
+      "nombre": "STLP — Salamanca Toma la Plaza",
+      "puntos": 44,
       "alcaldias": 4,
       "oposicion": 4,
       "afiliados": 8,
       "propio": false,
-      "fecha": "20-12-2026"
+      "fecha": "22-12-2026"
     },
     {
-      "puesto": 21,
-      "nombre": "PAXE — Partido Abulense por España",
-      "puntos": 21,
-      "alcaldias": 2,
-      "oposicion": 2,
-      "afiliados": 5,
-      "propio": true,
-      "fecha": "20-12-2026"
-    },
-    {
-      "puesto": 22,
-      "nombre": "VU — Vecinos Unidos",
-      "puntos": 21,
-      "alcaldias": 2,
-      "oposicion": 1,
-      "afiliados": 3,
+      "puesto": 13,
+      "nombre": "FST — Frente Socialista Trabajador",
+      "puntos": 42,
+      "alcaldias": 10,
+      "oposicion": 9,
+      "afiliados": 20,
       "propio": false,
-      "fecha": "20-12-2026"
-    },
-    {
-      "puesto": 23,
-      "nombre": "PSL — Partido Socialdemócrata Leonés",
-      "puntos": 21,
-      "alcaldias": 2,
-      "oposicion": 1,
-      "afiliados": 3,
-      "propio": false,
-      "fecha": "20-12-2026"
-    },
-    {
-      "puesto": 24,
-      "nombre": "PPP — POR Y PARA EL PUEBLO",
-      "puntos": 21,
-      "alcaldias": 2,
-      "oposicion": 1,
-      "afiliados": 3,
-      "propio": false,
-      "fecha": "20-12-2026"
+      "fecha": "22-12-2026"
     }
   ],
   "sondeos": {
