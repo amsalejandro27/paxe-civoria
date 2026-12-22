@@ -133,8 +133,8 @@ footer img{height:52px;width:auto}
 const esc = t => String(t ?? '').replace(/[&<>"']/g,
   c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 document.getElementById('fechaHoy').textContent =
-  new Date().toLocaleDateString('es-ES', {weekday:'long', day:'numeric', month:'long', year:'numeric'});
-const fecha = i => new Date(i.created_at).toLocaleDateString('es-ES',
+  new Date().toLocaleDateString(window.PAXE_LOCALE?window.PAXE_LOCALE():'es-ES', {weekday:'long', day:'numeric', month:'long', year:'numeric'});
+const fecha = i => new Date(i.created_at).toLocaleDateString(window.PAXE_LOCALE?window.PAXE_LOCALE():'es-ES',
   {day:'numeric', month:'long', year:'numeric'});
 const parrafos = i => (i.body || '').split(/\n{2,}/).map(p => p.trim()).filter(Boolean);
 
@@ -293,5 +293,7 @@ const descargarPdf = i => {
   }
 })();
 </script>
+<script src="assets/i18n-datos.js"></script>
+<script src="assets/i18n.js"></script>
 </body>
 </html>

@@ -1205,7 +1205,7 @@ async function cargarDatos(){
   }
   const fd = document.getElementById('fechaDatos');
   if (fd && d.actualizado) fd.textContent = new Date(d.actualizado+'T12:00:00')
-    .toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'});
+    .toLocaleDateString(window.PAXE_LOCALE?window.PAXE_LOCALE():'es-ES',{day:'numeric',month:'long',year:'numeric'});
 
   // Equipo
   const pinSvg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4d7c0f" stroke-width="2.4"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>';
@@ -1272,7 +1272,7 @@ async function cargarDatos(){
   // Noticias
   if (d.noticias?.length) document.getElementById('noticiasGrid').innerHTML = d.noticias.map(n => `
     <article class="noticia in">
-      <time datetime="${esc(n.fecha)}">${new Date(n.fecha+'T12:00:00').toLocaleDateString('es-ES',{day:'numeric',month:'short',year:'numeric'})}</time>
+      <time datetime="${esc(n.fecha)}">${new Date(n.fecha+'T12:00:00').toLocaleDateString(window.PAXE_LOCALE?window.PAXE_LOCALE():'es-ES',{day:'numeric',month:'short',year:'numeric'})}</time>
       <h3>${esc(n.titulo)}</h3><p>${esc(n.texto)}</p>
     </article>`).join('');
 
@@ -2643,7 +2643,7 @@ async function initTablon(){
     if (!issues.length){ cont.innerHTML = '<p class="nota">Aún no hay publicaciones. La primera puede ser la tuya.</p>'; return; }
     cont.innerHTML = '<div class="tablon-grid">' + issues.map(i => `
       <article class="publicacion" data-pub="${i.number}" style="cursor:pointer">
-        <span class="meta">${esc(i.user.login)} · ${new Date(i.created_at).toLocaleDateString('es-ES',
+        <span class="meta">${esc(i.user.login)} · ${new Date(i.created_at).toLocaleDateString(window.PAXE_LOCALE?window.PAXE_LOCALE():'es-ES',
           {day:'numeric',month:'long',year:'numeric'})}</span>
         <h3>${esc(i.title)}</h3>
         ${(i.body || '').split(/\n{2,}/).slice(0,2).map(p => `<p>${esc(p.trim())}</p>`).join('')}
@@ -2758,7 +2758,7 @@ const GL = {
     'Oscuro':'Escuro','Claro':'Claro','Menú':'Menú'
   });
 
-function initGallego(){
+function initGallego(){ return; // lo gestiona assets/i18n.js (diccionario completo)
   if (document.getElementById('selectorIdioma')) return;
   const banderaES = '<svg viewBox="0 0 20 14"><rect width="20" height="14" fill="#AA151B"/><rect y="3.5" width="20" height="7" fill="#F1BF00"/></svg>';
   const banderaGL = '<svg viewBox="0 0 20 14"><rect width="20" height="14" fill="#fff"/><path d="M0 0 L20 8.5 L20 12 L0 3.5 Z" fill="#009BDB"/></svg>';
@@ -2874,7 +2874,7 @@ function descargarNotaPdf(titulo, fecha, autor, parrafos){
 document.getElementById('notaPrensaPdf')?.addEventListener('click', () => {
   const d = DATOS || {};
   descargarNotaPdf('El PAXE, en cifras',
-    new Date().toLocaleDateString('es-ES', {day:'numeric', month:'long', year:'numeric'}),
+    new Date().toLocaleDateString(window.PAXE_LOCALE?window.PAXE_LOCALE():'es-ES', {day:'numeric', month:'long', year:'numeric'}),
     'Secretaría de comunicación',
     [`El Partido Abulense por España suma ${d.miembros?.length ?? ''} afiliados, ` +
      `${d.alcaldias ?? ''} alcaldías y ${d.oposicion ?? ''} representantes en la oposición, ` +
@@ -2942,5 +2942,7 @@ initCalculadora();
 initCalendario();
 cargarDatos();
 </script>
+<script src="assets/i18n-datos.js"></script>
+<script src="assets/i18n.js"></script>
 </body>
 </html>

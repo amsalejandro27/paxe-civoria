@@ -210,7 +210,7 @@ window.PAXE_I18N_EXTRA = {
   const OBJETIVOS_CONOCIDOS = ['Arévalo','Candeleda','Cebreros','San Pedro del Arroyo'];
   const num = n => Number(n).toLocaleString('es-ES');
   const fechaLarga = iso => new Date(iso + 'T12:00:00')
-    .toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'});
+    .toLocaleDateString(window.PAXE_LOCALE?window.PAXE_LOCALE():'es-ES',{day:'numeric',month:'long',year:'numeric'});
 
   function parteSemanal(historial){
     const h = [...(historial || [])].filter(r => r && r.fecha)
@@ -322,5 +322,7 @@ window.PAXE_I18N_EXTRA = {
   });
 })();
 </script>
+<script src="assets/i18n-datos.js"></script>
+<script src="assets/i18n.js"></script>
 </body>
 </html>

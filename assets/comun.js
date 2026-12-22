@@ -80,7 +80,7 @@
   const extra = window.PAXE_I18N_EXTRA || {};
   for (const k of Object.keys(BASE)) Object.assign(BASE[k], extra[k] || {});
 
-  function initIdiomas(){
+  function initIdiomas(){ return; // lo gestiona assets/i18n.js (diccionario completo)
     if (document.getElementById('selectorIdioma')) return;
     const banderas = {
       es:'<svg viewBox="0 0 20 14"><rect width="20" height="14" fill="#AA151B"/><rect y="3.5" width="20" height="7" fill="#F1BF00"/></svg>',

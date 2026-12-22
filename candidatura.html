@@ -396,7 +396,7 @@ window.PAXE_I18N_EXTRA = {
   var cita = window.PAXE.proximaCita(3, 21);
   var fechaCita = document.getElementById('fechaCita');
   if (fechaCita) {
-    fechaCita.textContent = cita.toLocaleDateString('es-ES',
+    fechaCita.textContent = cita.toLocaleDateString(window.PAXE_LOCALE?window.PAXE_LOCALE():'es-ES',
       { weekday: 'long', day: 'numeric', month: 'long' }) + ' a las 21:00';
   }
   window.PAXE.cuentaAtras(document.getElementById('cuentaAtras'), cita);
@@ -421,5 +421,7 @@ window.PAXE_I18N_EXTRA = {
   }).catch(function () { /* quedan las cifras de respaldo del HTML */ });
 })();
 </script>
+<script src="assets/i18n-datos.js"></script>
+<script src="assets/i18n.js"></script>
 </body>
 </html>

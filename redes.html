@@ -61,7 +61,7 @@
 <script>
 (function(){
   const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const fecha=f=>new Date(f+'T12:00:00').toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'});
+  const fecha=f=>new Date(f+'T12:00:00').toLocaleDateString(window.PAXE_LOCALE?window.PAXE_LOCALE():'es-ES',{day:'numeric',month:'long',year:'numeric'});
   fetch('redes.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
     document.getElementById('muro').innerHTML=d.publicaciones.map(p=>`
       <article class="post">
@@ -75,5 +75,7 @@
   }).catch(()=>{document.getElementById('muro').innerHTML='<p>No se han podido cargar las publicaciones. Recarga en un momento.</p>';});
 })();
 </script>
+<script src="assets/i18n-datos.js"></script>
+<script src="assets/i18n.js"></script>
 </body>
 </html>

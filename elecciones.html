@@ -276,9 +276,9 @@ window.PAXE_I18N_EXTRA = {
   const num = n => Number(n).toLocaleString('es-ES');
   const pct = v => Number(v).toLocaleString('es-ES',{maximumFractionDigits:1}) + ' %';
   const fechaLarga = iso => new Date(iso + 'T12:00:00')
-    .toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+    .toLocaleDateString(window.PAXE_LOCALE?window.PAXE_LOCALE():'es-ES',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
   const fechaCorta = iso => new Date(iso + 'T12:00:00')
-    .toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'});
+    .toLocaleDateString(window.PAXE_LOCALE?window.PAXE_LOCALE():'es-ES',{day:'numeric',month:'long',year:'numeric'});
   // data.json mezcla ISO (historial) y dd-mm-aaaa (fuerzas)
   const aISO = f => /^\d{4}-\d{2}-\d{2}$/.test(f || '') ? f
     : (f || '').split('-').reverse().join('-');
@@ -474,5 +474,7 @@ window.PAXE_I18N_EXTRA = {
   });
 })();
 </script>
+<script src="assets/i18n-datos.js"></script>
+<script src="assets/i18n.js"></script>
 </body>
 </html>
