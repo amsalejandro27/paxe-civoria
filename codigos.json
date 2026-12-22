@@ -49,9 +49,21 @@
    "restantes": 50
   },
   {
-   "nombre": "AbascalPresi",
+   "nombre": "DVargasss",
    "pueblo": "Ávila",
-   "hash": "9ccfa5c5701b92f7a66d404057477d0a5484cb549b1ba02307c7132fb64e881d",
+   "hash": "dd9971bad244db730e5bf2df7b69344f173849100553caf86d638cca150a2e57",
+   "restantes": 50
+  },
+  {
+   "nombre": "Bomboclat",
+   "pueblo": "Arévalo",
+   "hash": "b483df9b529bc7abfecb082dc89693970c88bff8f1f533a7ddeecc0b60fe607c",
+   "restantes": 50
+  },
+  {
+   "nombre": "Mesi",
+   "pueblo": "Candeleda",
+   "hash": "276e127e43acc8bd47959c25675498d10cbeccb3d8dbb115bd82c44cf4af1f25",
    "restantes": 50
   }
  ]
