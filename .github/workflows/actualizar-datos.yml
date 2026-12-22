@@ -6,7 +6,7 @@ name: Actualizar datos desde Civoria
 # - Afiliado nuevo sin código del buzón de encuestas: se genera su código,
 #   se guarda solo el hash y el código en claro va por correo a
 #   escipion@muse.ai. Requiere los secretos SMTP_HOST, SMTP_PORT,
-#   SMTP_USER y SMTP_PASS; sin ellos no se genera nada (para no perderlo)
+#   SMTP_USER, SMTP_PASS y SMTP_FROM; sin ellos no se genera nada (para no perderlo)
 #   y el paso avisa en el log.
 on:
   schedule:
@@ -51,6 +51,7 @@ jobs:
           SMTP_PORT: ${{ secrets.SMTP_PORT }}
           SMTP_USER: ${{ secrets.SMTP_USER }}
           SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          SMTP_FROM: ${{ secrets.SMTP_FROM }}
           CODIGOS_NUEVOS_TXT: /tmp/codigos-nuevos.txt
         run: python3 scripts/enviar_codigos.py
       - name: Publicar los hashes de los códigos

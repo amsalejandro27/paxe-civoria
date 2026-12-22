@@ -6,6 +6,7 @@ Secretos necesarios en el repo (Settings > Secrets > Actions):
   SMTP_PORT  puerto, p. ej. 587
   SMTP_USER  cuenta que envía
   SMTP_PASS  contraseña o clave de aplicación de esa cuenta
+  SMTP_FROM  remitente verificado (Brevo rechaza el login como remitente)
 Sin ellos el paso de generación ni siquiera crea los códigos (ver
 codigos_nuevos.py), así que ningún código se pierde.
 """
@@ -21,7 +22,7 @@ if not codigos:
 
 msg = EmailMessage()
 msg["Subject"] = "PAXE: códigos nuevos del buzón de encuestas"
-msg["From"] = os.environ["SMTP_USER"]
+msg["From"] = os.environ.get("SMTP_FROM") or os.environ["SMTP_USER"]
 msg["To"] = "escipion@muse.ai"
 msg.set_content(
     "Afiliados nuevos con código del buzón de encuestas generado "
