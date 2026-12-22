@@ -573,8 +573,8 @@ details p{color:var(--muted);line-height:1.6;margin-top:.6rem}
   </div>
   <div class="stats">
     <div class="wrap stats-in">
-      <div class="stat"><b id="statAfiliados" data-count="6">6</b><span>Afiliados</span></div>
-      <div class="stat"><b id="statAlcaldias" data-count="3">3</b><span>Alcaldías</span></div>
+      <div class="stat"><b id="statAfiliados" data-count="8">8</b><span>Afiliados</span></div>
+      <div class="stat"><b id="statAlcaldias" data-count="6">6</b><span>Alcaldías</span></div>
       <div class="stat"><b id="statOposicion" data-count="2">2</b><span>En la oposición</span></div>
       <div class="stat"><b id="statRanking">85.º</b><span>Ranking nacional</span></div>
     </div>
@@ -699,7 +699,7 @@ details p{color:var(--muted);line-height:1.6;margin-top:.6rem}
         <span class="fase">Fase 2 · En marcha</span>
         <h3>Gobernar bien</h3>
         <p>Consolidar Fontiveros y Mironcillo: satisfacción vecinal alta, obras útiles y cuentas saneadas cada domingo electoral.</p>
-        <span class="estado">3 alcaldías</span>
+        <span class="estado" id="fase2Alcaldias">6 alcaldías</span>
       </div>
       <div class="paso">
         <span class="fase">Fase 3</span>
@@ -729,7 +729,7 @@ details p{color:var(--muted);line-height:1.6;margin-top:.6rem}
   <div class="wrap">
     <div class="sec-head reveal">
       <span class="kicker">Ejecutiva y afiliados</span>
-      <h2>Cinco personas, <em>cuatro pueblos y un proyecto.</em></h2>
+      <h2 id="equipoTitulo">Ocho personas, <em>ocho pueblos y un proyecto.</em></h2>
       <p class="lead">La ejecutiva del PAXE según la ficha oficial del partido en Civoria, con el pueblo
         de cada afiliado.</p>
     </div>
@@ -1044,9 +1044,9 @@ details p{color:var(--muted);line-height:1.6;margin-top:.6rem}
       <div>
         <h3>Agenda del partido</h3>
         <ul class="citas">
-          <li><b>Cada domingo · 21:00</b><span>Municipales en Civoria: defendemos Fontiveros y Mironcillo y asaltamos Ávila y Allariz.</span></li>
+          <li><b>Cada domingo · 21:00</b><span id="agendaMunicipales">Municipales en Civoria: defendemos Fontiveros, Mironcillo, Gemuño, Tolbaños, San Martín del Pimpollar y Santa María del Tiétar, y peleamos cada concejal en Ávila y Allariz.</span></li>
           <li><b>Cada lunes</b><span>Constitución de diputaciones tras las municipales.</span></li>
-          <li><b>Cada semana</b><span>Sondeo propio actualizado en Herramientas y datos refrescados a diario.</span></li>
+          <li><b>Cada semana</b><span>Sondeo propio actualizado en Herramientas y datos refrescados cada media hora.</span></li>
           <li><b>Objetivo inmediato</b><span>10 afiliados y el primer pueblo nuevo fuera de Ávila y Ourense.</span></li>
         </ul>
       </div>
@@ -1062,7 +1062,7 @@ details p{color:var(--muted);line-height:1.6;margin-top:.6rem}
           <p>Las municipales son cada domingo a las 21:00, hora peninsular. La cuenta atrás está en
           Herramientas → Calendario.</p></details>
         <details><summary><b>¿Los datos de esta web son oficiales?</b></summary>
-          <p>Afiliados, alcaldías y ranking salen de la ficha oficial de Civoria y se actualizan a diario.
+          <p>Afiliados, alcaldías y ranking salen de la ficha oficial de Civoria y se actualizan cada media hora.
           Sondeos y simulaciones van etiquetados como estimación propia.</p></details>
         <details><summary><b>¿Puedo usar el logotipo?</b></summary>
           <p>Sí: en Prensa y kit de marca tienes logotipo, símbolo, avatar y cartel descargables.</p></details>
@@ -1181,6 +1181,27 @@ async function cargarDatos(){
   set('statOposicion', d.oposicion);
   const rk = document.getElementById('statRanking');
   if (rk && d.ranking) rk.textContent = d.ranking.toLocaleString('es-ES') + '.º';
+  // Hoja de ruta, equipo y agenda: también desde los datos, sin cifras fijas
+  const NUM = ['cero','una','dos','tres','cuatro','cinco','seis','siete','ocho','nueve','diez',
+    'once','doce','trece','catorce','quince','dieciséis','diecisiete','dieciocho','diecinueve','veinte'];
+  const palabra = n => NUM[n] || String(n);
+  const cap = t => t.charAt(0).toUpperCase() + t.slice(1);
+  const fase2 = document.getElementById('fase2Alcaldias');
+  if (fase2 && d.alcaldias != null)
+    fase2.textContent = d.alcaldias + (d.alcaldias === 1 ? ' alcaldía' : ' alcaldías');
+  const pueblosDistintos = new Set(d.miembros.map(m => m.pueblo).filter(Boolean)).size;
+  const equipoTitulo = document.getElementById('equipoTitulo');
+  if (equipoTitulo && d.miembros.length)
+    equipoTitulo.innerHTML = cap(palabra(d.miembros.length)) + ' personas, <em>' +
+      palabra(pueblosDistintos) + (pueblosDistintos === 1 ? ' pueblo' : ' pueblos') + ' y un proyecto.</em>';
+  const agenda = document.getElementById('agendaMunicipales');
+  if (agenda) {
+    const lista = ms => ms.map(m => m.pueblo).join(', ').replace(/, ([^,]*)$/, ' y $1');
+    const alc = d.miembros.filter(m => m.estado === 'alcaldia');
+    const opo = d.miembros.filter(m => m.estado === 'oposicion');
+    if (alc.length) agenda.textContent = 'Municipales en Civoria: defendemos ' + lista(alc) +
+      (opo.length ? ', y peleamos cada concejal en ' + lista(opo) : '') + '.';
+  }
   const fd = document.getElementById('fechaDatos');
   if (fd && d.actualizado) fd.textContent = new Date(d.actualizado+'T12:00:00')
     .toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'});
@@ -2085,7 +2106,7 @@ function initEvolucion(d){
     <div class="evo-grid">
       <div>
         <h3>El PAXE, en evolución</h3>
-        <p>Ranking nacional, afiliados y alcaldías, actualizados a diario desde la ficha oficial de Civoria.
+        <p>Ranking nacional, afiliados y alcaldías, actualizados cada media hora desde la ficha oficial de Civoria.
         ${h.length === 1 ? 'Hoy es el primer día de la serie: la curva crecerá con cada actualización.' :
           `Desde el ${esc(pri.fecha)}: ranking ${pri.ranking}.º → ${ult.ranking}.º.`}</p>
         <div class="evo-cifras">
@@ -2906,10 +2927,10 @@ if (!reduced && 'IntersectionObserver' in window) {
 // Contadores del hero
 if (!reduced) {
   document.querySelectorAll('[data-count]').forEach(el => {
-    const target = +el.dataset.count, t0 = performance.now(), dur = 1100;
+    const t0 = performance.now(), dur = 1100;
     const tick = t => {
       const p = Math.min((t - t0) / dur, 1);
-      el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+      el.textContent = Math.round((+el.dataset.count || 0) * (1 - Math.pow(1 - p, 3)));
       if (p < 1) requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);
