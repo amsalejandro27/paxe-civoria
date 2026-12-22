@@ -6,7 +6,7 @@
   const PAGINAS = [
     ['index.html','Inicio'],['index.html#manifiesto','Manifiesto'],['index.html#equipo','Equipo'],
     ['pueblos.html','Pueblos'],['index.html#mapa','Mapa'],['herramientas.html','Herramientas'],
-    ['elecciones.html','Elecciones'],['candidatura.html','Candidatura'],['tablon.html','La Almena']
+    ['elecciones.html','Elecciones'],['candidatura.html','Candidatura'],['redes.html','Redes'],['tablon.html','La Almena']
   ];
   document.addEventListener('DOMContentLoaded', () => {
     const hueco = document.getElementById('navComun');

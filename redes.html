@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Redes · PAXE — Partido Abulense por España</title>
+<meta name="description" content="Las publicaciones del PAXE en Civly e Instagram, reunidas en la web oficial del Partido Abulense por España.">
+<meta name="theme-color" content="#0a2418">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Redes · PAXE">
+<meta property="og:description" content="Lo que publica el Partido Abulense por España, de primera mano.">
+<meta property="og:image" content="assets/muralla-real.jpg">
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,600;1,9..144,900&family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/comun.css">
+<style>
+  .subhero{isolation:isolate}
+  .subhero-foto{position:absolute;inset:0;z-index:-1}
+  .subhero-foto img{width:100%;height:100%;object-fit:cover;object-position:center 58%}
+  .subhero-foto::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(6,26,16,.93) 0%,rgba(6,26,16,.78) 52%,rgba(6,26,16,.42) 100%),linear-gradient(to top,rgba(6,26,16,.9),transparent 55%)}
+  .subhero .kicker{color:var(--lime)}
+  .cuentas{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:2rem}
+  .cuentas a{color:#eef3e4;text-decoration:none;font-weight:800;font-size:.9rem;border:1.5px solid rgba(184,230,46,.55);border-radius:999px;padding:.5rem 1rem;background:rgba(6,26,16,.45);backdrop-filter:blur(6px)}
+  .cuentas a:hover{background:var(--lime);color:var(--ink)}
+  .muro{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1.4rem;align-items:start}
+  .post{background:#fff;border:1.5px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 10px 30px rgba(10,36,24,.07)}
+  .post-cab{display:flex;gap:.8rem;align-items:center;padding:1rem 1.1rem .6rem}
+  .post-cab img{width:46px;height:46px;border-radius:50%;object-fit:cover;background:var(--ink)}
+  .post-cab b{display:block;font-size:1rem}
+  .post-cab small{color:var(--muted);font-weight:700}
+  .post p{padding:.2rem 1.1rem 1rem;white-space:pre-line;line-height:1.55}
+  .post .foto{width:100%;display:block;aspect-ratio:1;object-fit:cover}
+  .post-pie{display:flex;justify-content:space-between;align-items:center;padding:.8rem 1.1rem;border-top:1px solid var(--line);font-weight:800;font-size:.88rem}
+  .post-pie a{color:#4d7c0f;text-decoration:none}
+  .post-pie a:hover{text-decoration:underline}
+  .sello{background:var(--lime-soft);border-radius:999px;padding:.18rem .6rem;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase}
+</style>
+</head>
+<body>
+<div id="navComun"></div>
+<header class="subhero">
+  <div class="subhero-foto" aria-hidden="true"><img src="assets/muralla-real.jpg" alt=""></div>
+  <div class="wrap">
+    <span class="kicker">PAXE · Civoria</span>
+    <h1>El PAXE <em>en redes</em></h1>
+    <p class="lead">Nuestras publicaciones, reunidas en la web oficial. Cada tarjeta enlaza a la publicación original en Civly.</p>
+    <nav class="cuentas" aria-label="Cuentas oficiales">
+      <a href="https://civly.es/u/paxe_es" target="_blank" rel="noopener">Civly @paxe_es</a>
+      <a href="https://civly.es/u/aytofontiveros" target="_blank" rel="noopener">Civly @aytofontiveros</a>
+      <a href="https://www.instagram.com/paxe_es" target="_blank" rel="noopener">Instagram @paxe_es</a>
+    </nav>
+  </div>
+</header>
+<main><section class="wrap" style="padding-top:4rem;padding-bottom:5rem">
+  <div class="muro" id="muro"><p>Cargando publicaciones…</p></div>
+</section></main>
+<div id="pieComun"></div>
+<script src="assets/comun.js"></script>
+<script>
+(function(){
+  const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const fecha=f=>new Date(f+'T12:00:00').toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'});
+  fetch('redes.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
+    document.getElementById('muro').innerHTML=d.publicaciones.map(p=>`
+      <article class="post">
+        <div class="post-cab"><img src="assets/avatar.png" alt="">
+          <div><b>Partido Abulense por España</b><small>${esc(p.cuenta)} · ${esc(p.red)} · ${fecha(p.fecha)}</small></div></div>
+        <p>${esc(p.texto)}</p>
+        ${p.imagen?`<img class="foto" src="${esc(p.imagen)}" alt="" loading="lazy">`:''}
+        <div class="post-pie"><span class="sello">Comunicado oficial</span>
+        <a href="${esc(p.enlace)}" target="_blank" rel="noopener">Ver en ${esc(p.red)} →</a></div>
+      </article>`).join('');
+  }).catch(()=>{document.getElementById('muro').innerHTML='<p>No se han podido cargar las publicaciones. Recarga en un momento.</p>';});
+})();
+</script>
+</body>
+</html>
