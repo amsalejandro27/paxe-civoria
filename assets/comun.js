@@ -129,6 +129,43 @@
     window.PAXE_APLICAR_IDIOMA = aplicar;
   }
 
+  // ---- Textos que dependen de los datos: se pintan desde data.json ----
+  // Marcados con data-paxe="..." en el HTML; el texto fijo es solo respaldo.
+  document.addEventListener('DOMContentLoaded', () => {
+    const marcados = document.querySelectorAll('[data-paxe]');
+    if (!marcados.length) return;
+    const NUM = ['cero','una','dos','tres','cuatro','cinco','seis','siete','ocho','nueve','diez',
+      'once','doce','trece','catorce','quince','dieciséis','diecisiete','dieciocho','diecinueve','veinte'];
+    const palabra = n => NUM[n] || String(n);
+    const cap = t => t.charAt(0).toUpperCase() + t.slice(1);
+    const lista = ms => ms.map(m => m.pueblo).join(', ').replace(/, ([^,]*)$/, ' y $1');
+    fetch('data.json', {cache:'no-store'}).then(r => r.json()).then(d => {
+      const miembros = d.miembros || [];
+      const alc = miembros.filter(m => m.estado === 'alcaldia');
+      const opo = miembros.filter(m => m.estado === 'oposicion');
+      const sin = miembros.filter(m => !m.pueblo);
+      marcados.forEach(el => {
+        if (el.dataset.paxe === 'defendemos' && alc.length)
+          el.textContent = 'Defendemos ' + lista(alc) +
+            (opo.length ? ', y peleamos cada concejal en ' + lista(opo) : '') + '.';
+        else if (el.dataset.paxe === 'plenos' && miembros.length)
+          el.textContent = 'Se renuevan los plenos de nuestros pueblos: ' +
+            lista(miembros.filter(m => m.pueblo)) + '.';
+        else if (el.dataset.paxe === 'candidatura-alcaldias' && alc.length)
+          el.textContent = 'El partido ya suma ' + palabra(alc.length) +
+            (alc.length === 1 ? ' alcaldía' : ' alcaldías') + ' —' + lista(alc) + '—' +
+            (opo.length ? ' y presencia en la oposición de ' + lista(opo) : '') + '.';
+        else if (el.dataset.paxe === 'pueblos-lead')
+          el.textContent = cap(palabra(alc.length)) + (alc.length === 1 ? ' alcaldía' : ' alcaldías') +
+            (opo.length ? ' y oposición que vigila en ' + palabra(opo.length) +
+              (opo.length === 1 ? ' municipio' : ' municipios') : '') +
+            (sin.length ? ', con ' + palabra(sin.length) +
+              (sin.length === 1 ? ' afiliado/a buscando su pueblo' : ' afiliados buscando su pueblo') : '') +
+            '. Datos de la ficha oficial del partido en Civoria, actualizados cada media hora.';
+      });
+    }).catch(() => { /* queda el texto de respaldo */ });
+  });
+
   // ---- Utilidades compartidas ----
   window.PAXE = {
     esc: s => String(s ?? '').replace(/[&<>"']/g, c =>
