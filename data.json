@@ -1,8 +1,8 @@
 {
-  "actualizado": "2026-12-21",
+  "actualizado": "2026-12-22",
   "fuente": "https://civoria.es/partido/p_UYa1BA7Cit88",
   "ranking": 85,
-  "alcaldias": 3,
+  "alcaldias": 6,
   "oposicion": 2,
   "parlamentos": 0,
   "congreso": 0,
@@ -17,10 +17,10 @@
       "lat": 40.9305,
       "lon": -4.96447,
       "cifras": {
-        "satisfaccion": 91,
-        "vecinos": 881,
-        "obras": 7,
-        "reputacion": 94,
+        "satisfaccion": 87,
+        "vecinos": 908,
+        "obras": 8,
+        "reputacion": 96,
         "mandatos": 1,
         "comarca": "1.º"
       }
@@ -35,12 +35,30 @@
       "lat": 40.55544,
       "lon": -4.82304,
       "cifras": {
-        "satisfaccion": 85,
-        "vecinos": 132,
+        "satisfaccion": 91,
+        "vecinos": 138,
         "obras": 7,
-        "reputacion": 80,
+        "reputacion": 85,
         "mandatos": 1,
         "comarca": "1.º"
+      }
+    },
+    {
+      "nombre": "Martín",
+      "cargo": "Portavoz",
+      "pueblo": "Gemuño",
+      "estado": "alcaldia",
+      "etiqueta": "Alcalde de Gemuño",
+      "lat": 40.5916186,
+      "lon": -4.7817538,
+      "provincia": "Ávila",
+      "cifras": {
+        "satisfaccion": 52,
+        "vecinos": 147,
+        "obras": 0,
+        "reputacion": 0,
+        "mandatos": 0,
+        "comarca": "5.º"
       }
     },
     {
@@ -54,6 +72,60 @@
       "lon": -7.80336
     },
     {
+      "nombre": "Isabel I",
+      "cargo": "Afiliada",
+      "pueblo": "Tolbaños",
+      "estado": "alcaldia",
+      "etiqueta": "Alcalde de Tolbaños",
+      "lat": 40.7515462,
+      "lon": -4.5818637,
+      "provincia": "Ávila",
+      "cifras": {
+        "satisfaccion": 52,
+        "vecinos": 88,
+        "obras": 0,
+        "reputacion": 2,
+        "mandatos": 0,
+        "comarca": "7.º"
+      }
+    },
+    {
+      "nombre": "Marketes",
+      "cargo": "Afiliado/a",
+      "pueblo": "San Martín del Pimpollar",
+      "estado": "alcaldia",
+      "etiqueta": "Alcalde de San Martín del Pimpollar",
+      "lat": 40.3684174,
+      "lon": -5.0549407,
+      "provincia": "Ávila",
+      "cifras": {
+        "satisfaccion": 61,
+        "vecinos": 225,
+        "obras": 1,
+        "reputacion": 17,
+        "mandatos": 0,
+        "comarca": "1.º"
+      }
+    },
+    {
+      "nombre": "Jorgeitor",
+      "cargo": "Afiliado/a",
+      "pueblo": "Santa María del Tiétar",
+      "estado": "alcaldia",
+      "etiqueta": "Alcalde de Santa María del Tiétar",
+      "lat": 40.3042531,
+      "lon": -4.5541531,
+      "provincia": "Ávila",
+      "cifras": {
+        "satisfaccion": 52,
+        "vecinos": 579,
+        "obras": 1,
+        "reputacion": 1,
+        "mandatos": 0,
+        "comarca": "4.º"
+      }
+    },
+    {
       "nombre": "Anotop At",
       "cargo": "Portavoz",
       "pueblo": "Ávila",
@@ -62,44 +134,6 @@
       "provincia": "Ávila",
       "lat": 40.65786,
       "lon": -4.69226
-    },
-    {
-      "nombre": "ALCALDES",
-      "cargo": "Afiliado/a",
-      "pueblo": "San Martín del Pimpollar",
-      "estado": "alcaldia",
-      "etiqueta": "Alcalde de San Martín del Pimpollar",
-      "provincia": "Ávila",
-      "lat": 40.3684174,
-      "lon": -5.0549407,
-      "cifras": {
-        "satisfaccion": 61,
-        "vecinos": 222,
-        "obras": 1,
-        "reputacion": 6,
-        "mandatos": 0,
-        "comarca": "2.º"
-      }
-    },
-    {
-      "nombre": "Isabel I",
-      "cargo": "Afiliada",
-      "pueblo": null,
-      "estado": "sin_pueblo",
-      "etiqueta": "Busca su pueblo",
-      "provincia": null,
-      "lat": null,
-      "lon": null
-    },
-    {
-      "nombre": "Jorgeitor",
-      "cargo": "Afiliado/a",
-      "pueblo": null,
-      "estado": "sin_pueblo",
-      "etiqueta": "Busca su pueblo",
-      "provincia": null,
-      "lat": null,
-      "lon": null
     }
   ],
   "noticias": [
@@ -550,8 +584,15 @@
     {
       "fecha": "2026-12-21",
       "ranking": 85,
-      "afiliados": 7,
+      "afiliados": 6,
       "alcaldias": 3,
+      "oposicion": 2
+    },
+    {
+      "fecha": "2026-12-22",
+      "ranking": 85,
+      "afiliados": 8,
+      "alcaldias": 6,
       "oposicion": 2
     }
   ]

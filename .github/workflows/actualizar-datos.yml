@@ -1,13 +1,11 @@
 name: Actualizar datos desde Civoria
 
 # Lee la ficha pública del partido y actualiza data.json si algo ha cambiado.
-# - Cada mañana (cifras y afiliados al día)
-# - Los domingos tras las municipales de las 21:00 (hora peninsular)
+# - Cada media hora: afiliados y alcaldías nuevos sin esperar a nadie
 # - A mano desde la pestaña Actions cuando se quiera
 on:
   schedule:
-    - cron: "15 6 * * *"
-    - cron: "30 21 * * 0"
+    - cron: "*/30 * * * *"
   workflow_dispatch:
 
 permissions:
