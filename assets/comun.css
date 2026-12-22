@@ -586,3 +586,12 @@ html.oscuro .provincia-selector .tab[aria-pressed="true"]{background:var(--lime)
 
 /* Pie ordenado: enlaces en filas limpias */
 .foot-links{display:flex;flex-wrap:wrap;gap:.7rem 1.6rem;align-items:center}
+
+/* Guiño rojigualda: franja fina en cabecera y pie */
+header.nav::after, footer::before{content:"";display:block;height:4px;
+  background:linear-gradient(to bottom,#aa151b 0 25%,#f1bf00 25% 75%,#aa151b 75% 100%)}
+footer{position:relative}
+footer::before{position:absolute;top:0;left:0;right:0}
+
+header.nav{position:relative}
+header.nav::after{position:absolute;left:0;right:0;bottom:0}
