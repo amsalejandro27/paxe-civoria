@@ -894,7 +894,7 @@ details p{color:var(--muted);line-height:1.6;margin-top:.6rem}
       <h2>Pactómetro, comparador <em>y simulador.</em></h2>
       <p class="lead">Las herramientas del PAXE viven ahora en su propia página, para que esta cargue
         ligera: pactómetro, sondeo semanal, simulador, calculadora de escaños, calendario,
-        comparador de pueblos, «tu pueblo» y contra otros partidos.</p>
+        comparador de pueblos y «tu pueblo».</p>
     </div>
     <div class="grid reveal">
       <article class="card"><p class="meta">En los pueblos</p><h3>Pactómetro y sondeo</h3>
@@ -1311,7 +1311,6 @@ async function cargarDatos(){
   initEvolucion(d);
   initGestion(d);
   initProgreso(d);
-  initComparador(d);
   initSondeo(d);
   initAgrupaciones(d);
   initRankingContexto(d);
@@ -2327,37 +2326,6 @@ function initProgreso(d){
     barra(0, `Fase 5 · Congreso: ${d.congreso} diputados de momento. Ranking actual: ${d.ranking}.º`);
 }
 
-// ---- Comparador con otros partidos ----
-function initComparador(d){
-  const cont = document.getElementById('comparadorPartidos');
-  if (!cont) return;
-  const rivales = d.partidos_rivales || [];
-  const paxe = {siglas:'PAXE', nombre:'Partido Abulense por España', ideologia:'Centro conservador, municipalista',
-    pilares:'Vivienda · Transporte · Mundo rural', fundacion:'14-12-2026',
-    afiliados:d.miembros.length, alcaldias:d.alcaldias, oposicion:d.oposicion,
-    parlamentos:d.parlamentos, congreso:d.congreso, ranking:d.ranking, color:'#7fb800', propio:true};
-  const todos = [paxe, ...rivales];
-  const fila = (label, fn) => `<tr><th>${label}</th>${todos.map(p => `<td>${fn(p)}</td>`).join('')}</tr>`;
-  cont.innerHTML = `
-    <p class="nota">Datos oficiales de las fichas de Civoria a ${esc(rivales[0]?.fecha || d.actualizado || '')}.
-    Sin cifras inventadas: si un partido crece, lo actualizamos.</p>
-    <div class="tabla-scroll"><table class="comparador">
-      <tr><th></th>${todos.map(p => `<th style="color:${p.color}">${esc(p.siglas)}${p.propio ? ' ★' : ''}</th>`).join('')}</tr>
-      ${fila('Partido', p => esc(p.nombre))}
-      ${fila('Ideología', p => esc(p.ideologia))}
-      ${fila('Pilares', p => esc(p.pilares))}
-      ${fila('Fundación', p => esc(p.fundacion))}
-      ${fila('Afiliados', p => `<b>${p.afiliados}</b>`)}
-      ${fila('Alcaldías', p => `<b>${p.alcaldias}</b>`)}
-      ${fila('En oposición', p => `<b>${p.oposicion}</b>`)}
-      ${fila('Parlamentos', p => `<b>${p.parlamentos}</b>`)}
-      ${fila('Congreso', p => `<b>${p.congreso}</b>`)}
-      ${fila('Ranking nacional', p => `<b>${p.ranking}.º</b>`)}
-    </table></div>
-    <p>ACD nos gana en ranking con un solo afiliado porque gobierna la capital; el PFES es el rival a batir
-    en Allariz. Nuestro camino: más afiliados, más pueblos, y a por Ávila capital.</p>`;
-}
-
 
 // ---- Sondeo propio semanal ----
 function initSondeo(d){
@@ -2895,7 +2863,7 @@ const GL = {
     'Pactómetro':'Pactómetro','Sondeo semanal':'Sondaxe semanal',
     'Comparar pueblos':'Comparar pobos','Simulador electoral':'Simulador electoral',
     'Tu pueblo':'O teu pobo','Calendario':'Calendario',
-    'Contra otros partidos':'Contra outros partidos','Calculadora de escaños':'Calculadora de escanos',
+    'Calculadora de escaños':'Calculadora de escanos',
     'En los pueblos':'Nos pobos','El partido':'O partido',
     'Ver la ficha oficial':'Ver a ficha oficial','Ficha en Civoria':'Ficha en Civoria',
     'Escribir una publicación':'Escribir unha publicación',

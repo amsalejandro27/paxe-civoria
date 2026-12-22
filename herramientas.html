@@ -123,25 +123,9 @@
   .foto-lateral{border-radius:22px;overflow:hidden;min-height:100%}
   .foto-lateral img{width:100%;height:100%;min-height:320px;object-fit:cover}
 
-  /* Tabla rivales */
-  .tabla-scroll{overflow-x:auto;border:1.5px solid var(--line);border-radius:20px;background:#fff}
-  table.rivales{width:100%;border-collapse:collapse;min-width:860px}
-  table.rivales th{background:var(--ink);color:var(--lime);text-align:left;padding:.85rem .9rem;
-    font-size:.8rem;letter-spacing:.08em;text-transform:uppercase}
-  table.rivales td{padding:.85rem .9rem;border-bottom:1px solid var(--line);vertical-align:top}
-  table.rivales tr:nth-child(even) td{background:rgba(10,36,24,.04)}
-  table.rivales tr.propio td{background:rgba(184,230,46,.22);font-weight:700}
-  table.rivales .siglas{font-family:var(--serif);font-weight:900;font-size:1.25rem;white-space:nowrap}
-  table.rivales .punto{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:.5rem;border:1.5px solid var(--ink)}
   .cargando{color:var(--muted);font-weight:700;padding:1rem 0}
   .error-caja{background:#fdecea;border:1.5px solid #c0392b;color:#7b1d12;border-radius:14px;padding:1rem 1.2rem;font-weight:700}
 
-  html.oscuro .panel,html.oscuro .tabla-scroll{background:#0d2a1a;color:#eef3e4}
-  html.oscuro .tab,html.oscuro .btn.secundario,html.oscuro .pacto-chip,html.oscuro .resultado-lugar{background:#0d2a1a;color:#eef3e4}
-  html.oscuro .tab[aria-selected="true"]{background:var(--lime);color:#0a2418}
-  html.oscuro .resultado-card,html.oscuro .minimas li{background:#123524}
-  html.oscuro .resultado-card.destacada{background:#04120a}
-  html.oscuro table.rivales tr:nth-child(even) td{background:rgba(184,230,46,.06)}
   html.oscuro .pista{background:rgba(184,230,46,.14)}
   html.oscuro .pista .marca{background:var(--lime)}
   html.oscuro .tabs{background:rgba(7,26,16,.88)}
@@ -172,7 +156,6 @@
       <a href="#calendario" data-ir="calendario">Calendario</a>
       <a href="#comparador" data-ir="comparador">Comparador de pueblos</a>
       <a href="#tu-pueblo" data-ir="tu-pueblo">Tu pueblo</a>
-      <a href="#rivales" data-ir="rivales">Contra otros partidos</a>
     </nav>
   </div>
 </header>
@@ -194,7 +177,6 @@
       <button class="tab" role="tab" id="tab-calendario" aria-controls="calendario" aria-selected="false" data-panel="calendario">Calendario</button>
       <button class="tab" role="tab" id="tab-comparador" aria-controls="comparador" aria-selected="false" data-panel="comparador">Comparador de pueblos</button>
       <button class="tab" role="tab" id="tab-tu-pueblo" aria-controls="tu-pueblo" aria-selected="false" data-panel="tu-pueblo">Tu pueblo</button>
-      <button class="tab" role="tab" id="tab-rivales" aria-controls="rivales" aria-selected="false" data-panel="rivales">Contra otros partidos</button>
     </div>
 
     <!-- 1 · Pactómetro -->
@@ -401,30 +383,6 @@
       <p class="nota">La búsqueda usa Nominatim (OpenStreetMap), limitada a España; las distancias son en línea recta desde el centro del pueblo elegido. Tu búsqueda no se guarda en esta web.</p>
     </div>
 
-    <!-- 8 · Contra otros partidos -->
-    <div class="panel" role="tabpanel" id="rivales" aria-labelledby="tab-rivales" hidden>
-      <div class="panel-cab">
-        <div>
-          <h3>Contra otros partidos</h3>
-          <p class="sub">El PAXE frente a los partidos con los que ya nos hemos cruzado en los plenos. Sin maquillaje: las cifras son las de cada ficha.</p>
-        </div>
-        <span class="sello-estimacion">Datos de las fichas del juego</span>
-      </div>
-      <div class="tabla-scroll">
-        <table class="rivales" id="tablaRivales">
-          <thead>
-            <tr>
-              <th scope="col">Partido</th><th scope="col">Ideología</th><th scope="col">Pilares</th>
-              <th scope="col">Fundación</th><th scope="col">Afiliados</th><th scope="col">Alcaldías</th>
-              <th scope="col">Oposición</th><th scope="col">Parlamentos</th><th scope="col">Congreso</th>
-              <th scope="col">Ranking</th>
-            </tr>
-          </thead>
-          <tbody><tr><td colspan="10" class="cargando">Cargando partidos…</td></tr></tbody>
-        </table>
-      </div>
-      <p class="nota" id="rivalesNota"></p>
-    </div>
 
   </div>
 </section>
@@ -453,7 +411,7 @@ window.PAXE_I18N_EXTRA = {
     'Sondeo semanal':'Sondaxe semanal','Simulador':'Simulador',
     'Calculadora de escaños':'Calculadora de escanos','Calendario':'Calendario',
     'Comparador de pueblos':'Comparador de pobos','Tu pueblo':'O teu pobo',
-    'Contra otros partidos':'Contra outros partidos','Haz tus':'Fai as túas','cuentas':'contas',
+    'Haz tus':'Fai as túas','cuentas':'contas',
     'Simulador de pleno':'Simulador de pleno','Calendario electoral':'Calendario electoral',
     'Descargar imagen PNG':'Descargar imaxe PNG','Volver a los datos':'Volver aos datos',
     'Llevar al pactómetro':'Levar ao pactómetro','Buscar':'Buscar',
@@ -467,7 +425,7 @@ window.PAXE_I18N_EXTRA = {
     'Sondeo semanal':'Sondeig setmanal','Simulador':'Simulador',
     'Calculadora de escaños':'Calculadora d\'escons','Calendario':'Calendari',
     'Comparador de pueblos':'Comparador de pobles','Tu pueblo':'El teu poble',
-    'Contra otros partidos':'Contra altres partits','Haz tus':'Fes els teus','cuentas':'comptes',
+    'Haz tus':'Fes els teus','cuentas':'comptes',
     'Simulador de pleno':'Simulador de ple','Calendario electoral':'Calendari electoral',
     'Descargar imagen PNG':'Descarregar imatge PNG','Volver a los datos':'Tornar a les dades',
     'Llevar al pactómetro':'Portar al pactòmetre','Buscar':'Cercar',
@@ -481,7 +439,7 @@ window.PAXE_I18N_EXTRA = {
     'Sondeo semanal':'Sondeig setmanal','Simulador':'Simulador',
     'Calculadora de escaños':'Calculadora d\'escons','Calendario':'Calendari',
     'Comparador de pueblos':'Comparador de pobles','Tu pueblo':'El teu poble',
-    'Contra otros partidos':'Contra atres partits','Haz tus':'Fes els teus','cuentas':'contes',
+    'Haz tus':'Fes els teus','cuentas':'contes',
     'Simulador de pleno':'Simulador de ple','Calendario electoral':'Calendari electoral',
     'Descargar imagen PNG':'Descarregar image PNG','Volver a los datos':'Tornar a les dades',
     'Llevar al pactómetro':'Portar al pactòmetre','Buscar':'Buscar',
@@ -496,7 +454,7 @@ window.PAXE_I18N_EXTRA = {
     'Sondeo semanal':'Asteko inkesta','Simulador':'Simulatzailea',
     'Calculadora de escaños':'Aulki-kalkulagailua','Calendario':'Egutegia',
     'Comparador de pueblos':'Herri-konparatzailea','Tu pueblo':'Zure herria',
-    'Contra otros partidos':'Beste alderdien aurka','Haz tus':'Egin zure','cuentas':'kontuak',
+    'Haz tus':'Egin zure','cuentas':'kontuak',
     'Simulador de pleno':'Osoko bilkuraren simulatzailea','Calendario electoral':'Hauteskunde-egutegia',
     'Descargar imagen PNG':'Deskargatu PNG irudia','Volver a los datos':'Itzuli datuetara',
     'Llevar al pactómetro':'Eraman itun-neurgailura','Buscar':'Bilatu',
@@ -1073,42 +1031,6 @@ window.PAXE_I18N_EXTRA = {
     }
   });
 
-  /* ---------- 8 · Contra otros partidos ---------- */
-  function pintarRivales(){
-    const fundacionPaxe = (DATOS.noticias && DATOS.noticias[0] && DATOS.noticias[0].fecha)
-      ? DATOS.noticias[0].fecha.split('-').reverse().join('-') : '—';
-    const propio = {
-      siglas:'PAXE', nombre:'Partido Abulense por España',
-      ideologia:'Centro conservador, municipalista',
-      pilares:'Vivienda · Transporte · Mundo rural',
-      fundacion:fundacionPaxe,
-      afiliados:DATOS.miembros.length,
-      alcaldias:DATOS.alcaldias, oposicion:DATOS.oposicion,
-      parlamentos:DATOS.parlamentos, congreso:DATOS.congreso,
-      ranking:DATOS.ranking, color:'#7fb800', propio:true
-    };
-    const filas = [propio, ...(DATOS.partidos_rivales || [])];
-    $('tablaRivales').querySelector('tbody').innerHTML = filas.map(p => `
-      <tr${p.propio ? ' class="propio"' : ''}>
-        <td><span class="siglas"><span class="punto" style="background:${esc(p.color || '#888')}"></span>${esc(p.siglas)}</span><br>${esc(p.nombre)}</td>
-        <td>${esc(p.ideologia || '—')}</td>
-        <td>${esc(p.pilares || '—')}</td>
-        <td>${esc(p.fundacion || '—')}</td>
-        <td>${fmt(p.afiliados, 0)}</td>
-        <td>${fmt(p.alcaldias, 0)}</td>
-        <td>${fmt(p.oposicion, 0)}</td>
-        <td>${fmt(p.parlamentos, 0)}</td>
-        <td>${fmt(p.congreso, 0)}</td>
-        <td>${p.ranking ? fmt(p.ranking, 0) + '.º' : '—'}</td>
-      </tr>`).join('');
-    const fechas = (DATOS.partidos_rivales || []).map(p => p.fecha).filter(Boolean);
-    $('rivalesNota').textContent =
-      'Cifras de las fichas de Civoria' +
-      (fechas.length ? ` (rivales a ${fechas[0]}` : '') +
-      (DATOS.actualizado ? `, PAXE a ${DATOS.actualizado})` : fechas.length ? ')' : '') +
-      '. Solo aparecen los partidos con los que ya nos hemos cruzado; la tabla crecerá con cada pleno.';
-  }
-
   /* ---------- Arranque ---------- */
   pintarCalendario();
   pintarSimulador();
@@ -1132,14 +1054,11 @@ window.PAXE_I18N_EXTRA = {
       .map(p => `<option value="${esc(p)}">${esc(p)}</option>`).join('');
     if (pueblosSondeo.length) pintarSondeo(pueblosSondeo[0]);
     pintarComparador();
-    pintarRivales();
   }).catch(() => {
     const aviso = '<div class="error-caja">No se han podido cargar los datos del partido (data.json). Recarga la página en un momento; el simulador, la calculadora y el calendario siguen funcionando.</div>';
     $('pactoDeslizadores').innerHTML = aviso;
     $('sondeoBarras').innerHTML = aviso;
     $('comparadorGrid').innerHTML = aviso;
-    $('tablaRivales').querySelector('tbody').innerHTML =
-      '<tr><td colspan="10">' + aviso + '</td></tr>';
   });
 })();
 </script>
