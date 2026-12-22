@@ -3,7 +3,7 @@
   "fuente": "https://civoria.es/partido/p_UYa1BA7Cit88",
   "ranking": 85,
   "alcaldias": 6,
-  "oposicion": 4,
+  "oposicion": 5,
   "parlamentos": 0,
   "congreso": 0,
   "miembros": [
@@ -17,9 +17,9 @@
       "lat": 40.9305,
       "lon": -4.96447,
       "cifras": {
-        "satisfaccion": 82,
-        "vecinos": 922,
-        "obras": 8,
+        "satisfaccion": 84,
+        "vecinos": 935,
+        "obras": 9,
         "reputacion": 97,
         "mandatos": 1,
         "comarca": "1.º"
@@ -44,24 +44,6 @@
       }
     },
     {
-      "nombre": "Martín",
-      "cargo": "Portavoz",
-      "pueblo": "Gemuño",
-      "estado": "alcaldia",
-      "etiqueta": "Alcalde de Gemuño",
-      "provincia": "Ávila",
-      "lat": 40.5916186,
-      "lon": -4.7817538,
-      "cifras": {
-        "satisfaccion": 70,
-        "vecinos": 149,
-        "obras": 2,
-        "reputacion": 25,
-        "mandatos": 0,
-        "comarca": "1.º"
-      }
-    },
-    {
       "nombre": "Boloncho",
       "cargo": "Secretaría de organización",
       "pueblo": "Allariz",
@@ -70,6 +52,16 @@
       "provincia": "Ourense",
       "lat": 42.18967,
       "lon": -7.80336
+    },
+    {
+      "nombre": "DVargasss",
+      "cargo": "Portavoz",
+      "pueblo": "Ávila",
+      "estado": "oposicion",
+      "etiqueta": "En la oposición",
+      "lat": 40.657195,
+      "lon": -4.6626677,
+      "provincia": "Ávila"
     },
     {
       "nombre": "Isabel I",
@@ -81,12 +73,12 @@
       "lat": 40.7515462,
       "lon": -4.5818637,
       "cifras": {
-        "satisfaccion": 54,
-        "vecinos": 88,
+        "satisfaccion": 60,
+        "vecinos": 89,
         "obras": 2,
-        "reputacion": 4,
+        "reputacion": 16,
         "mandatos": 0,
-        "comarca": "3.º"
+        "comarca": "1.º"
       }
     },
     {
@@ -117,10 +109,28 @@
       "lat": 40.3042531,
       "lon": -4.5541531,
       "cifras": {
-        "satisfaccion": 61,
+        "satisfaccion": 63,
         "vecinos": 585,
         "obras": 1,
         "reputacion": 19,
+        "mandatos": 0,
+        "comarca": "1.º"
+      }
+    },
+    {
+      "nombre": "Martín",
+      "cargo": "Portavoz",
+      "pueblo": "Gemuño",
+      "estado": "alcaldia",
+      "etiqueta": "Alcalde de Gemuño",
+      "provincia": "Ávila",
+      "lat": 40.5916186,
+      "lon": -4.7817538,
+      "cifras": {
+        "satisfaccion": 70,
+        "vecinos": 149,
+        "obras": 2,
+        "reputacion": 25,
         "mandatos": 0,
         "comarca": "1.º"
       }
@@ -136,23 +146,23 @@
       "lon": -4.8708817
     },
     {
-      "nombre": "AbascalPresi",
-      "cargo": "Afiliado/a",
-      "pueblo": "Ávila",
-      "estado": "oposicion",
-      "etiqueta": "En la oposición",
-      "provincia": "Ávila",
-      "lat": 40.657195,
-      "lon": -4.6626677
-    },
-    {
       "nombre": "Bomboclat",
       "cargo": "Afiliado/a",
       "pueblo": "Arévalo",
       "estado": "oposicion",
       "etiqueta": "En la oposición",
+      "provincia": "Ávila",
       "lat": 41.0632758,
-      "lon": -4.7198921,
+      "lon": -4.7198921
+    },
+    {
+      "nombre": "Mesi",
+      "cargo": "Afiliado/a",
+      "pueblo": "Candeleda",
+      "estado": "oposicion",
+      "etiqueta": "En la oposición",
+      "lat": 40.1557248,
+      "lon": -5.2409617,
       "provincia": "Ávila"
     }
   ],
@@ -611,9 +621,9 @@
     {
       "fecha": "2026-12-22",
       "ranking": 85,
-      "afiliados": 10,
+      "afiliados": 11,
       "alcaldias": 6,
-      "oposicion": 4
+      "oposicion": 5
     }
   ]
 }
