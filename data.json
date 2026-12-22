@@ -49,9 +49,9 @@
       "pueblo": "Gemuño",
       "estado": "alcaldia",
       "etiqueta": "Alcalde de Gemuño",
+      "provincia": "Ávila",
       "lat": 40.5916186,
       "lon": -4.7817538,
-      "provincia": "Ávila",
       "cifras": {
         "satisfaccion": 52,
         "vecinos": 147,
@@ -77,9 +77,9 @@
       "pueblo": "Tolbaños",
       "estado": "alcaldia",
       "etiqueta": "Alcalde de Tolbaños",
+      "provincia": "Ávila",
       "lat": 40.7515462,
       "lon": -4.5818637,
-      "provincia": "Ávila",
       "cifras": {
         "satisfaccion": 52,
         "vecinos": 88,
@@ -95,9 +95,9 @@
       "pueblo": "San Martín del Pimpollar",
       "estado": "alcaldia",
       "etiqueta": "Alcalde de San Martín del Pimpollar",
+      "provincia": "Ávila",
       "lat": 40.3684174,
       "lon": -5.0549407,
-      "provincia": "Ávila",
       "cifras": {
         "satisfaccion": 61,
         "vecinos": 225,
@@ -113,9 +113,9 @@
       "pueblo": "Santa María del Tiétar",
       "estado": "alcaldia",
       "etiqueta": "Alcalde de Santa María del Tiétar",
+      "provincia": "Ávila",
       "lat": 40.3042531,
       "lon": -4.5541531,
-      "provincia": "Ávila",
       "cifras": {
         "satisfaccion": 52,
         "vecinos": 579,

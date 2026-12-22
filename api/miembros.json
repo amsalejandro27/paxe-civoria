@@ -1,0 +1,130 @@
+[
+  {
+    "nombre": "amsalejandro27",
+    "cargo": "Secretaría general · Fundador",
+    "pueblo": "Fontiveros",
+    "estado": "alcaldia",
+    "etiqueta": "Alcalde de Fontiveros",
+    "provincia": "Ávila",
+    "lat": 40.9305,
+    "lon": -4.96447,
+    "cifras": {
+      "satisfaccion": 87,
+      "vecinos": 908,
+      "obras": 8,
+      "reputacion": 96,
+      "mandatos": 1,
+      "comarca": "1.º"
+    }
+  },
+  {
+    "nombre": "Laplace",
+    "cargo": "Comunicación",
+    "pueblo": "Mironcillo",
+    "estado": "alcaldia",
+    "etiqueta": "Alcalde de Mironcillo",
+    "provincia": "Ávila",
+    "lat": 40.55544,
+    "lon": -4.82304,
+    "cifras": {
+      "satisfaccion": 91,
+      "vecinos": 138,
+      "obras": 7,
+      "reputacion": 85,
+      "mandatos": 1,
+      "comarca": "1.º"
+    }
+  },
+  {
+    "nombre": "Martín",
+    "cargo": "Portavoz",
+    "pueblo": "Gemuño",
+    "estado": "alcaldia",
+    "etiqueta": "Alcalde de Gemuño",
+    "provincia": "Ávila",
+    "lat": 40.5916186,
+    "lon": -4.7817538,
+    "cifras": {
+      "satisfaccion": 52,
+      "vecinos": 147,
+      "obras": 0,
+      "reputacion": 0,
+      "mandatos": 0,
+      "comarca": "5.º"
+    }
+  },
+  {
+    "nombre": "Boloncho",
+    "cargo": "Secretaría de organización",
+    "pueblo": "Allariz",
+    "estado": "oposicion",
+    "etiqueta": "En la oposición",
+    "provincia": "Ourense",
+    "lat": 42.18967,
+    "lon": -7.80336
+  },
+  {
+    "nombre": "Isabel I",
+    "cargo": "Afiliada",
+    "pueblo": "Tolbaños",
+    "estado": "alcaldia",
+    "etiqueta": "Alcalde de Tolbaños",
+    "provincia": "Ávila",
+    "lat": 40.7515462,
+    "lon": -4.5818637,
+    "cifras": {
+      "satisfaccion": 52,
+      "vecinos": 88,
+      "obras": 0,
+      "reputacion": 2,
+      "mandatos": 0,
+      "comarca": "7.º"
+    }
+  },
+  {
+    "nombre": "Marketes",
+    "cargo": "Afiliado/a",
+    "pueblo": "San Martín del Pimpollar",
+    "estado": "alcaldia",
+    "etiqueta": "Alcalde de San Martín del Pimpollar",
+    "provincia": "Ávila",
+    "lat": 40.3684174,
+    "lon": -5.0549407,
+    "cifras": {
+      "satisfaccion": 61,
+      "vecinos": 225,
+      "obras": 1,
+      "reputacion": 17,
+      "mandatos": 0,
+      "comarca": "1.º"
+    }
+  },
+  {
+    "nombre": "Jorgeitor",
+    "cargo": "Afiliado/a",
+    "pueblo": "Santa María del Tiétar",
+    "estado": "alcaldia",
+    "etiqueta": "Alcalde de Santa María del Tiétar",
+    "provincia": "Ávila",
+    "lat": 40.3042531,
+    "lon": -4.5541531,
+    "cifras": {
+      "satisfaccion": 52,
+      "vecinos": 579,
+      "obras": 1,
+      "reputacion": 1,
+      "mandatos": 0,
+      "comarca": "4.º"
+    }
+  },
+  {
+    "nombre": "Anotop At",
+    "cargo": "Portavoz",
+    "pueblo": "Ávila",
+    "estado": "oposicion",
+    "etiqueta": "En la oposición",
+    "provincia": "Ávila",
+    "lat": 40.65786,
+    "lon": -4.69226
+  }
+]

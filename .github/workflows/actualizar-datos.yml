@@ -24,12 +24,12 @@ jobs:
         run: python3 scripts/actualizar_datos.py
       - name: Publicar si hay cambios
         run: |
-          if git diff --quiet -- data.json; then
+          if git diff --quiet -- data.json api; then
             echo "Sin cambios en los datos del partido."
           else
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add data.json
+            git add data.json api
             git commit -m "Datos del partido actualizados desde Civoria"
             git push
           fi

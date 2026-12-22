@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>API pública del PAXE · Datos de Civoria en JSON</title>
+<meta name="description" content="API pública y gratuita con los datos del Partido Abulense por España en Civoria: partido, miembros, pueblos, historial y elecciones en JSON.">
+<link rel="icon" href="assets/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700;900&family=Archivo:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Archivo,system-ui,sans-serif;background:#f4efe2;color:#0a2418}
+.wrap{max-width:900px;margin:0 auto;padding:2rem 1.2rem 4rem}
+header{display:flex;align-items:center;gap:1rem}
+header img{height:54px}h1{font-family:Fraunces,serif;font-size:2.6rem;margin:.6rem 0}
+h1 em{color:#4d7c0f}.lead{font-size:1.1rem;line-height:1.6}
+code{background:#0a2418;color:#b8e62e;padding:.15rem .45rem;border-radius:6px;font-size:.92em;word-break:break-all}
+pre{background:#0a2418;color:#e8f3da;padding:1.1rem;border-radius:16px;overflow:auto}
+pre code{background:none;color:inherit;padding:0}
+.endpoint{background:#fff;border:1.5px solid #ddd6c2;border-radius:18px;padding:1.2rem 1.4rem;margin:1rem 0}
+.endpoint h2{font-family:Fraunces,serif;margin:.1rem 0 .5rem;font-size:1.4rem}
+a{color:#0e7c86;font-weight:700}
+</style></head><body><div class="wrap">
+<header><img src="assets/logo-simbolo-oscuro.png" alt=""><div>
+<p style="margin:0;font-weight:800;letter-spacing:.15em;text-transform:uppercase;font-size:.75rem">Partido Abulense por España · Civoria</p>
+<h1>API pública del <em>PAXE</em></h1></div></header>
+<p class="lead">Datos del partido en JSON, gratuitos y sin clave, actualizados automáticamente cada media hora desde la ficha oficial de Civoria. Úsalos en tu web, tu bot o tu hoja de cálculo. Cita al PAXE y a Civoria como fuente.</p>
+<div class="endpoint"><h2>El partido</h2><p><a href="api/partido.json"><code>api/partido.json</code></a></p>
+<p>Nombre, lema, fundación, ideología, ranking nacional, afiliados, alcaldías, oposición y enlaces oficiales.</p></div>
+<div class="endpoint"><h2>Miembros</h2><p><a href="api/miembros.json"><code>api/miembros.json</code></a></p>
+<p>Cada afiliado con cargo, pueblo, provincia, coordenadas, estado y cifras de gestión.</p></div>
+<div class="endpoint"><h2>Pueblos</h2><p><a href="api/pueblos.json"><code>api/pueblos.json</code></a></p>
+<p>Solo los miembros con pueblo: alcaldías y oposición, listos para pintar un mapa.</p></div>
+<div class="endpoint"><h2>Historial</h2><p><a href="api/historial.json"><code>api/historial.json</code></a></p>
+<p>Evolución diaria de ranking, afiliados, alcaldías y oposición desde la fundación.</p></div>
+<div class="endpoint"><h2>Elecciones</h2><p><a href="api/elecciones.json"><code>api/elecciones.json</code></a></p>
+<p>Fuerzas por pueblo con concejales reales donde constan, y sondeos etiquetados con su fuente.</p></div>
+<div class="endpoint"><h2>Todo</h2><p><a href="api/todo.json"><code>api/todo.json</code></a></p>
+<p>El conjunto completo que alimenta esta web.</p></div>
+<h2 style="font-family:Fraunces,serif">Ejemplo</h2>
+<pre><code>const r = await fetch('https://amsalejandro27.github.io/paxe-civoria/api/partido.json');
+const paxe = await r.json();
+console.log(paxe.afiliados, paxe.alcaldias, paxe.ranking_nacional);</code></pre>
+<p><a href="./">← Web oficial del PAXE</a> · Partido ficticio dentro de Civoria</p>
+</div></body></html>

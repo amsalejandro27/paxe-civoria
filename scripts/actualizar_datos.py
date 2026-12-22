@@ -189,9 +189,38 @@ def main():
                       "oposicion": datos["oposicion"]})
     datos["historial"] = historial[-365:]
     DATA.write_text(json.dumps(datos, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    generar_api(datos)
     print(f"OK: {len(miembros)} afiliados, {datos['alcaldias']} alcaldías, "
           f"{datos['oposicion']} oposición, ranking {datos['ranking']}")
     return 0
+
+
+def generar_api(datos):
+    """API pública estática en /api/: JSON listos para consumir desde cualquier web."""
+    api = DATA.parent / "api"
+    api.mkdir(exist_ok=True)
+    def escribir(nombre, obj):
+        (api / nombre).write_text(json.dumps(obj, ensure_ascii=False, indent=2) + "\n",
+                                  encoding="utf-8")
+    escribir("partido.json", {
+        "nombre": "Partido Abulense por España", "siglas": "PAXE",
+        "lema": "Ávila, en el mapa", "fundado": "2026-12-14",
+        "ideologia": "Centro conservador, municipalista",
+        "pilares": ["Vivienda", "Transporte", "Mundo rural"],
+        "actualizado": datos["actualizado"], "ranking_nacional": datos["ranking"],
+        "afiliados": len(datos["miembros"]), "alcaldias": datos["alcaldias"],
+        "oposicion": datos["oposicion"], "parlamentos": datos["parlamentos"],
+        "congreso": datos["congreso"],
+        "ficha_civoria": "https://civoria.es/partido/p_UYa1BA7Cit88",
+        "web": "https://amsalejandro27.github.io/paxe-civoria/",
+        "instagram": "https://www.instagram.com/paxe_es/",
+        "civly": "https://civly.es/u/paxe_es",
+    })
+    escribir("miembros.json", datos["miembros"])
+    escribir("pueblos.json", [m for m in datos["miembros"] if m.get("pueblo")])
+    escribir("historial.json", datos["historial"])
+    escribir("elecciones.json", {"fuerzas": datos["fuerzas"], "sondeos": datos["sondeos"]})
+    escribir("todo.json", datos)
 
 
 if __name__ == "__main__":
