@@ -51,9 +51,9 @@
     "pueblo": "Ávila",
     "estado": "oposicion",
     "etiqueta": "En la oposición",
+    "provincia": "Ávila",
     "lat": 40.657195,
-    "lon": -4.6626677,
-    "provincia": "Ávila"
+    "lon": -4.6626677
   },
   {
     "nombre": "Isabel I",
@@ -67,8 +67,8 @@
     "cifras": {
       "satisfaccion": 60,
       "vecinos": 89,
-      "obras": 2,
-      "reputacion": 16,
+      "obras": 3,
+      "reputacion": 18,
       "mandatos": 0,
       "comarca": "1.º"
     }
@@ -83,8 +83,8 @@
     "lat": 40.3684174,
     "lon": -5.0549407,
     "cifras": {
-      "satisfaccion": 68,
-      "vecinos": 226,
+      "satisfaccion": 69,
+      "vecinos": 228,
       "obras": 2,
       "reputacion": 22,
       "mandatos": 0,
@@ -101,10 +101,10 @@
     "lat": 40.3042531,
     "lon": -4.5541531,
     "cifras": {
-      "satisfaccion": 63,
+      "satisfaccion": 64,
       "vecinos": 585,
       "obras": 1,
-      "reputacion": 19,
+      "reputacion": 21,
       "mandatos": 0,
       "comarca": "1.º"
     }
@@ -153,8 +153,8 @@
     "pueblo": "Candeleda",
     "estado": "oposicion",
     "etiqueta": "En la oposición",
+    "provincia": "Ávila",
     "lat": 40.1557248,
-    "lon": -5.2409617,
-    "provincia": "Ávila"
+    "lon": -5.2409617
   }
 ]
