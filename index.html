@@ -1327,7 +1327,8 @@ async function cargarDatos(){
 // ===== Herramientas y mapa vectorial =====
 let DATOS = null;
 const PLENO_POR_PUEBLO = {'Fontiveros':7, 'Mironcillo':5, 'Allariz':13, 'Ávila':25};
-const plenoDe = m => PLENO_POR_PUEBLO[m?.pueblo] || 11;
+const plenoDe = m => DATOS?.sondeos?.[m?.pueblo]?.pleno ||
+  DATOS?.fuerzas?.[m?.pueblo]?.pleno || PLENO_POR_PUEBLO[m?.pueblo] || 11;
 const RIVALES = [
   {nombre:'Fuerza local A', color:'#2563eb'},
   {nombre:'Fuerza local B', color:'#c0392b'},
@@ -1388,10 +1389,20 @@ function hemiciclo(svg, reparto, colores, pleno, foco = 'PAXE'){
 
 
 function fichaCompleta(m){
+  if (!m.pueblo) return '';
+  // Fuerzas vigentes: última encuesta recibida si la hay; si no, fuerzas.
+  const sondeo = DATOS?.sondeos?.[m.pueblo];
   const fuerzas = DATOS?.fuerzas?.[m.pueblo];
-  if (!m.pueblo || !fuerzas) return '';
-  const pleno = plenoDe(m);
-  const partidos = fuerzas.partidos;
+  const vigente = sondeo?.partidos?.length
+    ? {partidos: sondeo.partidos, pleno: sondeo.pleno,
+       nota: 'Fuerzas de la última encuesta' +
+         (sondeo.fecha ? ' (' + sondeo.fecha + ')' : '') + '. ' + (sondeo.nota || '')}
+    : fuerzas?.partidos?.length
+      ? {partidos: fuerzas.partidos, pleno: fuerzas.pleno, nota: fuerzas.nota || ''}
+      : null;
+  if (!vigente) return '';
+  const pleno = vigente.pleno || plenoDe(m);
+  const partidos = vigente.partidos;
   const cocientes = [];
   partidos.filter(p => p.voto >= 5).forEach(p => {
     for (let i = 1; i <= pleno; i++) cocientes.push({nombre:p.nombre, color:p.color, q:p.voto / i, divisor:i});
@@ -1409,13 +1420,15 @@ function fichaCompleta(m){
   };
   const maxVoto = Math.max(...partidos.map(p => p.voto));
   return `<h4 style="margin-top:1.4rem">Reparto D'Hondt · pleno de ${pleno}</h4>
-    <p class="nota">${esc(fuerzas.nota)} Porcentajes sin dato oficial: estimación propia.</p>
+    <p class="nota">${esc(vigente.nota)}</p>
     <div class="dhondt-barras">
       ${partidos.slice().sort((a,b) => (b.concejales ?? reparto[b.nombre]) - (a.concejales ?? reparto[a.nombre])).map(p => `
         <div class="dhondt-fila">
           <span class="dhondt-nombre" style="color:${p.color}">${esc(p.nombre)}</span>
           <div class="dhondt-barra"><i style="width:${p.voto / maxVoto * 100}%;background:${p.color}"></i></div>
-          <b>${p.concejales ?? reparto[p.nombre]}</b>
+          <b>${p.concejales_min != null && p.concejales_max !== p.concejales_min
+            ? p.concejales_min + '-' + p.concejales_max
+            : (p.concejales ?? reparto[p.nombre])}</b>
           <span class="dhondt-puntos">${'●'.repeat(p.concejales ?? reparto[p.nombre])}</span>
         </div>`).join('')}
     </div>

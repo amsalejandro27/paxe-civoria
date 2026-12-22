@@ -279,6 +279,9 @@ window.PAXE_I18N_SUeltas = {
   if (window.PAXE_I18N_ENGINE) return;
   window.PAXE_I18N_ENGINE = true;
   const D = window.PAXE_I18N || {};
+  // Textos propios de una página (p. ej. el buzón de Herramientas).
+  for (const [idioma, dic] of Object.entries(window.PAXE_I18N_EXTRA || {}))
+    Object.assign(D[idioma] = D[idioma] || {}, dic);
   const PATRONES = window.PAXE_I18N_PATRONES || [];
   let activo = 'es';
   try { activo = localStorage.getItem('paxe-idioma') || 'es'; } catch(e){}

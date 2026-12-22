@@ -49,6 +49,8 @@ def preparar_imagen(ruta):
     escala = max(1, round(1600 / im.width))
     if escala > 1:
         im = im.resize((im.width * escala, im.height * escala), Image.LANCZOS)
+    # Umbral: sin él, tesseract confunde el 7 con el 1 en la tabla oscura.
+    im = im.point(lambda p: 255 if p > 160 else 0)
     salida = ruta + ".prep.png"
     im.save(salida)
     return salida
@@ -68,34 +70,178 @@ def ocr(ruta):
     return ""
 
 
+def _siglas_de_linea(linea):
+    """Siglas de una cabecera: «Tú VF IF», «PAXE · Tú ACD + CUDS NOX»…"""
+    tokens = [t.strip(".,|()[]") for t in linea.split()]
+    siglas, i = [], 0
+    while i < len(tokens):
+        t = tokens[i]
+        plana = sin_acentos(t)
+        if plana in ("tu", "paxe"):
+            # «PAXE · Tú» es una sola columna, la nuestra.
+            if "PAXE" not in siglas:
+                siglas.append("PAXE")
+            i += 1
+            continue
+        if t in ("·", "-", "—", "–"):
+            i += 1
+            continue
+        if t == "+" and siglas and i + 1 < len(tokens):
+            siglas[-1] = siglas[-1] + " + " + tokens[i + 1].upper()
+            i += 2
+            continue
+        if re.fullmatch(r"[A-ZÁÉÍÓÚÑ0-9]{1,7}", t) and any(c.isalpha() for c in t):
+            siglas.append(t.upper())
+            i += 1
+            continue
+        return None  # token raro: no es una cabecera limpia
+    return siglas or None
+
+
+def _concejales_de_linea(linea):
+    """«2-4 11-14 3-5» o «5 1 1 0 0» -> [(min, max), ...]."""
+    resto = re.sub(r"(?i)^concej\w*", "", linea.strip())
+    resto = resto.replace("–", "-").replace("—", "-")
+    valores, pos = [], 0
+    for m in re.finditer(r"(\d{1,2})\s*-\s*(\d{1,2})|(?<![\d%])(\d{1,2})(?![\d%])", resto):
+        if m.group(3) is not None:
+            valores.append((int(m.group(3)), int(m.group(3))))
+        else:
+            valores.append((int(m.group(1)), int(m.group(2))))
+    return valores
+
+
 def extraer_tabla(texto):
-    """Devuelve (siglas, filas{grupo:[%...]}, concejales) o lanza ValueError."""
+    """Una captura -> (siglas, filas{grupo:[%...]}, concejales[(min,max)]).
+
+    Acepta filas sin etiqueta (capturas con desplazamiento lateral: el orden
+    es Jóvenes/Familias/Mayores/Comercio/Total/Concejales), rangos de
+    concejales y una columna parcial en el borde, que se descarta.
+    """
     lineas = [l.strip() for l in texto.splitlines() if l.strip()]
-    filas = {}
+    # Filas de porcentajes y de concejales, con o sin etiqueta de grupo.
+    crudas = []  # (grupo|None, [valores], linea)
     concejales = None
-    siglas = None
     for linea in lineas:
         plana = sin_acentos(linea)
-        grupo = next((g for g in GRUPOS if plana.startswith(sin_acentos(g)[:4])), None)
-        if grupo:
-            nums = [int(n) for n in re.findall(r"(\d{1,3})\s*%", linea)]
-            if nums:
-                filas[grupo] = nums
+        grupo = next((g for g in GRUPOS
+                      if re.search(r"\b" + sin_acentos(g)[:5], plana)), None)
+        nums = [int(n) for n in re.findall(r"(\d{1,3})\s*%", linea)]
+        if nums and (grupo or len(nums) >= 2):
+            crudas.append((grupo, nums, linea))
             continue
         if plana.startswith("concej"):
-            resto = re.sub(r"^\S+", "", linea)  # fuera la etiqueta «Concejales»
-            concejales = [int(n) for n in
-                          re.findall(r"(?<![\d%])([0-9oO])(?![\d%])",
-                                     resto.replace("o", "0").replace("O", "0"))]
+            concejales = _concejales_de_linea(linea)
+    if concejales is None:
+        # Fila sin etiqueta tras las de %: rangos o números sueltos, sin %.
+        for linea in lineas:
+            if "%" in linea or sin_acentos(linea).startswith(("joven", "famil", "mayor", "comer", "total")):
+                continue
+            valores = _concejales_de_linea(linea)
+            if len(valores) >= 2 and any(a != b for a, b in valores):
+                concejales = valores
+    # Cabecera: línea de siglas justo antes de las filas (o con Tú/PAXE).
+    siglas = None
+    for linea in lineas:
+        if "%" in linea:
             continue
-        # Cabecera de columnas: «Tú VF IF RF VDF» (Tú puede salir Tu/Tu con acento)
+        # La cabecera puede traer basura del OCR delante («pte PAXE - Tú…»).
+        candidatas = None
         tokens = linea.split()
-        if tokens and sin_acentos(tokens[0]) in ("tu", "paxe") and len(tokens) >= 2:
-            siglas = ["PAXE"] + [t.upper().strip(".,|") for t in tokens[1:]
-                                 if re.fullmatch(r"[A-Za-zÁÉÍÓÚÑ0-9]{1,7}", t)]
+        for inicio in range(len(tokens)):
+            candidatas = _siglas_de_linea(" ".join(tokens[inicio:]))
+            if candidatas and len(candidatas) >= 2:
+                break
+            candidatas = None
+        if not candidatas or len(candidatas) < 2:
+            continue
+        if sin_acentos(linea).startswith(("intencion", "politica", "elecciones")):
+            continue
+        # Debe casar con el ancho de las filas (±1 por la columna parcial).
+        anchos = {len(nums) for _, nums, _ in crudas}
+        if anchos and not any(abs(len(candidatas) - a) <= 1 for a in anchos):
+            continue
+        siglas = candidatas
+        if "PAXE" in siglas:
+            break
     if not siglas:
-        raise ValueError("no se ha reconocido la cabecera de columnas (Tú + siglas rivales)")
+        raise ValueError("no se ha reconocido la cabecera de columnas (siglas)")
+    if not crudas:
+        raise ValueError("no se han reconocido las filas de porcentajes")
+    # Columna parcial en un borde: la cabecera trae una sigla de más y las
+    # filas un número pelado (sin %) en ese borde. Se recorta ese lado.
+    ancho = max(len(nums) for _, nums, _ in crudas)
+    if len(siglas) == ancho + 1:
+        pelado_final = sum(1 for _, _, l in crudas
+                           if re.search(r"%\s*\d{1,3}\b[^%]*$", l))
+        pelado_inicial = sum(1 for _, _, l in crudas
+                             if re.match(r"^\D*\d{1,3}\s+\d{1,3}\s*%", l))
+        if pelado_inicial > pelado_final:
+            siglas = siglas[1:]
+            if concejales and len(concejales) == ancho + 1:
+                concejales = concejales[1:]
+        else:
+            siglas = siglas[:-1]
+            if concejales and len(concejales) == ancho + 1:
+                concejales = concejales[:-1]
+    filas = {}
+    sin_etiqueta = [c for c in crudas if not c[0]]
+    for grupo, nums, _ in crudas:
+        if grupo:
+            filas[grupo] = nums
+    libres = [g for g in GRUPOS if g not in filas]
+    for (grupo, nums, _), destino in zip(sin_etiqueta, libres):
+        filas[destino] = nums
     return siglas, filas, concejales
+
+
+def fusionar_tablas(tablas):
+    """Varias capturas de la misma encuesta -> una sola tabla por siglas.
+
+    Las columnas se unen por sigla (las que se repiten por el desplazamiento
+    deben coincidir; si el OCR discrepa, gana el valor más repetido).
+    Devuelve (siglas, filas, concejales, conflictos).
+    """
+    from collections import Counter
+    siglas, votos, rangos = [], {}, {}
+    for sig, filas, conc in tablas:
+        for i, sigla in enumerate(sig):
+            if sigla not in siglas:
+                siglas.append(sigla)
+            for grupo, nums in filas.items():
+                if i < len(nums):
+                    votos.setdefault((sigla, grupo), []).append(nums[i])
+            if conc and i < len(conc):
+                rangos.setdefault(sigla, []).append(conc[i])
+    conflictos = []
+    filas = {}
+    for grupo in GRUPOS:
+        if any((s, grupo) in votos for s in siglas):
+            fila = []
+            for sigla in siglas:
+                valores = votos.get((sigla, grupo))
+                if not valores:
+                    fila.append(None)
+                    continue
+                elegido, veces = Counter(valores).most_common(1)[0]
+                if len(set(valores)) > 1 and veces * 2 <= len(valores):
+                    conflictos.append(
+                        f"las capturas discrepan en {sigla} ({grupo}): {valores}")
+                fila.append(elegido)
+            filas[grupo] = fila
+    concejales = []
+    for sigla in siglas:
+        valores = rangos.get(sigla)
+        if not valores:
+            concejales.append(None)
+            continue
+        elegido, veces = Counter(valores).most_common(1)[0]
+        if len(set(valores)) > 1 and veces * 2 <= len(valores):
+            conflictos.append(f"las capturas discrepan en concejales de {sigla}: {valores}")
+        concejales.append(elegido)
+    if all(c is None for c in concejales):
+        concejales = None
+    return siglas, filas, concejales, conflictos
 
 
 # ---------- Validación ----------
@@ -108,6 +254,11 @@ def validar(siglas, filas, concejales, pueblo, datos):
     if "Total" not in filas:
         fallos.append("falta la fila Total")
     for grupo, nums in filas.items():
+        faltan = [siglas[i] for i, n in enumerate(nums) if n is None]
+        if faltan:
+            fallos.append(f"la fila {grupo} no trae datos de {', '.join(faltan)} "
+                          "(¿falta una captura con esas columnas?)")
+            continue
         if len(nums) != len(siglas):
             fallos.append(f"la fila {grupo} tiene {len(nums)} valores y hay "
                           f"{len(siglas)} columnas")
@@ -118,16 +269,24 @@ def validar(siglas, filas, concejales, pueblo, datos):
     pleno = None
     if concejales is None:
         fallos.append("falta la fila Concejales")
-    elif len(concejales) != len(siglas):
-        fallos.append(f"la fila Concejales tiene {len(concejales)} valores y hay "
-                      f"{len(siglas)} columnas")
+    elif len(concejales) != len(siglas) or any(c is None for c in concejales):
+        faltan = [siglas[i] for i, c in enumerate(concejales) if c is None]
+        fallos.append("faltan los concejales de " + (", ".join(faltan) or "alguna fuerza"))
     else:
         pleno_conocido = ((datos.get("fuerzas", {}).get(pueblo) or {}).get("pleno")
                           or (datos.get("sondeos", {}).get(pueblo) or {}).get("pleno"))
-        if pleno_conocido and sum(concejales) != pleno_conocido:
-            fallos.append(f"los concejales suman {sum(concejales)} y el pleno de "
-                          f"{pueblo} es de {pleno_conocido}")
-        pleno = pleno_conocido or sum(concejales)
+        minimo = sum(c[0] for c in concejales)
+        maximo = sum(c[1] for c in concejales)
+        if pleno_conocido:
+            # Con rangos (2-4, 11-14…) el pleno debe caer entre la suma de
+            # mínimos y la de máximos; con valores exactos, debe igualar.
+            if not minimo <= pleno_conocido <= maximo:
+                fallos.append(
+                    f"los concejales suman entre {minimo} y {maximo} y el pleno "
+                    f"de {pueblo} es de {pleno_conocido}")
+            pleno = pleno_conocido
+        else:
+            pleno = round((minimo + maximo) / 2)
         if not pleno or pleno > 25:
             fallos.append(f"pleno imposible: {pleno}")
     return fallos, pleno
@@ -169,7 +328,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--publicar", action="store_true",
                     help="actualiza data.json y rota el token si valida")
-    ap.add_argument("--imagen", help="ruta local de la captura (pruebas)")
+    ap.add_argument("--imagen", action="append", default=[],
+                    help="ruta local de una captura (pruebas); repetible o "
+                         "varias separadas por comas")
     ap.add_argument("--pueblo", default="")
     ap.add_argument("--afiliado", default="")
     ap.add_argument("--token", default="")
@@ -198,7 +359,8 @@ def main():
     if not fallos:
         rutas = []
         if args.imagen:
-            rutas = [args.imagen]
+            rutas = [r.strip() for trozo in args.imagen
+                     for r in trozo.split(",") if r.strip()]
         else:
             for i, url in enumerate(imagenes_del_cuerpo(cuerpo)):
                 destino = os.path.join(tempfile.mkdtemp(), f"captura{i}.png")
@@ -209,13 +371,15 @@ def main():
                     fallos.append(f"no se pudo descargar la captura: {e}")
             if not rutas and not fallos:
                 fallos.append("el envío no lleva captura adjunta")
+        tablas = []
         for ruta in rutas:
             try:
-                siglas, filas, concejales = extraer_tabla(ocr(ruta))
-                break
+                tablas.append(extraer_tabla(ocr(ruta)))
             except Exception as e:
-                fallos.append(f"OCR: {e}")
-        if siglas:
+                fallos.append(f"OCR en una captura: {e}")
+        if tablas and not fallos:
+            siglas, filas, concejales, conflictos = fusionar_tablas(tablas)
+            fallos += conflictos
             fallos_tabla, pleno = validar(siglas, filas, concejales, pueblo, datos)
             fallos += fallos_tabla
 
@@ -232,7 +396,10 @@ def main():
                 "color": "#7fb800" if sigla == "PAXE" else
                          previos.get(sigla) or PALETA[(i - 1) % len(PALETA)],
                 "voto": filas["Total"][i],
-                "concejales": concejales[i],
+                "concejales": round((concejales[i][0] + concejales[i][1]) / 2),
+                **({"concejales_min": concejales[i][0],
+                    "concejales_max": concejales[i][1]}
+                   if concejales[i][0] != concejales[i][1] else {}),
                 "real": True,
                 "horquilla": 0,
             })
@@ -249,7 +416,7 @@ def main():
         }
         resumen = {"pueblo": pueblo, "afiliado": afiliado, "fecha": fecha,
                    "pleno": pleno, "siglas": siglas, "filas": filas,
-                   "concejales": concejales}
+                   "concejales": [list(c) for c in concejales]}
         if args.publicar:
             datos.setdefault("sondeos", {})[pueblo] = sondeo
             with open("data.json", "w", encoding="utf-8") as f:
@@ -273,12 +440,14 @@ def main():
             f"(Sondeo semanal), enviada por {afiliado}.\n\n"
             f"| Grupo | " + " | ".join(siglas) + " |\n|---|" +
             "---|" * len(siglas) + f"\n{tabla}\n"
-            f"| Concejales | " + " | ".join(str(c) for c in concejales) + " |\n")
+            f"| Concejales | " + " | ".join(
+                str(c[0]) if c[0] == c[1] else f"{c[0]}-{c[1]}"
+                for c in concejales) + " |\n")
     else:
         comentario = ("❌ La encuesta no ha pasado la validación automática y "
                       "**no se ha publicado nada**:\n\n" +
                       "\n".join(f"- {f}" for f in fallos) +
-                      "\n\nRevisa la captura (que se vea la tabla entera) y "
+                      "\n\nRevisa las capturas (que entre todas se vea la tabla entera) y "
                       "vuelve a enviarla desde el buzón de la web. Tu código "
                       "sigue valiendo: no se ha consumido.")
     with open("resultado-encuesta.json", "w", encoding="utf-8") as f:

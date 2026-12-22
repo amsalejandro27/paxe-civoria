@@ -12,7 +12,7 @@ on:
   workflow_dispatch:
     inputs:
       imagen:
-        description: "Captura de prueba dentro del repo"
+        description: "Captura(s) de prueba en el repo, separadas por comas"
         default: "pruebas/encuesta-ejemplo.png"
       pueblo:
         description: "Pueblo de la prueba"

@@ -134,9 +134,12 @@
   .buzon-zona b{display:block;margin-top:.45rem}
   .buzon-zona small{color:var(--muted);font-weight:700}
   .buzon-zona input[type=file]{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
-  .buzon-previa[hidden]{display:none}
+  .buzon-previas{display:grid;gap:.7rem;margin-top:.7rem}
+  .buzon-previas:empty{display:none}
+  .buzon-acciones{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem}
+  .buzon-acciones[hidden]{display:none}
   .buzon-previa{border:1.5px solid var(--line);border-radius:16px;background:#fff;padding:.7rem}
-  .buzon-previa img{width:100%;max-height:320px;object-fit:contain;border-radius:10px;display:block;background:var(--ink)}
+  .buzon-previa img{width:100%;max-height:200px;object-fit:contain;border-radius:10px;display:block;background:var(--ink)}
   .buzon-previa-fila{display:flex;align-items:center;gap:.6rem;margin-top:.7rem;flex-wrap:wrap}
   .buzon-previa-fila .nombre{font-weight:800;word-break:break-all;flex:1;min-width:120px}
   .buzon-mini{border:1.5px solid var(--ink);background:#fff;color:var(--ink);border-radius:999px;padding:.45rem .95rem;font:inherit;font-weight:800;cursor:pointer;min-height:40px}
@@ -280,12 +283,17 @@
       <div class="panel-cab">
         <div>
           <h3>Simulador de pleno</h3>
-          <p class="sub">¿Cuánto voto necesita el PAXE en un pueblo nuevo? Elige el tamaño del pleno, mueve nuestro voto y el resto se reparte entre tres rivales.</p>
+          <p class="sub">¿Cuánto voto necesita el PAXE? Elige un pueblo para simular contra las fuerzas de su última encuesta, o un pueblo genérico, y mueve nuestro voto: el resto se reparte entre los rivales en su proporción actual.</p>
         </div>
         <span class="sello-estimacion">Simulación · estimación propia</span>
       </div>
       <div class="grid-2">
         <div>
+          <div class="campo-grupo">
+            <label class="campo" for="simPueblo">Pueblo</label>
+            <select id="simPueblo"><option value="">Pueblo genérico (rivales de ejemplo)</option></select>
+            <p class="nota" id="simNota"></p>
+          </div>
           <div class="campo-grupo">
             <label class="campo" for="simPleno">Tamaño del pleno</label>
             <select id="simPleno">
@@ -318,7 +326,7 @@
           <p class="nota" id="simVeredicto"></p>
         </div>
       </div>
-      <p class="nota">Reparto D'Hondt con barrera del 5&nbsp;%. Los rivales son genéricos: sirve para hacerse una idea del umbral de cada pleno, no es una predicción sobre ningún pueblo concreto.</p>
+      <p class="nota">Reparto D'Hondt con barrera del 5&nbsp;%. Con pueblo elegido, los rivales son los de su última encuesta; en genérico, tres rivales de ejemplo. Es una simulación, no una predicción.</p>
     </div>
 
     <!-- 4 · Calculadora de escaños -->
@@ -428,8 +436,8 @@
         <div>
           <ol class="buzon-pasos">
             <li>Escribe tu código personal de afiliado. Tu nombre y tu pueblo salen del código: no hay que teclearlos.</li>
-            <li>Elige la captura de la tabla «Intención de voto por grupos», entera y legible.</li>
-            <li>Pulsa «Enviar encuesta»: se abre el buzón en GitHub con todo relleno y la captura copiada. Pégala con Ctrl+V y pulsa «Submit new issue».</li>
+            <li>Añade las capturas de la tabla «Intención de voto por grupos»: si no cabe entera, haz varias desplazando la tabla y súbelas todas.</li>
+            <li>Pulsa «Enviar encuesta» y luego «Abrir el buzón en GitHub»: la primera captura va copiada, pégala con Ctrl+V (las demás, con el botón de copiar la siguiente) y pulsa «Submit new issue».</li>
           </ol>
           <p class="nota">Necesitas una cuenta gratuita de GitHub para el último paso. Tu código es personal y está atado a tu pueblo: no lo compartas. Cada envío consume un uso; el código vale para 50 encuestas.</p>
         </div>
@@ -439,23 +447,21 @@
             <input type="text" id="buzonCodigo" placeholder="PAXE-XXXX-XXXX-XXXX" autocomplete="off" spellcheck="false">
           </div>
           <div class="campo-grupo">
-            <span class="campo" id="buzonCapturaEtiqueta">Captura de la encuesta</span>
+            <span class="campo" id="buzonCapturaEtiqueta">Capturas de la encuesta</span>
             <div class="buzon-zona" id="buzonZona" role="button" tabindex="0" aria-labelledby="buzonCapturaEtiqueta">
               <span class="icono" aria-hidden="true">🖼️</span>
-              <b>Arrastra tu captura aquí</b>
-              <small>o pulsa para elegirla de tu dispositivo</small>
-              <input type="file" id="buzonCaptura" accept="image/*" tabindex="-1" aria-hidden="true">
+              <b>Arrastra tus capturas aquí</b>
+              <small>pégalas con Ctrl+V o pulsa para elegirlas de tu dispositivo</small>
+              <input type="file" id="buzonCaptura" accept="image/*" multiple tabindex="-1" aria-hidden="true">
             </div>
-            <div class="buzon-previa" id="buzonPrevia" hidden>
-              <img id="buzonPreview" alt="Vista previa de tu captura">
-              <div class="buzon-previa-fila">
-                <span class="nombre" id="buzonNombre"></span>
-                <button class="buzon-mini" type="button" id="buzonCambiar">Cambiar</button>
-                <button class="buzon-mini quitar" type="button" id="buzonQuitar">Quitar</button>
-              </div>
-            </div>
+            <div class="buzon-previas" id="buzonPrevias"></div>
           </div>
           <button class="btn" type="button" id="buzonEnviar">Enviar encuesta</button>
+          <div class="buzon-acciones" id="buzonAcciones" hidden>
+            <button class="btn" type="button" id="buzonAbrir">Abrir el buzón en GitHub</button>
+            <button class="buzon-mini" type="button" id="buzonSiguiente" hidden>Copiar la siguiente captura</button>
+            <button class="buzon-mini" type="button" id="buzonDescargar">Descargar las capturas</button>
+          </div>
           <p class="buzon-estado" id="buzonEstado" aria-live="polite"></p>
         </div>
       </div>
@@ -485,7 +491,7 @@
 <script>
 window.PAXE_I18N_EXTRA = {
   gl: {
-    'Buzón de encuestas':'Caixa de enquisas','Enviar encuesta':'Enviar enquisa','Tu código de afiliado':'O teu código de afiliado','Captura de la encuesta':'Captura da enquisa','Automático · con validación':'Automático · con validación','Arrastra tu captura aquí':'Arrastra a túa captura aquí','o pulsa para elegirla de tu dispositivo':'ou preme para elixila do teu dispositivo','Cambiar':'Cambiar','Quitar':'Quitar',
+    'Buzón de encuestas':'Caixa de enquisas','Enviar encuesta':'Enviar enquisa','Tu código de afiliado':'O teu código de afiliado','Captura de la encuesta':'Captura da enquisa','Automático · con validación':'Automático · con validación','Arrastra tus capturas aquí':'Arrastra as túas capturas aquí','pégalas con Ctrl+V o pulsa para elegirlas de tu dispositivo':'pégalas con Ctrl+V ou preme para elixilas do teu dispositivo','Capturas de la encuesta':'Capturas da enquisa','Abrir el buzón en GitHub':'Abrir a caixa en GitHub','Copiar la siguiente captura':'Copiar a seguinte captura','Descargar las capturas':'Descargar as capturas','Cambiar':'Cambiar','Quitar':'Quitar',
     'Herramientas':'Ferramentas','para decidir':'para decidir','Pactómetro':'Pactómetro',
     'Sondeo semanal':'Sondaxe semanal','Simulador':'Simulador',
     'Calculadora de escaños':'Calculadora de escanos','Calendario':'Calendario',
@@ -500,7 +506,7 @@ window.PAXE_I18N_EXTRA = {
     'Elecciones autonómicas':'Eleccións autonómicas','Pueblo':'Pobo'
   },
   ca: {
-    'Buzón de encuestas':'Bústia d\'enquestes','Enviar encuesta':'Enviar enquesta','Tu código de afiliado':'El teu codi d\'afiliat','Captura de la encuesta':'Captura de l\'enquesta','Automático · con validación':'Automàtic · amb validació','Arrastra tu captura aquí':'Arrossega la teua captura ací','o pulsa para elegirla de tu dispositivo':'o prem per triar-la del teu dispositiu','Cambiar':'Canviar','Quitar':'Treure',
+    'Buzón de encuestas':'Bústia d\'enquestes','Enviar encuesta':'Enviar enquesta','Tu código de afiliado':'El teu codi d\'afiliat','Captura de la encuesta':'Captura de l\'enquesta','Automático · con validación':'Automàtic · amb validació','Arrastra tus capturas aquí':'Arrossega les teues captures ací','pégalas con Ctrl+V o pulsa para elegirlas de tu dispositivo':'enganxa-les amb Ctrl+V o prem per triar-les del teu dispositiu','Capturas de la encuesta':'Captures de l\'enquesta','Abrir el buzón en GitHub':'Obrir la bústia a GitHub','Copiar la siguiente captura':'Copiar la següent captura','Descargar las capturas':'Descarregar les captures','Cambiar':'Canviar','Quitar':'Treure',
     'Herramientas':'Eines','para decidir':'per decidir','Pactómetro':'Pactòmetre',
     'Sondeo semanal':'Sondeig setmanal','Simulador':'Simulador',
     'Calculadora de escaños':'Calculadora d\'escons','Calendario':'Calendari',
@@ -515,7 +521,7 @@ window.PAXE_I18N_EXTRA = {
     'Elecciones autonómicas':'Eleccions autonòmiques','Pueblo':'Poble'
   },
   va: {
-    'Buzón de encuestas':'Bústia d\'enquestes','Enviar encuesta':'Enviar enquesta','Tu código de afiliado':'El teu codi d\'afiliat','Captura de la encuesta':'Captura de l\'enquesta','Automático · con validación':'Automàtic · amb validació','Arrastra tu captura aquí':'Arrossega la teua captura ací','o pulsa para elegirla de tu dispositivo':'o prem per triar-la del teu dispositiu','Cambiar':'Canviar','Quitar':'Treure',
+    'Buzón de encuestas':'Bústia d\'enquestes','Enviar encuesta':'Enviar enquesta','Tu código de afiliado':'El teu codi d\'afiliat','Captura de la encuesta':'Captura de l\'enquesta','Automático · con validación':'Automàtic · amb validació','Arrastra tus capturas aquí':'Arrossega les teues captures ací','pégalas con Ctrl+V o pulsa para elegirlas de tu dispositivo':'enganxa-les amb Ctrl+V o prem per triar-les del teu dispositiu','Capturas de la encuesta':'Captures de l\'enquesta','Abrir el buzón en GitHub':'Obrir la bústia a GitHub','Copiar la siguiente captura':'Copiar la següent captura','Descargar las capturas':'Descarregar les captures','Cambiar':'Canviar','Quitar':'Treure',
     'Herramientas':'Ferramentes','para decidir':'per a decidir','Pactómetro':'Pactòmetre',
     'Sondeo semanal':'Sondeig setmanal','Simulador':'Simulador',
     'Calculadora de escaños':'Calculadora d\'escons','Calendario':'Calendari',
@@ -531,7 +537,7 @@ window.PAXE_I18N_EXTRA = {
     'Elecciones autonómicas':'Eleccions autonòmiques','Pueblo':'Poble'
   },
   eu: {
-    'Buzón de encuestas':'Inkesta-postontzia','Enviar encuesta':'Bidali inkesta','Tu código de afiliado':'Zure afiliatu-kodea','Captura de la encuesta':'Inkestaren pantaila-argazkia','Automático · con validación':'Automatikoa · baliozkotzearekin','Arrastra tu captura aquí':'Arrastatu zure pantaila-argazkia hona','o pulsa para elegirla de tu dispositivo':'edo sakatu gailutik aukeratzeko','Cambiar':'Aldatu','Quitar':'Kendu',
+    'Buzón de encuestas':'Inkesta-postontzia','Enviar encuesta':'Bidali inkesta','Tu código de afiliado':'Zure afiliatu-kodea','Captura de la encuesta':'Inkestaren pantaila-argazkia','Automático · con validación':'Automatikoa · baliozkotzearekin','Arrastra tus capturas aquí':'Arrastatu zure pantaila-argazkiak hona','pégalas con Ctrl+V o pulsa para elegirlas de tu dispositivo':'itsatsi Ctrl+V-rekin edo sakatu gailutik aukeratzeko','Capturas de la encuesta':'Inkestaren pantaila-argazkiak','Abrir el buzón en GitHub':'Ireki postontzia GitHuben','Copiar la siguiente captura':'Kopiatu hurrengo pantaila-argazkia','Descargar las capturas':'Deskargatu pantaila-argazkiak','Cambiar':'Aldatu','Quitar':'Kendu',
     'Herramientas':'Tresnak','para decidir':'erabakitzeko','Pactómetro':'Itun-neurgailua',
     'Sondeo semanal':'Asteko inkesta','Simulador':'Simulatzailea',
     'Calculadora de escaños':'Aulki-kalkulagailua','Calendario':'Egutegia',
@@ -558,6 +564,32 @@ window.PAXE_I18N_EXTRA = {
   });
   const COLORES_RIVALES = ['#5b8dd9', '#c0392b', '#e0a800'];
   let DATOS = null;
+  // Fuerzas vigentes de un pueblo: las de la última encuesta recibida
+  // (data.json > sondeos, que el buzón actualiza solo) y, si no hay
+  // encuesta, la lista de fuerzas de siempre. Así, al publicarse una
+  // encuesta nueva, pactómetro, sondeo y simulador la reflejan sin tocar
+  // código.
+  function fuerzasDe(pueblo){
+    const sondeo = DATOS?.sondeos?.[pueblo];
+    const fuerzas = DATOS?.fuerzas?.[pueblo];
+    if (sondeo?.partidos?.length) return {
+      partidos: sondeo.partidos,
+      pleno: sondeo.pleno || fuerzas?.pleno || 7,
+      nota: 'Fuerzas de la última encuesta de ' + pueblo +
+        (sondeo.fecha ? ' (' + sondeo.fecha + ')' : '') + '. ' + (sondeo.nota || ''),
+      sondeo
+    };
+    if (fuerzas?.partidos?.length) return {
+      partidos: fuerzas.partidos, pleno: fuerzas.pleno || 7,
+      nota: fuerzas.nota || '', sondeo: null
+    };
+    return null;
+  }
+  function pueblosConFuerzas(){
+    return [...new Set([...Object.keys(DATOS?.fuerzas || {}),
+                         ...Object.keys(DATOS?.sondeos || {})])]
+      .filter(p => fuerzasDe(p));
+  }
 
   /* ---------- Pestañas ---------- */
   const tabs = Array.from(document.querySelectorAll('.tab[data-panel]'));
@@ -840,8 +872,10 @@ window.PAXE_I18N_EXTRA = {
 
   /* ---------- 2 · Sondeo semanal ---------- */
   function pintarSondeo(pueblo){
-    const sondeo = DATOS.sondeos[pueblo];
-    if (!sondeo) return;
+    const vigente = fuerzasDe(pueblo);
+    if (!vigente) return;
+    const sondeo = vigente.sondeo ||
+      {partidos: vigente.partidos, nota: vigente.nota, fecha: ''};
     const partidos = [...sondeo.partidos].sort((a,b) => b.voto - a.voto);
     const escala = Math.max(...partidos.map(p => p.voto + (p.horquilla || 0))) * 1.12 || 100;
     const hayEstimacion = partidos.some(p => !p.real);
@@ -858,7 +892,7 @@ window.PAXE_I18N_EXTRA = {
         <div class="sondeo-top">
           <b><span class="punto" style="display:inline-block;width:13px;height:13px;border-radius:50%;border:2px solid var(--ink);background:${esc(p.color)};margin-right:.5rem"></span>${esc(p.nombre)}
             <span class="tag-dato ${p.real ? 'real' : 'est'}">${p.real ? 'Dato real' : 'Estimación propia'}</span></b>
-          <output>${fmt(p.voto)} %${h ? ` <small>± ${fmt(h)} puntos</small>` : ''}${p.concejales != null ? ` <small>· ${p.concejales} concejales</small>` : ''}</output>
+          <output>${fmt(p.voto)} %${h ? ` <small>± ${fmt(h)} puntos</small>` : ''}${p.concejales_min != null && p.concejales_max !== p.concejales_min ? ` <small>· ${p.concejales_min}-${p.concejales_max} concejales</small>` : p.concejales != null ? ` <small>· ${p.concejales} concejales</small>` : ''}</output>
         </div>
         <div class="pista" role="img" aria-label="${esc(p.nombre)}: ${fmt(p.voto)} por ciento, horquilla de ${fmt(Math.max(0,p.voto-h))} a ${fmt(p.voto+h)}">
           <span class="horquilla" style="left:${izq}%;width:${anchoH}%;background:${esc(p.color)}"></span>
@@ -888,25 +922,38 @@ window.PAXE_I18N_EXTRA = {
   $('sondeoPueblo').addEventListener('change', e => pintarSondeo(e.target.value));
   $('sondeoAlPactometro').addEventListener('click', () => {
     const pueblo = $('sondeoPueblo').value;
-    const sondeo = DATOS.sondeos[pueblo];
-    if (!sondeo) return;
-    const pleno = sondeo.pleno || (DATOS.fuerzas[pueblo] && DATOS.fuerzas[pueblo].pleno) || 7;
-    cargarPactometro(pueblo, sondeo.partidos, pleno,
-      'Escenario cargado desde el sondeo semanal. ' + (sondeo.nota || ''));
+    const vigente = fuerzasDe(pueblo);
+    if (!vigente) return;
+    cargarPactometro(pueblo, vigente.partidos, vigente.pleno,
+      'Escenario cargado desde el sondeo semanal. ' + vigente.nota);
     mostrarPanel('pactometro', true);
   });
 
   /* ---------- 3 · Simulador de pleno ---------- */
-  function partidosSimulados(votoPaxe, pesos){
+  function partidosSimulados(votoPaxe, pesos, rivales){
     const resto = 100 - votoPaxe;
-    const sumaPesos = pesos.reduce((s,p) => s + p, 0);
+    const sumaPesos = pesos.reduce((s,p) => s + p, 0) || 1;
     return [
       {nombre:'PAXE', color:'#7fb800', voto:votoPaxe},
       ...pesos.map((peso,i) => ({
-        nombre:'Rival ' + 'ABC'[i], color:COLORES_RIVALES[i],
-        voto:resto * peso / sumaPesos
+        nombre: rivales?.[i]?.nombre || ('Rival ' + 'ABC'[i]),
+        color: rivales?.[i]?.color || COLORES_RIVALES[i % COLORES_RIVALES.length],
+        voto: resto * peso / sumaPesos
       }))
     ];
+  }
+  // Rivales reales del pueblo elegido en el simulador (última encuesta).
+  function simRivales(){
+    const pueblo = $('simPueblo')?.value;
+    if (!pueblo || !DATOS) return null;
+    const vigente = fuerzasDe(pueblo);
+    if (!vigente) return null;
+    const propia = vigente.partidos.find(p => p.nombre.toUpperCase().includes('PAXE'));
+    return {
+      pueblo, pleno: vigente.pleno, nota: vigente.nota,
+      votoPropio: propia ? Number(propia.voto) || 0 : 0,
+      rivales: vigente.partidos.filter(p => p !== propia)
+    };
   }
   function filaReparto(p, concejales, unidad){
     return `<div class="partido-fila">
@@ -918,11 +965,16 @@ window.PAXE_I18N_EXTRA = {
     </div>`;
   }
   function pintarSimulador(){
-    const pleno = Number($('simPleno').value);
+    const real = simRivales();
+    const pleno = real ? real.pleno : Number($('simPleno').value);
     const voto = Number($('simVoto').value);
-    const pesos = $('simReparto').value.split(',').map(Number);
+    const pesos = real ? real.rivales.map(p => Number(p.voto) || 0)
+                       : $('simReparto').value.split(',').map(Number);
+    $('simPleno').disabled = !!real;
+    $('simReparto').disabled = !!real;
+    $('simNota').textContent = real ? real.nota : '';
     $('simVotoValor').textContent = fmt(voto);
-    const partidos = partidosSimulados(voto, pesos);
+    const partidos = partidosSimulados(voto, pesos, real?.rivales);
     const reparto = window.PAXE.dhondt(partidos, pleno, 5);
     const mayoria = Math.floor(pleno / 2) + 1;
     const nuestros = reparto['PAXE'] || 0;
@@ -944,6 +996,11 @@ window.PAXE_I18N_EXTRA = {
   }
   ['simPleno','simReparto','simVoto'].forEach(id =>
     $(id).addEventListener('input', pintarSimulador));
+  $('simPueblo').addEventListener('change', () => {
+    const real = simRivales();
+    if (real) $('simVoto').value = real.votoPropio;
+    pintarSimulador();
+  });
 
   /* ---------- 4 · Calculadora de escaños ---------- */
   function pintarEscanos(){
@@ -1135,35 +1192,48 @@ window.PAXE_I18N_EXTRA = {
     e.textContent = txt;
     e.classList.toggle('error', !!error);
   };
-  let buzonArchivo = null, buzonUrlPrevia = null;
+  let buzonArchivos = [], buzonUrls = [], buzonPendiente = null;
   const buzonPintar = () => {
-    const zona = $('buzonZona'), previa = $('buzonPrevia'), img = $('buzonPreview');
-    if (buzonUrlPrevia) { URL.revokeObjectURL(buzonUrlPrevia); buzonUrlPrevia = null; }
-    if (!buzonArchivo) {
-      zona.hidden = false; previa.hidden = true; img.removeAttribute('src');
-      $('buzonNombre').textContent = '';
-      return;
-    }
-    buzonUrlPrevia = URL.createObjectURL(buzonArchivo);
-    img.src = buzonUrlPrevia;
-    $('buzonNombre').textContent = buzonArchivo.name;
-    zona.hidden = true; previa.hidden = false;
+    buzonUrls.forEach(u => URL.revokeObjectURL(u));
+    buzonUrls = buzonArchivos.map(f => URL.createObjectURL(f));
+    $('buzonPrevias').innerHTML = buzonArchivos.map((f, i) => `
+      <div class="buzon-previa">
+        <img src="${buzonUrls[i]}" alt="Vista previa de la captura ${i + 1}">
+        <div class="buzon-previa-fila">
+          <span class="nombre">${i + 1}. ${esc(f.name)}</span>
+          <button class="buzon-mini quitar" type="button" data-quitar="${i}">Quitar</button>
+        </div>
+      </div>`).join('');
   };
-  const buzonElegir = f => {
-    if (!f) return;
-    if (!f.type.startsWith('image/')) return buzonEstado('Eso no es una imagen. Elige la captura de la encuesta.', true);
-    buzonArchivo = f;
+  $('buzonPrevias').addEventListener('click', e => {
+    const b = e.target.closest('[data-quitar]');
+    if (!b) return;
+    buzonArchivos.splice(Number(b.dataset.quitar), 1);
     buzonPintar();
-    buzonEstado('');
+    buzonEstado(buzonArchivos.length
+      ? buzonArchivos.length + (buzonArchivos.length === 1 ? ' captura lista.' : ' capturas listas.')
+      : '');
+  });
+  const buzonElegir = ficheros => {
+    const imagenes = Array.from(ficheros || []).filter(f => f && f.type.startsWith('image/'));
+    if (!imagenes.length)
+      return buzonEstado('Eso no es una imagen. Elige las capturas de la encuesta.', true);
+    buzonArchivos.push(...imagenes);
+    buzonPintar();
+    buzonEstado(buzonArchivos.length +
+      (buzonArchivos.length === 1 ? ' captura lista.' : ' capturas listas.'));
   };
   const buzonLimpiar = () => {
-    buzonArchivo = null;
+    buzonArchivos = [];
+    buzonPendiente = null;
     $('buzonCaptura').value = '';
+    $('buzonAcciones').hidden = true;
     buzonPintar();
   };
-  // Al cargar o volver a la página, nada retenido de la visita anterior
+  // Al cargar, nada retenido de la visita anterior; al volver desde GitHub
+  // (bfcache) se conserva, para poder copiar la siguiente captura.
   buzonLimpiar();
-  window.addEventListener('pageshow', buzonLimpiar);
+  window.addEventListener('pageshow', e => { if (!e.persisted) buzonLimpiar(); });
   const zona = $('buzonZona');
   zona.addEventListener('click', () => $('buzonCaptura').click());
   zona.addEventListener('keydown', e => {
@@ -1175,22 +1245,121 @@ window.PAXE_I18N_EXTRA = {
   ['dragleave','drop'].forEach(ev => zona.addEventListener(ev, e => {
     e.preventDefault(); zona.classList.remove('arrastrando');
   }));
-  zona.addEventListener('drop', e => buzonElegir(e.dataTransfer.files[0]));
+  zona.addEventListener('drop', e => buzonElegir(e.dataTransfer.files));
+  // Pegar capturas con Ctrl+V en cualquier punto del panel (salvo escribiendo
+  // el código u otro texto, donde el pegado debe seguir siendo de texto)
+  document.addEventListener('paste', e => {
+    if ($('buzon').hidden) return;
+    const t = e.target;
+    if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+    const items = Array.from(e.clipboardData?.items || [])
+      .filter(i => i.type.startsWith('image/'));
+    if (!items.length) return;
+    e.preventDefault();
+    buzonElegir(items.map(i => {
+      const blob = i.getAsFile();
+      const ext = (blob.type.split('/')[1] || 'png').replace('jpeg', 'jpg');
+      return new File([blob],
+        'captura-encuesta-' + (buzonArchivos.length + 1) + '.' + ext,
+        {type: blob.type});
+    }));
+  });
   $('buzonCaptura').addEventListener('change', e => {
-    buzonElegir(e.target.files[0]);
+    buzonElegir(e.target.files);
     e.target.value = ''; // así elegir el mismo fichero otra vez también dispara
   });
-  $('buzonCambiar').addEventListener('click', () => $('buzonCaptura').click());
-  $('buzonQuitar').addEventListener('click', () => { buzonLimpiar(); buzonEstado(''); });
   async function sha256Hex(txt){
     const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(txt));
     return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
   }
+  // Copia una captura al portapapeles como PNG. Debe llamarse dentro del
+  // gesto del usuario (clic): si se espera a la red o a hashear el código,
+  // el navegador retira el permiso y la copia falla en silencio. Por eso el
+  // envío va en dos pasos y la copia arranca aquí, sin awaits previos.
+  function buzonCopiar(indice){
+    const archivo = buzonArchivos[indice];
+    if (!archivo || !navigator.clipboard?.write || typeof ClipboardItem === 'undefined')
+      return Promise.resolve(false);
+    const promesaPng = (async () => {
+      if (archivo.type === 'image/png') return archivo;
+      const bmp = await createImageBitmap(archivo);
+      const lienzo = document.createElement('canvas');
+      lienzo.width = bmp.width; lienzo.height = bmp.height;
+      lienzo.getContext('2d').drawImage(bmp, 0, 0);
+      return new Promise((res, rej) =>
+        lienzo.toBlob(b => b ? res(b) : rej(new Error('sin PNG')), 'image/png'));
+    })();
+    return navigator.clipboard.write([new ClipboardItem({'image/png': promesaPng})])
+      .then(() => true)
+      .catch(async () => {  // navegadores que no aceptan la promesa
+        try {
+          const blob = await promesaPng;
+          await navigator.clipboard.write([new ClipboardItem({'image/png': blob})]);
+          return true;
+        } catch(e) { return false; }
+      });
+  }
+  const buzonActualizarSiguiente = () => {
+    const b = $('buzonSiguiente');
+    const quedan = buzonPendiente && buzonPendiente.indice < buzonArchivos.length;
+    b.hidden = !quedan;
+    if (quedan) b.textContent =
+      `Copiar la siguiente captura (${buzonPendiente.indice + 1} de ${buzonArchivos.length})`;
+  };
+  $('buzonAbrir').addEventListener('click', () => {
+    if (!buzonPendiente) return;
+    const copia = buzonCopiar(0);  // dentro del gesto, antes de abrir la pestaña
+    const ventana = window.open(buzonPendiente.url, '_blank');
+    buzonPendiente.indice = 1;
+    buzonActualizarSiguiente();
+    copia.then(ok => {
+      if (!ventana) {
+        buzonEstado('El navegador ha bloqueado la pestaña de GitHub. Permite las ventanas ' +
+          'emergentes para esta página o descarga las capturas y arrástralas al buzón.', true);
+      } else if (ok) {
+        buzonEstado('Primera captura copiada: pégala con Ctrl+V en el buzón de GitHub' +
+          (buzonArchivos.length > 1
+            ? ', vuelve aquí y pulsa «Copiar la siguiente captura» para las demás.'
+            : ' y pulsa «Submit new issue».'));
+      } else {
+        buzonEstado('No se ha podido copiar la captura (el navegador no lo permite). ' +
+          'Descarga las capturas con el botón de abajo y arrástralas al texto del buzón ' +
+          'de GitHub, o cópialas tú con Ctrl+C desde tu galería y pégalas con Ctrl+V.', true);
+      }
+    });
+  });
+  $('buzonSiguiente').addEventListener('click', () => {
+    if (!buzonPendiente) return;
+    const indice = buzonPendiente.indice;
+    buzonCopiar(indice).then(ok => {
+      if (ok) {
+        buzonPendiente.indice = indice + 1;
+        buzonActualizarSiguiente();
+        buzonEstado(`Captura ${indice + 1} de ${buzonArchivos.length} copiada: ` +
+          'pégala con Ctrl+V en el buzón de GitHub' +
+          (buzonPendiente.indice < buzonArchivos.length
+            ? ' y vuelve a por la siguiente.'
+            : '. Ya están todas: pulsa «Submit new issue».'));
+      } else {
+        buzonEstado('No se ha podido copiar. Descarga las capturas y arrástralas ' +
+          'al buzón de GitHub.', true);
+      }
+    });
+  });
+  $('buzonDescargar').addEventListener('click', () => {
+    buzonArchivos.forEach((f, i) => setTimeout(() => {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(f);
+      a.download = f.name || ('captura-encuesta-' + (i + 1) + '.png');
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    }, i * 350));
+    buzonEstado('Capturas descargadas: arrástralas al texto del buzón de GitHub.');
+  });
   $('buzonEnviar').addEventListener('click', async () => {
     const codigo = $('buzonCodigo').value.replace(/[\s-]/g, '').toUpperCase();
-    const captura = buzonArchivo;
     if (!codigo) return buzonEstado('Escribe tu código de afiliado.', true);
-    if (!captura) return buzonEstado('Elige la captura de la encuesta.', true);
+    if (!buzonArchivos.length) return buzonEstado('Elige las capturas de la encuesta.', true);
     buzonEstado('Comprobando tu código…');
     try {
       const r = await fetch('codigos.json', {cache:'no-store'});
@@ -1208,33 +1377,25 @@ window.PAXE_I18N_EXTRA = {
         }
       }
       if (!hallado) return buzonEstado('Ese código no se reconoce. Revísalo o pide uno nuevo.', true);
-      let copiada = false;
-      try {
-        const bmp = await createImageBitmap(captura);
-        const lienzo = document.createElement('canvas');
-        lienzo.width = bmp.width; lienzo.height = bmp.height;
-        lienzo.getContext('2d').drawImage(bmp, 0, 0);
-        const blob = await new Promise(res => lienzo.toBlob(res, 'image/png'));
-        await navigator.clipboard.write([new ClipboardItem({'image/png': blob})]);
-        copiada = true;
-      } catch(e) { /* sin portapapeles: se arrastra a mano */ }
       const cuerpo = [
         'Afiliado: ' + hallado.nombre,
         'Pueblo: ' + hallado.pueblo,
         'Token: ' + hallado.token,
         '',
-        'Captura de la encuesta (pega aquí la imagen con Ctrl+V o arrástrala):',
+        buzonArchivos.length > 1
+          ? `Capturas de la encuesta (${buzonArchivos.length}: pega aquí las imágenes con Ctrl+V, una a una, o arrástralas):`
+          : 'Captura de la encuesta (pega aquí la imagen con Ctrl+V o arrástrala):',
         ''
       ].join('\n');
       const url = 'https://github.com/amsalejandro27/paxe-civoria/issues/new?labels=encuesta' +
         '&title=' + encodeURIComponent('Encuesta: ' + hallado.pueblo) +
         '&body=' + encodeURIComponent(cuerpo);
-      window.open(url, '_blank', 'noopener');
-      buzonLimpiar(); // enviada: la captura no se queda en el formulario
+      buzonPendiente = {url, indice: 0};
+      $('buzonAcciones').hidden = false;
+      buzonActualizarSiguiente();
       buzonEstado('Código reconocido: ' + hallado.nombre + ' (' + hallado.pueblo + '). ' +
-        (copiada
-          ? 'La captura va copiada: pégala con Ctrl+V en el buzón que se ha abierto y pulsa «Submit new issue».'
-          : 'En el buzón que se ha abierto, arrastra tu captura al texto y pulsa «Submit new issue».'));
+        'Pulsa «Abrir el buzón en GitHub»: se copiará la primera captura para pegarla con Ctrl+V.');
+      $('buzonAbrir').focus();
     } catch(e) {
       buzonEstado('No se ha podido comprobar el código ahora mismo. Inténtalo otra vez en un momento.', true);
     }
@@ -1247,21 +1408,21 @@ window.PAXE_I18N_EXTRA = {
 
   window.PAXE.datos().then(datos => {
     DATOS = datos;
-    const pueblosFuerzas = Object.keys(datos.fuerzas || {});
-    $('pactoPueblo').innerHTML = pueblosFuerzas
+    const pueblos = pueblosConFuerzas();
+    const opciones = pueblos
       .map(p => `<option value="${esc(p)}">${esc(p)}</option>`).join('');
+    $('pactoPueblo').innerHTML = opciones;
     $('pactoPueblo').addEventListener('change', e => {
-      const f = datos.fuerzas[e.target.value];
+      const f = fuerzasDe(e.target.value);
       if (f) cargarPactometro(e.target.value, f.partidos, f.pleno, f.nota);
     });
-    if (pueblosFuerzas.length) {
-      const primero = pueblosFuerzas[0], f = datos.fuerzas[primero];
-      cargarPactometro(primero, f.partidos, f.pleno, f.nota);
+    if (pueblos.length) {
+      const f = fuerzasDe(pueblos[0]);
+      cargarPactometro(pueblos[0], f.partidos, f.pleno, f.nota);
     }
-    const pueblosSondeo = Object.keys(datos.sondeos || {});
-    $('sondeoPueblo').innerHTML = pueblosSondeo
-      .map(p => `<option value="${esc(p)}">${esc(p)}</option>`).join('');
-    if (pueblosSondeo.length) pintarSondeo(pueblosSondeo[0]);
+    $('sondeoPueblo').innerHTML = opciones;
+    if (pueblos.length) pintarSondeo(pueblos[0]);
+    $('simPueblo').innerHTML = '<option value="">Pueblo genérico (rivales de ejemplo)</option>' + opciones;
     pintarComparador();
   }).catch(() => {
     const aviso = '<div class="error-caja">No se han podido cargar los datos del partido (data.json). Recarga la página en un momento; el simulador, la calculadora y el calendario siguen funcionando.</div>';
