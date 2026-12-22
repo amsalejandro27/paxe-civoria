@@ -593,5 +593,4 @@ header.nav::after, footer::before{content:"";display:block;height:4px;
 footer{position:relative}
 footer::before{position:absolute;top:0;left:0;right:0}
 
-header.nav{position:relative}
 header.nav::after{position:absolute;left:0;right:0;bottom:0}
