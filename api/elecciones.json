@@ -143,45 +143,91 @@
   },
   "sondeos": {
     "Fontiveros": {
-      "fecha": "20-12-2026",
-      "nota": "Encuesta publicada en Civoria tras las elecciones del 20-12-2026: intención de voto por grupos.",
+      "fecha": "22-12-2026",
+      "pleno": 7,
+      "oficial": true,
+      "fuente": "Encuesta de Civoria enviada por amsalejandro27",
+      "remitente": "amsalejandro27",
+      "nota": "Encuesta oficial de Civoria (intención de voto por grupos) enviada por amsalejandro27 el 22-12-2026 y validada automáticamente.",
       "partidos": [
         {
           "nombre": "PAXE",
           "color": "#7fb800",
-          "voto": 53,
-          "horquilla": 3.0,
-          "real": true
+          "voto": 54,
+          "concejales": 5,
+          "real": true,
+          "horquilla": 0
         },
         {
           "nombre": "VF",
           "color": "#5b8dd9",
-          "voto": 18,
-          "horquilla": 3.0,
-          "real": true
+          "voto": 17,
+          "concejales": 1,
+          "real": true,
+          "horquilla": 0
         },
         {
           "nombre": "IF",
           "color": "#c0392b",
-          "voto": 14,
-          "horquilla": 3.0,
-          "real": true
+          "voto": 15,
+          "concejales": 1,
+          "real": true,
+          "horquilla": 0
         },
         {
           "nombre": "RF",
           "color": "#9333ea",
-          "voto": 8,
-          "horquilla": 3.0,
-          "real": true
+          "voto": 7,
+          "concejales": 0,
+          "real": true,
+          "horquilla": 0
         },
         {
           "nombre": "VDF",
           "color": "#65a30d",
           "voto": 7,
-          "horquilla": 3.0,
-          "real": true
+          "concejales": 0,
+          "real": true,
+          "horquilla": 0
         }
-      ]
+      ],
+      "grupos": {
+        "Jóvenes": {
+          "PAXE": 56,
+          "VF": 15,
+          "IF": 10,
+          "RF": 6,
+          "VDF": 13
+        },
+        "Familias": {
+          "PAXE": 57,
+          "VF": 19,
+          "IF": 10,
+          "RF": 6,
+          "VDF": 8
+        },
+        "Mayores": {
+          "PAXE": 53,
+          "VF": 20,
+          "IF": 15,
+          "RF": 9,
+          "VDF": 3
+        },
+        "Comercio": {
+          "PAXE": 50,
+          "VF": 12,
+          "IF": 28,
+          "RF": 8,
+          "VDF": 2
+        },
+        "Total": {
+          "PAXE": 54,
+          "VF": 17,
+          "IF": 15,
+          "RF": 7,
+          "VDF": 7
+        }
+      }
     },
     "Mironcillo": {
       "fecha": "20-12-2026",
@@ -213,68 +259,187 @@
       ]
     },
     "Ávila": {
-      "fecha": "20-12-2026",
+      "fecha": "22-12-2026",
       "pleno": 25,
-      "nota": "Resultado oficial 20-12-2026: ACD 46 % y concejales por fuerza según el pleno. Resto de porcentajes: estimación propia.",
+      "oficial": true,
+      "fuente": "Encuesta de Civoria enviada por DVargasss",
+      "remitente": "DVargasss",
+      "nota": "Encuesta oficial de Civoria (intención de voto por grupos) enviada por DVargasss el 22-12-2026 y validada automáticamente.",
       "partidos": [
         {
-          "nombre": "ACD",
-          "color": "#2563eb",
-          "voto": 46,
-          "concejales": 14,
+          "nombre": "PAXE",
+          "color": "#7fb800",
+          "voto": 11,
+          "concejales": 3,
+          "concejales_min": 2,
+          "concejales_max": 4,
           "real": true,
-          "horquilla": 3.0
+          "horquilla": 0
+        },
+        {
+          "nombre": "ACD + CUDS",
+          "color": "#5b8dd9",
+          "voto": 39,
+          "concejales": 12,
+          "concejales_min": 11,
+          "concejales_max": 14,
+          "real": true,
+          "horquilla": 0
+        },
+        {
+          "nombre": "NOX",
+          "color": "#c0392b",
+          "voto": 13,
+          "concejales": 4,
+          "concejales_min": 3,
+          "concejales_max": 5,
+          "real": true,
+          "horquilla": 0
         },
         {
           "nombre": "PDR",
           "color": "#0e7c86",
-          "voto": 14.7,
+          "voto": 10,
           "concejales": 3,
-          "horquilla": 3.0
-        },
-        {
-          "nombre": "TPNP",
-          "color": "#14b8a6",
-          "voto": 14.7,
-          "concejales": 3,
-          "horquilla": 3.0
-        },
-        {
-          "nombre": "PAXE",
-          "color": "#7fb800",
-          "voto": 4.9,
-          "concejales": 1,
-          "horquilla": 3.0
+          "concejales_min": 2,
+          "concejales_max": 4,
+          "real": true,
+          "horquilla": 0
         },
         {
           "nombre": "PE",
           "color": "#65a30d",
-          "voto": 4.9,
+          "voto": 6,
           "concejales": 1,
-          "horquilla": 3.0
+          "concejales_min": 0,
+          "concejales_max": 2,
+          "real": true,
+          "horquilla": 0
+        },
+        {
+          "nombre": "TPNP",
+          "color": "#14b8a6",
+          "voto": 6,
+          "concejales": 1,
+          "concejales_min": 0,
+          "concejales_max": 2,
+          "real": true,
+          "horquilla": 0
         },
         {
           "nombre": "FOA",
           "color": "#9333ea",
-          "voto": 4.9,
+          "voto": 5,
           "concejales": 1,
-          "horquilla": 3.0
+          "concejales_min": 0,
+          "concejales_max": 2,
+          "real": true,
+          "horquilla": 0
         },
         {
           "nombre": "VA",
           "color": "#5b8dd9",
-          "voto": 4.9,
+          "voto": 4,
           "concejales": 1,
-          "horquilla": 3.0
+          "concejales_min": 0,
+          "concejales_max": 2,
+          "real": true,
+          "horquilla": 0
         },
         {
           "nombre": "IA",
           "color": "#c0392b",
-          "voto": 4.9,
-          "concejales": 1,
-          "horquilla": 3.0
+          "voto": 3,
+          "concejales": 0,
+          "concejales_min": 0,
+          "concejales_max": 1,
+          "real": true,
+          "horquilla": 0
+        },
+        {
+          "nombre": "RA",
+          "color": "#d97706",
+          "voto": 1,
+          "concejales": 0,
+          "real": true,
+          "horquilla": 0
+        },
+        {
+          "nombre": "VDA",
+          "color": "#db2777",
+          "voto": 1,
+          "concejales": 0,
+          "real": true,
+          "horquilla": 0
         }
-      ]
+      ],
+      "grupos": {
+        "Jóvenes": {
+          "PAXE": 12,
+          "ACD + CUDS": 38,
+          "NOX": 12,
+          "PDR": 11,
+          "PE": 5,
+          "TPNP": 6,
+          "FOA": 6,
+          "VA": 4,
+          "IA": 2,
+          "RA": 1,
+          "VDA": 3
+        },
+        "Familias": {
+          "PAXE": 9,
+          "ACD + CUDS": 42,
+          "NOX": 13,
+          "PDR": 9,
+          "PE": 5,
+          "TPNP": 6,
+          "FOA": 7,
+          "VA": 5,
+          "IA": 2,
+          "RA": 1,
+          "VDA": 2
+        },
+        "Mayores": {
+          "PAXE": 11,
+          "ACD + CUDS": 42,
+          "NOX": 12,
+          "PDR": 8,
+          "PE": 6,
+          "TPNP": 4,
+          "FOA": 4,
+          "VA": 4,
+          "IA": 3,
+          "RA": 2,
+          "VDA": 0
+        },
+        "Comercio": {
+          "PAXE": 13,
+          "ACD + CUDS": 32,
+          "NOX": 15,
+          "PDR": 12,
+          "PE": 6,
+          "TPNP": 6,
+          "FOA": 5,
+          "VA": 2,
+          "IA": 5,
+          "RA": 1,
+          "VDA": 1
+        },
+        "Total": {
+          "PAXE": 11,
+          "ACD + CUDS": 39,
+          "NOX": 13,
+          "PDR": 10,
+          "PE": 6,
+          "TPNP": 6,
+          "FOA": 5,
+          "VA": 4,
+          "IA": 3,
+          "RA": 1,
+          "VDA": 1
+        }
+      }
     },
     "Allariz": {
       "fecha": "20-12-2026",
@@ -311,6 +476,144 @@
           "horquilla": 3.0
         }
       ]
+    },
+    "Arévalo": {
+      "fecha": "22-12-2026",
+      "pleno": 11,
+      "oficial": true,
+      "fuente": "Encuesta de Civoria enviada por Bomboclat",
+      "remitente": "Bomboclat",
+      "nota": "Encuesta oficial de Civoria (intención de voto por grupos) enviada por Bomboclat el 22-12-2026 y validada automáticamente.",
+      "partidos": [
+        {
+          "nombre": "PAXE",
+          "color": "#7fb800",
+          "voto": 20,
+          "concejales": 2,
+          "concejales_min": 2,
+          "concejales_max": 3,
+          "real": true,
+          "horquilla": 0
+        },
+        {
+          "nombre": "PA",
+          "color": "#5b8dd9",
+          "voto": 32,
+          "concejales": 4,
+          "concejales_min": 4,
+          "concejales_max": 5,
+          "real": true,
+          "horquilla": 0
+        },
+        {
+          "nombre": "MIO",
+          "color": "#c0392b",
+          "voto": 14,
+          "concejales": 2,
+          "concejales_min": 1,
+          "concejales_max": 2,
+          "real": true,
+          "horquilla": 0
+        },
+        {
+          "nombre": "PLEE",
+          "color": "#e0a800",
+          "voto": 14,
+          "concejales": 2,
+          "concejales_min": 1,
+          "concejales_max": 2,
+          "real": true,
+          "horquilla": 0
+        },
+        {
+          "nombre": "VA",
+          "color": "#9333ea",
+          "voto": 9,
+          "concejales": 0,
+          "concejales_min": 0,
+          "concejales_max": 1,
+          "real": true,
+          "horquilla": 0
+        },
+        {
+          "nombre": "IA",
+          "color": "#65a30d",
+          "voto": 6,
+          "concejales": 0,
+          "concejales_min": 0,
+          "concejales_max": 1,
+          "real": true,
+          "horquilla": 0
+        },
+        {
+          "nombre": "VDA",
+          "color": "#0e7c86",
+          "voto": 2,
+          "concejales": 0,
+          "real": true,
+          "horquilla": 0
+        },
+        {
+          "nombre": "RA",
+          "color": "#14b8a6",
+          "voto": 2,
+          "concejales": 0,
+          "real": true,
+          "horquilla": 0
+        }
+      ],
+      "grupos": {
+        "Jóvenes": {
+          "PAXE": 31,
+          "PA": 11,
+          "MIO": 22,
+          "PLEE": 21,
+          "VA": 7,
+          "IA": 2,
+          "VDA": 4,
+          "RA": 1
+        },
+        "Familias": {
+          "PAXE": 17,
+          "PA": 37,
+          "MIO": 13,
+          "PLEE": 11,
+          "VA": 12,
+          "IA": 6,
+          "VDA": 3,
+          "RA": 1
+        },
+        "Mayores": {
+          "PAXE": 15,
+          "PA": 43,
+          "MIO": 11,
+          "PLEE": 12,
+          "VA": 8,
+          "IA": 7,
+          "VDA": 1,
+          "RA": 3
+        },
+        "Comercio": {
+          "PAXE": 20,
+          "PA": 33,
+          "MIO": 13,
+          "PLEE": 15,
+          "VA": 4,
+          "IA": 10,
+          "VDA": 1,
+          "RA": 3
+        },
+        "Total": {
+          "PAXE": 20,
+          "PA": 32,
+          "MIO": 14,
+          "PLEE": 14,
+          "VA": 9,
+          "IA": 6,
+          "VDA": 2,
+          "RA": 2
+        }
+      }
     }
   }
 }
