@@ -127,9 +127,22 @@
   .buzon-pasos{margin:0 0 1.4rem;padding-left:1.4rem;display:grid;gap:.45rem;font-weight:600}
   .buzon-caja{background:var(--paper);border:1.5px solid var(--line);border-radius:18px;padding:1.4rem}
   .buzon-caja input[type=text]{width:100%;font:inherit;padding:.8rem 1rem;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--ink);letter-spacing:.06em;text-transform:uppercase}
-  .buzon-caja input[type=file]{width:100%;font:inherit;padding:.7rem 0}
-  #buzonPreview[hidden]{display:none}
-  #buzonPreview{max-width:100%;border-radius:14px;border:1.5px solid var(--line);margin-top:.6rem}
+  .buzon-zona{border:2px dashed rgba(109,163,0,.55);border-radius:16px;background:#fff;padding:1.3rem 1rem;text-align:center;cursor:pointer;transition:border-color .15s ease,background .15s ease}
+  .buzon-zona:hover,.buzon-zona:focus-visible{border-color:#6da300;background:rgba(184,230,46,.12);outline:none}
+  .buzon-zona.arrastrando{border-color:#6da300;background:rgba(184,230,46,.22)}
+  .buzon-zona .icono{font-size:1.7rem;line-height:1}
+  .buzon-zona b{display:block;margin-top:.45rem}
+  .buzon-zona small{color:var(--muted);font-weight:700}
+  .buzon-zona input[type=file]{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+  .buzon-previa[hidden]{display:none}
+  .buzon-previa{border:1.5px solid var(--line);border-radius:16px;background:#fff;padding:.7rem}
+  .buzon-previa img{width:100%;max-height:320px;object-fit:contain;border-radius:10px;display:block;background:var(--ink)}
+  .buzon-previa-fila{display:flex;align-items:center;gap:.6rem;margin-top:.7rem;flex-wrap:wrap}
+  .buzon-previa-fila .nombre{font-weight:800;word-break:break-all;flex:1;min-width:120px}
+  .buzon-mini{border:1.5px solid var(--ink);background:#fff;color:var(--ink);border-radius:999px;padding:.45rem .95rem;font:inherit;font-weight:800;cursor:pointer;min-height:40px}
+  .buzon-mini:hover{background:rgba(184,230,46,.35)}
+  .buzon-mini.quitar{border-color:#b3541e;color:#b3541e}
+  .buzon-mini.quitar:hover{background:#fdecea}
   .buzon-estado{font-weight:800;margin-top:1rem}
   .buzon-estado.error{color:#b3541e}
   .tabla-grupos{overflow-x:auto;margin-top:1.4rem}
@@ -426,9 +439,21 @@
             <input type="text" id="buzonCodigo" placeholder="PAXE-XXXX-XXXX-XXXX" autocomplete="off" spellcheck="false">
           </div>
           <div class="campo-grupo">
-            <label class="campo" for="buzonCaptura">Captura de la encuesta</label>
-            <input type="file" id="buzonCaptura" accept="image/*">
-            <img id="buzonPreview" alt="Vista previa de tu captura" hidden>
+            <span class="campo" id="buzonCapturaEtiqueta">Captura de la encuesta</span>
+            <div class="buzon-zona" id="buzonZona" role="button" tabindex="0" aria-labelledby="buzonCapturaEtiqueta">
+              <span class="icono" aria-hidden="true">🖼️</span>
+              <b>Arrastra tu captura aquí</b>
+              <small>o pulsa para elegirla de tu dispositivo</small>
+              <input type="file" id="buzonCaptura" accept="image/*" tabindex="-1" aria-hidden="true">
+            </div>
+            <div class="buzon-previa" id="buzonPrevia" hidden>
+              <img id="buzonPreview" alt="Vista previa de tu captura">
+              <div class="buzon-previa-fila">
+                <span class="nombre" id="buzonNombre"></span>
+                <button class="buzon-mini" type="button" id="buzonCambiar">Cambiar</button>
+                <button class="buzon-mini quitar" type="button" id="buzonQuitar">Quitar</button>
+              </div>
+            </div>
           </div>
           <button class="btn" type="button" id="buzonEnviar">Enviar encuesta</button>
           <p class="buzon-estado" id="buzonEstado" aria-live="polite"></p>
@@ -460,7 +485,7 @@
 <script>
 window.PAXE_I18N_EXTRA = {
   gl: {
-    'Buzón de encuestas':'Caixa de enquisas','Enviar encuesta':'Enviar enquisa','Tu código de afiliado':'O teu código de afiliado','Captura de la encuesta':'Captura da enquisa','Automático · con validación':'Automático · con validación',
+    'Buzón de encuestas':'Caixa de enquisas','Enviar encuesta':'Enviar enquisa','Tu código de afiliado':'O teu código de afiliado','Captura de la encuesta':'Captura da enquisa','Automático · con validación':'Automático · con validación','Arrastra tu captura aquí':'Arrastra a túa captura aquí','o pulsa para elegirla de tu dispositivo':'ou preme para elixila do teu dispositivo','Cambiar':'Cambiar','Quitar':'Quitar',
     'Herramientas':'Ferramentas','para decidir':'para decidir','Pactómetro':'Pactómetro',
     'Sondeo semanal':'Sondaxe semanal','Simulador':'Simulador',
     'Calculadora de escaños':'Calculadora de escanos','Calendario':'Calendario',
@@ -475,7 +500,7 @@ window.PAXE_I18N_EXTRA = {
     'Elecciones autonómicas':'Eleccións autonómicas','Pueblo':'Pobo'
   },
   ca: {
-    'Buzón de encuestas':'Bústia d\'enquestes','Enviar encuesta':'Enviar enquesta','Tu código de afiliado':'El teu codi d\'afiliat','Captura de la encuesta':'Captura de l\'enquesta','Automático · con validación':'Automàtic · amb validació',
+    'Buzón de encuestas':'Bústia d\'enquestes','Enviar encuesta':'Enviar enquesta','Tu código de afiliado':'El teu codi d\'afiliat','Captura de la encuesta':'Captura de l\'enquesta','Automático · con validación':'Automàtic · amb validació','Arrastra tu captura aquí':'Arrossega la teua captura ací','o pulsa para elegirla de tu dispositivo':'o prem per triar-la del teu dispositiu','Cambiar':'Canviar','Quitar':'Treure',
     'Herramientas':'Eines','para decidir':'per decidir','Pactómetro':'Pactòmetre',
     'Sondeo semanal':'Sondeig setmanal','Simulador':'Simulador',
     'Calculadora de escaños':'Calculadora d\'escons','Calendario':'Calendari',
@@ -490,7 +515,7 @@ window.PAXE_I18N_EXTRA = {
     'Elecciones autonómicas':'Eleccions autonòmiques','Pueblo':'Poble'
   },
   va: {
-    'Buzón de encuestas':'Bústia d\'enquestes','Enviar encuesta':'Enviar enquesta','Tu código de afiliado':'El teu codi d\'afiliat','Captura de la encuesta':'Captura de l\'enquesta','Automático · con validación':'Automàtic · amb validació',
+    'Buzón de encuestas':'Bústia d\'enquestes','Enviar encuesta':'Enviar enquesta','Tu código de afiliado':'El teu codi d\'afiliat','Captura de la encuesta':'Captura de l\'enquesta','Automático · con validación':'Automàtic · amb validació','Arrastra tu captura aquí':'Arrossega la teua captura ací','o pulsa para elegirla de tu dispositivo':'o prem per triar-la del teu dispositiu','Cambiar':'Canviar','Quitar':'Treure',
     'Herramientas':'Ferramentes','para decidir':'per a decidir','Pactómetro':'Pactòmetre',
     'Sondeo semanal':'Sondeig setmanal','Simulador':'Simulador',
     'Calculadora de escaños':'Calculadora d\'escons','Calendario':'Calendari',
@@ -506,7 +531,7 @@ window.PAXE_I18N_EXTRA = {
     'Elecciones autonómicas':'Eleccions autonòmiques','Pueblo':'Poble'
   },
   eu: {
-    'Buzón de encuestas':'Inkesta-postontzia','Enviar encuesta':'Bidali inkesta','Tu código de afiliado':'Zure afiliatu-kodea','Captura de la encuesta':'Inkestaren pantaila-argazkia','Automático · con validación':'Automatikoa · baliozkotzearekin',
+    'Buzón de encuestas':'Inkesta-postontzia','Enviar encuesta':'Bidali inkesta','Tu código de afiliado':'Zure afiliatu-kodea','Captura de la encuesta':'Inkestaren pantaila-argazkia','Automático · con validación':'Automatikoa · baliozkotzearekin','Arrastra tu captura aquí':'Arrastatu zure pantaila-argazkia hona','o pulsa para elegirla de tu dispositivo':'edo sakatu gailutik aukeratzeko','Cambiar':'Aldatu','Quitar':'Kendu',
     'Herramientas':'Tresnak','para decidir':'erabakitzeko','Pactómetro':'Itun-neurgailua',
     'Sondeo semanal':'Asteko inkesta','Simulador':'Simulatzailea',
     'Calculadora de escaños':'Aulki-kalkulagailua','Calendario':'Egutegia',
@@ -1110,20 +1135,60 @@ window.PAXE_I18N_EXTRA = {
     e.textContent = txt;
     e.classList.toggle('error', !!error);
   };
-  $('buzonCaptura').addEventListener('change', e => {
-    const f = e.target.files[0];
-    const img = $('buzonPreview');
-    if (!f) { img.hidden = true; return; }
-    img.src = URL.createObjectURL(f);
-    img.hidden = false;
+  let buzonArchivo = null, buzonUrlPrevia = null;
+  const buzonPintar = () => {
+    const zona = $('buzonZona'), previa = $('buzonPrevia'), img = $('buzonPreview');
+    if (buzonUrlPrevia) { URL.revokeObjectURL(buzonUrlPrevia); buzonUrlPrevia = null; }
+    if (!buzonArchivo) {
+      zona.hidden = false; previa.hidden = true; img.removeAttribute('src');
+      $('buzonNombre').textContent = '';
+      return;
+    }
+    buzonUrlPrevia = URL.createObjectURL(buzonArchivo);
+    img.src = buzonUrlPrevia;
+    $('buzonNombre').textContent = buzonArchivo.name;
+    zona.hidden = true; previa.hidden = false;
+  };
+  const buzonElegir = f => {
+    if (!f) return;
+    if (!f.type.startsWith('image/')) return buzonEstado('Eso no es una imagen. Elige la captura de la encuesta.', true);
+    buzonArchivo = f;
+    buzonPintar();
+    buzonEstado('');
+  };
+  const buzonLimpiar = () => {
+    buzonArchivo = null;
+    $('buzonCaptura').value = '';
+    buzonPintar();
+  };
+  // Al cargar o volver a la página, nada retenido de la visita anterior
+  buzonLimpiar();
+  window.addEventListener('pageshow', buzonLimpiar);
+  const zona = $('buzonZona');
+  zona.addEventListener('click', () => $('buzonCaptura').click());
+  zona.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('buzonCaptura').click(); }
   });
+  ['dragenter','dragover'].forEach(ev => zona.addEventListener(ev, e => {
+    e.preventDefault(); zona.classList.add('arrastrando');
+  }));
+  ['dragleave','drop'].forEach(ev => zona.addEventListener(ev, e => {
+    e.preventDefault(); zona.classList.remove('arrastrando');
+  }));
+  zona.addEventListener('drop', e => buzonElegir(e.dataTransfer.files[0]));
+  $('buzonCaptura').addEventListener('change', e => {
+    buzonElegir(e.target.files[0]);
+    e.target.value = ''; // así elegir el mismo fichero otra vez también dispara
+  });
+  $('buzonCambiar').addEventListener('click', () => $('buzonCaptura').click());
+  $('buzonQuitar').addEventListener('click', () => { buzonLimpiar(); buzonEstado(''); });
   async function sha256Hex(txt){
     const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(txt));
     return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
   }
   $('buzonEnviar').addEventListener('click', async () => {
     const codigo = $('buzonCodigo').value.replace(/[\s-]/g, '').toUpperCase();
-    const captura = $('buzonCaptura').files[0];
+    const captura = buzonArchivo;
     if (!codigo) return buzonEstado('Escribe tu código de afiliado.', true);
     if (!captura) return buzonEstado('Elige la captura de la encuesta.', true);
     buzonEstado('Comprobando tu código…');
@@ -1165,6 +1230,7 @@ window.PAXE_I18N_EXTRA = {
         '&title=' + encodeURIComponent('Encuesta: ' + hallado.pueblo) +
         '&body=' + encodeURIComponent(cuerpo);
       window.open(url, '_blank', 'noopener');
+      buzonLimpiar(); // enviada: la captura no se queda en el formulario
       buzonEstado('Código reconocido: ' + hallado.nombre + ' (' + hallado.pueblo + '). ' +
         (copiada
           ? 'La captura va copiada: pégala con Ctrl+V en el buzón que se ha abierto y pulsa «Submit new issue».'
