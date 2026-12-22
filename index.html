@@ -145,18 +145,21 @@ h2 em{font-style:italic;color:#4d7c0f}
 
 /* Ejecutiva */
 .ejecutiva{background:var(--cream)}
-.equipo{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:1.4rem}
+.equipo{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:1.4rem;align-items:stretch}
 .persona{background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:1.8rem 1.6rem;
-  transition:transform .25s,box-shadow .25s}
+  transition:transform .25s,box-shadow .25s;display:flex;flex-direction:column;height:100%}
 .persona:hover{transform:translateY(-6px);box-shadow:0 18px 36px rgba(10,36,24,.14)}
 .avatar{width:64px;height:64px;border-radius:50%;background:var(--lime);border:2.5px solid var(--ink);
   display:grid;place-items:center;font-family:var(--serif);font-weight:900;font-size:1.5rem;margin-bottom:1.1rem}
 .persona h3{font-size:1.18rem;font-weight:800;line-height:1.2;word-break:break-word}
-.cargo{color:#4d7c0f;font-weight:700;font-size:.92rem;margin:.25rem 0 .9rem}
-.pueblo{display:flex;align-items:center;gap:.45rem;font-weight:600;font-size:.95rem}
-.pueblo svg{flex:none}
+.cargo{color:#4d7c0f;font-weight:700;font-size:.92rem;line-height:1.35;margin:.25rem 0 .9rem;min-height:2.7em}
+.pueblo{display:flex;align-items:flex-start;gap:.45rem;font-weight:600;font-size:.95rem;line-height:1.4;margin-bottom:.95rem}
+.pueblo svg{flex:none;margin-top:.18rem}
 .badge{display:inline-block;margin-top:.9rem;font-size:.7rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;
-  padding:.3rem .75rem;border-radius:999px}
+  padding:.38rem .8rem;border-radius:999px;white-space:nowrap;max-width:100%;overflow:hidden;
+  box-sizing:border-box;height:27px;display:inline-flex;align-items:center;
+  text-overflow:ellipsis;line-height:1.35;vertical-align:top}
+.persona .badge{margin-top:auto;align-self:flex-start}
 .badge.alcaldia{background:var(--ink);color:var(--lime)}
 .badge.oposicion{background:#fff;border:1.5px solid var(--ink)}
 .badge.sinpueblo{background:var(--stone);color:var(--ink)}
@@ -167,7 +170,11 @@ h2 em{font-style:italic;color:#4d7c0f}
 .presencia-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
 @media(max-width:1000px){.presencia-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:640px){.presencia-grid{grid-template-columns:1fr}}
-.muni{border-radius:22px;overflow:hidden;border:1.5px solid var(--line);background:#fff}
+.muni{border-radius:22px;overflow:hidden;border:1.5px solid var(--line);background:#fff;
+  display:flex;flex-direction:column;height:100%}
+.muni-body{display:flex;flex-direction:column;flex:1}
+.muni h3,.mini h3{line-height:1.15;overflow-wrap:break-word}
+.muni .muni-cifras,.mini .muni-cifras{margin-top:auto}
 .muni-foto{height:150px;overflow:hidden}
 .muni-foto img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
 .muni:hover .muni-foto img{transform:scale(1.04)}
@@ -175,12 +182,13 @@ h2 em{font-style:italic;color:#4d7c0f}
 .muni-top{display:flex;align-items:baseline;gap:1rem;flex-wrap:wrap}
 .muni h3{font-family:var(--serif);font-size:1.45rem;font-weight:900}
 .muni .quien{font-weight:700;color:#4d7c0f}
-.muni-cifras{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.4rem;
+.muni-cifras{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.4rem;padding-top:1.3rem;
   border-top:1px solid var(--line);padding-top:1.3rem}
 .muni-cifras b{font-family:var(--serif);font-size:1.35rem;font-weight:900;display:block;line-height:1}
 .muni-cifras span{font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .mini-lista{display:flex;flex-direction:column;gap:1.4rem}
-.mini{background:var(--ink);color:var(--cream);border-radius:22px;padding:1.4rem 1.5rem}
+.mini{background:var(--ink);color:var(--cream);border-radius:22px;padding:1.4rem 1.5rem;
+  display:flex;flex-direction:column;height:100%}
 .mini h3{font-family:var(--serif);font-size:1.45rem;font-weight:900}
 .mini .quien{color:var(--lime);font-weight:700}
 .mini .muni-cifras{border-top-color:rgba(255,255,255,.18)}
@@ -281,7 +289,15 @@ footer .brand b{color:#fff}
 .provincia.con-presencia{fill:#8fce3a}
 .provincia.con-presencia:hover{fill:#a5dd55}
 .provincia.seleccionada{fill:#fff3c4}
-.ccaa-borde{fill:none;stroke:rgba(244,239,226,.55);stroke-width:1.6;pointer-events:none}
+.ccaa-borde{fill:none;stroke:rgba(244,239,226,.55);stroke-width:1.6;pointer-events:none;vector-effect:non-scaling-stroke}
+.ccaa{fill:transparent;stroke:rgba(244,239,226,.55);stroke-width:1.6;cursor:pointer;vector-effect:non-scaling-stroke;transition:fill .2s}
+.ccaa:hover{fill:rgba(184,230,46,.16)}
+.ccaa.seleccionada{fill:rgba(184,230,46,.08);stroke:var(--lime)}
+.provincia,.muni-nuestro,.muni-prov,.comarca{vector-effect:non-scaling-stroke}
+.comarca-nombre{cursor:pointer}
+.mapa-svg-box svg{touch-action:none}
+.migas button[aria-current="true"]{color:#f4efe2;cursor:default;text-decoration:none}
+.migas button:not([aria-current="true"]){text-decoration:underline;text-underline-offset:3px}
 .marcador{cursor:pointer}
 .marcador circle{stroke:#fff;stroke-width:2.4}
 .marcador text{font-family:var(--sans);font-weight:800;fill:#fff;paint-order:stroke;stroke:rgba(6,26,16,.85);stroke-width:3px}
@@ -742,14 +758,14 @@ details p{color:var(--muted);line-height:1.6;margin-top:.6rem}
         <h3>amsalejandro27</h3>
         <p class="cargo">Secretaría general · Fundador</p>
         <p class="pueblo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4d7c0f" stroke-width="2.4"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>Fontiveros (Ávila)</p>
-        <span class="badge alcaldia">Alcalde de Fontiveros</span>
+        <span class="badge alcaldia" title="Alcalde de Fontiveros">Alcaldía</span>
       </article>
       <article class="persona reveal">
         <div class="avatar" aria-hidden="true">L</div>
         <h3>Laplace</h3>
         <p class="cargo">Comunicación</p>
         <p class="pueblo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4d7c0f" stroke-width="2.4"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>Mironcillo (Ávila)</p>
-        <span class="badge alcaldia">Alcalde de Mironcillo</span>
+        <span class="badge alcaldia" title="Alcalde de Mironcillo">Alcaldía</span>
       </article>
       <article class="persona reveal">
         <div class="avatar" aria-hidden="true">B</div>
@@ -840,17 +856,18 @@ details p{color:var(--muted);line-height:1.6;margin-top:.6rem}
       <span class="kicker">Mapa del PAXE</span>
       <h2>Ávila, en el mapa. <em>Y España también.</em></h2>
       <p class="lead">Mapa vectorial de España con las provincias donde el PAXE está presente teñidas de
-        verde lima y nuestros municipios coloreados según el cargo. Pulsa una provincia para ver sus
-        comarcas y todos sus municipios, y pulsa un municipio nuestro para ver su ficha.</p>
+        verde lima y nuestros municipios coloreados según el cargo. Pulsa una comunidad autónoma para ver sus provincias, una provincia para ver sus
+        comarcas y todos sus municipios, y un municipio nuestro para ver su ficha. También puedes
+        acercar con la rueda, el pellizco o doble clic, y arrastrar para moverte.</p>
     </div>
     <div class="leyenda reveal" id="leyenda" aria-label="Leyenda de cargos"></div>
     <div class="mapa-layout reveal">
       <div class="mapa-svg-box" id="mapaBox">
-        <div class="migas" id="migas"><button type="button" id="migaEspana">España</button><span id="migaProv"></span></div>
+        <div class="migas" id="migas" aria-label="Ruta del mapa"><button type="button" id="migaEspana" aria-current="true">España</button></div>
         <div class="zoom-mapa" aria-label="Zoom del mapa">
           <button type="button" id="zoomMas" aria-label="Acercar el mapa">+</button>
           <button type="button" id="zoomMenos" aria-label="Alejar el mapa">−</button>
-          <button type="button" id="zoomReset" aria-label="Restablecer el mapa" style="width:auto;padding:0 1rem;font-size:1rem">España</button>
+          <button type="button" id="zoomReset" aria-label="Restablecer el mapa a España">España</button>
         </div>
         <div id="mapaSvg" role="application" aria-label="Mapa vectorial de España con la presencia del PAXE"></div>
         <div class="mapa-tooltip" id="mapaTooltip" role="status"></div>
@@ -1170,6 +1187,12 @@ const CARGOS = {
   sin_pueblo:            {label:'Sin pueblo todavía',          color:'#8a8f7a'}
 };
 const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// Badge corto de una línea: el pueblo ya va arriba con el pin; el texto largo queda en title
+const badgeCorto = m => m.estado === 'alcaldia' ? 'Alcaldía'
+  : m.estado === 'oposicion' ? 'En la oposición'
+  : m.estado === 'sin_pueblo' ? 'Busca su pueblo'
+  : (CARGOS[m.estado]?.label || m.etiqueta || '');
+const badgeHtml = (m, cls) => `<span class="badge ${cls}" title="${esc(m.etiqueta || badgeCorto(m))}">${esc(badgeCorto(m))}</span>`;
 async function cargarDatos(){
   let d;
   try { d = await (await fetch('data.json', {cache:'no-store'})).json(); }
@@ -1216,7 +1239,7 @@ async function cargarDatos(){
       <h3>${esc(m.nombre)}</h3>
       <p class="cargo">${esc(m.cargo || 'Afiliado/a')}</p>
       <p class="pueblo">${pinSvg}${m.pueblo ? esc(m.pueblo) + (m.provincia && m.provincia!==m.pueblo ? ' ('+esc(m.provincia)+')' : '') : 'Sin pueblo todavía'}</p>
-      <span class="badge ${badgeCls(m.estado)}">${esc(m.etiqueta || CARGOS[m.estado]?.label || '')}</span>
+      ${badgeHtml(m, badgeCls(m.estado))}
     </article>`).join('');
 
   // Manifiesto y entradilla de presencia, con las cifras de hoy
@@ -1241,7 +1264,7 @@ async function cargarDatos(){
       <div><b>${m.cifras.satisfaccion ?? '—'}</b><span>Satisfacción</span></div>
       <div><b>${m.cifras.vecinos ?? '—'}</b><span>Vecinos</span></div>
       <div><b>${m.cifras.obras ?? '—'}</b><span>Obras</span></div>
-      <div><b>${esc(m.cifras.comarca ?? '—')}</b><span>En la comarca</span></div>
+      <div><b>${esc(m.cifras.comarca ?? '—')}</b><span>Comarca</span></div>
       <div><b>${m.cifras.reputacion ?? '—'}</b><span>Reputación</span></div>
       <div><b>${m.cifras.mandatos ?? '—'}</b><span>Mandatos</span></div></div>` : '';
   if (alcaldes.length) {
@@ -1417,7 +1440,7 @@ function abrirFicha(m){
     <span class="kicker" style="color:#4d7c0f">${esc(m.provincia || '')}</span>
     <h3>${esc(m.pueblo || m.nombre)}</h3>
     <p style="margin:.6rem 0"><b>${esc(m.nombre)}</b>${m.cargo ? ' · ' + esc(m.cargo) : ''}<br>
-    <span class="badge ${m.estado === 'alcaldia' ? 'alcaldia' : 'oposicion'}">${esc(m.etiqueta || CARGOS[m.estado]?.label || '')}</span></p>
+    ${badgeHtml(m, m.estado === 'alcaldia' ? 'alcaldia' : 'oposicion')}</p>
     ${c ? `<div class="muni-cifras" style="margin:1.2rem 0">
       <div><b>${c.satisfaccion ?? '—'}</b><span>Satisfacción</span></div>
       <div><b>${c.vecinos ?? '—'}</b><span>Vecinos</span></div>
@@ -1489,20 +1512,6 @@ async function renderMapa(d){
   const svg = d3.select(cont).append('svg')
     .attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img');
   const g = svg.append('g');
-  // Zoom libre: rueda, pellizco, arrastre y botones +/− (clave en móvil)
-  const zoomLibre = d3.zoom().scaleExtent([1, 14]).clickDistance(6)
-    .on('zoom', ev => { g.attr('transform', ev.transform);
-      escalarEtiquetas(W / ev.transform.k); });
-  svg.call(zoomLibre).style('touch-action', 'none').style('cursor', 'grab');
-  const btnMas = document.getElementById('zoomMas');
-  const btnMenos = document.getElementById('zoomMenos');
-  const btnReset = document.getElementById('zoomReset');
-  if (btnMas) btnMas.onclick = () => svg.transition().duration(350).call(zoomLibre.scaleBy, 1.6);
-  if (btnMenos) btnMenos.onclick = () => svg.transition().duration(350).call(zoomLibre.scaleBy, 1/1.6);
-  if (btnReset) btnReset.onclick = () => {
-    document.getElementById('migaEspana')?.click();
-    svg.call(zoomLibre.transform, d3.zoomIdentity);
-  };
   const pen = provincias.filter(f => !['35','38'].includes(String(f.id).padStart(2,'0')));
   const can = provincias.filter(f => ['35','38'].includes(String(f.id).padStart(2,'0')));
   const proj = d3.geoMercator().fitExtent([[18,14],[W-18,H-118]],
@@ -1511,6 +1520,7 @@ async function renderMapa(d){
     {type:'FeatureCollection', features:can});
   const path = d3.geoPath(proj), pathCan = d3.geoPath(projCan);
   const esCanariasId = id => ['35','38'].includes(String(id).padStart(2,'0'));
+  const pathDe = id => esCanariasId(id) ? pathCan : path;
   const tooltip = document.getElementById('mapaTooltip');
   const box = document.getElementById('mapaBox');
   const nombreProv = f => f.properties.name.replace(/\s*\/.*$/, '');
@@ -1520,23 +1530,149 @@ async function renderMapa(d){
   const mostrarTooltip = (ev, html) => {
     tooltip.innerHTML = html;
     const r = box.getBoundingClientRect();
-    tooltip.style.left = Math.min(ev.clientX - r.left + 14, r.width - 270) + 'px';
+    tooltip.style.left = Math.max(8, Math.min(ev.clientX - r.left + 14, r.width - 270)) + 'px';
     tooltip.style.top = (ev.clientY - r.top + 14) + 'px';
     tooltip.style.opacity = 1;
   };
   const ocultarTooltip = () => tooltip.style.opacity = 0;
 
-  g.append('rect').attr('x',18).attr('y',H-112).attr('width',242).attr('height',96)
-    .attr('fill','none').attr('stroke','rgba(217,245,154,.5)').attr('stroke-dasharray','5 4').attr('rx',8);
-  g.append('text').attr('x',26).attr('y',H-118).attr('fill','#b9c8ab')
-    .attr('font-size',12).attr('font-weight',700).text('Canarias');
+  // Comunidades autónomas: código INE de provincia -> código INE de comunidad
+  const PROV_CCAA = {'01':'16','02':'08','03':'10','04':'01','05':'07','06':'11','07':'04',
+    '08':'09','09':'07','10':'11','11':'01','12':'10','13':'08','14':'01','15':'12','16':'08',
+    '17':'09','18':'01','19':'08','20':'16','21':'01','22':'02','23':'01','24':'07','25':'09',
+    '26':'17','27':'12','28':'13','29':'01','30':'14','31':'15','32':'12','33':'03','34':'07',
+    '35':'05','36':'12','37':'07','38':'05','39':'06','40':'07','41':'01','42':'07','43':'09',
+    '44':'02','45':'08','46':'10','47':'07','48':'16','49':'07','50':'02','51':'18','52':'19'};
+  const ccaaFeatures = (topo.objects.autonomous_regions
+    ? topojson.feature(topo, topo.objects.autonomous_regions).features : [])
+    .filter(f => f.properties.name && !/Gibraltar/.test(f.properties.name));
+  const ccaaDeProvincia = f => ccaaFeatures.find(c =>
+    String(c.id).padStart(2,'0') === PROV_CCAA[String(f.id).padStart(2,'0')]);
+  const provinciasDeCcaa = c => provincias.filter(f =>
+    PROV_CCAA[String(f.id).padStart(2,'0')] === String(c.id).padStart(2,'0'));
+  const nombreCcaa = c => c.properties.name.replace(/\s*\/.*$/, '');
 
-  const gProv = g.append('g'), gMuni = g.append('g'),
+  // Estado del mapa: un solo sistema de zoom (transform de d3), sin pelear con viewBox
+  let nivel = 'espana', ccaaActual = null, provinciaActual = null, comarcaActual = null;
+  let transformActual = d3.zoomIdentity;
+
+  const gFondo = g.append('g'), gProv = g.append('g'), gCcaa = g.append('g'),
+        gMuni = g.append('g'),
         gComarcas = g.append('g').style('display','none'),
         gEtiquetas = g.append('g');
+
+  // Etiquetas con tamaño de pantalla constante y con tope: nunca tapan el mapa.
+  // Si dos se pisan, se oculta la de menor prioridad (comarca más pequeña / oposición).
+  function escalarEtiquetas(t){
+    transformActual = t || transformActual;
+    const k = transformActual.k;
+    const anchoPx = svg.node().clientWidth || W;
+    const ratio = W / anchoPx; // unidades SVG por píxel de pantalla a k=1
+    const fuente = px => Math.min(16, px * ratio / k);
+    const fPueblo = fuente(13), fComarca = fuente(12);
+    gEtiquetas.selectAll('text.etiqueta-pueblo')
+      .attr('font-size', fPueblo)
+      .attr('x', x => x._cx + 9 * ratio / k)
+      .attr('y', x => x._cy + 4 * ratio / k)
+      .style('stroke-width', Math.max(.4, 3.2 * ratio / k) + 'px');
+    gComarcas.selectAll('text.comarca-nombre')
+      .attr('font-size', fComarca)
+      .attr('stroke-width', Math.max(.4, 3 * ratio / k));
+    // Colisiones en coordenadas de pantalla (aprox. por longitud del texto)
+    const caja = (cx, cy, texto, px, centrado) => {
+      const w = texto.length * px * .62, h = px * 1.25;
+      const sx = transformActual.applyX(cx) / ratio, sy = transformActual.applyY(cy) / ratio;
+      return {x0: centrado ? sx - w/2 : sx, x1: centrado ? sx + w/2 : sx + w,
+              y0: sy - h/2, y1: sy + h/2};
+    };
+    const pisan = (a, b) => a.x0 < b.x1 + 2 && b.x0 < a.x1 + 2 && a.y0 < b.y1 + 2 && b.y0 < a.y1 + 2;
+    const resolver = (sel, datos) => {
+      const puestas = [];
+      datos.sort((a, b) => b.prioridad - a.prioridad).forEach(d => {
+        const c = caja(d.cx, d.cy, d.texto, d.px, d.centrado);
+        const visible = !puestas.some(o => pisan(c, o));
+        if (visible) puestas.push(c);
+        d.el.style.display = visible ? '' : 'none';
+      });
+    };
+    const pueblos = [];
+    gEtiquetas.selectAll('text.etiqueta-pueblo').each(function(x){
+      pueblos.push({el:this, cx:x._cx + 9 * ratio / k, cy:x._cy, texto:x.m.pueblo, px:13,
+        centrado:false, prioridad:x.m.estado === 'alcaldia' ? 2 : 1});
+    });
+    resolver(null, pueblos);
+    if (gComarcas.style('display') !== 'none'){
+      const comarcas = [];
+      gComarcas.selectAll('text.comarca-nombre').each(function(c){
+        comarcas.push({el:this, cx:c._cx, cy:c._cy, texto:c.properties.name, px:12,
+          centrado:true, prioridad:c._area || 0});
+      });
+      // Con el mapa muy alejado los nombres de comarca solo estorban
+      if (k < 1.6) comarcas.forEach(d => d.el.style.display = 'none');
+      else resolver(null, comarcas);
+    }
+  }
+
+  // Zoom libre suave: rueda y doble clic centrados en el cursor, pellizco y arrastre.
+  // El zoom semántico (comunidad/provincia/comarca) mueve este mismo transform,
+  // así que el zoom libre siempre parte de donde estás.
+  const zoomLibre = d3.zoom().scaleExtent([1, 40]).clickDistance(6)
+    .extent([[0,0],[W,H]]).translateExtent([[-120,-120],[W+120,H+120]])
+    .on('start', () => svg.style('cursor','grabbing'))
+    .on('zoom', ev => { g.attr('transform', ev.transform); escalarEtiquetas(ev.transform); })
+    .on('end', () => svg.style('cursor','grab'));
+  svg.call(zoomLibre).style('touch-action','none').style('cursor','grab');
+  // El doble clic acerca: el clic semántico espera un instante y se cancela si llega el segundo
+  let temporizadorClic = null;
+  const clicDiferido = fn => { clearTimeout(temporizadorClic);
+    temporizadorClic = setTimeout(fn, 280); };
+  // En captura: el dblclick de d3-zoom corta la propagación en burbuja
+  svg.node().addEventListener('dblclick', () => clearTimeout(temporizadorClic), true);
+
+  function encuadrar(b, margen = .12, dur = 650){
+    const bw = Math.max(1, b[1][0] - b[0][0]), bh = Math.max(1, b[1][1] - b[0][1]);
+    const k = Math.max(1, Math.min(40,
+      Math.min(W / (bw * (1 + margen * 2)), H / (bh * (1 + margen * 2)))));
+    const cx = (b[0][0] + b[1][0]) / 2, cy = (b[0][1] + b[1][1]) / 2;
+    const t = d3.zoomIdentity.translate(W/2, H/2).scale(k).translate(-cx, -cy);
+    svg.transition().duration(dur).call(zoomLibre.transform, t);
+  }
+
+  // Migas: España › comunidad › provincia › comarca, cada una pulsable
+  const migasEl = document.getElementById('migas');
+  function pintarMigas(){
+    const partes = [{txt:'España', fn:() => irEspana()}];
+    if (ccaaActual) partes.push({txt:nombreCcaa(ccaaActual), fn:() => zoomCcaa(ccaaActual)});
+    if (provinciaActual) partes.push({txt:nombreProv(provinciaActual),
+      fn:() => zoomProvincia(provinciaActual)});
+    if (comarcaActual) partes.push({txt:comarcaActual.properties.name, fn:null});
+    migasEl.innerHTML = '';
+    partes.forEach((p, i) => {
+      if (i) migasEl.append(Object.assign(document.createElement('span'), {textContent:'›'}));
+      const b = document.createElement('button');
+      b.type = 'button'; b.textContent = p.txt;
+      if (i === partes.length - 1) b.setAttribute('aria-current','true');
+      else if (p.fn) b.onclick = p.fn;
+      migasEl.append(b);
+    });
+  }
+
+  const btnMas = document.getElementById('zoomMas');
+  const btnMenos = document.getElementById('zoomMenos');
+  const btnReset = document.getElementById('zoomReset');
+  if (btnMas) btnMas.onclick = () => svg.transition().duration(350).call(zoomLibre.scaleBy, 1.6);
+  if (btnMenos) btnMenos.onclick = () => svg.transition().duration(350).call(zoomLibre.scaleBy, 1/1.6);
+  if (btnReset) btnReset.onclick = () => irEspana();
+
+  gFondo.append('rect').attr('x',18).attr('y',H-112).attr('width',242).attr('height',96)
+    .attr('fill','none').attr('stroke','rgba(217,245,154,.5)').attr('stroke-dasharray','5 4').attr('rx',8)
+    .attr('vector-effect','non-scaling-stroke');
+  gFondo.append('text').attr('x',26).attr('y',H-118).attr('fill','#b9c8ab')
+    .attr('font-size',12).attr('font-weight',700).text('Canarias');
+
   const paths = gProv.selectAll('path.provincia').data(provincias).join('path')
     .attr('class', f => 'provincia' + (presencia(f) ? ' con-presencia' : ''))
-    .attr('d', f => esCanariasId(f.id) ? pathCan(f) : path(f))
+    .attr('d', f => pathDe(f.id)(f))
     .on('mousemove', (ev, f) => {
       const ms = presencia(f);
       mostrarTooltip(ev, `<b>${esc(nombreProv(f))}</b>` + (ms
@@ -1545,11 +1681,29 @@ async function renderMapa(d){
         : '<br><small>Sin presencia del PAXE todavía · pulsa para explorarla</small>'));
     })
     .on('mouseleave', ocultarTooltip)
-    .on('click', (ev, f) => zoomProvincia(f));
-  try {
-    const ccaa = topojson.mesh(topo, topo.objects.autonomous_regions, (a,b) => a !== b);
-    gProv.append('path').attr('class','ccaa-borde').attr('d', path(ccaa));
-  } catch(e){}
+    .on('click', (ev, f) => { ev.stopPropagation(); clicDiferido(() => zoomProvincia(f)); });
+
+  // Capa de comunidades: solo manda en la vista de España; al entrar en una,
+  // se aparta y las provincias quedan clicables.
+  const pathsCcaa = gCcaa.selectAll('path.ccaa').data(ccaaFeatures).join('path')
+    .attr('class','ccaa')
+    .attr('d', c => String(c.id).padStart(2,'0') === '05'
+      ? `M18,${H-112} h242 v96 h-242 Z` : path(c))
+    .on('mousemove', (ev, c) => {
+      const provs = provinciasDeCcaa(c);
+      const ms = provs.flatMap(f => presencia(f) || []);
+      mostrarTooltip(ev, `<b>${esc(nombreCcaa(c))}</b>` + (ms.length
+        ? '<br>' + ms.map(m => `${esc(m.pueblo)} · ${esc(CARGOS[m.estado]?.label || '')}`).join('<br>')
+        : '<br><small>Sin presencia del PAXE todavía</small>')
+        + '<br><small>Pulsa para ver sus provincias</small>');
+    })
+    .on('mouseleave', ocultarTooltip)
+    .on('click', (ev, c) => { ev.stopPropagation(); clicDiferido(() => { ocultarTooltip(); zoomCcaa(c); }); });
+  function capaCcaaActiva(){
+    const activa = nivel === 'espana';
+    gCcaa.style('display', activa ? null : 'none');
+    pathsCcaa.classed('seleccionada', c => c === ccaaActual);
+  }
 
   // Municipios (carga diferida): los nuestros coloreados por cargo
   let municipios = null, muniPorNombre = {};
@@ -1569,9 +1723,13 @@ async function renderMapa(d){
   function dibujarNuestrosMunicipios(){
     const nuestros = conPueblo.map(m => ({m, f:muniPorNombre[normaliza(m.pueblo)]}))
       .filter(x => x.f);
+    nuestros.forEach(x => {
+      const c = pathDe(String(x.f.id).slice(0,2)).centroid(x.f);
+      x._cx = c[0]; x._cy = c[1];
+    });
     gMuni.selectAll('path.muni-nuestro').data(nuestros, x => x.m.pueblo).join('path')
       .attr('class','muni-nuestro')
-      .attr('d', x => esCanariasId(String(x.f.id).slice(0,2)) ? pathCan(x.f) : path(x.f))
+      .attr('d', x => pathDe(String(x.f.id).slice(0,2))(x.f))
       .attr('fill', x => CARGOS[x.m.estado]?.color || '#555')
       .attr('stroke', '#fff').attr('stroke-width', 1.4)
       .style('cursor','pointer')
@@ -1580,12 +1738,11 @@ async function renderMapa(d){
         `<span style="color:${CARGOS[x.m.estado]?.color};font-weight:700">${esc(CARGOS[x.m.estado]?.label || '')}</span>` +
         '<br><small>Pulsa para ver la ficha</small>'))
       .on('mouseleave', ocultarTooltip)
-      .on('click', (ev, x) => { ev.stopPropagation(); abrirFicha(x.m); });
+      .on('click', (ev, x) => { ev.stopPropagation(); clicDiferido(() => abrirFicha(x.m)); });
     gEtiquetas.selectAll('text.etiqueta-pueblo').data(nuestros, x => x.m.pueblo).join('text')
       .attr('class','etiqueta-pueblo')
-      .attr('x', x => path.centroid(x.f)[0] + 8)
-      .attr('y', x => path.centroid(x.f)[1] + 4)
-      .attr('font-size', 14).text(x => x.m.pueblo);
+      .text(x => x.m.pueblo);
+    escalarEtiquetas(transformActual);
   }
   cargarMunicipios().then(dibujarNuestrosMunicipios).catch(() => {});
   // Ver crecer: deslizador por el historial de afiliados
@@ -1610,38 +1767,44 @@ async function renderMapa(d){
     aplicarCrecer();
   }
 
-  function escalarEtiquetas(anchoVista){
-    const k = anchoVista / W;
-    gEtiquetas.selectAll('text.etiqueta-pueblo')
-      .attr('font-size', Math.max(2.2, 14 * k))
-      .style('stroke-width', Math.max(.5, 3.5 * k) + 'px');
-    gComarcas.selectAll('text.comarca-nombre')
-      .attr('font-size', Math.max(2.6, 17 * k))
-      .attr('stroke-width', Math.max(.6, 4 * k));
-    gComarcas.selectAll('path.comarca').attr('stroke-width', Math.max(.35, 1.6 * k))
-      .attr('stroke-dasharray', `${Math.max(1.2, 7 * k)} ${Math.max(.8, 4.5 * k)}`);
-    gMuni.selectAll('path.muni-prov').attr('stroke-width', Math.max(.12, .6 * k));
-    gMuni.selectAll('path.muni-nuestro').attr('stroke-width', Math.max(.3, 1.6 * k));
+  function limpiarProvincia(){
+    gMuni.selectAll('path.muni-prov').remove();
+    gComarcas.style('display','none');
+    paths.classed('seleccionada', false);
   }
-  const migaProv = document.getElementById('migaProv');
-  let provinciaActual = null;
+  function irEspana(){
+    nivel = 'espana'; ccaaActual = null; provinciaActual = null; comarcaActual = null;
+    limpiarProvincia(); capaCcaaActiva(); pintarMigas(); ocultarTooltip();
+    svg.transition().duration(650).call(zoomLibre.transform, d3.zoomIdentity);
+    dibujarNuestrosMunicipios();
+  }
+  function zoomCcaa(c){
+    const provs = provinciasDeCcaa(c);
+    ccaaActual = c; provinciaActual = null; comarcaActual = null;
+    limpiarProvincia();
+    // Comunidad uniprovincial: directa a su provincia, con la comunidad en las migas
+    if (provs.length === 1){ zoomProvincia(provs[0]); return; }
+    nivel = 'ccaa'; capaCcaaActiva(); pintarMigas();
+    const b = String(c.id).padStart(2,'0') === '05'
+      ? [[18, H-112],[260, H-16]] : path.bounds(c);
+    encuadrar(b, .08);
+    dibujarNuestrosMunicipios();
+  }
   async function zoomProvincia(f){
-    provinciaActual = f;
+    provinciaActual = f; comarcaActual = null;
+    ccaaActual = ccaaDeProvincia(f) || ccaaActual;
+    nivel = 'provincia'; capaCcaaActiva(); pintarMigas();
     const cpro = String(f.id).padStart(2,'0');
-    const b = (esCanariasId(f.id) ? pathCan : path).bounds(f);
-    const pad = Math.max(4, (b[1][0]-b[0][0]) * 0.07);
-    svg.transition().duration(650).attr('viewBox',
-      [b[0][0]-pad, b[0][1]-pad, (b[1][0]-b[0][0])+pad*2, (b[1][1]-b[0][1])+pad*2].join(' '));
+    encuadrar(pathDe(f.id).bounds(f), .1);
     paths.classed('seleccionada', x => x === f);
-    migaProv.textContent = '› ' + nombreProv(f) + ' — pulsa España para volver';
-    escalarEtiquetas((b[1][0]-b[0][0]) + pad*2);
     // Municipios de la provincia
     try {
       await cargarMunicipios();
+      if (provinciaActual !== f) return; // el usuario ya se fue a otro sitio
       const deLaProv = municipios.filter(m => String(m.id).startsWith(cpro));
       gMuni.selectAll('path.muni-prov').data(deLaProv, m => m.id).join('path')
         .attr('class','muni-prov')
-        .attr('d', m => esCanariasId(cpro) ? pathCan(m) : path(m))
+        .attr('d', m => pathDe(cpro)(m))
         .attr('fill', m => {
           const miembro = miembroDeMunicipio(m);
           return miembro ? (CARGOS[miembro.estado]?.color || '#555') : 'rgba(22,64,42,.55)';
@@ -1657,58 +1820,54 @@ async function renderMapa(d){
         .on('mouseleave', ocultarTooltip)
         .on('click', (ev, m) => {
           ev.stopPropagation();
+          clicDiferido(() => {
           const miembro = miembroDeMunicipio(m);
           if (miembro) abrirFicha(miembro);
           else mostrarTooltip(ev, `<b>${esc(m.properties.name)}</b><br>` +
             'Aquí aún no hay agrupación del PAXE. ' +
             '<a href="https://civoria.es/partido/p_UYa1BA7Cit88" target="_blank" rel="noopener" ' +
             'style="font-weight:800;color:#4d7c0f">Fúndala tú en Civoria →</a>');
+          });
         });
       dibujarNuestrosMunicipios();
     } catch(e){}
-    // Comarcas de la provincia: límites discontinuos y nombres
-    if (comarcasGeo){
+    // Comarcas de la provincia: límites discontinuos y nombres con tope de tamaño
+    if (comarcasGeo && provinciaActual === f){
       const comarcas = comarcasGeo.features.filter(c => c.properties.cpro === cpro);
+      comarcas.forEach(c => {
+        const pth = pathDe(cpro), cen = pth.centroid(c), b = pth.bounds(c);
+        c._cx = cen[0]; c._cy = cen[1];
+        c._area = (b[1][0]-b[0][0]) * (b[1][1]-b[0][1]);
+      });
       gComarcas.style('display', null);
       gComarcas.selectAll('path.comarca').data(comarcas, c => c.properties.name).join('path')
         .attr('class','comarca')
-        .attr('d', c => esCanariasId(cpro) ? pathCan(c) : path(c))
+        .attr('d', c => pathDe(cpro)(c))
         .attr('fill','none').attr('stroke','#c99a3c').attr('stroke-width',1.1)
         .attr('stroke-dasharray','5 3').style('pointer-events','none');
       gComarcas.selectAll('text.comarca-nombre').data(comarcas, c => c.properties.name).join('text')
         .attr('class','comarca-nombre')
-        .attr('x', c => (esCanariasId(cpro) ? pathCan : path).centroid(c)[0])
-        .attr('y', c => (esCanariasId(cpro) ? pathCan : path).centroid(c)[1])
-        .attr('text-anchor','middle').attr('font-size',10.5).attr('font-weight',800)
+        .attr('x', c => c._cx).attr('y', c => c._cy)
+        .attr('text-anchor','middle').attr('font-weight',800)
         .attr('fill','#f3d98b').attr('paint-order','stroke')
-        .attr('stroke','rgba(6,26,16,.9)').attr('stroke-width',3)
-        .style('cursor','pointer')
+        .attr('stroke','rgba(6,26,16,.9)')
         .text(c => c.properties.name)
+        .on('mousemove', (ev, c) => mostrarTooltip(ev,
+          `<b>${esc(c.properties.name)}</b><br><small>Pulsa para acercar la comarca</small>`))
+        .on('mouseleave', ocultarTooltip)
         .on('click', (ev, c) => {
           ev.stopPropagation();
-          const bb = (esCanariasId(cpro) ? pathCan : path).bounds(c);
-          const p2 = Math.max(2, (bb[1][0]-bb[0][0]) * 0.08);
-          svg.transition().duration(650).attr('viewBox',
-            [bb[0][0]-p2, bb[0][1]-p2, (bb[1][0]-bb[0][0])+p2*2, (bb[1][1]-bb[0][1])+p2*2].join(' '));
-          migaProv.textContent = '› ' + nombreProv(f) + ' › ' + c.properties.name +
-            ' — pulsa España para volver';
-          escalarEtiquetas((bb[1][0]-bb[0][0]) + p2*2);
+          clicDiferido(() => { ocultarTooltip();
+            comarcaActual = c; nivel = 'comarca'; pintarMigas();
+            encuadrar(pathDe(cpro).bounds(c), .12); });
         });
+      escalarEtiquetas(transformActual);
     }
-    escalarEtiquetas((b[1][0]-b[0][0]) + pad*2);
   }
-  document.getElementById('migaEspana').onclick = () => {
-    provinciaActual = null;
-    svg.transition().duration(650).attr('viewBox', `0 0 ${W} ${H}`);
-    paths.classed('seleccionada', false);
-    migaProv.textContent = '';
-    escalarEtiquetas(W);
-    gMuni.selectAll('path.muni-prov').remove();
-    gComarcas.style('display','none');
-    dibujarNuestrosMunicipios();
-  };
+  capaCcaaActiva();
+  pintarMigas();
+  escalarEtiquetas(d3.zoomIdentity);
 }
-
 
 // ---- Pactómetro ----
 function initPactometro(d){
@@ -1917,7 +2076,7 @@ function initComparar(d){
       <div class="barra"><i style="width:${Math.min(100, valor / max * 100)}%;background:${color}"></i></div></div>`;
     return `<h4>${esc(m.pueblo)}</h4>
       <p><b>${esc(m.nombre)}</b>${m.cargo ? ' · ' + esc(m.cargo) : ''}<br>
-      <span class="badge ${m.estado === 'alcaldia' ? 'alcaldia' : 'oposicion'}">${esc(m.etiqueta || '')}</span></p>
+      ${badgeHtml(m, m.estado === 'alcaldia' ? 'alcaldia' : 'oposicion')}</p>
       ${c ? barra('Satisfacción', c.satisfaccion, maximos.satisfaccion) +
              barra('Reputación', c.reputacion, maximos.reputacion) +
              barra('Obras', c.obras, maximos.obras) +
@@ -2824,7 +2983,7 @@ function initFichasCargo(d){
         <button class="cerrar" id="fichaCerrar" aria-label="Cerrar ficha">✕</button>
         <span class="kicker" style="color:#4d7c0f">${esc(m.cargo || 'Afiliado/a')}</span>
         <h3>${esc(m.nombre)}</h3>
-        <p>${m.pueblo ? esc(m.etiqueta || '') + ' · ' + esc(m.pueblo) + ' (' + esc(m.provincia || '') + ')'
+        <p>${m.pueblo ? esc(badgeCorto(m)) + ' · ' + esc(m.pueblo) + ' (' + esc(m.provincia || '') + ')'
           : 'Busca su pueblo todavía.'}</p>
         ${m.pueblo ? `<p><a href="https://civoria.es/prensa/${slugPueblo(m.pueblo)}"
           target="_blank" rel="noopener">🗞 Prensa local de ${esc(m.pueblo)}</a></p>` : ''}
