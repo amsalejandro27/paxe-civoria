@@ -37,3 +37,20 @@ Las cifras, la ejecutiva, la presencia municipal y el mapa se pintan desde
 cada mañana y los domingos tras las municipales, y actualiza `data.json` si
 algo ha cambiado; GitHub Pages republica la web sola. Si la ficha no se puede
 leer con fiabilidad, no toca nada y la web sigue con los últimos datos buenos.
+
+## Buzón de encuestas
+
+En Herramientas → Buzón de encuestas, cada afiliado manda la captura de la
+encuesta de su pueblo con su código personal (atado a nombre y pueblo). El
+workflow `.github/workflows/encuestas.yml` valida el código contra
+`codigos.json` (solo hashes, cadena de un solo uso por envío), lee la tabla
+con OCR y publica en `data.json > sondeos` solo si cada fila suma ~100 y los
+concejales cuadran con el pleno. Si no, comenta el fallo en el issue y no
+toca datos.
+
+Los afiliados nuevos reciben código automáticamente en el workflow de
+actualización de datos: se genera, se guarda el hash y el código en claro se
+manda por correo a escipion@muse.ai. Para eso hacen falta los secretos
+`SMTP_HOST`, `SMTP_PORT`, `SMTP_USER` y `SMTP_PASS` en el repo; sin ellos
+no se genera ningún código (para no perderlo) y el log avisa.
+`scripts/generar_codigos.py --solo-nuevos` hace lo mismo a mano.

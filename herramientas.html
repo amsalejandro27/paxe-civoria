@@ -123,6 +123,21 @@
   .foto-lateral{border-radius:22px;overflow:hidden;min-height:100%}
   .foto-lateral img{width:100%;height:100%;min-height:320px;object-fit:cover}
 
+  /* Buzón de encuestas + tabla por grupos */
+  .buzon-pasos{margin:0 0 1.4rem;padding-left:1.4rem;display:grid;gap:.45rem;font-weight:600}
+  .buzon-caja{background:var(--paper);border:1.5px solid var(--line);border-radius:18px;padding:1.4rem}
+  .buzon-caja input[type=text]{width:100%;font:inherit;padding:.8rem 1rem;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--ink);letter-spacing:.06em;text-transform:uppercase}
+  .buzon-caja input[type=file]{width:100%;font:inherit;padding:.7rem 0}
+  #buzonPreview[hidden]{display:none}
+  #buzonPreview{max-width:100%;border-radius:14px;border:1.5px solid var(--line);margin-top:.6rem}
+  .buzon-estado{font-weight:800;margin-top:1rem}
+  .buzon-estado.error{color:#b3541e}
+  .tabla-grupos{overflow-x:auto;margin-top:1.4rem}
+  .tabla-grupos table{border-collapse:collapse;width:100%;min-width:520px}
+  .tabla-grupos th,.tabla-grupos td{padding:.6rem .8rem;border-bottom:1px solid var(--line);text-align:right}
+  .tabla-grupos th:first-child,.tabla-grupos td:first-child{text-align:left}
+  .tabla-grupos thead th{background:var(--ink);color:var(--lime);font-size:.82rem;letter-spacing:.08em;text-transform:uppercase}
+  .tabla-grupos tr.total td{font-weight:900;background:var(--lime-soft)}
   .cargando{color:var(--muted);font-weight:700;padding:1rem 0}
   .error-caja{background:#fdecea;border:1.5px solid #c0392b;color:#7b1d12;border-radius:14px;padding:1rem 1.2rem;font-weight:700}
 
@@ -156,6 +171,7 @@
       <a href="#calendario" data-ir="calendario">Calendario</a>
       <a href="#comparador" data-ir="comparador">Comparador de pueblos</a>
       <a href="#tu-pueblo" data-ir="tu-pueblo">Tu pueblo</a>
+      <a href="#buzon" data-ir="buzon">Buzón de encuestas</a>
     </nav>
   </div>
 </header>
@@ -177,6 +193,7 @@
       <button class="tab" role="tab" id="tab-calendario" aria-controls="calendario" aria-selected="false" data-panel="calendario">Calendario</button>
       <button class="tab" role="tab" id="tab-comparador" aria-controls="comparador" aria-selected="false" data-panel="comparador">Comparador de pueblos</button>
       <button class="tab" role="tab" id="tab-tu-pueblo" aria-controls="tu-pueblo" aria-selected="false" data-panel="tu-pueblo">Tu pueblo</button>
+      <button class="tab" role="tab" id="tab-buzon" aria-controls="buzon" aria-selected="false" data-panel="buzon">Buzón de encuestas</button>
     </div>
 
     <!-- 1 · Pactómetro -->
@@ -238,6 +255,7 @@
       </div>
       <p class="aviso-dato" id="sondeoAviso" hidden></p>
       <div id="sondeoBarras"><p class="cargando">Cargando sondeo…</p></div>
+      <div class="tabla-grupos" id="sondeoGrupos"></div>
       <p class="nota" id="sondeoNota"></p>
       <div class="acciones">
         <button class="btn" type="button" id="sondeoAlPactometro">Llevar al pactómetro</button>
@@ -384,6 +402,41 @@
     </div>
 
 
+    <!-- 8 · Buzón de encuestas -->
+    <div class="panel" role="tabpanel" id="buzon" aria-labelledby="tab-buzon" hidden>
+      <div class="panel-cab">
+        <div>
+          <h3>Buzón de encuestas</h3>
+          <p class="sub">¿Tienes la encuesta de tu pueblo en Civoria? Mándala con tu código de afiliado y la web la publica sola en el Sondeo semanal, sin esperar a nadie.</p>
+        </div>
+        <span class="sello-estimacion">Automático · con validación</span>
+      </div>
+      <div class="grid-2">
+        <div>
+          <ol class="buzon-pasos">
+            <li>Escribe tu código personal de afiliado. Tu nombre y tu pueblo salen del código: no hay que teclearlos.</li>
+            <li>Elige la captura de la tabla «Intención de voto por grupos», entera y legible.</li>
+            <li>Pulsa «Enviar encuesta»: se abre el buzón en GitHub con todo relleno y la captura copiada. Pégala con Ctrl+V y pulsa «Submit new issue».</li>
+          </ol>
+          <p class="nota">Necesitas una cuenta gratuita de GitHub para el último paso. Tu código es personal y está atado a tu pueblo: no lo compartas. Cada envío consume un uso; el código vale para 50 encuestas.</p>
+        </div>
+        <div class="buzon-caja">
+          <div class="campo-grupo">
+            <label class="campo" for="buzonCodigo">Tu código de afiliado</label>
+            <input type="text" id="buzonCodigo" placeholder="PAXE-XXXX-XXXX-XXXX" autocomplete="off" spellcheck="false">
+          </div>
+          <div class="campo-grupo">
+            <label class="campo" for="buzonCaptura">Captura de la encuesta</label>
+            <input type="file" id="buzonCaptura" accept="image/*">
+            <img id="buzonPreview" alt="Vista previa de tu captura" hidden>
+          </div>
+          <button class="btn" type="button" id="buzonEnviar">Enviar encuesta</button>
+          <p class="buzon-estado" id="buzonEstado" aria-live="polite"></p>
+        </div>
+      </div>
+      <p class="nota">Qué pasa después: un robot comprueba tu código, lee la captura y valida que cada fila sume ~100 y que los concejales cuadren con el pleno de tu pueblo. Si todo cuadra, la encuesta se publica en el Sondeo semanal con tu nombre y la fecha, y el envío se cierra con el resumen. Si algo no cuadra, no se publica nada y el envío queda abierto diciéndote qué falló; tu código no se consume.</p>
+    </div>
+
   </div>
 </section>
 
@@ -407,6 +460,7 @@
 <script>
 window.PAXE_I18N_EXTRA = {
   gl: {
+    'Buzón de encuestas':'Caixa de enquisas','Enviar encuesta':'Enviar enquisa','Tu código de afiliado':'O teu código de afiliado','Captura de la encuesta':'Captura da enquisa','Automático · con validación':'Automático · con validación',
     'Herramientas':'Ferramentas','para decidir':'para decidir','Pactómetro':'Pactómetro',
     'Sondeo semanal':'Sondaxe semanal','Simulador':'Simulador',
     'Calculadora de escaños':'Calculadora de escanos','Calendario':'Calendario',
@@ -421,6 +475,7 @@ window.PAXE_I18N_EXTRA = {
     'Elecciones autonómicas':'Eleccións autonómicas','Pueblo':'Pobo'
   },
   ca: {
+    'Buzón de encuestas':'Bústia d\'enquestes','Enviar encuesta':'Enviar enquesta','Tu código de afiliado':'El teu codi d\'afiliat','Captura de la encuesta':'Captura de l\'enquesta','Automático · con validación':'Automàtic · amb validació',
     'Herramientas':'Eines','para decidir':'per decidir','Pactómetro':'Pactòmetre',
     'Sondeo semanal':'Sondeig setmanal','Simulador':'Simulador',
     'Calculadora de escaños':'Calculadora d\'escons','Calendario':'Calendari',
@@ -435,6 +490,7 @@ window.PAXE_I18N_EXTRA = {
     'Elecciones autonómicas':'Eleccions autonòmiques','Pueblo':'Poble'
   },
   va: {
+    'Buzón de encuestas':'Bústia d\'enquestes','Enviar encuesta':'Enviar enquesta','Tu código de afiliado':'El teu codi d\'afiliat','Captura de la encuesta':'Captura de l\'enquesta','Automático · con validación':'Automàtic · amb validació',
     'Herramientas':'Ferramentes','para decidir':'per a decidir','Pactómetro':'Pactòmetre',
     'Sondeo semanal':'Sondeig setmanal','Simulador':'Simulador',
     'Calculadora de escaños':'Calculadora d\'escons','Calendario':'Calendari',
@@ -450,6 +506,7 @@ window.PAXE_I18N_EXTRA = {
     'Elecciones autonómicas':'Eleccions autonòmiques','Pueblo':'Poble'
   },
   eu: {
+    'Buzón de encuestas':'Inkesta-postontzia','Enviar encuesta':'Bidali inkesta','Tu código de afiliado':'Zure afiliatu-kodea','Captura de la encuesta':'Inkestaren pantaila-argazkia','Automático · con validación':'Automatikoa · baliozkotzearekin',
     'Herramientas':'Tresnak','para decidir':'erabakitzeko','Pactómetro':'Itun-neurgailua',
     'Sondeo semanal':'Asteko inkesta','Simulador':'Simulatzailea',
     'Calculadora de escaños':'Aulki-kalkulagailua','Calendario':'Egutegia',
@@ -776,7 +833,7 @@ window.PAXE_I18N_EXTRA = {
         <div class="sondeo-top">
           <b><span class="punto" style="display:inline-block;width:13px;height:13px;border-radius:50%;border:2px solid var(--ink);background:${esc(p.color)};margin-right:.5rem"></span>${esc(p.nombre)}
             <span class="tag-dato ${p.real ? 'real' : 'est'}">${p.real ? 'Dato real' : 'Estimación propia'}</span></b>
-          <output>${fmt(p.voto)} % <small>± ${fmt(h)} puntos</small></output>
+          <output>${fmt(p.voto)} %${h ? ` <small>± ${fmt(h)} puntos</small>` : ''}${p.concejales != null ? ` <small>· ${p.concejales} concejales</small>` : ''}</output>
         </div>
         <div class="pista" role="img" aria-label="${esc(p.nombre)}: ${fmt(p.voto)} por ciento, horquilla de ${fmt(Math.max(0,p.voto-h))} a ${fmt(p.voto+h)}">
           <span class="horquilla" style="left:${izq}%;width:${anchoH}%;background:${esc(p.color)}"></span>
@@ -785,8 +842,23 @@ window.PAXE_I18N_EXTRA = {
         </div>
       </div>`;
     }).join('');
+    const grupos = sondeo.grupos || {};
+    const ordenGrupos = ['Jóvenes','Familias','Mayores','Comercio','Total']
+      .filter(g => grupos[g]);
+    if (ordenGrupos.length) {
+      const siglas = Object.keys(grupos[ordenGrupos[0]]);
+      $('sondeoGrupos').innerHTML = '<table><thead><tr><th>Intención de voto por grupos</th>' +
+        siglas.map(x => `<th>${esc(x)}</th>`).join('') + '</tr></thead><tbody>' +
+        ordenGrupos.map(g => `<tr${g === 'Total' ? ' class="total"' : ''}><td>${esc(g)}</td>` +
+          siglas.map(x => `<td>${fmt(grupos[g][x], 0)} %</td>`).join('') + '</tr>').join('') +
+        '</tbody></table>';
+    } else {
+      $('sondeoGrupos').innerHTML = '';
+    }
     $('sondeoNota').textContent =
-      [sondeo.fecha ? 'Fecha: ' + sondeo.fecha + '.' : '', sondeo.nota || ''].join(' ').trim();
+      [sondeo.fecha ? 'Fecha: ' + sondeo.fecha + '.' : '',
+       sondeo.remitente ? 'Enviada por ' + sondeo.remitente + '.' : '',
+       sondeo.nota || ''].join(' ').trim();
   }
   $('sondeoPueblo').addEventListener('change', e => pintarSondeo(e.target.value));
   $('sondeoAlPactometro').addEventListener('click', () => {
@@ -1028,6 +1100,77 @@ window.PAXE_I18N_EXTRA = {
     } finally {
       boton.disabled = false;
       boton.textContent = 'Buscar';
+    }
+  });
+
+
+  /* ---------- 8 · Buzón de encuestas ---------- */
+  const buzonEstado = (txt, error) => {
+    const e = $('buzonEstado');
+    e.textContent = txt;
+    e.classList.toggle('error', !!error);
+  };
+  $('buzonCaptura').addEventListener('change', e => {
+    const f = e.target.files[0];
+    const img = $('buzonPreview');
+    if (!f) { img.hidden = true; return; }
+    img.src = URL.createObjectURL(f);
+    img.hidden = false;
+  });
+  async function sha256Hex(txt){
+    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(txt));
+    return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+  }
+  $('buzonEnviar').addEventListener('click', async () => {
+    const codigo = $('buzonCodigo').value.replace(/[\s-]/g, '').toUpperCase();
+    const captura = $('buzonCaptura').files[0];
+    if (!codigo) return buzonEstado('Escribe tu código de afiliado.', true);
+    if (!captura) return buzonEstado('Elige la captura de la encuesta.', true);
+    buzonEstado('Comprobando tu código…');
+    try {
+      const r = await fetch('codigos.json', {cache:'no-store'});
+      const {codigos} = await r.json();
+      // Cadena de un solo uso: del código se deriva el eslabón de este envío;
+      // el código en claro nunca sale de tu navegador.
+      const maxUsos = Math.max(...codigos.map(c => c.restantes || 0));
+      const cadena = [codigo];
+      for (let i = 1; i <= maxUsos; i++) cadena.push(await sha256Hex(cadena[i - 1]));
+      let hallado = null;
+      for (const c of codigos) {
+        if (c.restantes > 0 && await sha256Hex(cadena[c.restantes - 1]) === c.hash) {
+          hallado = {nombre:c.nombre, pueblo:c.pueblo, token:cadena[c.restantes - 1]};
+          break;
+        }
+      }
+      if (!hallado) return buzonEstado('Ese código no se reconoce. Revísalo o pide uno nuevo.', true);
+      let copiada = false;
+      try {
+        const bmp = await createImageBitmap(captura);
+        const lienzo = document.createElement('canvas');
+        lienzo.width = bmp.width; lienzo.height = bmp.height;
+        lienzo.getContext('2d').drawImage(bmp, 0, 0);
+        const blob = await new Promise(res => lienzo.toBlob(res, 'image/png'));
+        await navigator.clipboard.write([new ClipboardItem({'image/png': blob})]);
+        copiada = true;
+      } catch(e) { /* sin portapapeles: se arrastra a mano */ }
+      const cuerpo = [
+        'Afiliado: ' + hallado.nombre,
+        'Pueblo: ' + hallado.pueblo,
+        'Token: ' + hallado.token,
+        '',
+        'Captura de la encuesta (pega aquí la imagen con Ctrl+V o arrástrala):',
+        ''
+      ].join('\n');
+      const url = 'https://github.com/amsalejandro27/paxe-civoria/issues/new?labels=encuesta' +
+        '&title=' + encodeURIComponent('Encuesta: ' + hallado.pueblo) +
+        '&body=' + encodeURIComponent(cuerpo);
+      window.open(url, '_blank', 'noopener');
+      buzonEstado('Código reconocido: ' + hallado.nombre + ' (' + hallado.pueblo + '). ' +
+        (copiada
+          ? 'La captura va copiada: pégala con Ctrl+V en el buzón que se ha abierto y pulsa «Submit new issue».'
+          : 'En el buzón que se ha abierto, arrastra tu captura al texto y pulsa «Submit new issue».'));
+    } catch(e) {
+      buzonEstado('No se ha podido comprobar el código ahora mismo. Inténtalo otra vez en un momento.', true);
     }
   });
 

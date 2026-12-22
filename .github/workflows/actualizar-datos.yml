@@ -3,6 +3,11 @@ name: Actualizar datos desde Civoria
 # Lee la ficha pública del partido y actualiza data.json si algo ha cambiado.
 # - Cada media hora: afiliados y alcaldías nuevos sin esperar a nadie
 # - A mano desde la pestaña Actions cuando se quiera
+# - Afiliado nuevo sin código del buzón de encuestas: se genera su código,
+#   se guarda solo el hash y el código en claro va por correo a
+#   escipion@muse.ai. Requiere los secretos SMTP_HOST, SMTP_PORT,
+#   SMTP_USER y SMTP_PASS; sin ellos no se genera nada (para no perderlo)
+#   y el paso avisa en el log.
 on:
   schedule:
     - cron: "*/30 * * * *"
@@ -31,5 +36,32 @@ jobs:
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add data.json api
             git commit -m "Datos del partido actualizados desde Civoria"
+            git push
+          fi
+      - name: Generar códigos del buzón para afiliados nuevos
+        id: codigos
+        env:
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          CODIGOS_NUEVOS_TXT: /tmp/codigos-nuevos.txt
+        run: python3 scripts/codigos_nuevos.py
+      - name: Mandar los códigos nuevos por correo
+        if: steps.codigos.outputs.nuevos != '0'
+        env:
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          CODIGOS_NUEVOS_TXT: /tmp/codigos-nuevos.txt
+        run: python3 scripts/enviar_codigos.py
+      - name: Publicar los hashes de los códigos
+        run: |
+          if git diff --quiet -- codigos.json; then
+            echo "Sin cambios en los códigos del buzón."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add codigos.json
+            git commit -m "Códigos del buzón de encuestas al día"
+            git pull --rebase origin main
             git push
           fi

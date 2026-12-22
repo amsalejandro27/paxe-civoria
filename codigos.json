@@ -1,0 +1,58 @@
+{
+ "codigos": [
+  {
+   "nombre": "amsalejandro27",
+   "pueblo": "Fontiveros",
+   "hash": "e6a9cba26137fef7bbbfab3a66094992ec801aa905fc6e820cf5af906cd1a99c",
+   "restantes": 50
+  },
+  {
+   "nombre": "Laplace",
+   "pueblo": "Mironcillo",
+   "hash": "6dc5cda7f6447b29d0bf5bf3749e70b10845ede181229ec2311abb29449a355e",
+   "restantes": 50
+  },
+  {
+   "nombre": "Martín",
+   "pueblo": "Gemuño",
+   "hash": "ccd1d97ba770d14fab786c86bb7da89896719fdd5509c3aac6679078220079f4",
+   "restantes": 50
+  },
+  {
+   "nombre": "Boloncho",
+   "pueblo": "Allariz",
+   "hash": "0756a0a6a61e872aac7bdad531eee0ff6f6b54efb77600faf2c76eefa6f77291",
+   "restantes": 50
+  },
+  {
+   "nombre": "Isabel I",
+   "pueblo": "Tolbaños",
+   "hash": "78b6fd2162b3a95cbf8082b989751d983b74706dfe16667805ffeb9b3c17209b",
+   "restantes": 50
+  },
+  {
+   "nombre": "Marketes",
+   "pueblo": "San Martín del Pimpollar",
+   "hash": "c0852f4c7c8f76431f204313f1e56d736d605746b4ef8802a4c807b14fc4142d",
+   "restantes": 50
+  },
+  {
+   "nombre": "Jorgeitor",
+   "pueblo": "Santa María del Tiétar",
+   "hash": "bc3105101b9dcc5fc247bae2292e01b0b7a1f4a6f9c7bf6e64290fc44149e4a4",
+   "restantes": 50
+  },
+  {
+   "nombre": "Arca",
+   "pueblo": "San Pedro del Arroyo",
+   "hash": "354182b4b48119e192cf4e1f9b1132eff90fc475d4663522da3fbc7f4436d9b8",
+   "restantes": 50
+  },
+  {
+   "nombre": "AbascalPresi",
+   "pueblo": "Ávila",
+   "hash": "9ccfa5c5701b92f7a66d404057477d0a5484cb549b1ba02307c7132fb64e881d",
+   "restantes": 50
+  }
+ ]
+}

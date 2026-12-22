@@ -1,0 +1,97 @@
+name: Buzón de encuestas
+
+# Al abrirse un issue «Encuesta: <pueblo>» (desde el buzón de la web) o con
+# la etiqueta encuesta: valida el código del afiliado, lee la captura con
+# OCR y, si todo cuadra, publica el sondeo en data.json y cierra el issue.
+# Si no cuadra, comenta qué falló y deja el issue abierto sin tocar datos.
+# A mano (workflow_dispatch) prueba el extractor con la captura de ejemplo
+# sin publicar nada, salvo que se marque publicar.
+on:
+  issues:
+    types: [opened, labeled]
+  workflow_dispatch:
+    inputs:
+      imagen:
+        description: "Captura de prueba dentro del repo"
+        default: "pruebas/encuesta-ejemplo.png"
+      pueblo:
+        description: "Pueblo de la prueba"
+        default: "Fontiveros"
+      afiliado:
+        description: "Afiliado de la prueba"
+        default: "amsalejandro27"
+      token:
+        description: "Token de un solo uso (solo si se publica)"
+        default: ""
+      publicar:
+        description: "Publicar de verdad (actualiza data.json)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: buzon-encuestas
+  cancel-in-progress: false
+
+jobs:
+  procesar:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      contains(github.event.issue.labels.*.name, 'encuesta') ||
+      startsWith(github.event.issue.title, 'Encuesta:')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Instalar OCR
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq tesseract-ocr tesseract-ocr-spa python3-pil
+      - name: Validar código y leer la captura
+        id: procesar
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+        run: |
+          set +e
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            EXTRA="--prueba"
+            if [ "${{ inputs.publicar }}" = "true" ]; then EXTRA="--publicar"; fi
+            python3 scripts/procesar_encuesta.py $EXTRA \
+              --imagen "${{ inputs.imagen }}" \
+              --pueblo "${{ inputs.pueblo }}" \
+              --afiliado "${{ inputs.afiliado }}" \
+              --token "${{ inputs.token }}"
+          else
+            python3 scripts/procesar_encuesta.py --publicar
+          fi
+          echo "codigo=$?" >> "$GITHUB_OUTPUT"
+      - name: Publicar el sondeo si validó
+        if: steps.procesar.outputs.codigo == '0'
+        run: |
+          if git diff --quiet -- data.json codigos.json; then
+            echo "Prueba sin publicación: no hay cambios."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data.json codigos.json
+            git commit -m "Encuesta recibida en el buzón y validada automáticamente"
+            git pull --rebase origin main
+            git push
+          fi
+      - name: Comentar el issue y cerrarlo si validó
+        if: github.event_name == 'issues'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue comment "${{ github.event.issue.number }}" \
+            --body-file comentario-encuesta.md
+          if [ "${{ steps.procesar.outputs.codigo }}" = "0" ]; then
+            gh issue close "${{ github.event.issue.number }}"
+          fi
+      - name: Fallar si la prueba manual no validó
+        if: >-
+          github.event_name == 'workflow_dispatch' &&
+          steps.procesar.outputs.codigo != '0'
+        run: exit 1
