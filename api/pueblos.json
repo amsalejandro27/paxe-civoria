@@ -91,10 +91,10 @@
     "lat": 40.3684174,
     "lon": -5.0549407,
     "cifras": {
-      "satisfaccion": 67,
+      "satisfaccion": 68,
       "vecinos": 226,
       "obras": 2,
-      "reputacion": 21,
+      "reputacion": 22,
       "mandatos": 0,
       "comarca": "1.º"
     }
@@ -123,9 +123,9 @@
     "pueblo": "San Pedro del Arroyo",
     "estado": "oposicion",
     "etiqueta": "En la oposición",
+    "provincia": "Ávila",
     "lat": 40.8023476,
-    "lon": -4.8708817,
-    "provincia": "Ávila"
+    "lon": -4.8708817
   },
   {
     "nombre": "AbascalPresi",
@@ -133,8 +133,18 @@
     "pueblo": "Ávila",
     "estado": "oposicion",
     "etiqueta": "En la oposición",
+    "provincia": "Ávila",
     "lat": 40.657195,
-    "lon": -4.6626677,
+    "lon": -4.6626677
+  },
+  {
+    "nombre": "Bomboclat",
+    "cargo": "Afiliado/a",
+    "pueblo": "Arévalo",
+    "estado": "oposicion",
+    "etiqueta": "En la oposición",
+    "lat": 41.0632758,
+    "lon": -4.7198921,
     "provincia": "Ávila"
   }
 ]
