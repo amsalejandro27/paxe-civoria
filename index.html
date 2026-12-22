@@ -164,22 +164,24 @@ h2 em{font-style:italic;color:#4d7c0f}
 .nota a{font-weight:700}
 
 /* Presencia */
-.presencia-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:1.4rem}
+.presencia-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+@media(max-width:1000px){.presencia-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.presencia-grid{grid-template-columns:1fr}}
 .muni{border-radius:22px;overflow:hidden;border:1.5px solid var(--line);background:#fff}
-.muni-foto{height:260px;overflow:hidden}
+.muni-foto{height:150px;overflow:hidden}
 .muni-foto img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
 .muni:hover .muni-foto img{transform:scale(1.04)}
-.muni-body{padding:1.8rem 2rem 2rem}
+.muni-body{padding:1.4rem 1.5rem}
 .muni-top{display:flex;align-items:baseline;gap:1rem;flex-wrap:wrap}
-.muni h3{font-family:var(--serif);font-size:2.1rem;font-weight:900}
+.muni h3{font-family:var(--serif);font-size:1.45rem;font-weight:900}
 .muni .quien{font-weight:700;color:#4d7c0f}
 .muni-cifras{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.4rem;
   border-top:1px solid var(--line);padding-top:1.3rem}
-.muni-cifras b{font-family:var(--serif);font-size:1.7rem;font-weight:900;display:block;line-height:1}
+.muni-cifras b{font-family:var(--serif);font-size:1.35rem;font-weight:900;display:block;line-height:1}
 .muni-cifras span{font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .mini-lista{display:flex;flex-direction:column;gap:1.4rem}
-.mini{background:var(--ink);color:var(--cream);border-radius:22px;padding:1.8rem 2rem;flex:1}
-.mini h3{font-family:var(--serif);font-size:1.7rem;font-weight:900}
+.mini{background:var(--ink);color:var(--cream);border-radius:22px;padding:1.4rem 1.5rem}
+.mini h3{font-family:var(--serif);font-size:1.45rem;font-weight:900}
 .mini .quien{color:var(--lime);font-weight:700}
 .mini .muni-cifras{border-top-color:rgba(255,255,255,.18)}
 .mini .muni-cifras span{color:#b9c8ab}
@@ -1252,16 +1254,14 @@ async function cargarDatos(){
           ${cifrasHtml(primero)}
         </div>
       </article>
-      <div class="mini-lista">
-        ${resto.map(m => `<article class="mini in"><h3>${esc(m.pueblo)}</h3>
+      ${resto.map(m => `<article class="mini in"><h3>${esc(m.pueblo)}</h3>
           <p class="quien">${esc(m.nombre)} · alcaldía</p>${cifrasHtml(m)}</article>`).join('')}
         <article class="mini in" style="background:var(--lime);color:var(--ink)">
           <h3>El partido, en cifras</h3>
           <p style="color:#33413a;margin-top:.5rem">${d.alcaldias} alcaldía${d.alcaldias===1?'':'s'} y ${d.oposicion} en la oposición,
             puesto ${d.ranking ? d.ranking.toLocaleString('es-ES')+'.º' : '—'} del ranking nacional.
             El objetivo inmediato: que el mapa de Ávila se tiña de verde lima, pueblo a pueblo.</p>
-        </article>
-      </div>`;
+        </article>`;
   }
   const opos = d.miembros.filter(m => m.estado === 'oposicion');
   const fila = document.getElementById('filaOposicion');
