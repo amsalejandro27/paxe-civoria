@@ -37,13 +37,11 @@
 
       <nav class="redes" aria-label="Redes del PAXE" style="display:flex;gap:1.2rem;flex-wrap:wrap;margin:1rem 0">
         <a href="https://www.instagram.com/paxe_es/" target="_blank" rel="noopener">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-3px"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" style="vertical-align:-4px" aria-hidden="true"><defs><linearGradient id="igGradPie" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#feda75"/><stop offset=".35" stop-color="#fa7e1e"/><stop offset=".65" stop-color="#d62976"/><stop offset=".85" stop-color="#962fbf"/><stop offset="1" stop-color="#4f5bd5"/></linearGradient></defs><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="url(#igGradPie)"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="17.4" cy="6.6" r="1.3" fill="#fff"/></svg>
           Instagram @paxe_es</a>
         <a href="https://civly.es/u/paxe_es" target="_blank" rel="noopener">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-3px"><path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-6h6v6"/></svg>
           Civly @paxe_es</a>
-        <a href="https://civly.es/u/aytofontiveros" target="_blank" rel="noopener">Civly @aytofontiveros</a>
-        <a href="https://civly.es/u/amsalejandro27" target="_blank" rel="noopener">Civly @amsalejandro27</a>
         <a href="https://civoria.es/u/5qydanc" target="_blank" rel="noopener"><b>Afíliate al PAXE</b></a>
       </nav>
       <p class="nota">Partido ficticio dentro de Civoria, juego de simulación política.

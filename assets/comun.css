@@ -583,3 +583,6 @@ html.oscuro .provincia-selector .tab[aria-pressed="true"]{background:var(--lime)
 /* Hoja de ruta: tarjetas separadas, sin franja superior */
 .ruta{gap:1rem;border-top:none}
 .paso{border-radius:20px}
+
+/* Pie ordenado: enlaces en filas limpias */
+.foot-links{display:flex;flex-wrap:wrap;gap:.7rem 1.6rem;align-items:center}
