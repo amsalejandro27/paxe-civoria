@@ -70,9 +70,24 @@ def ocr(ruta):
     return ""
 
 
+def _normalizar_sigla(t):
+    """Sigla tal como la lee el OCR -> sigla limpia, o None si no lo es.
+
+    Acepta confusiones típicas: «lA» por IA (ele minúscula), «1A», «0» por O.
+    Exige alguna mayúscula para no tomar palabras normales («municipal»,
+    «Pase» solo no basta: hace falta que la línea entera case con la tabla).
+    """
+    if not re.fullmatch(r"[A-Za-zÁÉÍÓÚÑáéíóúñ0-9]{1,7}", t):
+        return None
+    if not any(c.isalpha() for c in t) or not any(c.isupper() for c in t):
+        return None
+    return t.upper().replace("L", "I") if t.startswith("l") else \
+        t.upper().replace("1", "I").replace("0", "O")
+
+
 def _siglas_de_linea(linea):
     """Siglas de una cabecera: «Tú VF IF», «PAXE · Tú ACD + CUDS NOX»…"""
-    tokens = [t.strip(".,|()[]") for t in linea.split()]
+    tokens = [t.strip(".,|()[]:;\"'¿?¡!«»") for t in linea.split()]
     siglas, i = [], 0
     while i < len(tokens):
         t = tokens[i]
@@ -87,11 +102,15 @@ def _siglas_de_linea(linea):
             i += 1
             continue
         if t == "+" and siglas and i + 1 < len(tokens):
-            siglas[-1] = siglas[-1] + " + " + tokens[i + 1].upper()
+            otra = _normalizar_sigla(tokens[i + 1])
+            if not otra:
+                return None
+            siglas[-1] = siglas[-1] + " + " + otra
             i += 2
             continue
-        if re.fullmatch(r"[A-ZÁÉÍÓÚÑ0-9]{1,7}", t) and any(c.isalpha() for c in t):
-            siglas.append(t.upper())
+        sigla = _normalizar_sigla(t)
+        if sigla:
+            siglas.append(sigla)
             i += 1
             continue
         return None  # token raro: no es una cabecera limpia
@@ -140,30 +159,30 @@ def extraer_tabla(texto):
             valores = _concejales_de_linea(linea)
             if len(valores) >= 2 and any(a != b for a, b in valores):
                 concejales = valores
-    # Cabecera: línea de siglas justo antes de las filas (o con Tú/PAXE).
-    siglas = None
+    # Cabecera: línea de siglas que casa con el ancho de las filas
+    # (±1 por la columna parcial del borde). La cabecera puede traer
+    # basura del OCR delante («… DE A PLEE VA lA VDA RA»), así que se
+    # prueban todos los sufijos de cada línea, no solo el primero que
+    # parezca siglas: ese puede ser basura más larga que la tabla.
+    anchos = {len(nums) for _, nums, _ in crudas}
+    mejor = None  # (puntuación, siglas)
     for linea in lineas:
         if "%" in linea:
             continue
-        # La cabecera puede traer basura del OCR delante («pte PAXE - Tú…»).
-        candidatas = None
+        if sin_acentos(linea).startswith(("intencion", "politica", "elecciones")):
+            continue
         tokens = linea.split()
         for inicio in range(len(tokens)):
             candidatas = _siglas_de_linea(" ".join(tokens[inicio:]))
-            if candidatas and len(candidatas) >= 2:
-                break
-            candidatas = None
-        if not candidatas or len(candidatas) < 2:
-            continue
-        if sin_acentos(linea).startswith(("intencion", "politica", "elecciones")):
-            continue
-        # Debe casar con el ancho de las filas (±1 por la columna parcial).
-        anchos = {len(nums) for _, nums, _ in crudas}
-        if anchos and not any(abs(len(candidatas) - a) <= 1 for a in anchos):
-            continue
-        siglas = candidatas
-        if "PAXE" in siglas:
-            break
+            if not candidatas or len(candidatas) < 2:
+                continue
+            if anchos and not any(abs(len(candidatas) - a) <= 1 for a in anchos):
+                continue
+            puntos = (2 if "PAXE" in candidatas else 0) + \
+                     (1 if len(candidatas) in anchos else 0)
+            if mejor is None or puntos > mejor[0]:
+                mejor = (puntos, candidatas)
+    siglas = mejor[1] if mejor else None
     if not siglas:
         raise ValueError("no se ha reconocido la cabecera de columnas (siglas)")
     if not crudas:
@@ -184,6 +203,18 @@ def extraer_tabla(texto):
             siglas = siglas[:-1]
             if concejales and len(concejales) == ancho + 1:
                 concejales = concejales[:-1]
+    if concejales and len(concejales) > len(siglas):
+        # Basura del OCR en la fila («4 4 les 2-3 4-5 1-2 1-2»: el resto
+        # de la etiqueta cortada y cifras de la interfaz). Se queda la
+        # ventana del ancho de la tabla con más rangos; a igualdad, la
+        # última, que es donde va la tabla.
+        n = len(siglas)
+        ventanas = [concejales[i:i + n]
+                    for i in range(len(concejales) - n + 1)]
+        concejales = max(
+            ventanas,
+            key=lambda v: (sum(1 for a, b in v if a != b),
+                           ventanas.index(v)))
     filas = {}
     sin_etiqueta = [c for c in crudas if not c[0]]
     for grupo, nums, _ in crudas:
