@@ -39,25 +39,42 @@ def sha256_hex(texto):
 
 
 # ---------- OCR ----------
-def preparar_imagen(ruta):
+def preparar_imagen(ruta, umbral=160, autocontrast=None):
     """Invierte si es captura oscura y amplía: así tesseract lee las siglas."""
     from PIL import Image, ImageOps
     im = Image.open(ruta).convert("L")
     media = sum(im.resize((50, 50)).getdata()) / 2500
     if media < 128:
         im = ImageOps.invert(im)
+    if autocontrast:
+        im = ImageOps.autocontrast(im, cutoff=autocontrast)
     escala = max(1, round(1600 / im.width))
     if escala > 1:
         im = im.resize((im.width * escala, im.height * escala), Image.LANCZOS)
     # Umbral: sin él, tesseract confunde el 7 con el 1 en la tabla oscura.
-    im = im.point(lambda p: 255 if p > 160 else 0)
+    im = im.point(lambda p: 255 if p > umbral else 0)
     salida = ruta + ".prep.png"
     im.save(salida)
     return salida
 
 
-def ocr(ruta):
-    prep = preparar_imagen(ruta)
+# Variantes de preprocesado para reintentar cuando la lectura principal no
+# valida. Ninguna sirve para todo: con umbral 160 la captura de Santa María
+# del Tiétar (636 px, tabla oscura) leía el 7 del Total como 1 y el 25 de
+# Comercio como 29, y la fila Total sumaba 94; con umbral 180 o autocontraste
+# se lee exacta, pero esas variantes rompen la cabecera de Arévalo o las
+# siglas de Fontiveros (VF -> VE). Por eso la principal manda si valida, y
+# si no se vota entre variantes por captura y se prueba cada una por separado.
+VARIANTES_OCR = [
+    ("principal", {}),
+    ("umbral 180", {"umbral": 180}),
+    ("autocontraste 2", {"autocontrast": 2}),
+    ("autocontraste 1", {"autocontrast": 1}),
+]
+
+
+def ocr(ruta, **opciones):
+    prep = preparar_imagen(ruta, **opciones)
     for idioma in ("spa", "eng"):
         try:
             r = subprocess.run(
@@ -323,6 +340,42 @@ def validar(siglas, filas, concejales, pueblo, datos):
     return fallos, pleno
 
 
+def votar_tablas(candidatas):
+    """Varias lecturas de la misma captura -> una tabla por mayoría.
+
+    El voto es posicional (sigla, porcentaje y concejales de cada columna);
+    en empate gana la variante más temprana, y la principal va primera.
+    """
+    from collections import Counter
+    longitudes = Counter(len(siglas) for siglas, _, _ in candidatas)
+    ancho = longitudes.most_common(1)[0][0]
+    candidatas = [t for t in candidatas if len(t[0]) == ancho]
+
+    def voto(valores):
+        conteo = Counter(valores)
+        maximo = max(conteo.values())
+        return next(v for v in valores if conteo[v] == maximo)
+
+    siglas = [voto([t[0][i] for t in candidatas]) for i in range(ancho)]
+    filas = {}
+    for grupo in GRUPOS:
+        lecturas = [t[1][grupo] for t in candidatas
+                    if grupo in t[1] and len(t[1][grupo]) == ancho]
+        if lecturas:
+            filas[grupo] = [voto([l[i] for l in lecturas]) for i in range(ancho)]
+    lecturas_conc = [t[2] for t in candidatas if t[2] and len(t[2]) == ancho]
+    concejales = ([voto([l[i] for l in lecturas_conc]) for i in range(ancho)]
+                  if lecturas_conc else None)
+    return siglas, filas, concejales
+
+
+def evaluar_tablas(tablas, pueblo, datos):
+    """Fusiona las capturas y valida: (siglas, filas, concejales, pleno, fallos)."""
+    siglas, filas, concejales, conflictos = fusionar_tablas(tablas)
+    fallos_tabla, pleno = validar(siglas, filas, concejales, pueblo, datos)
+    return siglas, filas, concejales, pleno, conflictos + fallos_tabla
+
+
 def validar_token(codigos, afiliado, pueblo, token):
     entrada = next((c for c in codigos if c["nombre"] == afiliado), None)
     if entrada is None:
@@ -402,17 +455,55 @@ def main():
                     fallos.append(f"no se pudo descargar la captura: {e}")
             if not rutas and not fallos:
                 fallos.append("el envío no lleva captura adjunta")
-        tablas = []
-        for ruta in rutas:
-            try:
-                tablas.append(extraer_tabla(ocr(ruta)))
-            except Exception as e:
-                fallos.append(f"OCR en una captura: {e}")
-        if tablas and not fallos:
-            siglas, filas, concejales, conflictos = fusionar_tablas(tablas)
-            fallos += conflictos
-            fallos_tabla, pleno = validar(siglas, filas, concejales, pueblo, datos)
-            fallos += fallos_tabla
+        if rutas and not fallos:
+            # Lectura principal primero: si valida, no cambia nada de lo
+            # que ya funcionaba. Si no, voto entre variantes por captura
+            # y, por último, cada variante por separado.
+            lecturas = {}  # (ruta, variante) -> (tabla|None, error|None)
+
+            def leer(ruta, variante):
+                clave = (ruta, variante)
+                if clave not in lecturas:
+                    try:
+                        lecturas[clave] = (extraer_tabla(
+                            ocr(ruta, **VARIANTES_OCR[variante][1])), None)
+                    except Exception as e:
+                        lecturas[clave] = (None, str(e))
+                return lecturas[clave]
+
+            def intento(tablas):
+                if not tablas or any(t is None for t in tablas):
+                    return None
+                resultado = evaluar_tablas(tablas, pueblo, datos)
+                return resultado if not resultado[4] else None
+
+            resultado = intento([leer(ruta, 0)[0] for ruta in rutas])
+            if resultado is None:
+                votadas = []
+                for ruta in rutas:
+                    candidatas = [leer(ruta, v)[0]
+                                  for v in range(len(VARIANTES_OCR))]
+                    candidatas = [t for t in candidatas if t]
+                    votadas.append(votar_tablas(candidatas)
+                                   if candidatas else None)
+                resultado = intento(votadas)
+            for variante in range(1, len(VARIANTES_OCR)):
+                if resultado is not None:
+                    break
+                resultado = intento([leer(ruta, variante)[0]
+                                     for ruta in rutas])
+            if resultado is not None:
+                siglas, filas, concejales, pleno, _ = resultado
+            else:
+                # El error que se comenta es el de la lectura principal.
+                errores = [leer(ruta, 0)[1] for ruta in rutas
+                           if leer(ruta, 0)[1]]
+                if errores:
+                    fallos += [f"OCR en una captura: {e}" for e in errores]
+                else:
+                    fallos += evaluar_tablas(
+                        [leer(ruta, 0)[0] for ruta in rutas],
+                        pueblo, datos)[4]
 
     ok = not fallos
     resumen = None
