@@ -2,7 +2,7 @@
   "actualizado": "2026-12-23",
   "fuente": "https://civoria.es/partido/p_UYa1BA7Cit88",
   "ranking": 85,
-  "alcaldias": 6,
+  "alcaldias": 7,
   "oposicion": 6,
   "parlamentos": 0,
   "congreso": 0,
@@ -17,10 +17,10 @@
       "lat": 40.9305,
       "lon": -4.96447,
       "cifras": {
-        "satisfaccion": 82,
-        "vecinos": 939,
+        "satisfaccion": 84,
+        "vecinos": 941,
         "obras": 9,
-        "reputacion": 98,
+        "reputacion": 99,
         "mandatos": 1,
         "comarca": "1.º"
       }
@@ -35,7 +35,7 @@
       "lat": 40.55544,
       "lon": -4.82304,
       "cifras": {
-        "satisfaccion": 85,
+        "satisfaccion": 87,
         "vecinos": 146,
         "obras": 7,
         "reputacion": 92,
@@ -74,7 +74,7 @@
       "lon": -4.5818637,
       "cifras": {
         "satisfaccion": 62,
-        "vecinos": 89,
+        "vecinos": 91,
         "obras": 3,
         "reputacion": 20,
         "mandatos": 0,
@@ -92,7 +92,7 @@
       "lon": -5.0549407,
       "cifras": {
         "satisfaccion": 76,
-        "vecinos": 232,
+        "vecinos": 233,
         "obras": 4,
         "reputacion": 30,
         "mandatos": 0,
@@ -109,10 +109,10 @@
       "lat": 40.3042531,
       "lon": -4.5541531,
       "cifras": {
-        "satisfaccion": 78,
-        "vecinos": 591,
+        "satisfaccion": 80,
+        "vecinos": 594,
         "obras": 3,
-        "reputacion": 36,
+        "reputacion": 38,
         "mandatos": 0,
         "comarca": "1.º"
       }
@@ -133,6 +133,24 @@
         "reputacion": 28,
         "mandatos": 0,
         "comarca": "1.º"
+      }
+    },
+    {
+      "nombre": "Tuco Salamanca",
+      "cargo": "Afiliado/a",
+      "pueblo": "Valle de Sedano",
+      "estado": "alcaldia",
+      "etiqueta": "Alcalde de Valle de Sedano",
+      "lat": 42.7405467,
+      "lon": -3.7151121,
+      "provincia": "Burgos",
+      "cifras": {
+        "satisfaccion": 52,
+        "vecinos": 404,
+        "obras": 0,
+        "reputacion": 2,
+        "mandatos": 0,
+        "comarca": "8.º"
       }
     },
     {
@@ -996,43 +1014,6 @@
       }
     }
   },
-  "historial": [
-    {
-      "fecha": "2026-12-14",
-      "ranking": null,
-      "afiliados": 1,
-      "alcaldias": 0,
-      "oposicion": 0
-    },
-    {
-      "fecha": "2026-12-20",
-      "ranking": 2266,
-      "afiliados": 5,
-      "alcaldias": 2,
-      "oposicion": 2
-    },
-    {
-      "fecha": "2026-12-21",
-      "ranking": 85,
-      "afiliados": 6,
-      "alcaldias": 3,
-      "oposicion": 2
-    },
-    {
-      "fecha": "2026-12-22",
-      "ranking": 85,
-      "afiliados": 11,
-      "alcaldias": 6,
-      "oposicion": 5
-    },
-    {
-      "fecha": "2026-12-23",
-      "ranking": 85,
-      "afiliados": 12,
-      "alcaldias": 6,
-      "oposicion": 6
-    }
-  ],
   "historial_encuestas": {
     "Fontiveros": [
       {
@@ -1609,5 +1590,42 @@
         }
       }
     ]
-  }
+  },
+  "historial": [
+    {
+      "fecha": "2026-12-14",
+      "ranking": null,
+      "afiliados": 1,
+      "alcaldias": 0,
+      "oposicion": 0
+    },
+    {
+      "fecha": "2026-12-20",
+      "ranking": 2266,
+      "afiliados": 5,
+      "alcaldias": 2,
+      "oposicion": 2
+    },
+    {
+      "fecha": "2026-12-21",
+      "ranking": 85,
+      "afiliados": 6,
+      "alcaldias": 3,
+      "oposicion": 2
+    },
+    {
+      "fecha": "2026-12-22",
+      "ranking": 85,
+      "afiliados": 11,
+      "alcaldias": 6,
+      "oposicion": 5
+    },
+    {
+      "fecha": "2026-12-23",
+      "ranking": 85,
+      "afiliados": 13,
+      "alcaldias": 7,
+      "oposicion": 6
+    }
+  ]
 }
