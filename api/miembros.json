@@ -27,10 +27,10 @@
     "lat": 40.55544,
     "lon": -4.82304,
     "cifras": {
-      "satisfaccion": 91,
-      "vecinos": 144,
+      "satisfaccion": 85,
+      "vecinos": 146,
       "obras": 7,
-      "reputacion": 91,
+      "reputacion": 92,
       "mandatos": 1,
       "comarca": "1.º"
     }
@@ -93,7 +93,7 @@
   },
   {
     "nombre": "Jorgeitor",
-    "cargo": "Afiliado/a",
+    "cargo": "Tesorero",
     "pueblo": "Santa María del Tiétar",
     "estado": "alcaldia",
     "etiqueta": "Alcalde de Santa María del Tiétar",
@@ -101,10 +101,10 @@
     "lat": 40.3042531,
     "lon": -4.5541531,
     "cifras": {
-      "satisfaccion": 65,
-      "vecinos": 588,
-      "obras": 2,
-      "reputacion": 26,
+      "satisfaccion": 78,
+      "vecinos": 591,
+      "obras": 3,
+      "reputacion": 36,
       "mandatos": 0,
       "comarca": "1.º"
     }
@@ -119,10 +119,10 @@
     "lat": 40.5916186,
     "lon": -4.7817538,
     "cifras": {
-      "satisfaccion": 70,
-      "vecinos": 149,
-      "obras": 2,
-      "reputacion": 25,
+      "satisfaccion": 75,
+      "vecinos": 154,
+      "obras": 3,
+      "reputacion": 28,
       "mandatos": 0,
       "comarca": "1.º"
     }
@@ -156,5 +156,15 @@
     "provincia": "Ávila",
     "lat": 40.1557248,
     "lon": -5.2409617
+  },
+  {
+    "nombre": "Héctor",
+    "cargo": "Afiliado/a",
+    "pueblo": "Villanueva de Ávila",
+    "estado": "oposicion",
+    "etiqueta": "En la oposición",
+    "provincia": "Ávila",
+    "lat": 40.3799296,
+    "lon": -4.8211749
   }
 ]

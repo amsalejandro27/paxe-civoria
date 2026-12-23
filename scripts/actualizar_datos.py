@@ -20,6 +20,9 @@ PARTIDO_URL = "https://civoria.es/partido/p_UYa1BA7Cit88"
 DATA = Path(__file__).resolve().parent.parent / "data.json"
 UA = {"User-Agent": "paxe-civoria-web/1.0 (web del partido en Civoria; contacto: repo GitHub)"}
 CARGOS = ["Secretaría general", "Secretaría de organización", "Portavoz", "Comunicación"]
+# Cargos internos que no constan en la ficha de Civoria (p. ej. rangos dados
+# en Civly): pisan el cargo parseado y sobreviven a cada actualización.
+CARGOS_MANUALES = {"Jorgeitor": "Tesorero"}
 
 
 def fetch(url):
@@ -125,6 +128,10 @@ def parsear_miembros(lineas, anteriores):
         prev = anteriores.get(m["nombre"].lower(), {})
         if prev.get("cargo") and (not m["cargo"] or "Fundador" in prev["cargo"]):
             m["cargo"] = prev["cargo"]
+        manual = next((c for n, c in CARGOS_MANUALES.items()
+                       if n.lower() == m["nombre"].lower()), None)
+        if manual:
+            m["cargo"] = manual
         m["cargo"] = m["cargo"] or "Afiliado/a"
         if m["pueblo"] and prev.get("pueblo") == m["pueblo"]:
             m.update(provincia=prev.get("provincia"), lat=prev.get("lat"), lon=prev.get("lon"))
