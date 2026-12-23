@@ -1,0 +1,15 @@
+# Bot de Discord del buzón de encuestas del PAXE.
+# Despliegue: ver bot-discord/README.md (guía paso a paso).
+name = "paxe-buzon-discord"
+main = "worker.js"
+compatibility_date = "2026-12-23"
+workers_dev = true
+
+# Estado del bot (verificados, pendientes). IMPORTANTE: es el MISMO
+# espacio KV que usa el bot de Telegram (bot/wrangler.toml), porque la
+# aprobación se centraliza en Telegram y es ese bot quien lee/escribe
+# las claves discord:*. Copia aquí el mismo id que tienes en
+# bot/wrangler.toml; no crees un espacio nuevo.
+[[kv_namespaces]]
+binding = "BUZON"
+id = "RELLENAR_CON_EL_MISMO_ID_DE_BOT_WRANGLER_TOML"

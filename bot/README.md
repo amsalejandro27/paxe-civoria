@@ -26,6 +26,13 @@ publicó o qué falló. El buzón web con código sigue funcionando igual.
 Comandos: afiliado `/start`, `/quien`, `/cancelar`. Alejandro, además,
 `/verificados` y `/revocar <nombre>` (p. ej. si alguien cambia de cuenta).
 
+Las peticiones de verificación del bot de Discord (`bot-discord/`)
+también llegan a este chat, porque la aprobación se centraliza en
+Telegram: `/verificados` lista los de Telegram y los de Discord, y
+`/revocar-discord <nombre>` quita una verificación de Discord. Para que
+al aprobar/rechazar le llegue el DM al afiliado, este Worker necesita
+el secreto `DISCORD_BOT_TOKEN` (ver `bot-discord/README.md`).
+
 ## Puesta en marcha (una sola vez, ~15 min)
 
 Ningún secreto pasa por el chat: cada uno va directo de donde se crea a

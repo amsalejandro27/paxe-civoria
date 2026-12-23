@@ -1,0 +1,98 @@
+name: Buzón de encuestas (Discord)
+
+# El bot de Discord (bot-discord/worker.js, en Cloudflare) dispara este
+# workflow con repository_dispatch cuando un afiliado verificado manda sus
+# capturas con /encuesta. Solo quien tiene el PAT del bot puede dispararlo,
+# y la identidad del afiliado ya la aprobó Alejandro en Telegram (la
+# aprobación se centraliza ahí): no hay código de un solo uso.
+# Valida con el mismo OCR del buzón web, publica si cuadra y responde al
+# afiliado por DM de Discord si se publicó o qué falló.
+#
+# Secreto necesario en el repo: DISCORD_BOT_TOKEN (el token del bot de
+# Discord, para responder por DM). Las capturas se descargan de las URL de
+# adjuntos de Discord, que caducan: por eso se bajan nada más dispararse.
+# Sin el secreto, este workflow falla al dispararse pero no afecta a la
+# web ni a los otros buzones.
+
+on:
+  repository_dispatch:
+    types: [encuesta-discord]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: buzon-encuestas
+  cancel-in-progress: false
+
+jobs:
+  procesar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Instalar OCR
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq tesseract-ocr tesseract-ocr-spa python3-pil
+
+      - name: Descargar las capturas de Discord
+        env:
+          CAPTURAS: ${{ github.event.client_payload.capturas }}
+        run: |
+          python3 - <<'PYEOF'
+          import os, urllib.parse, urllib.request
+          rutas = []
+          for i, url in enumerate(os.environ["CAPTURAS"].splitlines()):
+              url = url.strip()
+              if not url:
+                  continue
+              # Solo adjuntos de Discord: nada de descargar URL arbitrarias.
+              if urllib.parse.urlparse(url).hostname not in (
+                      "cdn.discordapp.com", "media.discordapp.net"):
+                  raise SystemExit(f"URL no permitida: {url}")
+              destino = f"/tmp/captura{i}.png"
+              req = urllib.request.Request(
+                  url, headers={"user-agent": "paxe-buzon-discord"})
+              with urllib.request.urlopen(req, timeout=60) as r, \
+                      open(destino, "wb") as f:
+                  f.write(r.read())
+              rutas.append(destino)
+          if not rutas:
+              raise SystemExit("Sin capturas que descargar.")
+          with open(os.environ["GITHUB_ENV"], "a") as f:
+              f.write("RUTAS=" + ",".join(rutas) + "\n")
+          print(f"{len(rutas)} captura(s) descargada(s)")
+          PYEOF
+
+      - name: Validar y publicar si cuadra
+        id: procesar
+        env:
+          AFILIADO: ${{ github.event.client_payload.afiliado }}
+          PUEBLO: ${{ github.event.client_payload.pueblo }}
+        run: |
+          set +e
+          python3 scripts/procesar_encuesta.py --publicar --verificado \
+            --imagen "$RUTAS" --pueblo "$PUEBLO" --afiliado "$AFILIADO"
+          echo "codigo=$?" >> "$GITHUB_OUTPUT"
+
+      - name: Publicar el sondeo si validó
+        if: steps.procesar.outputs.codigo == '0'
+        run: |
+          if git diff --quiet -- data.json codigos.json; then
+            echo "Sin cambios que publicar."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data.json codigos.json
+            git commit -m "Encuesta de Discord validada automáticamente"
+            git pull --rebase origin main
+            git push
+          fi
+
+      - name: Responder al afiliado por Discord
+        if: always()
+        env:
+          BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+          USER_ID: ${{ github.event.client_payload.user_id }}
+        run: python3 scripts/notificar_discord.py

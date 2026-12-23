@@ -21,6 +21,11 @@
 //   GITHUB_TOKEN    PAT fino con Contents:write solo en este repo
 //   WEBHOOK_SECRET  cadena aleatoria; Telegram la devuelve en cada llamada
 //   ADMIN_CHAT_ID   chat de Alejandro (el bot se lo dice con /miid)
+//   DISCORD_BOT_TOKEN  token del bot de Discord: las peticiones de
+//                   verificación de Discord llegan a este chat (la
+//                   aprobación se centraliza aquí) y al aprobar/rechazar
+//                   se avisa al afiliado por DM de Discord. Sin él, la
+//                   aprobación funciona igual pero sin ese aviso.
 
 const REPO = "amsalejandro27/paxe-civoria";
 const DATOS_URL = "https://amsalejandro27.github.io/paxe-civoria/data.json";
@@ -76,14 +81,27 @@ async function onMessage(env, msg) {
   if (texto === "/miid") return decir(env, chat, `Tu chat_id es ${chat}`);
 
   if (esAdmin && texto === "/verificados") {
-    const lista = await env.BUZON.list({ prefix: "verificado:" });
-    if (!lista.keys.length) return decir(env, chat, "Nadie verificado todavía.");
-    const lineas = [];
-    for (const k of lista.keys) {
-      const v = JSON.parse(await env.BUZON.get(k.name));
-      lineas.push(`• ${v.nombre} (${v.pueblo})`);
+    const bloques = [];
+    for (const [titulo, prefijo] of [["Telegram", "verificado:"],
+                                     ["Discord", "discord:verificado:"]]) {
+      const lista = await env.BUZON.list({ prefix: prefijo });
+      const lineas = [];
+      for (const k of lista.keys) {
+        const v = JSON.parse(await env.BUZON.get(k.name));
+        lineas.push(`• ${v.nombre} (${v.pueblo})`);
+      }
+      bloques.push(titulo + ":\n" + (lineas.join("\n") || "• nadie todavía"));
     }
-    return decir(env, chat, "Verificados:\n" + lineas.join("\n"));
+    return decir(env, chat, "Verificados\n\n" + bloques.join("\n\n"));
+  }
+  if (esAdmin && texto.startsWith("/revocar-discord ")) {
+    const nombre = texto.slice(17).trim();
+    const otro = await env.BUZON.get("discord:nombre:" + nombre);
+    if (!otro) return decir(env, chat, `«${nombre}» no está verificado en Discord.`);
+    await env.BUZON.delete("discord:verificado:" + otro);
+    await env.BUZON.delete("discord:nombre:" + nombre);
+    await env.BUZON.delete("discord:pendiente:" + otro);
+    return decir(env, chat, `Revocado ${nombre} en Discord.`);
   }
   if (esAdmin && texto.startsWith("/revocar ")) {
     const nombre = texto.slice(9).trim();
@@ -210,6 +228,33 @@ async function onCallback(env, cb) {
     return;
   }
 
+  // Aprobación de una petición llegada por Discord: el estado vive en
+  // las claves discord:* del mismo KV y el aviso al afiliado va por DM
+  // de Discord. La aprobación se centraliza en este chat de Telegram.
+  if (data.startsWith("aprd:") || data.startsWith("recd:")) {
+    if (String(chat) !== String(env.ADMIN_CHAT_ID)) return responder("Solo Alejandro.");
+    const destino = data.slice(5);
+    const pend = await env.BUZON.get("discord:pendiente:" + destino, "json");
+    if (!pend) return responder("Esa petición ya no está pendiente.");
+    await env.BUZON.delete("discord:pendiente:" + destino);
+    if (data.startsWith("aprd:")) {
+      await env.BUZON.put("discord:verificado:" + destino, JSON.stringify(
+        { nombre: pend.nombre, pueblo: pend.pueblo, desde: new Date().toISOString() }));
+      await env.BUZON.put("discord:nombre:" + pend.nombre, String(destino));
+      await avisarDiscord(env, destino,
+        `✅ Ya estás verificado como **${pend.nombre}** (${pend.pueblo}). ` +
+        `Manda las capturas de la encuesta de tu pueblo con el comando ` +
+        "`/encuesta` cuando quieras.");
+      await responder(`Aprobado ${pend.nombre} (Discord)`);
+      return decir(env, chat, `✅ ${pend.nombre} (${pend.pueblo}) verificado en Discord.`);
+    }
+    await avisarDiscord(env, destino,
+      "Tu petición de verificación no ha sido aprobada. Habla con " +
+      "Alejandro si crees que es un error.");
+    await responder("Rechazado");
+    return decir(env, chat, `❌ Petición de ${pend.nombre} (Discord) rechazada.`);
+  }
+
   if (data.startsWith("apr:") || data.startsWith("rec:")) {
     if (String(chat) !== String(env.ADMIN_CHAT_ID)) return responder("Solo Alejandro.");
     const destino = data.slice(4);
@@ -276,4 +321,26 @@ async function dispararWorkflow(env, payload) {
   });
   if (!r.ok) console.log("dispatch", r.status, await r.text());
   return r.status === 204;
+}
+
+// Aviso por DM de Discord al afiliado aprobado/rechazado. Mejor esfuerzo:
+// si falta el token o tiene los DM cerrados, la aprobación vale igual y
+// puede comprobarlo con /quien en Discord.
+async function avisarDiscord(env, userId, texto) {
+  if (!env.DISCORD_BOT_TOKEN) return;
+  const cab = { authorization: "Bot " + env.DISCORD_BOT_TOKEN,
+                "content-type": "application/json" };
+  try {
+    const r = await fetch("https://discord.com/api/v10/users/@me/channels", {
+      method: "POST", headers: cab,
+      body: JSON.stringify({ recipient_id: String(userId) }),
+    });
+    const canal = await r.json().catch(() => ({}));
+    if (!canal.id) return console.log("discord DM canal", r.status);
+    await fetch(`https://discord.com/api/v10/channels/${canal.id}/messages`, {
+      method: "POST", headers: cab,
+      body: JSON.stringify({ content: texto.slice(0, 2000),
+                             allowed_mentions: { parse: [] } }),
+    });
+  } catch (e) { console.log("discord DM", e); }
 }
