@@ -42,6 +42,29 @@
   .btn.secundario{background:#fff}
   .btn:disabled{opacity:.55;cursor:wait;transform:none;box-shadow:none}
   .campo-grupo{margin-bottom:1.3rem}
+  /* Selector de pueblo con buscador: escala a decenas de pueblos */
+  .sel-pueblo{position:relative}
+  .sel-pueblo input{width:100%;min-height:48px;padding-right:2.8rem;font-size:1rem}
+  .sel-pueblo .sel-flecha{position:absolute;top:0;right:0;width:48px;height:48px;border:0;
+    background:transparent;cursor:pointer;color:var(--ink);font-size:1rem;line-height:1;
+    display:grid;place-items:center;transition:transform .15s ease}
+  .sel-pueblo.abierto .sel-flecha{transform:rotate(180deg)}
+  .sel-lista{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:30;margin:0;
+    padding:.4rem;list-style:none;background:#fff;border:2px solid var(--ink);border-radius:14px;
+    box-shadow:0 18px 40px rgba(10,36,24,.22);max-height:min(340px,60vh);overflow-y:auto;
+    overscroll-behavior:contain}
+  .sel-lista[hidden]{display:none}
+  .sel-grupo{font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;
+    color:#4d7c0f;padding:.65rem .7rem .3rem}
+  .sel-opcion{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;
+    padding:.6rem .7rem;border-radius:10px;cursor:pointer;font-weight:700;min-height:44px}
+  .sel-opcion .sel-meta{font-size:.8rem;font-weight:700;color:var(--muted);white-space:nowrap}
+  .sel-opcion.activa{background:rgba(184,230,46,.28)}
+  .sel-opcion[aria-selected="true"]{background:var(--lime-soft)}
+  .sel-opcion[aria-selected="true"] .sel-nombre::after{content:" ✓";color:#4d7c0f;font-weight:900}
+  .sel-opcion.inactiva{cursor:default;color:var(--muted)}
+  .sel-opcion.inactiva.activa{background:transparent}
+  .sel-vacio{padding:.8rem .7rem;color:var(--muted);font-weight:700}
   .valor-grande{font-family:var(--serif);font-weight:900;font-size:clamp(2.4rem,6vw,4rem);line-height:1;color:#4d7c0f}
   .valor-grande small{font-size:1.1rem;color:var(--muted);font-family:var(--sans);font-weight:800}
 
@@ -224,8 +247,8 @@
       <div class="grid-2">
         <div>
           <div class="campo-grupo">
-            <label class="campo" for="pactoPueblo">Pueblo</label>
-            <select id="pactoPueblo"><option value="">Cargando pueblos…</option></select>
+            <label class="campo" for="pactoPuebloInput">Pueblo</label>
+            <div class="sel-pueblo" id="pactoPueblo"></div>
             <p class="nota" id="pactoNota"></p>
           </div>
           <div id="pactoDeslizadores"><p class="cargando">Cargando fuerzas…</p></div>
@@ -266,8 +289,8 @@
         <span class="sello-estimacion">Estimación no oficial donde no sea real</span>
       </div>
       <div class="campo-grupo" style="max-width:420px">
-        <label class="campo" for="sondeoPueblo">Pueblo</label>
-        <select id="sondeoPueblo"><option value="">Cargando pueblos…</option></select>
+        <label class="campo" for="sondeoPuebloInput">Pueblo</label>
+        <div class="sel-pueblo" id="sondeoPueblo"></div>
       </div>
       <p class="aviso-dato" id="sondeoAviso" hidden></p>
       <div id="sondeoBarras"><p class="cargando">Cargando sondeo…</p></div>
@@ -290,8 +313,8 @@
       <div class="grid-2">
         <div>
           <div class="campo-grupo">
-            <label class="campo" for="simPueblo">Pueblo</label>
-            <select id="simPueblo"><option value="">Pueblo genérico (rivales de ejemplo)</option></select>
+            <label class="campo" for="simPuebloInput">Pueblo</label>
+            <div class="sel-pueblo" id="simPueblo"></div>
             <p class="nota" id="simNota"></p>
           </div>
           <div class="campo-grupo">
@@ -491,6 +514,7 @@
 <script>
 window.PAXE_I18N_EXTRA = {
   gl: {
+    'Con encuesta reciente':'Con enquisa recente','Alcaldías sin encuesta':'Alcaldías sen enquisa','Oposición sin encuesta':'Oposición sen enquisa','Otros pueblos':'Outros pobos','Busca un pueblo…':'Busca un pobo…','sin encuesta todavía':'sen enquisa aínda','encuesta':'enquisa','Ningún pueblo coincide con tu búsqueda':'Ningún pobo coincide coa túa busca','Mostrar pueblos':'Mostrar pobos','Pueblo genérico (rivales de ejemplo)':'Pobo xenérico (rivais de exemplo)',
     'Buzón de encuestas':'Caixa de enquisas','Enviar encuesta':'Enviar enquisa','Tu código de afiliado':'O teu código de afiliado','Captura de la encuesta':'Captura da enquisa','Automático · con validación':'Automático · con validación','Arrastra tus capturas aquí':'Arrastra as túas capturas aquí','pégalas con Ctrl+V o pulsa para elegirlas de tu dispositivo':'pégalas con Ctrl+V ou preme para elixilas do teu dispositivo','Capturas de la encuesta':'Capturas da enquisa','Abrir el buzón en GitHub':'Abrir a caixa en GitHub','Copiar la siguiente captura':'Copiar a seguinte captura','Descargar las capturas':'Descargar as capturas','Cambiar':'Cambiar','Quitar':'Quitar',
     'Herramientas':'Ferramentas','para decidir':'para decidir','Pactómetro':'Pactómetro',
     'Sondeo semanal':'Sondaxe semanal','Simulador':'Simulador',
@@ -506,6 +530,7 @@ window.PAXE_I18N_EXTRA = {
     'Elecciones autonómicas':'Eleccións autonómicas','Pueblo':'Pobo'
   },
   ca: {
+    'Con encuesta reciente':'Amb enquesta recent','Alcaldías sin encuesta':'Alcaldies sense enquesta','Oposición sin encuesta':'Oposició sense enquesta','Otros pueblos':'Altres pobles','Busca un pueblo…':'Cerca un poble…','sin encuesta todavía':'sense enquesta encara','encuesta':'enquesta','Ningún pueblo coincide con tu búsqueda':'Cap poble coincideix amb la teua cerca','Mostrar pueblos':'Mostrar pobles','Pueblo genérico (rivales de ejemplo)':'Poble genèric (rivals d\'exemple)',
     'Buzón de encuestas':'Bústia d\'enquestes','Enviar encuesta':'Enviar enquesta','Tu código de afiliado':'El teu codi d\'afiliat','Captura de la encuesta':'Captura de l\'enquesta','Automático · con validación':'Automàtic · amb validació','Arrastra tus capturas aquí':'Arrossega les teues captures ací','pégalas con Ctrl+V o pulsa para elegirlas de tu dispositivo':'enganxa-les amb Ctrl+V o prem per triar-les del teu dispositiu','Capturas de la encuesta':'Captures de l\'enquesta','Abrir el buzón en GitHub':'Obrir la bústia a GitHub','Copiar la siguiente captura':'Copiar la següent captura','Descargar las capturas':'Descarregar les captures','Cambiar':'Canviar','Quitar':'Treure',
     'Herramientas':'Eines','para decidir':'per decidir','Pactómetro':'Pactòmetre',
     'Sondeo semanal':'Sondeig setmanal','Simulador':'Simulador',
@@ -521,6 +546,7 @@ window.PAXE_I18N_EXTRA = {
     'Elecciones autonómicas':'Eleccions autonòmiques','Pueblo':'Poble'
   },
   va: {
+    'Con encuesta reciente':'Amb enquesta recent','Alcaldías sin encuesta':'Alcaldies sense enquesta','Oposición sin encuesta':'Oposició sense enquesta','Otros pueblos':'Atres pobles','Busca un pueblo…':'Busca un poble…','sin encuesta todavía':'sense enquesta encara','encuesta':'enquesta','Ningún pueblo coincide con tu búsqueda':'Cap poble coincidix amb la teua busca','Mostrar pueblos':'Mostrar pobles','Pueblo genérico (rivales de ejemplo)':'Poble genèric (rivals d\'exemple)',
     'Buzón de encuestas':'Bústia d\'enquestes','Enviar encuesta':'Enviar enquesta','Tu código de afiliado':'El teu codi d\'afiliat','Captura de la encuesta':'Captura de l\'enquesta','Automático · con validación':'Automàtic · amb validació','Arrastra tus capturas aquí':'Arrossega les teues captures ací','pégalas con Ctrl+V o pulsa para elegirlas de tu dispositivo':'enganxa-les amb Ctrl+V o prem per triar-les del teu dispositiu','Capturas de la encuesta':'Captures de l\'enquesta','Abrir el buzón en GitHub':'Obrir la bústia a GitHub','Copiar la siguiente captura':'Copiar la següent captura','Descargar las capturas':'Descarregar les captures','Cambiar':'Canviar','Quitar':'Treure',
     'Herramientas':'Ferramentes','para decidir':'per a decidir','Pactómetro':'Pactòmetre',
     'Sondeo semanal':'Sondeig setmanal','Simulador':'Simulador',
@@ -537,6 +563,7 @@ window.PAXE_I18N_EXTRA = {
     'Elecciones autonómicas':'Eleccions autonòmiques','Pueblo':'Poble'
   },
   eu: {
+    'Con encuesta reciente':'Inkesta berriarekin','Alcaldías sin encuesta':'Alkatetzak inkestarik gabe','Oposición sin encuesta':'Oposizioa inkestarik gabe','Otros pueblos':'Beste herri batzuk','Busca un pueblo…':'Bilatu herri bat…','sin encuesta todavía':'oraindik inkestarik gabe','encuesta':'inkesta','Ningún pueblo coincide con tu búsqueda':'Herri bat ere ez dator bat zure bilaketarekin','Mostrar pueblos':'Erakutsi herriak','Pueblo genérico (rivales de ejemplo)':'Herri generikoa (adibidezko arerioak)',
     'Buzón de encuestas':'Inkesta-postontzia','Enviar encuesta':'Bidali inkesta','Tu código de afiliado':'Zure afiliatu-kodea','Captura de la encuesta':'Inkestaren pantaila-argazkia','Automático · con validación':'Automatikoa · baliozkotzearekin','Arrastra tus capturas aquí':'Arrastatu zure pantaila-argazkiak hona','pégalas con Ctrl+V o pulsa para elegirlas de tu dispositivo':'itsatsi Ctrl+V-rekin edo sakatu gailutik aukeratzeko','Capturas de la encuesta':'Inkestaren pantaila-argazkiak','Abrir el buzón en GitHub':'Ireki postontzia GitHuben','Copiar la siguiente captura':'Kopiatu hurrengo pantaila-argazkia','Descargar las capturas':'Deskargatu pantaila-argazkiak','Cambiar':'Aldatu','Quitar':'Kendu',
     'Herramientas':'Tresnak','para decidir':'erabakitzeko','Pactómetro':'Itun-neurgailua',
     'Sondeo semanal':'Asteko inkesta','Simulador':'Simulatzailea',
@@ -591,6 +618,189 @@ window.PAXE_I18N_EXTRA = {
       .filter(p => fuerzasDe(p));
   }
 
+  /* Catálogo de pueblos para los selectores, desde data.json: sondeos +
+     fuerzas + miembros. Agrupado para escalar a decenas de pueblos:
+     con encuesta reciente primero, luego alcaldías y oposición sin
+     encuesta (visibles pero no elegibles hasta que un compañero suba
+     su encuesta por el buzón; entonces pasan solos al primer grupo),
+     orden alfabético dentro de cada grupo. */
+  function catalogoPueblos(){
+    const estados = {};
+    (DATOS?.miembros || []).forEach(m => {
+      if (!m.pueblo) return;
+      if (m.estado === 'alcaldia' || !estados[m.pueblo]) estados[m.pueblo] = m.estado;
+    });
+    const nombres = new Set([...Object.keys(DATOS?.sondeos || {}),
+                             ...Object.keys(DATOS?.fuerzas || {}),
+                             ...Object.keys(estados)]);
+    const grupos = [
+      {titulo:'Con encuesta reciente', pueblos:[]},
+      {titulo:'Alcaldías sin encuesta', pueblos:[]},
+      {titulo:'Oposición sin encuesta', pueblos:[]},
+      {titulo:'Otros pueblos', pueblos:[]}
+    ];
+    nombres.forEach(nombre => {
+      const sondeo = DATOS?.sondeos?.[nombre];
+      const conEncuesta = !!sondeo?.partidos?.length;
+      const usable = !!fuerzasDe(nombre);
+      const fecha = conEncuesta ? sondeo.fecha : DATOS?.fuerzas?.[nombre]?.fecha;
+      const grupo = conEncuesta ? 0
+        : estados[nombre] === 'alcaldia' ? 1
+        : estados[nombre] === 'oposicion' ? 2 : 3;
+      grupos[grupo].pueblos.push({
+        nombre, activo: usable,
+        meta: usable
+          ? (fecha ? 'encuesta · ' + fecha : '')
+          : 'sin encuesta todavía'
+      });
+    });
+    grupos.forEach(g => g.pueblos.sort((a,b) => a.nombre.localeCompare(b.nombre, 'es')));
+    return grupos.filter(g => g.pueblos.length);
+  }
+
+  /* Selector de pueblo con buscador (combobox): teclea para filtrar sin
+     acentos, flechas + Intro para elegir, Esc para cerrar. */
+  function crearSelectorPueblo(id){
+    const caja = $(id);
+    caja.innerHTML =
+      '<input type="text" id="' + id + 'Input" role="combobox" aria-expanded="false" ' +
+        'aria-controls="' + id + 'Lista" aria-autocomplete="list" autocomplete="off" ' +
+        'spellcheck="false" placeholder="Busca un pueblo…">' +
+      '<button type="button" class="sel-flecha" tabindex="-1" aria-label="Mostrar pueblos">▾</button>' +
+      '<ul class="sel-lista" id="' + id + 'Lista" role="listbox" hidden></ul>';
+    const input = caja.querySelector('input');
+    const flecha = caja.querySelector('.sel-flecha');
+    const lista = caja.querySelector('.sel-lista');
+    let grupos = [], especial = null, valor = '', etiqueta = '';
+    let abierto = false, activa = -1, visibles = [];
+    const oyentes = [];
+    const normalizarTxt = t => String(t || '').toLowerCase()
+      .normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+
+    function items(){
+      const todos = [];
+      if (especial) todos.push({...especial, grupo:''});
+      grupos.forEach(g => g.pueblos.forEach(p =>
+        todos.push({valor:p.nombre, nombre:p.nombre, meta:p.meta,
+                    activo:p.activo, grupo:g.titulo})));
+      return todos;
+    }
+    function pintar(consulta){
+      const q = normalizarTxt(consulta).trim();
+      visibles = items().filter(it => !q || normalizarTxt(it.nombre).includes(q));
+      let html = '', grupoPrevio = null;
+      visibles.forEach((it, i) => {
+        if (it.grupo && it.grupo !== grupoPrevio){
+          html += '<li class="sel-grupo" role="presentation">' + esc(it.grupo) + '</li>';
+          grupoPrevio = it.grupo;
+        }
+        html += '<li class="sel-opcion' + (it.activo ? '' : ' inactiva') + '"' +
+          ' role="option" id="' + id + 'Op' + i + '" data-indice="' + i + '"' +
+          ' aria-selected="' + String(it.valor === valor) + '"' +
+          (it.activo ? '' : ' aria-disabled="true"') + '>' +
+          '<span class="sel-nombre">' + esc(it.nombre) + '</span>' +
+          (it.meta ? '<span class="sel-meta">' + esc(it.meta) + '</span>' : '') +
+          '</li>';
+      });
+      lista.innerHTML = html ||
+        '<li class="sel-vacio">Ningún pueblo coincide con tu búsqueda</li>';
+      lista.querySelectorAll('.sel-opcion').forEach(li => {
+        li.addEventListener('mousedown', ev => {
+          ev.preventDefault();
+          const it = visibles[Number(li.dataset.indice)];
+          if (it?.activo) elegir(it);
+        });
+        li.addEventListener('mousemove', () => marcar(Number(li.dataset.indice)));
+      });
+      const sel = visibles.findIndex(it => it.valor === valor && it.activo);
+      marcar(sel >= 0 ? sel : visibles.findIndex(it => it.activo));
+    }
+    function marcar(i){
+      activa = i;
+      lista.querySelectorAll('.sel-opcion').forEach(li =>
+        li.classList.toggle('activa', Number(li.dataset.indice) === i));
+      if (i >= 0){
+        input.setAttribute('aria-activedescendant', id + 'Op' + i);
+        lista.querySelector('#' + id + 'Op' + i)
+          ?.scrollIntoView({block:'nearest'});
+      } else input.removeAttribute('aria-activedescendant');
+    }
+    function abrir(consulta){
+      abierto = true;
+      caja.classList.add('abierto');
+      input.setAttribute('aria-expanded', 'true');
+      lista.hidden = false;
+      pintar(consulta || '');
+    }
+    function cerrar(restaurar){
+      abierto = false;
+      caja.classList.remove('abierto');
+      input.setAttribute('aria-expanded', 'false');
+      lista.hidden = true;
+      if (restaurar !== false) input.value = etiqueta;
+    }
+    function elegir(it){
+      valor = it.valor;
+      etiqueta = it.nombre;
+      input.value = etiqueta;
+      cerrar(false);
+      oyentes.forEach(fn => fn(valor));
+    }
+    function mover(paso){
+      if (!abierto){ abrir(''); return; }
+      let i = activa;
+      for (let n = 0; n < visibles.length; n++){
+        i = (i + paso + visibles.length) % visibles.length;
+        if (visibles[i].activo) break;
+      }
+      if (visibles[i]?.activo) marcar(i);
+    }
+    input.addEventListener('focus', () => { abrir(''); input.select(); });
+    input.addEventListener('click', () => { if (!abierto) abrir(''); });
+    input.addEventListener('input', () => abrir(input.value));
+    input.addEventListener('blur', () => setTimeout(() => cerrar(), 120));
+    input.addEventListener('keydown', ev => {
+      if (ev.key === 'ArrowDown'){ ev.preventDefault(); mover(1); }
+      else if (ev.key === 'ArrowUp'){ ev.preventDefault(); mover(-1); }
+      else if (ev.key === 'Enter'){
+        if (abierto && visibles[activa]?.activo){
+          ev.preventDefault(); elegir(visibles[activa]);
+        }
+      }
+      else if (ev.key === 'Escape'){ cerrar(); }
+      else if (ev.key === 'Tab'){ cerrar(); }
+    });
+    flecha.addEventListener('mousedown', ev => {
+      ev.preventDefault();
+      if (abierto) cerrar();
+      else { input.focus(); }
+    });
+    document.addEventListener('click', ev => {
+      if (abierto && !caja.contains(ev.target)) cerrar();
+    });
+    return {
+      get valor(){ return valor; },
+      alCambiar(fn){ oyentes.push(fn); },
+      cargar(nuevosGrupos, opcionEspecial, valorInicial){
+        grupos = nuevosGrupos || [];
+        especial = opcionEspecial || null;
+        const todos = items();
+        const inicial = todos.find(it => it.valor === valorInicial && it.activo)
+          || todos.find(it => it.activo);
+        if (inicial){ valor = inicial.valor; etiqueta = inicial.nombre; }
+        input.value = etiqueta;
+        if (abierto) pintar('');
+      },
+      fijar(nuevoValor){
+        const it = items().find(x => x.valor === nuevoValor);
+        if (it){ valor = it.valor; etiqueta = it.nombre; input.value = etiqueta; }
+      }
+    };
+  }
+  const selPacto = crearSelectorPueblo('pactoPueblo');
+  const selSondeo = crearSelectorPueblo('sondeoPueblo');
+  const selSim = crearSelectorPueblo('simPueblo');
+
   /* ---------- Pestañas ---------- */
   const tabs = Array.from(document.querySelectorAll('.tab[data-panel]'));
   function mostrarPanel(id, moverFoco){
@@ -628,7 +838,7 @@ window.PAXE_I18N_EXTRA = {
     })));
     pacto.origen = pacto.partidos.map(p => ({...p}));
     pacto.coalicion = new Set();
-    $('pactoPueblo').value = pueblo;
+    selPacto.fijar(pueblo);
     $('pactoNota').textContent = nota || '';
     pintarDeslizadores();
     actualizarPactometro();
@@ -919,9 +1129,9 @@ window.PAXE_I18N_EXTRA = {
        sondeo.remitente ? 'Enviada por ' + sondeo.remitente + '.' : '',
        sondeo.nota || ''].join(' ').trim();
   }
-  $('sondeoPueblo').addEventListener('change', e => pintarSondeo(e.target.value));
+  selSondeo.alCambiar(pueblo => pintarSondeo(pueblo));
   $('sondeoAlPactometro').addEventListener('click', () => {
-    const pueblo = $('sondeoPueblo').value;
+    const pueblo = selSondeo.valor;
     const vigente = fuerzasDe(pueblo);
     if (!vigente) return;
     cargarPactometro(pueblo, vigente.partidos, vigente.pleno,
@@ -944,7 +1154,7 @@ window.PAXE_I18N_EXTRA = {
   }
   // Rivales reales del pueblo elegido en el simulador (última encuesta).
   function simRivales(){
-    const pueblo = $('simPueblo')?.value;
+    const pueblo = selSim.valor;
     if (!pueblo || !DATOS) return null;
     const vigente = fuerzasDe(pueblo);
     if (!vigente) return null;
@@ -996,7 +1206,7 @@ window.PAXE_I18N_EXTRA = {
   }
   ['simPleno','simReparto','simVoto'].forEach(id =>
     $(id).addEventListener('input', pintarSimulador));
-  $('simPueblo').addEventListener('change', () => {
+  selSim.alCambiar(() => {
     const real = simRivales();
     if (real) $('simVoto').value = real.votoPropio;
     pintarSimulador();
@@ -1408,21 +1618,23 @@ window.PAXE_I18N_EXTRA = {
 
   window.PAXE.datos().then(datos => {
     DATOS = datos;
-    const pueblos = pueblosConFuerzas();
-    const opciones = pueblos
-      .map(p => `<option value="${esc(p)}">${esc(p)}</option>`).join('');
-    $('pactoPueblo').innerHTML = opciones;
-    $('pactoPueblo').addEventListener('change', e => {
-      const f = fuerzasDe(e.target.value);
-      if (f) cargarPactometro(e.target.value, f.partidos, f.pleno, f.nota);
+    const catalogo = catalogoPueblos();
+    const porDefecto = pueblosConFuerzas().includes('Fontiveros')
+      ? 'Fontiveros' : pueblosConFuerzas()[0];
+    selPacto.cargar(catalogo, null, porDefecto);
+    selPacto.alCambiar(pueblo => {
+      const f = fuerzasDe(pueblo);
+      if (f) cargarPactometro(pueblo, f.partidos, f.pleno, f.nota);
     });
-    if (pueblos.length) {
-      const f = fuerzasDe(pueblos[0]);
-      cargarPactometro(pueblos[0], f.partidos, f.pleno, f.nota);
+    if (porDefecto) {
+      const f = fuerzasDe(porDefecto);
+      cargarPactometro(porDefecto, f.partidos, f.pleno, f.nota);
     }
-    $('sondeoPueblo').innerHTML = opciones;
-    if (pueblos.length) pintarSondeo(pueblos[0]);
-    $('simPueblo').innerHTML = '<option value="">Pueblo genérico (rivales de ejemplo)</option>' + opciones;
+    selSondeo.cargar(catalogo, null, porDefecto);
+    if (porDefecto) pintarSondeo(porDefecto);
+    selSim.cargar(catalogo,
+      {valor:'', nombre:'Pueblo genérico (rivales de ejemplo)', meta:'', activo:true},
+      '');
     pintarComparador();
   }).catch(() => {
     const aviso = '<div class="error-caja">No se han podido cargar los datos del partido (data.json). Recarga la página en un momento; el simulador, la calculadora y el calendario siguen funcionando.</div>';
