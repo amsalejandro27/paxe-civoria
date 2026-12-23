@@ -872,7 +872,7 @@ details p{color:var(--muted);line-height:1.6;margin-top:.6rem}
         <div id="mapaSvg" role="application" aria-label="Mapa vectorial de España con la presencia del PAXE"></div>
         <div class="mapa-tooltip" id="mapaTooltip" role="status"></div>
         <p class="nota" style="color:#8fa184;margin-top:.8rem">Base cartográfica del Instituto Geográfico Nacional (CC BY 4.0) vía es-atlas;
-          comarcas agrarias del Ministerio de Agricultura. Canarias desplazada en el recuadro.</p>
+          comarcas agrarias del Ministerio de Agricultura, con los nombres de la Diputación en Ávila. Canarias desplazada en el recuadro.</p>
       </div>
       <div class="mapa-lado" id="mapaLado"></div>
       <div style="margin-top:1.4rem">
@@ -1512,7 +1512,7 @@ async function renderMapa(d){
   try {
     [topo, comarcasGeo] = await Promise.all([
       fetch('https://cdn.jsdelivr.net/npm/es-atlas@0.6.0/es/provinces.json').then(r => r.json()),
-      fetch('assets/comarcas.json?v=3').then(r => r.json()).catch(() => null)
+      fetch('assets/comarcas.json?v=4').then(r => r.json()).catch(() => null)
     ]);
   } catch(e){
     cont.innerHTML = '<p style="color:#cfdcc4;padding:2rem">El mapa no ha podido cargar; usa las tarjetas de provincias.</p>';
@@ -1616,7 +1616,8 @@ async function renderMapa(d){
     if (gComarcas.style('display') !== 'none'){
       const comarcas = [];
       gComarcas.selectAll('text.comarca-nombre').each(function(c){
-        comarcas.push({el:this, cx:c._cx, cy:c._cy, texto:c.properties.name, px:12,
+        comarcas.push({el:this, cx:c._cx, cy:c._cy, px:12,
+          texto:c.properties.name.length > 24 ? c.properties.name.split(' y ').sort((a,b) => b.length - a.length)[0] : c.properties.name,
           centrado:true, prioridad:c._area || 0});
       });
       // Con el mapa muy alejado los nombres de comarca solo estorban
@@ -1863,7 +1864,17 @@ async function renderMapa(d){
         .attr('text-anchor','middle').attr('font-weight',800)
         .attr('fill','#f3d98b').attr('paint-order','stroke')
         .attr('stroke','rgba(6,26,16,.9)')
-        .text(c => c.properties.name)
+        .each(function(c){
+          const nombre = c.properties.name;
+          const lineas = nombre.length > 24 && nombre.includes(' y ')
+            ? [nombre.slice(0, nombre.indexOf(' y ') + 2), nombre.slice(nombre.indexOf(' y ') + 3)]
+            : [nombre];
+          const sel = d3.select(this);
+          lineas.forEach((linea, i) => sel.append('tspan')
+            .attr('x', c._cx)
+            .attr('dy', i === 0 ? (lineas.length > 1 ? '-.55em' : '.35em') : '1.15em')
+            .text(linea));
+        })
         .on('mousemove', (ev, c) => mostrarTooltip(ev,
           `<b>${esc(c.properties.name)}</b><br><small>Pulsa para acercar la comarca</small>`))
         .on('mouseleave', ocultarTooltip)
@@ -2570,7 +2581,7 @@ const CODIGOS = {'Álava':'01','Albacete':'02','Alicante':'03','Almería':'04','
   try {
     topo = await (await fetch(
       'https://cdn.jsdelivr.net/npm/es-atlas@0.6.0/es/municipalities.json')).json();
-    comarcas = await (await fetch('assets/comarcas.json')).json();
+    comarcas = await (await fetch('assets/comarcas.json?v=4')).json();
   } catch (e) {
     nota.textContent = 'No se pudo cargar el mapa provincial ahora mismo.';
     return;
