@@ -65,6 +65,18 @@
    "pueblo": "Candeleda",
    "hash": "276e127e43acc8bd47959c25675498d10cbeccb3d8dbb115bd82c44cf4af1f25",
    "restantes": 50
+  },
+  {
+   "nombre": "Tuco Salamanca",
+   "pueblo": "Valle de Sedano",
+   "hash": "985202fbfc7ded737a1c1230a88bd6481646062139aae0c96d97a3f21ebbbb3f",
+   "restantes": 50
+  },
+  {
+   "nombre": "Héctor",
+   "pueblo": "Villanueva de Ávila",
+   "hash": "670e831a5b22ac5ce447cef396b05a74480fb77c3a672ac03e978e5e38c3462b",
+   "restantes": 50
   }
  ]
 }
