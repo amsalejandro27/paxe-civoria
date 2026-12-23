@@ -1,20 +1,44 @@
 {
  "publicaciones": [
   {
+   "cuenta": "@laalmena",
+   "enlace": "https://civly.es/p/11daea52-52bf-47a0-b02d-2c63e2331d07",
+   "fecha": "2026-12-23",
+   "imagen": "assets/red-tolbanos.jpg",
+   "red": "Civly",
+   "texto": "🌾 Tolbaños, primera de su comarca\nIsabel I suma 3 obras y 62 de satisfacción en un pueblo de 89 vecinos. Gobierno municipalista, resultados que se ven.\n#Tolbaños #PAXE #Civoria #Ávila #MundoRural"
+  },
+  {
+   "cuenta": "@paxe_es",
+   "enlace": "https://civly.es/p/3275ac16-3d0f-4ca2-bb04-38bd56d456a3",
+   "fecha": "2026-12-23",
+   "imagen": "assets/red-ya-somos-11.jpg",
+   "red": "Civly",
+   "texto": "💚🇪🇸 Ya somos 11\nDVargasss, nuevo portavoz en Ávila capital. Bomboclat se suma en Arévalo y Mesi en Candeleda. 11 afiliados, 6 alcaldías y 5 en la oposición.\nÁvila, en el mapa.\n#PAXE #Civoria #Ávila #Municipalismo"
+  },
+  {
+   "cuenta": "@paxe_es",
+   "enlace": "https://civly.es/p/81d80320-5c59-4bf5-9ef5-239f315e0378",
+   "fecha": "2026-12-23",
+   "imagen": "assets/red-autonomicas.jpg",
+   "red": "Civly",
+   "texto": "🏛️ Hoy votamos en Castilla y León y en Galicia\namsalejandro27 y Laplace, a procuradores por Ávila. Boloncho, por Ourense. De los pueblos a los parlamentos: vivienda, transporte y mundo rural. A las 21:00, a votar.\n#PAXE #Civoria #Ávila #CastillaYLeón #Galicia"
+  },
+  {
+   "cuenta": "@amsalejandro27",
+   "enlace": "https://civly.es/p/27d806d5-7c73-43c7-a865-150d55e3a3d2",
+   "fecha": "2026-12-23",
+   "imagen": "assets/red-autonomicas.jpg",
+   "red": "Civly",
+   "texto": "⚔️ Hoy, a asaltar las Cortes de Castilla y León\nEsta noche a las 21:00, autonómicas. Laplace y yo nos presentamos a procuradores por Ávila con el PAXE, y Boloncho por Ourense en Galicia. Vivienda, transporte y mundo rural. 💚🇪🇸 Ávila, en el mapa.\n#PAXE #Civoria #Ávila #CastillaYLeón"
+  },
+  {
    "cuenta": "@aytofontiveros",
    "enlace": "https://civly.es/p/41bdcd4b-0dbc-4102-bcbd-7e032ff6d593",
    "fecha": "2026-12-22",
    "imagen": "",
    "red": "Civly",
    "texto": "Fontiveros termina su nuevo barrio residencial. Vivienda para que los jóvenes se queden: compromiso cumplido.\n#Fontiveros #Civoria #Ávila #Vivienda"
-  },
-  {
-   "cuenta": "@paxe_es",
-   "enlace": "https://civly.es/p/c6cd01bb-5bfd-4ec7-b846-4179b37948da",
-   "fecha": "2026-12-21",
-   "imagen": "",
-   "red": "Civly",
-   "texto": "El PAXE suma su tercera alcaldía: San Martín del Pimpollar. 6 afiliados, 3 alcaldías y presencia en Ávila capital y Allariz."
   },
   {
    "cuenta": "@paxe_es",
@@ -105,36 +129,12 @@
    "texto": "🏛️ Gracias, Anotop At\nNuestro primer concejal en Ávila capital deja la política. Gracias por abrir camino en la capital: la puerta del PAXE queda abierta.\n#PAXE #Civoria #Ávila"
   },
   {
-   "cuenta": "@laalmena",
-   "enlace": "https://civly.es/p/11daea52-52bf-47a0-b02d-2c63e2331d07",
-   "fecha": "2026-12-23",
-   "imagen": "assets/red-tolbanos.jpg",
-   "red": "Civly",
-   "texto": "🌾 Tolbaños, primera de su comarca\nIsabel I suma 3 obras y 62 de satisfacción en un pueblo de 89 vecinos. Gobierno municipalista, resultados que se ven.\n#Tolbaños #PAXE #Civoria #Ávila #MundoRural"
-  },
-  {
    "cuenta": "@paxe_es",
-   "enlace": "https://civly.es/p/3275ac16-3d0f-4ca2-bb04-38bd56d456a3",
-   "fecha": "2026-12-23",
-   "imagen": "assets/red-ya-somos-11.jpg",
+   "enlace": "https://civly.es/p/c6cd01bb-5bfd-4ec7-b846-4179b37948da",
+   "fecha": "2026-12-21",
+   "imagen": "",
    "red": "Civly",
-   "texto": "💚🇪🇸 Ya somos 11\nDVargasss, nuevo portavoz en Ávila capital. Bomboclat se suma en Arévalo y Mesi en Candeleda. 11 afiliados, 6 alcaldías y 5 en la oposición.\nÁvila, en el mapa.\n#PAXE #Civoria #Ávila #Municipalismo"
-  },
-  {
-   "cuenta": "@paxe_es",
-   "enlace": "https://civly.es/p/81d80320-5c59-4bf5-9ef5-239f315e0378",
-   "fecha": "2026-12-23",
-   "imagen": "assets/red-autonomicas.jpg",
-   "red": "Civly",
-   "texto": "🏛️ Hoy votamos en Castilla y León y en Galicia\namsalejandro27 y Laplace, a procuradores por Ávila. Boloncho, por Ourense. De los pueblos a los parlamentos: vivienda, transporte y mundo rural. A las 21:00, a votar.\n#PAXE #Civoria #Ávila #CastillaYLeón #Galicia"
-  },
-  {
-   "cuenta": "@amsalejandro27",
-   "enlace": "https://civly.es/p/27d806d5-7c73-43c7-a865-150d55e3a3d2",
-   "fecha": "2026-12-23",
-   "imagen": "assets/red-autonomicas.jpg",
-   "red": "Civly",
-   "texto": "⚔️ Hoy, a asaltar las Cortes de Castilla y León\nEsta noche a las 21:00, autonómicas. Laplace y yo nos presentamos a procuradores por Ávila con el PAXE, y Boloncho por Ourense en Galicia. Vivienda, transporte y mundo rural. 💚🇪🇸 Ávila, en el mapa.\n#PAXE #Civoria #Ávila #CastillaYLeón"
+   "texto": "El PAXE suma su tercera alcaldía: San Martín del Pimpollar. 6 afiliados, 3 alcaldías y presencia en Ávila capital y Allariz."
   }
  ]
 }
