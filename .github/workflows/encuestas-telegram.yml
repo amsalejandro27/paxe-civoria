@@ -1,0 +1,89 @@
+name: Buzón de encuestas (Telegram)
+
+# El bot de Telegram (bot/worker.js, en Cloudflare) dispara este workflow
+# con repository_dispatch cuando un afiliado verificado manda sus capturas.
+# Solo quien tiene el PAT del bot puede dispararlo, y la identidad del
+# afiliado ya la aprobó Alejandro en Telegram: no hay código de un solo uso.
+# Valida con el mismo OCR del buzón web, publica si cuadra y responde al
+# afiliado por Telegram si se publicó o qué falló.
+#
+# Secreto necesario en el repo: TELEGRAM_BOT_TOKEN (el mismo token del bot,
+# para descargar las capturas y responder). Sin él, este workflow falla al
+# dispararse pero no afecta a la web ni al buzón web.
+
+on:
+  repository_dispatch:
+    types: [encuesta-telegram]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: buzon-encuestas
+  cancel-in-progress: false
+
+jobs:
+  procesar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Instalar OCR
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq tesseract-ocr tesseract-ocr-spa python3-pil
+
+      - name: Descargar las capturas de Telegram
+        env:
+          BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CAPTURAS: ${{ github.event.client_payload.capturas }}
+        run: |
+          python3 - <<'PYEOF'
+          import json, os, urllib.request
+          token = os.environ["BOT_TOKEN"]
+          rutas = []
+          for i, file_id in enumerate(os.environ["CAPTURAS"].split(",")):
+              with urllib.request.urlopen(
+                      f"https://api.telegram.org/bot{token}/getFile?file_id={file_id}",
+                      timeout=60) as r:
+                  ruta = json.load(r)["result"]["file_path"]
+              destino = f"/tmp/captura{i}.png"
+              urllib.request.urlretrieve(
+                  f"https://api.telegram.org/file/bot{token}/{ruta}", destino)
+              rutas.append(destino)
+          with open(os.environ["GITHUB_ENV"], "a") as f:
+              f.write("RUTAS=" + ",".join(rutas) + "\n")
+          print(f"{len(rutas)} captura(s) descargada(s)")
+          PYEOF
+
+      - name: Validar y publicar si cuadra
+        id: procesar
+        env:
+          AFILIADO: ${{ github.event.client_payload.afiliado }}
+          PUEBLO: ${{ github.event.client_payload.pueblo }}
+        run: |
+          set +e
+          python3 scripts/procesar_encuesta.py --publicar --verificado \
+            --imagen "$RUTAS" --pueblo "$PUEBLO" --afiliado "$AFILIADO"
+          echo "codigo=$?" >> "$GITHUB_OUTPUT"
+
+      - name: Publicar el sondeo si validó
+        if: steps.procesar.outputs.codigo == '0'
+        run: |
+          if git diff --quiet -- data.json codigos.json; then
+            echo "Sin cambios que publicar."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data.json codigos.json
+            git commit -m "Encuesta de Telegram validada automáticamente"
+            git pull --rebase origin main
+            git push
+          fi
+
+      - name: Responder al afiliado por Telegram
+        if: always()
+        env:
+          BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CHAT_ID: ${{ github.event.client_payload.chat_id }}
+        run: python3 scripts/notificar_telegram.py

@@ -1,0 +1,12 @@
+# Bot de Telegram del buzón de encuestas del PAXE.
+# Despliegue: ver bot/README.md (guía paso a paso).
+name = "paxe-buzon-bot"
+main = "worker.js"
+compatibility_date = "2026-12-23"
+workers_dev = true
+
+# Estado del bot (verificados, pendientes, capturas sin enviar).
+# El id lo rellena `wrangler kv namespace create BUZON` al crear el espacio.
+[[kv_namespaces]]
+binding = "BUZON"
+id = "RELLENAR_CON_EL_ID_QUE_DA_WRANGLER"

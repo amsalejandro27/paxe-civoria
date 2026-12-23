@@ -1,0 +1,279 @@
+// Bot de Telegram del buzón de encuestas del PAXE (Cloudflare Worker).
+//
+// Flujo: el afiliado se presenta diciendo quién es -> a Alejandro le llega
+// la petición con botones Aprobar/Rechazar -> una vez aprobado, el afiliado
+// manda sus capturas al bot y pulsa «Enviar encuesta» -> el Worker dispara
+// el workflow de GitHub (repository_dispatch) que valida con OCR y publica,
+// y ese workflow le responde por Telegram si se publicó o qué falló.
+//
+// Sin cuenta de GitHub para el afiliado y sin claves que repartir: la
+// identidad la garantiza la aprobación manual de Alejandro, atada al
+// chat de Telegram del afiliado.
+//
+// Estado en Cloudflare KV (binding BUZON):
+//   verificado:<chat_id>  -> {nombre, pueblo, desde}
+//   nombre:<nombre>       -> chat_id (para no verificar dos chats igual)
+//   pendiente:<chat_id>   -> {nombre, pueblo, tg} esperando aprobación
+//   capturas:<chat_id>    -> [file_id, ...] aún sin enviar
+//
+// Secretos del Worker (wrangler secret put ...):
+//   BOT_TOKEN       token del bot de BotFather
+//   GITHUB_TOKEN    PAT fino con Contents:write solo en este repo
+//   WEBHOOK_SECRET  cadena aleatoria; Telegram la devuelve en cada llamada
+//   ADMIN_CHAT_ID   chat de Alejandro (el bot se lo dice con /miid)
+
+const REPO = "amsalejandro27/paxe-civoria";
+const DATOS_URL = "https://amsalejandro27.github.io/paxe-civoria/data.json";
+const MAX_CAPTURAS = 6;
+
+export default {
+  async fetch(request, env) {
+    if (request.method !== "POST") return new Response("PAXE buzón", { status: 200 });
+    if (env.WEBHOOK_SECRET &&
+        request.headers.get("x-telegram-bot-api-secret-token") !== env.WEBHOOK_SECRET) {
+      return new Response("no", { status: 403 });
+    }
+    let update;
+    try { update = await request.json(); } catch { return new Response("ok"); }
+    try {
+      if (update.callback_query) await onCallback(env, update.callback_query);
+      else if (update.message) await onMessage(env, update.message);
+    } catch (e) {
+      // Nunca devolver error a Telegram: reintentaría el mismo update.
+      console.log("error", e && e.stack || e);
+    }
+    return new Response("ok");
+  },
+};
+
+// ---------- Telegram ----------
+async function tg(env, metodo, params) {
+  const r = await fetch(`https://api.telegram.org/bot${env.BOT_TOKEN}/${metodo}`, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify(params),
+  });
+  return r.json().catch(() => ({}));
+}
+const decir = (env, chat, texto, extra = {}) =>
+  tg(env, "sendMessage", { chat_id: chat, text: texto, ...extra });
+const botones = (filas) => ({ reply_markup: { inline_keyboard: filas } });
+
+// ---------- Datos del partido ----------
+async function miembros() {
+  const r = await fetch(DATOS_URL, { cf: { cacheTtl: 300 } });
+  const d = await r.json();
+  return (d.miembros || []).filter((m) => m.pueblo);
+}
+const plano = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+
+// ---------- Mensajes ----------
+async function onMessage(env, msg) {
+  const chat = msg.chat.id;
+  const texto = (msg.text || "").trim();
+  const esAdmin = String(chat) === String(env.ADMIN_CHAT_ID);
+
+  if (texto === "/miid") return decir(env, chat, `Tu chat_id es ${chat}`);
+
+  if (esAdmin && texto === "/verificados") {
+    const lista = await env.BUZON.list({ prefix: "verificado:" });
+    if (!lista.keys.length) return decir(env, chat, "Nadie verificado todavía.");
+    const lineas = [];
+    for (const k of lista.keys) {
+      const v = JSON.parse(await env.BUZON.get(k.name));
+      lineas.push(`• ${v.nombre} (${v.pueblo})`);
+    }
+    return decir(env, chat, "Verificados:\n" + lineas.join("\n"));
+  }
+  if (esAdmin && texto.startsWith("/revocar ")) {
+    const nombre = texto.slice(9).trim();
+    const otro = await env.BUZON.get("nombre:" + nombre);
+    if (!otro) return decir(env, chat, `«${nombre}» no está verificado.`);
+    await env.BUZON.delete("verificado:" + otro);
+    await env.BUZON.delete("nombre:" + nombre);
+    await env.BUZON.delete("capturas:" + otro);
+    return decir(env, chat, `Revocado ${nombre}.`);
+  }
+
+  // Capturas: foto (la mayor resolución) o documento imagen.
+  const fileId = msg.photo?.length ? msg.photo[msg.photo.length - 1].file_id
+    : (msg.document?.mime_type?.startsWith("image/") ? msg.document.file_id : null);
+  if (fileId) return onCaptura(env, chat, fileId);
+
+  const verificado = await env.BUZON.get("verificado:" + chat, "json");
+  if (texto === "/start" || texto === "/ayuda") {
+    if (verificado) {
+      return decir(env, chat,
+        `Hola, ${verificado.nombre}. Mándame las capturas de la encuesta de ` +
+        `${verificado.pueblo} (una o varias, que entre todas se vea la tabla ` +
+        `entera) y pulsa «Enviar encuesta». Yo la valido y te digo si se publica.`);
+    }
+    return presentarse(env, chat);
+  }
+  if (texto === "/quien") {
+    return decir(env, chat, verificado
+      ? `Estás verificado como ${verificado.nombre} (${verificado.pueblo}).`
+      : "Aún no estás verificado. Escribe /start y dime quién eres.");
+  }
+  if (texto === "/cancelar") {
+    await env.BUZON.delete("capturas:" + chat);
+    return decir(env, chat, "Capturas descartadas.");
+  }
+  if (!verificado && texto && !texto.startsWith("/")) {
+    // Ha escrito su nombre a mano en vez de pulsar un botón.
+    const ms = await miembros();
+    const m = ms.find((x) => plano(x.nombre) === plano(texto));
+    if (m) return pedirAprobacion(env, chat, msg.from, m);
+    return decir(env, chat,
+      "No te encuentro con ese nombre. Elige quién eres en la lista:");
+  }
+  if (verificado) {
+    return decir(env, chat,
+      "Mándame las capturas de la encuesta como fotos y luego pulsa «Enviar encuesta».");
+  }
+  return presentarse(env, chat);
+}
+
+async function presentarse(env, chat) {
+  const ms = await miembros();
+  const filas = [];
+  for (let i = 0; i < ms.length; i += 2) {
+    filas.push(ms.slice(i, i + 2).map((m) => ({
+      text: `${m.nombre} · ${m.pueblo}`,
+      callback_data: "soy:" + m.nombre,
+    })));
+  }
+  return decir(env, chat,
+    "Buzón de encuestas del PAXE. ¿Quién eres? Alejandro tiene que aprobarte " +
+    "una sola vez; después podrás mandar las capturas de tu pueblo sin claves.",
+    botones(filas));
+}
+
+async function pedirAprobacion(env, chat, from, m) {
+  const ya = await env.BUZON.get("nombre:" + m.nombre);
+  if (ya && String(ya) !== String(chat)) {
+    return decir(env, chat,
+      `${m.nombre} ya está verificado en otro chat. Si eres tú y has cambiado ` +
+      `de cuenta, avisa a Alejandro para que lo revoque y te apruebe de nuevo.`);
+  }
+  await env.BUZON.put("pendiente:" + chat,
+    JSON.stringify({ nombre: m.nombre, pueblo: m.pueblo }));
+  const tgNombre = [from?.first_name, from?.last_name].filter(Boolean).join(" ") +
+    (from?.username ? ` (@${from.username})` : "");
+  await decir(env, env.ADMIN_CHAT_ID,
+    `🔔 Petición de verificación del buzón\nDice ser: ${m.nombre} (${m.pueblo})\n` +
+    `Telegram: ${tgNombre || "sin nombre"}`,
+    botones([[
+      { text: "✅ Aprobar", callback_data: `apr:${chat}` },
+      { text: "❌ Rechazar", callback_data: `rec:${chat}` },
+    ]]));
+  return decir(env, chat,
+    `Petición enviada. En cuanto Alejandro te apruebe te aviso por aquí.`);
+}
+
+async function onCaptura(env, chat, fileId) {
+  const verificado = await env.BUZON.get("verificado:" + chat, "json");
+  if (!verificado) {
+    await decir(env, chat, "Primero dime quién eres y espera la aprobación:");
+    return presentarse(env, chat);
+  }
+  const capturas = (await env.BUZON.get("capturas:" + chat, "json")) || [];
+  if (capturas.length >= MAX_CAPTURAS) {
+    return decir(env, chat,
+      `Ya tienes ${MAX_CAPTURAS} capturas, el máximo. Pulsa «Enviar encuesta» o /cancelar.`);
+  }
+  capturas.push(fileId);
+  await env.BUZON.put("capturas:" + chat, JSON.stringify(capturas),
+    { expirationTtl: 3600 });
+  return decir(env, chat,
+    `Captura ${capturas.length} recibida (${verificado.pueblo}). ` +
+    `Manda más si la tabla no cabe en una, o envíala ya:`,
+    botones([[
+      { text: `📤 Enviar encuesta (${capturas.length})`, callback_data: "enviar" },
+      { text: "🗑 Descartar", callback_data: "descartar" },
+    ]]));
+}
+
+// ---------- Botones ----------
+async function onCallback(env, cb) {
+  const chat = cb.message.chat.id;
+  const data = cb.data || "";
+  const responder = (texto) =>
+    tg(env, "answerCallbackQuery", { callback_query_id: cb.id, text: texto });
+
+  if (data.startsWith("soy:")) {
+    const nombre = data.slice(4);
+    const ms = await miembros();
+    const m = ms.find((x) => x.nombre === nombre);
+    await responder(m ? `Eres ${nombre}, pido aprobación…` : "No encontrado");
+    if (m) await pedirAprobacion(env, chat, cb.from, m);
+    return;
+  }
+
+  if (data.startsWith("apr:") || data.startsWith("rec:")) {
+    if (String(chat) !== String(env.ADMIN_CHAT_ID)) return responder("Solo Alejandro.");
+    const destino = data.slice(4);
+    const pend = await env.BUZON.get("pendiente:" + destino, "json");
+    if (!pend) return responder("Esa petición ya no está pendiente.");
+    await env.BUZON.delete("pendiente:" + destino);
+    if (data.startsWith("apr:")) {
+      await env.BUZON.put("verificado:" + destino, JSON.stringify(
+        { nombre: pend.nombre, pueblo: pend.pueblo, desde: new Date().toISOString() }));
+      await env.BUZON.put("nombre:" + pend.nombre, String(destino));
+      await decir(env, destino,
+        `✅ Ya estás verificado como ${pend.nombre} (${pend.pueblo}). ` +
+        `Mándame las capturas de la encuesta de tu pueblo cuando quieras.`);
+      await responder(`Aprobado ${pend.nombre}`);
+      return decir(env, chat, `✅ ${pend.nombre} (${pend.pueblo}) verificado.`);
+    }
+    await decir(env, destino,
+      "Tu petición no ha sido aprobada. Habla con Alejandro si crees que es un error.");
+    await responder("Rechazado");
+    return decir(env, chat, `❌ Petición de ${pend.nombre} rechazada.`);
+  }
+
+  if (data === "descartar") {
+    await env.BUZON.delete("capturas:" + chat);
+    await responder("Descartadas");
+    return decir(env, chat, "Capturas descartadas. Mándame otras cuando quieras.");
+  }
+
+  if (data === "enviar") {
+    const verificado = await env.BUZON.get("verificado:" + chat, "json");
+    const capturas = (await env.BUZON.get("capturas:" + chat, "json")) || [];
+    if (!verificado) return responder("No estás verificado.");
+    if (!capturas.length) return responder("No hay capturas que enviar.");
+    await responder("Enviando…");
+    const ok = await dispararWorkflow(env, {
+      afiliado: verificado.nombre,
+      pueblo: verificado.pueblo,
+      chat_id: String(chat),
+      capturas: capturas.join(","),
+    });
+    if (!ok) {
+      return decir(env, chat,
+        "No he podido entregar la encuesta al sistema. Tus capturas siguen " +
+        "guardadas: vuelve a pulsar «Enviar encuesta» en un rato.");
+    }
+    await env.BUZON.delete("capturas:" + chat);
+    return decir(env, chat,
+      "📨 Encuesta entregada. La estoy validando; te digo en un minuto si se publica.");
+  }
+}
+
+// Solo quien tiene el PAT puede disparar esto: la identidad del afiliado
+// ya la garantizó la aprobación, no hace falta código de un solo uso.
+async function dispararWorkflow(env, payload) {
+  const r = await fetch(`https://api.github.com/repos/${REPO}/dispatches`, {
+    method: "POST",
+    headers: {
+      authorization: `Bearer ${env.GITHUB_TOKEN}`,
+      accept: "application/vnd.github+json",
+      "user-agent": "paxe-buzon-bot",
+      "content-type": "application/json",
+    },
+    body: JSON.stringify({ event_type: "encuesta-telegram", client_payload: payload }),
+  });
+  if (!r.ok) console.log("dispatch", r.status, await r.text());
+  return r.status === 204;
+}

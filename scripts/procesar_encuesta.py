@@ -420,6 +420,9 @@ def main():
     ap.add_argument("--token", default="")
     ap.add_argument("--prueba", action="store_true",
                     help="solo OCR+validación de tabla, sin código ni publicar")
+    ap.add_argument("--verificado", action="store_true",
+                    help="identidad ya verificada fuera (bot de Telegram, "
+                         "aprobado por Alejandro): sin código de un solo uso")
     args = ap.parse_args()
     if args.prueba and args.publicar:
         ap.error("--prueba no se puede combinar con --publicar")
@@ -434,7 +437,17 @@ def main():
 
     fallos = []
     entrada = None
-    if not args.prueba:
+    if args.verificado:
+        # El pueblo tiene que ser el del afiliado en la ficha, igual que
+        # con el código: nadie publica la encuesta de otro pueblo.
+        miembro = next((m for m in datos.get("miembros", [])
+                        if m["nombre"] == afiliado), None)
+        if miembro is None:
+            fallos.append(f"afiliado no encontrado en la ficha: «{afiliado}»")
+        elif miembro.get("pueblo") != pueblo:
+            fallos.append(f"{afiliado} está en {miembro.get('pueblo')}, "
+                          f"no en {pueblo}")
+    elif not args.prueba:
         entrada, fallo_token = validar_token(codigos, afiliado, pueblo, token)
         if fallo_token:
             fallos.append(fallo_token)
@@ -545,11 +558,13 @@ def main():
                 json.dump(datos, f, ensure_ascii=False, indent=1)
                 f.write("\n")
             # Rota el token: el eslabón revelado pasa a ser el hash guardado.
-            entrada["hash"] = token.strip().lower()
-            entrada["restantes"] -= 1
-            with open("codigos.json", "w", encoding="utf-8") as f:
-                json.dump({"codigos": codigos}, f, ensure_ascii=False, indent=1)
-                f.write("\n")
+            # Con --verificado no hay token que rotar.
+            if entrada is not None:
+                entrada["hash"] = token.strip().lower()
+                entrada["restantes"] -= 1
+                with open("codigos.json", "w", encoding="utf-8") as f:
+                    json.dump({"codigos": codigos}, f, ensure_ascii=False, indent=1)
+                    f.write("\n")
 
     if ok:
         tabla = "\n".join(
