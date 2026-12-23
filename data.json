@@ -436,17 +436,17 @@
  ],
  "sondeos": {
   "Fontiveros": {
-   "fecha": "22-12-2026",
+   "fecha": "23-12-2026",
    "pleno": 7,
    "oficial": true,
    "fuente": "Encuesta de Civoria enviada por amsalejandro27",
    "remitente": "amsalejandro27",
-   "nota": "Encuesta oficial de Civoria (intención de voto por grupos) enviada por amsalejandro27 el 22-12-2026 y validada automáticamente.",
+   "nota": "Encuesta oficial de Civoria (intención de voto por grupos) enviada por amsalejandro27 el 23-12-2026 y validada automáticamente.",
    "partidos": [
     {
      "nombre": "PAXE",
      "color": "#7fb800",
-     "voto": 54,
+     "voto": 58,
      "concejales": 5,
      "real": true,
      "horquilla": 0
@@ -454,7 +454,7 @@
     {
      "nombre": "VF",
      "color": "#5b8dd9",
-     "voto": 17,
+     "voto": 18,
      "concejales": 1,
      "real": true,
      "horquilla": 0
@@ -470,7 +470,7 @@
     {
      "nombre": "RF",
      "color": "#9333ea",
-     "voto": 7,
+     "voto": 6,
      "concejales": 0,
      "real": true,
      "horquilla": 0
@@ -478,7 +478,7 @@
     {
      "nombre": "VDF",
      "color": "#65a30d",
-     "voto": 7,
+     "voto": 8,
      "concejales": 0,
      "real": true,
      "horquilla": 0
@@ -486,39 +486,39 @@
    ],
    "grupos": {
     "Jóvenes": {
-     "PAXE": 56,
-     "VF": 15,
+     "PAXE": 55,
+     "VF": 17,
      "IF": 10,
-     "RF": 6,
-     "VDF": 13
+     "RF": 5,
+     "VDF": 14
     },
     "Familias": {
-     "PAXE": 57,
-     "VF": 19,
-     "IF": 10,
-     "RF": 6,
-     "VDF": 8
+     "PAXE": 59,
+     "VF": 20,
+     "IF": 12,
+     "RF": 4,
+     "VDF": 5
     },
     "Mayores": {
-     "PAXE": 53,
-     "VF": 20,
+     "PAXE": 57,
+     "VF": 19,
      "IF": 15,
-     "RF": 9,
+     "RF": 7,
      "VDF": 3
     },
     "Comercio": {
-     "PAXE": 50,
-     "VF": 12,
-     "IF": 28,
-     "RF": 8,
+     "PAXE": 52,
+     "VF": 13,
+     "IF": 24,
+     "RF": 10,
      "VDF": 2
     },
     "Total": {
-     "PAXE": 54,
-     "VF": 17,
+     "PAXE": 58,
+     "VF": 18,
      "IF": 15,
-     "RF": 7,
-     "VDF": 7
+     "RF": 6,
+     "VDF": 8
     }
    }
   },
