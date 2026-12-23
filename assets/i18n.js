@@ -1,5 +1,15 @@
 // Patrones dinámicos + palabras sueltas para textos con cifras/nombres
 window.PAXE_I18N_PATRONES = [
+ [/^Encuesta real · ([\d-]+) · enviada por (.+)$/,
+  {gl:'Enquisa real · $1 · enviada por $2',ca:'Enquesta real · $1 · enviada per $2',
+   va:'Enquesta real · $1 · enviada per $2',eu:'Benetako inkesta · $1 · $2k bidalia'}],
+ [/^Encuesta real · ([\d-]+)$/,
+  {gl:'Enquisa real · $1',ca:'Enquesta real · $1',va:'Enquesta real · $1',eu:'Benetako inkesta · $1'}],
+ [/^Encuesta real · enviada por (.+)$/,
+  {gl:'Enquisa real · enviada por $1',ca:'Enquesta real · enviada per $1',
+   va:'Enquesta real · enviada per $1',eu:'Benetako inkesta · $1k bidalia'}],
+ [/^Encuesta real$/,
+  {gl:'Enquisa real',ca:'Enquesta real',va:'Enquesta real',eu:'Benetako inkesta'}],
  [/^(\d+) alcaldías? y (\d+) en la oposición, puesto ([\d.]+)\.º del ranking nacional\./,
   {gl:'$1 alcaldías e $2 na oposición, posto $3.º da clasificación nacional.',
    ca:'$1 alcaldies i $2 a l\'oposició, lloc $3r del rànquing nacional.',

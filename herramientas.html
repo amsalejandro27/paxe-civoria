@@ -97,6 +97,8 @@
   .pista .marca{position:absolute;top:-4px;width:3px;height:28px;background:var(--ink);border-radius:2px}
   .tag-dato{font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;border-radius:999px;padding:.18rem .6rem;vertical-align:middle}
   .tag-dato.real{background:var(--lime-soft);color:var(--ink)}
+  .aviso-dato[hidden]{display:none}
+  .aviso-dato.real{background:var(--lime-soft);border-color:#7fb800;color:var(--ink)}
   .tag-dato.est{background:#fff3c4;color:#5c4300;border:1px solid var(--gold)}
 
   /* Simuladores */
@@ -1090,10 +1092,22 @@ window.PAXE_I18N_EXTRA = {
     const escala = Math.max(...partidos.map(p => p.voto + (p.horquilla || 0))) * 1.12 || 100;
     const hayEstimacion = partidos.some(p => !p.real);
     const aviso = $('sondeoAviso');
-    aviso.hidden = !hayEstimacion;
-    aviso.textContent = hayEstimacion
-      ? 'Ojo: parte de este sondeo es estimación propia, no un dato oficial del juego. Las fuerzas estimadas van marcadas.'
-      : '';
+    if (hayEstimacion) {
+      aviso.classList.remove('real');
+      aviso.textContent = 'Ojo: parte de este sondeo es estimación propia, no un dato oficial del juego. Las fuerzas estimadas van marcadas.';
+      aviso.hidden = false;
+    } else if (vigente.sondeo) {
+      aviso.classList.add('real');
+      aviso.textContent = ['Encuesta real',
+        sondeo.fecha || '',
+        sondeo.remitente ? 'enviada por ' + sondeo.remitente : ''
+      ].filter(Boolean).join(' · ');
+      aviso.hidden = false;
+    } else {
+      aviso.classList.remove('real');
+      aviso.textContent = '';
+      aviso.hidden = true;
+    }
     $('sondeoBarras').innerHTML = partidos.map(p => {
       const h = p.horquilla || 0;
       const izq = Math.max(0, p.voto - h) / escala * 100;
