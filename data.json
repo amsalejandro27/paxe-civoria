@@ -1,1715 +1,1715 @@
 {
- "actualizado": "2026-12-23",
- "fuente": "https://civoria.es/partido/p_UYa1BA7Cit88",
- "ranking": 85,
- "alcaldias": 7,
- "oposicion": 6,
- "parlamentos": 0,
- "congreso": 0,
- "miembros": [
-  {
-   "nombre": "amsalejandro27",
-   "cargo": "Secretaría general · Fundador",
-   "pueblo": "Fontiveros",
-   "estado": "alcaldia",
-   "etiqueta": "Alcalde de Fontiveros",
-   "provincia": "Ávila",
-   "lat": 40.9305,
-   "lon": -4.96447,
-   "cifras": {
-    "satisfaccion": 84,
-    "vecinos": 941,
-    "obras": 9,
-    "reputacion": 99,
-    "mandatos": 1,
-    "comarca": "1.º"
-   }
-  },
-  {
-   "nombre": "Laplace",
-   "cargo": "Comunicación",
-   "pueblo": "Mironcillo",
-   "estado": "alcaldia",
-   "etiqueta": "Alcalde de Mironcillo",
-   "provincia": "Ávila",
-   "lat": 40.55544,
-   "lon": -4.82304,
-   "cifras": {
-    "satisfaccion": 87,
-    "vecinos": 146,
-    "obras": 7,
-    "reputacion": 92,
-    "mandatos": 1,
-    "comarca": "1.º"
-   }
-  },
-  {
-   "nombre": "Boloncho",
-   "cargo": "Secretaría de organización",
-   "pueblo": "Allariz",
-   "estado": "oposicion",
-   "etiqueta": "En la oposición",
-   "provincia": "Ourense",
-   "lat": 42.18967,
-   "lon": -7.80336
-  },
-  {
-   "nombre": "DVargasss",
-   "cargo": "Portavoz",
-   "pueblo": "Ávila",
-   "estado": "oposicion",
-   "etiqueta": "En la oposición",
-   "provincia": "Ávila",
-   "lat": 40.657195,
-   "lon": -4.6626677
-  },
-  {
-   "nombre": "Isabel I",
-   "cargo": "Afiliada",
-   "pueblo": "Tolbaños",
-   "estado": "alcaldia",
-   "etiqueta": "Alcalde de Tolbaños",
-   "provincia": "Ávila",
-   "lat": 40.7515462,
-   "lon": -4.5818637,
-   "cifras": {
-    "satisfaccion": 62,
-    "vecinos": 91,
-    "obras": 3,
-    "reputacion": 20,
-    "mandatos": 0,
-    "comarca": "1.º"
-   }
-  },
-  {
-   "nombre": "Marketes",
-   "cargo": "Afiliado/a",
-   "pueblo": "San Martín del Pimpollar",
-   "estado": "alcaldia",
-   "etiqueta": "Alcalde de San Martín del Pimpollar",
-   "provincia": "Ávila",
-   "lat": 40.3684174,
-   "lon": -5.0549407,
-   "cifras": {
-    "satisfaccion": 76,
-    "vecinos": 233,
-    "obras": 4,
-    "reputacion": 30,
-    "mandatos": 0,
-    "comarca": "1.º"
-   }
-  },
-  {
-   "nombre": "Jorgeitor",
-   "cargo": "Tesorero",
-   "pueblo": "Santa María del Tiétar",
-   "estado": "alcaldia",
-   "etiqueta": "Alcalde de Santa María del Tiétar",
-   "provincia": "Ávila",
-   "lat": 40.3042531,
-   "lon": -4.5541531,
-   "cifras": {
-    "satisfaccion": 80,
-    "vecinos": 594,
-    "obras": 3,
-    "reputacion": 38,
-    "mandatos": 0,
-    "comarca": "1.º"
-   }
-  },
-  {
-   "nombre": "Martín",
-   "cargo": "Portavoz",
-   "pueblo": "Gemuño",
-   "estado": "alcaldia",
-   "etiqueta": "Alcalde de Gemuño",
-   "provincia": "Ávila",
-   "lat": 40.5916186,
-   "lon": -4.7817538,
-   "cifras": {
-    "satisfaccion": 75,
-    "vecinos": 154,
-    "obras": 3,
-    "reputacion": 28,
-    "mandatos": 0,
-    "comarca": "1.º"
-   }
-  },
-  {
-   "nombre": "Tuco Salamanca",
-   "cargo": "Afiliado/a",
-   "pueblo": "Valle de Sedano",
-   "estado": "alcaldia",
-   "etiqueta": "Alcalde de Valle de Sedano",
-   "lat": 42.7405467,
-   "lon": -3.7151121,
-   "provincia": "Burgos",
-   "cifras": {
-    "satisfaccion": 52,
-    "vecinos": 404,
-    "obras": 0,
-    "reputacion": 2,
-    "mandatos": 0,
-    "comarca": "8.º"
-   }
-  },
-  {
-   "nombre": "Arca",
-   "cargo": "Afiliado/a",
-   "pueblo": "San Pedro del Arroyo",
-   "estado": "oposicion",
-   "etiqueta": "En la oposición",
-   "provincia": "Ávila",
-   "lat": 40.8023476,
-   "lon": -4.8708817
-  },
-  {
-   "nombre": "Bomboclat",
-   "cargo": "Afiliado/a",
-   "pueblo": "Arévalo",
-   "estado": "oposicion",
-   "etiqueta": "En la oposición",
-   "provincia": "Ávila",
-   "lat": 41.0632758,
-   "lon": -4.7198921
-  },
-  {
-   "nombre": "Mesi",
-   "cargo": "Afiliado/a",
-   "pueblo": "Candeleda",
-   "estado": "oposicion",
-   "etiqueta": "En la oposición",
-   "provincia": "Ávila",
-   "lat": 40.1557248,
-   "lon": -5.2409617
-  },
-  {
-   "nombre": "Héctor",
-   "cargo": "Afiliado/a",
-   "pueblo": "Villanueva de Ávila",
-   "estado": "oposicion",
-   "etiqueta": "En la oposición",
-   "provincia": "Ávila",
-   "lat": 40.3799296,
-   "lon": -4.8211749
-  }
- ],
- "noticias": [
-  {
-   "fecha": "2026-12-14",
-   "texto": "amsalejandro27 funda el PAXE en Civoria con un ideario claro: centro conservador, municipalista, y tres pilares —vivienda, transporte y mundo rural— bajo el lema «Ávila, en el mapa».",
-   "titulo": "Nace el Partido Abulense por España"
-  },
-  {
-   "fecha": "2026-12-20",
-   "texto": "El partido entra en el ranking nacional en el puesto 2266.º, con dos alcaldías en la provincia de Ávila y presencia en cuatro municipios. Esto acaba de empezar.",
-   "titulo": "Primera semana: 2266.º del ranking"
-  }
- ],
- "fuerzas": {
-  "Fontiveros": {
-   "fecha": "20-12-2026",
-   "pleno": 7,
-   "nota": "Resultado oficial 20-12-2026: PAXE 51 % y 4 de 7 concejales, mayoría absoluta. Resto de porcentajes: estimación propia.",
-   "partidos": [
+  "actualizado": "2026-12-23",
+  "fuente": "https://civoria.es/partido/p_UYa1BA7Cit88",
+  "ranking": 85,
+  "alcaldias": 7,
+  "oposicion": 6,
+  "parlamentos": 0,
+  "congreso": 0,
+  "miembros": [
     {
-     "nombre": "PAXE",
-     "color": "#7fb800",
-     "voto": 51,
-     "real": true,
-     "concejales": 4
+      "nombre": "amsalejandro27",
+      "cargo": "Secretaría general · Fundador",
+      "pueblo": "Fontiveros",
+      "estado": "alcaldia",
+      "etiqueta": "Alcalde de Fontiveros",
+      "provincia": "Ávila",
+      "lat": 40.9305,
+      "lon": -4.96447,
+      "cifras": {
+        "satisfaccion": 85,
+        "vecinos": 941,
+        "obras": 9,
+        "reputacion": 99,
+        "mandatos": 1,
+        "comarca": "1.º"
+      }
     },
     {
-     "nombre": "IF",
-     "color": "#c0392b",
-     "voto": 27,
-     "concejales": 2
+      "nombre": "Laplace",
+      "cargo": "Comunicación",
+      "pueblo": "Mironcillo",
+      "estado": "alcaldia",
+      "etiqueta": "Alcalde de Mironcillo",
+      "provincia": "Ávila",
+      "lat": 40.55544,
+      "lon": -4.82304,
+      "cifras": {
+        "satisfaccion": 87,
+        "vecinos": 146,
+        "obras": 7,
+        "reputacion": 92,
+        "mandatos": 1,
+        "comarca": "1.º"
+      }
     },
     {
-     "nombre": "VF",
-     "color": "#5b8dd9",
-     "voto": 22,
-     "concejales": 1
+      "nombre": "Boloncho",
+      "cargo": "Secretaría de organización",
+      "pueblo": "Allariz",
+      "estado": "oposicion",
+      "etiqueta": "En la oposición",
+      "provincia": "Ourense",
+      "lat": 42.18967,
+      "lon": -7.80336
+    },
+    {
+      "nombre": "DVargasss",
+      "cargo": "Portavoz",
+      "pueblo": "Ávila",
+      "estado": "oposicion",
+      "etiqueta": "En la oposición",
+      "provincia": "Ávila",
+      "lat": 40.657195,
+      "lon": -4.6626677
+    },
+    {
+      "nombre": "Isabel I",
+      "cargo": "Afiliada",
+      "pueblo": "Tolbaños",
+      "estado": "alcaldia",
+      "etiqueta": "Alcalde de Tolbaños",
+      "provincia": "Ávila",
+      "lat": 40.7515462,
+      "lon": -4.5818637,
+      "cifras": {
+        "satisfaccion": 62,
+        "vecinos": 91,
+        "obras": 3,
+        "reputacion": 20,
+        "mandatos": 0,
+        "comarca": "1.º"
+      }
+    },
+    {
+      "nombre": "Marketes",
+      "cargo": "Afiliado/a",
+      "pueblo": "San Martín del Pimpollar",
+      "estado": "alcaldia",
+      "etiqueta": "Alcalde de San Martín del Pimpollar",
+      "provincia": "Ávila",
+      "lat": 40.3684174,
+      "lon": -5.0549407,
+      "cifras": {
+        "satisfaccion": 80,
+        "vecinos": 234,
+        "obras": 4,
+        "reputacion": 31,
+        "mandatos": 0,
+        "comarca": "1.º"
+      }
+    },
+    {
+      "nombre": "Jorgeitor",
+      "cargo": "Tesorero",
+      "pueblo": "Santa María del Tiétar",
+      "estado": "alcaldia",
+      "etiqueta": "Alcalde de Santa María del Tiétar",
+      "provincia": "Ávila",
+      "lat": 40.3042531,
+      "lon": -4.5541531,
+      "cifras": {
+        "satisfaccion": 84,
+        "vecinos": 597,
+        "obras": 3,
+        "reputacion": 42,
+        "mandatos": 0,
+        "comarca": "1.º"
+      }
+    },
+    {
+      "nombre": "Martín",
+      "cargo": "Portavoz",
+      "pueblo": "Gemuño",
+      "estado": "alcaldia",
+      "etiqueta": "Alcalde de Gemuño",
+      "provincia": "Ávila",
+      "lat": 40.5916186,
+      "lon": -4.7817538,
+      "cifras": {
+        "satisfaccion": 78,
+        "vecinos": 156,
+        "obras": 3,
+        "reputacion": 31,
+        "mandatos": 0,
+        "comarca": "1.º"
+      }
+    },
+    {
+      "nombre": "Tuco Salamanca",
+      "cargo": "Afiliado/a",
+      "pueblo": "Valle de Sedano",
+      "estado": "alcaldia",
+      "etiqueta": "Alcalde de Valle de Sedano",
+      "provincia": "Burgos",
+      "lat": 42.7405467,
+      "lon": -3.7151121,
+      "cifras": {
+        "satisfaccion": 57,
+        "vecinos": 404,
+        "obras": 1,
+        "reputacion": 5,
+        "mandatos": 0,
+        "comarca": "5.º"
+      }
+    },
+    {
+      "nombre": "Arca",
+      "cargo": "Afiliado/a",
+      "pueblo": "San Pedro del Arroyo",
+      "estado": "oposicion",
+      "etiqueta": "En la oposición",
+      "provincia": "Ávila",
+      "lat": 40.8023476,
+      "lon": -4.8708817
+    },
+    {
+      "nombre": "Bomboclat",
+      "cargo": "Afiliado/a",
+      "pueblo": "Arévalo",
+      "estado": "oposicion",
+      "etiqueta": "En la oposición",
+      "provincia": "Ávila",
+      "lat": 41.0632758,
+      "lon": -4.7198921
+    },
+    {
+      "nombre": "Mesi",
+      "cargo": "Afiliado/a",
+      "pueblo": "Candeleda",
+      "estado": "oposicion",
+      "etiqueta": "En la oposición",
+      "provincia": "Ávila",
+      "lat": 40.1557248,
+      "lon": -5.2409617
+    },
+    {
+      "nombre": "Héctor",
+      "cargo": "Afiliado/a",
+      "pueblo": "Villanueva de Ávila",
+      "estado": "oposicion",
+      "etiqueta": "En la oposición",
+      "provincia": "Ávila",
+      "lat": 40.3799296,
+      "lon": -4.8211749
     }
-   ]
-  },
-  "Mironcillo": {
-   "fecha": "20-12-2026",
-   "pleno": 5,
-   "nota": "Resultado oficial 20-12-2026: PAXE 46 % y concejales por fuerza según el pleno. Resto de porcentajes: estimación propia.",
-   "partidos": [
-    {
-     "nombre": "PAXE",
-     "color": "#7fb800",
-     "voto": 46,
-     "concejales": 3,
-     "real": true
-    },
-    {
-     "nombre": "VM",
-     "color": "#5b8dd9",
-     "voto": 27.0,
-     "concejales": 1
-    },
-    {
-     "nombre": "IM",
-     "color": "#c0392b",
-     "voto": 27.0,
-     "concejales": 1
-    }
-   ]
-  },
-  "Ávila": {
-   "fecha": "20-12-2026",
-   "pleno": 25,
-   "nota": "Resultado oficial 20-12-2026: ACD 46 % y concejales por fuerza según el pleno. Resto de porcentajes: estimación propia.",
-   "partidos": [
-    {
-     "nombre": "ACD",
-     "color": "#2563eb",
-     "voto": 46,
-     "concejales": 14,
-     "real": true
-    },
-    {
-     "nombre": "PDR",
-     "color": "#0e7c86",
-     "voto": 14.7,
-     "concejales": 3
-    },
-    {
-     "nombre": "TPNP",
-     "color": "#14b8a6",
-     "voto": 14.7,
-     "concejales": 3
-    },
-    {
-     "nombre": "PAXE",
-     "color": "#7fb800",
-     "voto": 4.9,
-     "concejales": 1
-    },
-    {
-     "nombre": "PE",
-     "color": "#65a30d",
-     "voto": 4.9,
-     "concejales": 1
-    },
-    {
-     "nombre": "FOA",
-     "color": "#9333ea",
-     "voto": 4.9,
-     "concejales": 1
-    },
-    {
-     "nombre": "VA",
-     "color": "#5b8dd9",
-     "voto": 4.9,
-     "concejales": 1
-    },
-    {
-     "nombre": "IA",
-     "color": "#c0392b",
-     "voto": 4.9,
-     "concejales": 1
-    }
-   ]
-  },
-  "Allariz": {
-   "fecha": "20-12-2026",
-   "pleno": 13,
-   "nota": "Resultado oficial 20-12-2026: PFES + PAXE 44 % y concejales por fuerza según el pleno. Resto de porcentajes: estimación propia.",
-   "partidos": [
-    {
-     "nombre": "PFES + PAXE",
-     "color": "#c0392b",
-     "voto": 44,
-     "concejales": 7,
-     "real": true
-    },
-    {
-     "nombre": "BN",
-     "color": "#5b8dd9",
-     "voto": 37.3,
-     "concejales": 4
-    },
-    {
-     "nombre": "FC",
-     "color": "#e0a800",
-     "voto": 9.3,
-     "concejales": 1
-    },
-    {
-     "nombre": "IA",
-     "color": "#c0392b",
-     "voto": 9.3,
-     "concejales": 1
-    }
-   ]
-  }
- },
- "partidos_rivales": [
-  {
-   "siglas": "ACD",
-   "nombre": "Alianza Centro Derecha",
-   "ideologia": "Centroderecha, estatal",
-   "pilares": "Sanidad · Empleo · Vivienda",
-   "fundacion": "08-12-2026",
-   "afiliados": 1,
-   "alcaldias": 1,
-   "oposicion": 0,
-   "parlamentos": 0,
-   "congreso": 0,
-   "ranking": 295,
-   "color": "#2563eb",
-   "fecha": "20-12-2026"
-  },
-  {
-   "siglas": "PFES",
-   "nombre": "Partido Federal Español",
-   "ideologia": "Izquierda progresista, autonomista",
-   "pilares": "Vivienda · Educación · Sanidad",
-   "fundacion": "08-12-2026",
-   "afiliados": 10,
-   "alcaldias": 5,
-   "oposicion": 5,
-   "parlamentos": 0,
-   "congreso": 0,
-   "ranking": 49,
-   "color": "#c0392b",
-   "fecha": "20-12-2026"
-  }
- ],
- "ranking_vecinos": [
-  {
-   "puesto": 7,
-   "nombre": "PRCE — P.Republicano Comunista Español",
-   "puntos": 80,
-   "alcaldias": 8,
-   "oposicion": 1,
-   "afiliados": 9,
-   "propio": false,
-   "fecha": "22-12-2026"
-  },
-  {
-   "puesto": 8,
-   "nombre": "FNVA — Fuerza Nueva",
-   "puntos": 73,
-   "alcaldias": 16,
-   "oposicion": 33,
-   "afiliados": 50,
-   "propio": false,
-   "fecha": "22-12-2026"
-  },
-  {
-   "puesto": 9,
-   "nombre": "FA — FRENTE ANTIFA",
-   "puntos": 72,
-   "alcaldias": 78,
-   "oposicion": 39,
-   "afiliados": 125,
-   "propio": false,
-   "fecha": "22-12-2026"
-  },
-  {
-   "puesto": 10,
-   "nombre": "PAXE — Partido Abulense por España",
-   "puntos": 61,
-   "alcaldias": 6,
-   "oposicion": 2,
-   "afiliados": 8,
-   "propio": true,
-   "fecha": "22-12-2026"
-  },
-  {
-   "puesto": 11,
-   "nombre": "PSDM — Partido Socialdemócrata",
-   "puntos": 45,
-   "alcaldias": 42,
-   "oposicion": 47,
-   "afiliados": 92,
-   "propio": false,
-   "fecha": "22-12-2026"
-  },
-  {
-   "puesto": 12,
-   "nombre": "STLP — Salamanca Toma la Plaza",
-   "puntos": 44,
-   "alcaldias": 4,
-   "oposicion": 4,
-   "afiliados": 8,
-   "propio": false,
-   "fecha": "22-12-2026"
-  },
-  {
-   "puesto": 13,
-   "nombre": "FST — Frente Socialista Trabajador",
-   "puntos": 42,
-   "alcaldias": 10,
-   "oposicion": 9,
-   "afiliados": 20,
-   "propio": false,
-   "fecha": "22-12-2026"
-  }
- ],
- "sondeos": {
-  "Fontiveros": {
-   "fecha": "23-12-2026",
-   "pleno": 7,
-   "oficial": true,
-   "fuente": "Encuesta de Civoria enviada por amsalejandro27",
-   "remitente": "amsalejandro27",
-   "nota": "Encuesta oficial de Civoria (intención de voto por grupos) enviada por amsalejandro27 el 23-12-2026 y validada automáticamente.",
-   "partidos": [
-    {
-     "nombre": "PAXE",
-     "color": "#7fb800",
-     "voto": 58,
-     "concejales": 5,
-     "real": true,
-     "horquilla": 0
-    },
-    {
-     "nombre": "VF",
-     "color": "#5b8dd9",
-     "voto": 18,
-     "concejales": 1,
-     "real": true,
-     "horquilla": 0
-    },
-    {
-     "nombre": "IF",
-     "color": "#c0392b",
-     "voto": 15,
-     "concejales": 1,
-     "real": true,
-     "horquilla": 0
-    },
-    {
-     "nombre": "RF",
-     "color": "#9333ea",
-     "voto": 6,
-     "concejales": 0,
-     "real": true,
-     "horquilla": 0
-    },
-    {
-     "nombre": "VDF",
-     "color": "#65a30d",
-     "voto": 8,
-     "concejales": 0,
-     "real": true,
-     "horquilla": 0
-    }
-   ],
-   "grupos": {
-    "Jóvenes": {
-     "PAXE": 55,
-     "VF": 17,
-     "IF": 10,
-     "RF": 5,
-     "VDF": 14
-    },
-    "Familias": {
-     "PAXE": 59,
-     "VF": 20,
-     "IF": 12,
-     "RF": 4,
-     "VDF": 5
-    },
-    "Mayores": {
-     "PAXE": 57,
-     "VF": 19,
-     "IF": 15,
-     "RF": 7,
-     "VDF": 3
-    },
-    "Comercio": {
-     "PAXE": 52,
-     "VF": 13,
-     "IF": 24,
-     "RF": 10,
-     "VDF": 2
-    },
-    "Total": {
-     "PAXE": 58,
-     "VF": 18,
-     "IF": 15,
-     "RF": 6,
-     "VDF": 8
-    }
-   }
-  },
-  "Mironcillo": {
-   "fecha": "20-12-2026",
-   "pleno": 5,
-   "nota": "Resultado oficial 20-12-2026: PAXE 46 % y concejales por fuerza según el pleno. Resto de porcentajes: estimación propia.",
-   "partidos": [
-    {
-     "nombre": "PAXE",
-     "color": "#7fb800",
-     "voto": 46,
-     "concejales": 3,
-     "real": true,
-     "horquilla": 3.0
-    },
-    {
-     "nombre": "VM",
-     "color": "#5b8dd9",
-     "voto": 27.0,
-     "concejales": 1,
-     "horquilla": 3.0
-    },
-    {
-     "nombre": "IM",
-     "color": "#c0392b",
-     "voto": 27.0,
-     "concejales": 1,
-     "horquilla": 3.0
-    }
-   ]
-  },
-  "Ávila": {
-   "fecha": "22-12-2026",
-   "pleno": 25,
-   "oficial": true,
-   "fuente": "Encuesta de Civoria enviada por DVargasss",
-   "remitente": "DVargasss",
-   "nota": "Encuesta oficial de Civoria (intención de voto por grupos) enviada por DVargasss el 22-12-2026 y validada automáticamente.",
-   "partidos": [
-    {
-     "nombre": "PAXE",
-     "color": "#7fb800",
-     "voto": 11,
-     "concejales": 3,
-     "concejales_min": 2,
-     "concejales_max": 4,
-     "real": true,
-     "horquilla": 0
-    },
-    {
-     "nombre": "ACD + CUDS",
-     "color": "#5b8dd9",
-     "voto": 39,
-     "concejales": 12,
-     "concejales_min": 11,
-     "concejales_max": 14,
-     "real": true,
-     "horquilla": 0
-    },
-    {
-     "nombre": "NOX",
-     "color": "#c0392b",
-     "voto": 13,
-     "concejales": 4,
-     "concejales_min": 3,
-     "concejales_max": 5,
-     "real": true,
-     "horquilla": 0
-    },
-    {
-     "nombre": "PDR",
-     "color": "#0e7c86",
-     "voto": 10,
-     "concejales": 3,
-     "concejales_min": 2,
-     "concejales_max": 4,
-     "real": true,
-     "horquilla": 0
-    },
-    {
-     "nombre": "PE",
-     "color": "#65a30d",
-     "voto": 6,
-     "concejales": 1,
-     "concejales_min": 0,
-     "concejales_max": 2,
-     "real": true,
-     "horquilla": 0
-    },
-    {
-     "nombre": "TPNP",
-     "color": "#14b8a6",
-     "voto": 6,
-     "concejales": 1,
-     "concejales_min": 0,
-     "concejales_max": 2,
-     "real": true,
-     "horquilla": 0
-    },
-    {
-     "nombre": "FOA",
-     "color": "#9333ea",
-     "voto": 5,
-     "concejales": 1,
-     "concejales_min": 0,
-     "concejales_max": 2,
-     "real": true,
-     "horquilla": 0
-    },
-    {
-     "nombre": "VA",
-     "color": "#5b8dd9",
-     "voto": 4,
-     "concejales": 1,
-     "concejales_min": 0,
-     "concejales_max": 2,
-     "real": true,
-     "horquilla": 0
-    },
-    {
-     "nombre": "IA",
-     "color": "#c0392b",
-     "voto": 3,
-     "concejales": 0,
-     "concejales_min": 0,
-     "concejales_max": 1,
-     "real": true,
-     "horquilla": 0
-    },
-    {
-     "nombre": "RA",
-     "color": "#d97706",
-     "voto": 1,
-     "concejales": 0,
-     "real": true,
-     "horquilla": 0
-    },
-    {
-     "nombre": "VDA",
-     "color": "#db2777",
-     "voto": 1,
-     "concejales": 0,
-     "real": true,
-     "horquilla": 0
-    }
-   ],
-   "grupos": {
-    "Jóvenes": {
-     "PAXE": 12,
-     "ACD + CUDS": 38,
-     "NOX": 12,
-     "PDR": 11,
-     "PE": 5,
-     "TPNP": 6,
-     "FOA": 6,
-     "VA": 4,
-     "IA": 2,
-     "RA": 1,
-     "VDA": 3
-    },
-    "Familias": {
-     "PAXE": 9,
-     "ACD + CUDS": 42,
-     "NOX": 13,
-     "PDR": 9,
-     "PE": 5,
-     "TPNP": 6,
-     "FOA": 7,
-     "VA": 5,
-     "IA": 2,
-     "RA": 1,
-     "VDA": 2
-    },
-    "Mayores": {
-     "PAXE": 11,
-     "ACD + CUDS": 42,
-     "NOX": 12,
-     "PDR": 8,
-     "PE": 6,
-     "TPNP": 4,
-     "FOA": 4,
-     "VA": 4,
-     "IA": 3,
-     "RA": 2,
-     "VDA": 0
-    },
-    "Comercio": {
-     "PAXE": 13,
-     "ACD + CUDS": 32,
-     "NOX": 15,
-     "PDR": 12,
-     "PE": 6,
-     "TPNP": 6,
-     "FOA": 5,
-     "VA": 2,
-     "IA": 5,
-     "RA": 1,
-     "VDA": 1
-    },
-    "Total": {
-     "PAXE": 11,
-     "ACD + CUDS": 39,
-     "NOX": 13,
-     "PDR": 10,
-     "PE": 6,
-     "TPNP": 6,
-     "FOA": 5,
-     "VA": 4,
-     "IA": 3,
-     "RA": 1,
-     "VDA": 1
-    }
-   }
-  },
-  "Allariz": {
-   "fecha": "20-12-2026",
-   "pleno": 13,
-   "nota": "Resultado oficial 20-12-2026: PFES + PAXE 44 % y concejales por fuerza según el pleno. Resto de porcentajes: estimación propia.",
-   "partidos": [
-    {
-     "nombre": "PFES + PAXE",
-     "color": "#c0392b",
-     "voto": 44,
-     "concejales": 7,
-     "real": true,
-     "horquilla": 3.0
-    },
-    {
-     "nombre": "BN",
-     "color": "#5b8dd9",
-     "voto": 37.3,
-     "concejales": 4,
-     "horquilla": 3.0
-    },
-    {
-     "nombre": "FC",
-     "color": "#e0a800",
-     "voto": 9.3,
-     "concejales": 1,
-     "horquilla": 3.0
-    },
-    {
-     "nombre": "IA",
-     "color": "#c0392b",
-     "voto": 9.3,
-     "concejales": 1,
-     "horquilla": 3.0
-    }
-   ]
-  },
-  "Arévalo": {
-   "fecha": "22-12-2026",
-   "pleno": 11,
-   "oficial": true,
-   "fuente": "Encuesta de Civoria enviada por Bomboclat",
-   "remitente": "Bomboclat",
-   "nota": "Encuesta oficial de Civoria (intención de voto por grupos) enviada por Bomboclat el 22-12-2026 y validada automáticamente.",
-   "partidos": [
-    {
-     "nombre": "PAXE",
-     "color": "#7fb800",
-     "voto": 20,
-     "concejales": 2,
-     "concejales_min": 2,
-     "concejales_max": 3,
-     "real": true,
-     "horquilla": 0
-    },
-    {
-     "nombre": "PA",
-     "color": "#5b8dd9",
-     "voto": 32,
-     "concejales": 4,
-     "concejales_min": 4,
-     "concejales_max": 5,
-     "real": true,
-     "horquilla": 0
-    },
-    {
-     "nombre": "MIO",
-     "color": "#c0392b",
-     "voto": 14,
-     "concejales": 2,
-     "concejales_min": 1,
-     "concejales_max": 2,
-     "real": true,
-     "horquilla": 0
-    },
-    {
-     "nombre": "PLEE",
-     "color": "#e0a800",
-     "voto": 14,
-     "concejales": 2,
-     "concejales_min": 1,
-     "concejales_max": 2,
-     "real": true,
-     "horquilla": 0
-    },
-    {
-     "nombre": "VA",
-     "color": "#9333ea",
-     "voto": 9,
-     "concejales": 0,
-     "concejales_min": 0,
-     "concejales_max": 1,
-     "real": true,
-     "horquilla": 0
-    },
-    {
-     "nombre": "IA",
-     "color": "#65a30d",
-     "voto": 6,
-     "concejales": 0,
-     "concejales_min": 0,
-     "concejales_max": 1,
-     "real": true,
-     "horquilla": 0
-    },
-    {
-     "nombre": "VDA",
-     "color": "#0e7c86",
-     "voto": 2,
-     "concejales": 0,
-     "real": true,
-     "horquilla": 0
-    },
-    {
-     "nombre": "RA",
-     "color": "#14b8a6",
-     "voto": 2,
-     "concejales": 0,
-     "real": true,
-     "horquilla": 0
-    }
-   ],
-   "grupos": {
-    "Jóvenes": {
-     "PAXE": 31,
-     "PA": 11,
-     "MIO": 22,
-     "PLEE": 21,
-     "VA": 7,
-     "IA": 2,
-     "VDA": 4,
-     "RA": 1
-    },
-    "Familias": {
-     "PAXE": 17,
-     "PA": 37,
-     "MIO": 13,
-     "PLEE": 11,
-     "VA": 12,
-     "IA": 6,
-     "VDA": 3,
-     "RA": 1
-    },
-    "Mayores": {
-     "PAXE": 15,
-     "PA": 43,
-     "MIO": 11,
-     "PLEE": 12,
-     "VA": 8,
-     "IA": 7,
-     "VDA": 1,
-     "RA": 3
-    },
-    "Comercio": {
-     "PAXE": 20,
-     "PA": 33,
-     "MIO": 13,
-     "PLEE": 15,
-     "VA": 4,
-     "IA": 10,
-     "VDA": 1,
-     "RA": 3
-    },
-    "Total": {
-     "PAXE": 20,
-     "PA": 32,
-     "MIO": 14,
-     "PLEE": 14,
-     "VA": 9,
-     "IA": 6,
-     "VDA": 2,
-     "RA": 2
-    }
-   }
-  },
-  "Santa María del Tiétar": {
-   "fecha": "23-12-2026",
-   "pleno": 7,
-   "oficial": true,
-   "fuente": "Encuesta de Civoria enviada por Jorgeitor",
-   "remitente": "Jorgeitor",
-   "nota": "Encuesta oficial de Civoria (intención de voto por grupos) enviada por Jorgeitor el 23-12-2026 y validada automáticamente.",
-   "partidos": [
-    {
-     "nombre": "PAXE",
-     "color": "#7fb800",
-     "voto": 58,
-     "concejales": 5,
-     "real": true,
-     "horquilla": 0
-    },
-    {
-     "nombre": "VSM",
-     "color": "#5b8dd9",
-     "voto": 17,
-     "concejales": 1,
-     "real": true,
-     "horquilla": 0
-    },
-    {
-     "nombre": "ISM",
-     "color": "#c0392b",
-     "voto": 14,
-     "concejales": 1,
-     "real": true,
-     "horquilla": 0
-    },
-    {
-     "nombre": "VDSM",
-     "color": "#e0a800",
-     "voto": 7,
-     "concejales": 0,
-     "real": true,
-     "horquilla": 0
-    },
-    {
-     "nombre": "RSM",
-     "color": "#9333ea",
-     "voto": 4,
-     "concejales": 0,
-     "real": true,
-     "horquilla": 0
-    }
-   ],
-   "grupos": {
-    "Jóvenes": {
-     "PAXE": 61,
-     "VSM": 13,
-     "ISM": 8,
-     "VDSM": 14,
-     "RSM": 3
-    },
-    "Familias": {
-     "PAXE": 58,
-     "VSM": 21,
-     "ISM": 11,
-     "VDSM": 7,
-     "RSM": 3
-    },
-    "Mayores": {
-     "PAXE": 55,
-     "VSM": 20,
-     "ISM": 15,
-     "VDSM": 3,
-     "RSM": 6
-    },
-    "Comercio": {
-     "PAXE": 56,
-     "VSM": 10,
-     "ISM": 26,
-     "VDSM": 2,
-     "RSM": 5
-    },
-    "Total": {
-     "PAXE": 58,
-     "VSM": 17,
-     "ISM": 14,
-     "VDSM": 7,
-     "RSM": 4
-    }
-   }
-  }
- },
- "historial_encuestas": {
-  "Fontiveros": [
-   {
-    "fecha": "22-12-2026",
-    "remitente": "amsalejandro27",
-    "pleno": 7,
-    "partidos": [
-     {
-      "nombre": "PAXE",
-      "color": "#7fb800",
-      "voto": 54,
-      "concejales": 5,
-      "real": true,
-      "horquilla": 0
-     },
-     {
-      "nombre": "VF",
-      "color": "#5b8dd9",
-      "voto": 17,
-      "concejales": 1,
-      "real": true,
-      "horquilla": 0
-     },
-     {
-      "nombre": "IF",
-      "color": "#c0392b",
-      "voto": 15,
-      "concejales": 1,
-      "real": true,
-      "horquilla": 0
-     },
-     {
-      "nombre": "RF",
-      "color": "#9333ea",
-      "voto": 7,
-      "concejales": 0,
-      "real": true,
-      "horquilla": 0
-     },
-     {
-      "nombre": "VDF",
-      "color": "#65a30d",
-      "voto": 7,
-      "concejales": 0,
-      "real": true,
-      "horquilla": 0
-     }
-    ],
-    "grupos": {
-     "Jóvenes": {
-      "PAXE": 56,
-      "VF": 15,
-      "IF": 10,
-      "RF": 6,
-      "VDF": 13
-     },
-     "Familias": {
-      "PAXE": 57,
-      "VF": 19,
-      "IF": 10,
-      "RF": 6,
-      "VDF": 8
-     },
-     "Mayores": {
-      "PAXE": 53,
-      "VF": 20,
-      "IF": 15,
-      "RF": 9,
-      "VDF": 3
-     },
-     "Comercio": {
-      "PAXE": 50,
-      "VF": 12,
-      "IF": 28,
-      "RF": 8,
-      "VDF": 2
-     },
-     "Total": {
-      "PAXE": 54,
-      "VF": 17,
-      "IF": 15,
-      "RF": 7,
-      "VDF": 7
-     }
-    }
-   },
-   {
-    "fecha": "23-12-2026",
-    "remitente": "amsalejandro27",
-    "pleno": 7,
-    "partidos": [
-     {
-      "nombre": "PAXE",
-      "color": "#7fb800",
-      "voto": 58,
-      "concejales": 5,
-      "real": true,
-      "horquilla": 0
-     },
-     {
-      "nombre": "VF",
-      "color": "#5b8dd9",
-      "voto": 18,
-      "concejales": 1,
-      "real": true,
-      "horquilla": 0
-     },
-     {
-      "nombre": "IF",
-      "color": "#c0392b",
-      "voto": 15,
-      "concejales": 1,
-      "real": true,
-      "horquilla": 0
-     },
-     {
-      "nombre": "RF",
-      "color": "#9333ea",
-      "voto": 6,
-      "concejales": 0,
-      "real": true,
-      "horquilla": 0
-     },
-     {
-      "nombre": "VDF",
-      "color": "#65a30d",
-      "voto": 8,
-      "concejales": 0,
-      "real": true,
-      "horquilla": 0
-     }
-    ],
-    "grupos": {
-     "Jóvenes": {
-      "PAXE": 55,
-      "VF": 17,
-      "IF": 10,
-      "RF": 5,
-      "VDF": 14
-     },
-     "Familias": {
-      "PAXE": 59,
-      "VF": 20,
-      "IF": 12,
-      "RF": 4,
-      "VDF": 5
-     },
-     "Mayores": {
-      "PAXE": 57,
-      "VF": 19,
-      "IF": 15,
-      "RF": 7,
-      "VDF": 3
-     },
-     "Comercio": {
-      "PAXE": 52,
-      "VF": 13,
-      "IF": 24,
-      "RF": 10,
-      "VDF": 2
-     },
-     "Total": {
-      "PAXE": 58,
-      "VF": 18,
-      "IF": 15,
-      "RF": 6,
-      "VDF": 8
-     }
-    }
-   }
   ],
-  "Ávila": [
-   {
-    "fecha": "22-12-2026",
-    "remitente": "DVargasss",
-    "pleno": 25,
-    "partidos": [
-     {
-      "nombre": "PAXE",
-      "color": "#7fb800",
-      "voto": 11,
-      "concejales": 3,
-      "concejales_min": 2,
-      "concejales_max": 4,
-      "real": true,
-      "horquilla": 0
-     },
-     {
-      "nombre": "ACD + CUDS",
-      "color": "#5b8dd9",
-      "voto": 39,
-      "concejales": 12,
-      "concejales_min": 11,
-      "concejales_max": 14,
-      "real": true,
-      "horquilla": 0
-     },
-     {
-      "nombre": "NOX",
-      "color": "#c0392b",
-      "voto": 13,
-      "concejales": 4,
-      "concejales_min": 3,
-      "concejales_max": 5,
-      "real": true,
-      "horquilla": 0
-     },
-     {
-      "nombre": "PDR",
-      "color": "#0e7c86",
-      "voto": 10,
-      "concejales": 3,
-      "concejales_min": 2,
-      "concejales_max": 4,
-      "real": true,
-      "horquilla": 0
-     },
-     {
-      "nombre": "PE",
-      "color": "#65a30d",
-      "voto": 6,
-      "concejales": 1,
-      "concejales_min": 0,
-      "concejales_max": 2,
-      "real": true,
-      "horquilla": 0
-     },
-     {
-      "nombre": "TPNP",
-      "color": "#14b8a6",
-      "voto": 6,
-      "concejales": 1,
-      "concejales_min": 0,
-      "concejales_max": 2,
-      "real": true,
-      "horquilla": 0
-     },
-     {
-      "nombre": "FOA",
-      "color": "#9333ea",
-      "voto": 5,
-      "concejales": 1,
-      "concejales_min": 0,
-      "concejales_max": 2,
-      "real": true,
-      "horquilla": 0
-     },
-     {
-      "nombre": "VA",
-      "color": "#5b8dd9",
-      "voto": 4,
-      "concejales": 1,
-      "concejales_min": 0,
-      "concejales_max": 2,
-      "real": true,
-      "horquilla": 0
-     },
-     {
-      "nombre": "IA",
-      "color": "#c0392b",
-      "voto": 3,
-      "concejales": 0,
-      "concejales_min": 0,
-      "concejales_max": 1,
-      "real": true,
-      "horquilla": 0
-     },
-     {
-      "nombre": "RA",
-      "color": "#d97706",
-      "voto": 1,
-      "concejales": 0,
-      "real": true,
-      "horquilla": 0
-     },
-     {
-      "nombre": "VDA",
-      "color": "#db2777",
-      "voto": 1,
-      "concejales": 0,
-      "real": true,
-      "horquilla": 0
-     }
-    ],
-    "grupos": {
-     "Jóvenes": {
-      "PAXE": 12,
-      "ACD + CUDS": 38,
-      "NOX": 12,
-      "PDR": 11,
-      "PE": 5,
-      "TPNP": 6,
-      "FOA": 6,
-      "VA": 4,
-      "IA": 2,
-      "RA": 1,
-      "VDA": 3
-     },
-     "Familias": {
-      "PAXE": 9,
-      "ACD + CUDS": 42,
-      "NOX": 13,
-      "PDR": 9,
-      "PE": 5,
-      "TPNP": 6,
-      "FOA": 7,
-      "VA": 5,
-      "IA": 2,
-      "RA": 1,
-      "VDA": 2
-     },
-     "Mayores": {
-      "PAXE": 11,
-      "ACD + CUDS": 42,
-      "NOX": 12,
-      "PDR": 8,
-      "PE": 6,
-      "TPNP": 4,
-      "FOA": 4,
-      "VA": 4,
-      "IA": 3,
-      "RA": 2,
-      "VDA": 0
-     },
-     "Comercio": {
-      "PAXE": 13,
-      "ACD + CUDS": 32,
-      "NOX": 15,
-      "PDR": 12,
-      "PE": 6,
-      "TPNP": 6,
-      "FOA": 5,
-      "VA": 2,
-      "IA": 5,
-      "RA": 1,
-      "VDA": 1
-     },
-     "Total": {
-      "PAXE": 11,
-      "ACD + CUDS": 39,
-      "NOX": 13,
-      "PDR": 10,
-      "PE": 6,
-      "TPNP": 6,
-      "FOA": 5,
-      "VA": 4,
-      "IA": 3,
-      "RA": 1,
-      "VDA": 1
-     }
+  "noticias": [
+    {
+      "fecha": "2026-12-14",
+      "texto": "amsalejandro27 funda el PAXE en Civoria con un ideario claro: centro conservador, municipalista, y tres pilares —vivienda, transporte y mundo rural— bajo el lema «Ávila, en el mapa».",
+      "titulo": "Nace el Partido Abulense por España"
+    },
+    {
+      "fecha": "2026-12-20",
+      "texto": "El partido entra en el ranking nacional en el puesto 2266.º, con dos alcaldías en la provincia de Ávila y presencia en cuatro municipios. Esto acaba de empezar.",
+      "titulo": "Primera semana: 2266.º del ranking"
     }
-   }
   ],
-  "Arévalo": [
-   {
-    "fecha": "22-12-2026",
-    "remitente": "Bomboclat",
-    "pleno": 11,
-    "partidos": [
-     {
-      "nombre": "PAXE",
-      "color": "#7fb800",
-      "voto": 20,
-      "concejales": 2,
-      "concejales_min": 2,
-      "concejales_max": 3,
-      "real": true,
-      "horquilla": 0
-     },
-     {
-      "nombre": "PA",
-      "color": "#5b8dd9",
-      "voto": 32,
-      "concejales": 4,
-      "concejales_min": 4,
-      "concejales_max": 5,
-      "real": true,
-      "horquilla": 0
-     },
-     {
-      "nombre": "MIO",
-      "color": "#c0392b",
-      "voto": 14,
-      "concejales": 2,
-      "concejales_min": 1,
-      "concejales_max": 2,
-      "real": true,
-      "horquilla": 0
-     },
-     {
-      "nombre": "PLEE",
-      "color": "#e0a800",
-      "voto": 14,
-      "concejales": 2,
-      "concejales_min": 1,
-      "concejales_max": 2,
-      "real": true,
-      "horquilla": 0
-     },
-     {
-      "nombre": "VA",
-      "color": "#9333ea",
-      "voto": 9,
-      "concejales": 0,
-      "concejales_min": 0,
-      "concejales_max": 1,
-      "real": true,
-      "horquilla": 0
-     },
-     {
-      "nombre": "IA",
-      "color": "#65a30d",
-      "voto": 6,
-      "concejales": 0,
-      "concejales_min": 0,
-      "concejales_max": 1,
-      "real": true,
-      "horquilla": 0
-     },
-     {
-      "nombre": "VDA",
-      "color": "#0e7c86",
-      "voto": 2,
-      "concejales": 0,
-      "real": true,
-      "horquilla": 0
-     },
-     {
-      "nombre": "RA",
-      "color": "#14b8a6",
-      "voto": 2,
-      "concejales": 0,
-      "real": true,
-      "horquilla": 0
-     }
-    ],
-    "grupos": {
-     "Jóvenes": {
-      "PAXE": 31,
-      "PA": 11,
-      "MIO": 22,
-      "PLEE": 21,
-      "VA": 7,
-      "IA": 2,
-      "VDA": 4,
-      "RA": 1
-     },
-     "Familias": {
-      "PAXE": 17,
-      "PA": 37,
-      "MIO": 13,
-      "PLEE": 11,
-      "VA": 12,
-      "IA": 6,
-      "VDA": 3,
-      "RA": 1
-     },
-     "Mayores": {
-      "PAXE": 15,
-      "PA": 43,
-      "MIO": 11,
-      "PLEE": 12,
-      "VA": 8,
-      "IA": 7,
-      "VDA": 1,
-      "RA": 3
-     },
-     "Comercio": {
-      "PAXE": 20,
-      "PA": 33,
-      "MIO": 13,
-      "PLEE": 15,
-      "VA": 4,
-      "IA": 10,
-      "VDA": 1,
-      "RA": 3
-     },
-     "Total": {
-      "PAXE": 20,
-      "PA": 32,
-      "MIO": 14,
-      "PLEE": 14,
-      "VA": 9,
-      "IA": 6,
-      "VDA": 2,
-      "RA": 2
-     }
+  "fuerzas": {
+    "Fontiveros": {
+      "fecha": "20-12-2026",
+      "pleno": 7,
+      "nota": "Resultado oficial 20-12-2026: PAXE 51 % y 4 de 7 concejales, mayoría absoluta. Resto de porcentajes: estimación propia.",
+      "partidos": [
+        {
+          "nombre": "PAXE",
+          "color": "#7fb800",
+          "voto": 51,
+          "real": true,
+          "concejales": 4
+        },
+        {
+          "nombre": "IF",
+          "color": "#c0392b",
+          "voto": 27,
+          "concejales": 2
+        },
+        {
+          "nombre": "VF",
+          "color": "#5b8dd9",
+          "voto": 22,
+          "concejales": 1
+        }
+      ]
+    },
+    "Mironcillo": {
+      "fecha": "20-12-2026",
+      "pleno": 5,
+      "nota": "Resultado oficial 20-12-2026: PAXE 46 % y concejales por fuerza según el pleno. Resto de porcentajes: estimación propia.",
+      "partidos": [
+        {
+          "nombre": "PAXE",
+          "color": "#7fb800",
+          "voto": 46,
+          "concejales": 3,
+          "real": true
+        },
+        {
+          "nombre": "VM",
+          "color": "#5b8dd9",
+          "voto": 27.0,
+          "concejales": 1
+        },
+        {
+          "nombre": "IM",
+          "color": "#c0392b",
+          "voto": 27.0,
+          "concejales": 1
+        }
+      ]
+    },
+    "Ávila": {
+      "fecha": "20-12-2026",
+      "pleno": 25,
+      "nota": "Resultado oficial 20-12-2026: ACD 46 % y concejales por fuerza según el pleno. Resto de porcentajes: estimación propia.",
+      "partidos": [
+        {
+          "nombre": "ACD",
+          "color": "#2563eb",
+          "voto": 46,
+          "concejales": 14,
+          "real": true
+        },
+        {
+          "nombre": "PDR",
+          "color": "#0e7c86",
+          "voto": 14.7,
+          "concejales": 3
+        },
+        {
+          "nombre": "TPNP",
+          "color": "#14b8a6",
+          "voto": 14.7,
+          "concejales": 3
+        },
+        {
+          "nombre": "PAXE",
+          "color": "#7fb800",
+          "voto": 4.9,
+          "concejales": 1
+        },
+        {
+          "nombre": "PE",
+          "color": "#65a30d",
+          "voto": 4.9,
+          "concejales": 1
+        },
+        {
+          "nombre": "FOA",
+          "color": "#9333ea",
+          "voto": 4.9,
+          "concejales": 1
+        },
+        {
+          "nombre": "VA",
+          "color": "#5b8dd9",
+          "voto": 4.9,
+          "concejales": 1
+        },
+        {
+          "nombre": "IA",
+          "color": "#c0392b",
+          "voto": 4.9,
+          "concejales": 1
+        }
+      ]
+    },
+    "Allariz": {
+      "fecha": "20-12-2026",
+      "pleno": 13,
+      "nota": "Resultado oficial 20-12-2026: PFES + PAXE 44 % y concejales por fuerza según el pleno. Resto de porcentajes: estimación propia.",
+      "partidos": [
+        {
+          "nombre": "PFES + PAXE",
+          "color": "#c0392b",
+          "voto": 44,
+          "concejales": 7,
+          "real": true
+        },
+        {
+          "nombre": "BN",
+          "color": "#5b8dd9",
+          "voto": 37.3,
+          "concejales": 4
+        },
+        {
+          "nombre": "FC",
+          "color": "#e0a800",
+          "voto": 9.3,
+          "concejales": 1
+        },
+        {
+          "nombre": "IA",
+          "color": "#c0392b",
+          "voto": 9.3,
+          "concejales": 1
+        }
+      ]
     }
-   }
+  },
+  "partidos_rivales": [
+    {
+      "siglas": "ACD",
+      "nombre": "Alianza Centro Derecha",
+      "ideologia": "Centroderecha, estatal",
+      "pilares": "Sanidad · Empleo · Vivienda",
+      "fundacion": "08-12-2026",
+      "afiliados": 1,
+      "alcaldias": 1,
+      "oposicion": 0,
+      "parlamentos": 0,
+      "congreso": 0,
+      "ranking": 295,
+      "color": "#2563eb",
+      "fecha": "20-12-2026"
+    },
+    {
+      "siglas": "PFES",
+      "nombre": "Partido Federal Español",
+      "ideologia": "Izquierda progresista, autonomista",
+      "pilares": "Vivienda · Educación · Sanidad",
+      "fundacion": "08-12-2026",
+      "afiliados": 10,
+      "alcaldias": 5,
+      "oposicion": 5,
+      "parlamentos": 0,
+      "congreso": 0,
+      "ranking": 49,
+      "color": "#c0392b",
+      "fecha": "20-12-2026"
+    }
   ],
-  "Santa María del Tiétar": [
-   {
-    "fecha": "23-12-2026",
-    "remitente": "Jorgeitor",
-    "pleno": 7,
-    "partidos": [
-     {
-      "nombre": "PAXE",
-      "color": "#7fb800",
-      "voto": 56,
-      "concejales": 5,
-      "real": true,
-      "horquilla": 0
-     },
-     {
-      "nombre": "VSM",
-      "color": "#5b8dd9",
-      "voto": 18,
-      "concejales": 1,
-      "real": true,
-      "horquilla": 0
-     },
-     {
-      "nombre": "ISM",
-      "color": "#c0392b",
-      "voto": 14,
-      "concejales": 1,
-      "real": true,
-      "horquilla": 0
-     },
-     {
-      "nombre": "VDSM",
-      "color": "#e0a800",
-      "voto": 7,
-      "concejales": 0,
-      "real": true,
-      "horquilla": 0
-     },
-     {
-      "nombre": "RSM",
-      "color": "#9333ea",
-      "voto": 5,
-      "concejales": 0,
-      "real": true,
-      "horquilla": 0
-     }
-    ],
-    "grupos": {
-     "Jóvenes": {
-      "PAXE": 62,
-      "VSM": 15,
-      "ISM": 7,
-      "VDSM": 12,
-      "RSM": 5
-     },
-     "Familias": {
-      "PAXE": 54,
-      "VSM": 22,
-      "ISM": 11,
-      "VDSM": 8,
-      "RSM": 4
-     },
-     "Mayores": {
-      "PAXE": 53,
-      "VSM": 22,
-      "ISM": 17,
-      "VDSM": 3,
-      "RSM": 6
-     },
-     "Comercio": {
-      "PAXE": 55,
-      "VSM": 10,
-      "ISM": 25,
-      "VDSM": 4,
-      "RSM": 6
-     },
-     "Total": {
-      "PAXE": 56,
-      "VSM": 18,
-      "ISM": 14,
-      "VDSM": 7,
-      "RSM": 5
-     }
+  "ranking_vecinos": [
+    {
+      "puesto": 7,
+      "nombre": "PRCE — P.Republicano Comunista Español",
+      "puntos": 80,
+      "alcaldias": 8,
+      "oposicion": 1,
+      "afiliados": 9,
+      "propio": false,
+      "fecha": "22-12-2026"
+    },
+    {
+      "puesto": 8,
+      "nombre": "FNVA — Fuerza Nueva",
+      "puntos": 73,
+      "alcaldias": 16,
+      "oposicion": 33,
+      "afiliados": 50,
+      "propio": false,
+      "fecha": "22-12-2026"
+    },
+    {
+      "puesto": 9,
+      "nombre": "FA — FRENTE ANTIFA",
+      "puntos": 72,
+      "alcaldias": 78,
+      "oposicion": 39,
+      "afiliados": 125,
+      "propio": false,
+      "fecha": "22-12-2026"
+    },
+    {
+      "puesto": 10,
+      "nombre": "PAXE — Partido Abulense por España",
+      "puntos": 61,
+      "alcaldias": 6,
+      "oposicion": 2,
+      "afiliados": 8,
+      "propio": true,
+      "fecha": "22-12-2026"
+    },
+    {
+      "puesto": 11,
+      "nombre": "PSDM — Partido Socialdemócrata",
+      "puntos": 45,
+      "alcaldias": 42,
+      "oposicion": 47,
+      "afiliados": 92,
+      "propio": false,
+      "fecha": "22-12-2026"
+    },
+    {
+      "puesto": 12,
+      "nombre": "STLP — Salamanca Toma la Plaza",
+      "puntos": 44,
+      "alcaldias": 4,
+      "oposicion": 4,
+      "afiliados": 8,
+      "propio": false,
+      "fecha": "22-12-2026"
+    },
+    {
+      "puesto": 13,
+      "nombre": "FST — Frente Socialista Trabajador",
+      "puntos": 42,
+      "alcaldias": 10,
+      "oposicion": 9,
+      "afiliados": 20,
+      "propio": false,
+      "fecha": "22-12-2026"
     }
-   },
-   {
-    "fecha": "23-12-2026",
-    "remitente": "Jorgeitor",
-    "pleno": 7,
-    "partidos": [
-     {
-      "nombre": "PAXE",
-      "color": "#7fb800",
-      "voto": 58,
-      "concejales": 5,
-      "real": true,
-      "horquilla": 0
-     },
-     {
-      "nombre": "VSM",
-      "color": "#5b8dd9",
-      "voto": 17,
-      "concejales": 1,
-      "real": true,
-      "horquilla": 0
-     },
-     {
-      "nombre": "ISM",
-      "color": "#c0392b",
-      "voto": 14,
-      "concejales": 1,
-      "real": true,
-      "horquilla": 0
-     },
-     {
-      "nombre": "VDSM",
-      "color": "#e0a800",
-      "voto": 7,
-      "concejales": 0,
-      "real": true,
-      "horquilla": 0
-     },
-     {
-      "nombre": "RSM",
-      "color": "#9333ea",
-      "voto": 4,
-      "concejales": 0,
-      "real": true,
-      "horquilla": 0
-     }
-    ],
-    "grupos": {
-     "Jóvenes": {
-      "PAXE": 61,
-      "VSM": 13,
-      "ISM": 8,
-      "VDSM": 14,
-      "RSM": 3
-     },
-     "Familias": {
-      "PAXE": 58,
-      "VSM": 21,
-      "ISM": 11,
-      "VDSM": 7,
-      "RSM": 3
-     },
-     "Mayores": {
-      "PAXE": 55,
-      "VSM": 20,
-      "ISM": 15,
-      "VDSM": 3,
-      "RSM": 6
-     },
-     "Comercio": {
-      "PAXE": 56,
-      "VSM": 10,
-      "ISM": 26,
-      "VDSM": 2,
-      "RSM": 5
-     },
-     "Total": {
-      "PAXE": 58,
-      "VSM": 17,
-      "ISM": 14,
-      "VDSM": 7,
-      "RSM": 4
-     }
+  ],
+  "sondeos": {
+    "Fontiveros": {
+      "fecha": "23-12-2026",
+      "pleno": 7,
+      "oficial": true,
+      "fuente": "Encuesta de Civoria enviada por amsalejandro27",
+      "remitente": "amsalejandro27",
+      "nota": "Encuesta oficial de Civoria (intención de voto por grupos) enviada por amsalejandro27 el 23-12-2026 y validada automáticamente.",
+      "partidos": [
+        {
+          "nombre": "PAXE",
+          "color": "#7fb800",
+          "voto": 58,
+          "concejales": 5,
+          "real": true,
+          "horquilla": 0
+        },
+        {
+          "nombre": "VF",
+          "color": "#5b8dd9",
+          "voto": 18,
+          "concejales": 1,
+          "real": true,
+          "horquilla": 0
+        },
+        {
+          "nombre": "IF",
+          "color": "#c0392b",
+          "voto": 15,
+          "concejales": 1,
+          "real": true,
+          "horquilla": 0
+        },
+        {
+          "nombre": "RF",
+          "color": "#9333ea",
+          "voto": 6,
+          "concejales": 0,
+          "real": true,
+          "horquilla": 0
+        },
+        {
+          "nombre": "VDF",
+          "color": "#65a30d",
+          "voto": 8,
+          "concejales": 0,
+          "real": true,
+          "horquilla": 0
+        }
+      ],
+      "grupos": {
+        "Jóvenes": {
+          "PAXE": 55,
+          "VF": 17,
+          "IF": 10,
+          "RF": 5,
+          "VDF": 14
+        },
+        "Familias": {
+          "PAXE": 59,
+          "VF": 20,
+          "IF": 12,
+          "RF": 4,
+          "VDF": 5
+        },
+        "Mayores": {
+          "PAXE": 57,
+          "VF": 19,
+          "IF": 15,
+          "RF": 7,
+          "VDF": 3
+        },
+        "Comercio": {
+          "PAXE": 52,
+          "VF": 13,
+          "IF": 24,
+          "RF": 10,
+          "VDF": 2
+        },
+        "Total": {
+          "PAXE": 58,
+          "VF": 18,
+          "IF": 15,
+          "RF": 6,
+          "VDF": 8
+        }
+      }
+    },
+    "Mironcillo": {
+      "fecha": "20-12-2026",
+      "pleno": 5,
+      "nota": "Resultado oficial 20-12-2026: PAXE 46 % y concejales por fuerza según el pleno. Resto de porcentajes: estimación propia.",
+      "partidos": [
+        {
+          "nombre": "PAXE",
+          "color": "#7fb800",
+          "voto": 46,
+          "concejales": 3,
+          "real": true,
+          "horquilla": 3.0
+        },
+        {
+          "nombre": "VM",
+          "color": "#5b8dd9",
+          "voto": 27.0,
+          "concejales": 1,
+          "horquilla": 3.0
+        },
+        {
+          "nombre": "IM",
+          "color": "#c0392b",
+          "voto": 27.0,
+          "concejales": 1,
+          "horquilla": 3.0
+        }
+      ]
+    },
+    "Ávila": {
+      "fecha": "22-12-2026",
+      "pleno": 25,
+      "oficial": true,
+      "fuente": "Encuesta de Civoria enviada por DVargasss",
+      "remitente": "DVargasss",
+      "nota": "Encuesta oficial de Civoria (intención de voto por grupos) enviada por DVargasss el 22-12-2026 y validada automáticamente.",
+      "partidos": [
+        {
+          "nombre": "PAXE",
+          "color": "#7fb800",
+          "voto": 11,
+          "concejales": 3,
+          "concejales_min": 2,
+          "concejales_max": 4,
+          "real": true,
+          "horquilla": 0
+        },
+        {
+          "nombre": "ACD + CUDS",
+          "color": "#5b8dd9",
+          "voto": 39,
+          "concejales": 12,
+          "concejales_min": 11,
+          "concejales_max": 14,
+          "real": true,
+          "horquilla": 0
+        },
+        {
+          "nombre": "NOX",
+          "color": "#c0392b",
+          "voto": 13,
+          "concejales": 4,
+          "concejales_min": 3,
+          "concejales_max": 5,
+          "real": true,
+          "horquilla": 0
+        },
+        {
+          "nombre": "PDR",
+          "color": "#0e7c86",
+          "voto": 10,
+          "concejales": 3,
+          "concejales_min": 2,
+          "concejales_max": 4,
+          "real": true,
+          "horquilla": 0
+        },
+        {
+          "nombre": "PE",
+          "color": "#65a30d",
+          "voto": 6,
+          "concejales": 1,
+          "concejales_min": 0,
+          "concejales_max": 2,
+          "real": true,
+          "horquilla": 0
+        },
+        {
+          "nombre": "TPNP",
+          "color": "#14b8a6",
+          "voto": 6,
+          "concejales": 1,
+          "concejales_min": 0,
+          "concejales_max": 2,
+          "real": true,
+          "horquilla": 0
+        },
+        {
+          "nombre": "FOA",
+          "color": "#9333ea",
+          "voto": 5,
+          "concejales": 1,
+          "concejales_min": 0,
+          "concejales_max": 2,
+          "real": true,
+          "horquilla": 0
+        },
+        {
+          "nombre": "VA",
+          "color": "#5b8dd9",
+          "voto": 4,
+          "concejales": 1,
+          "concejales_min": 0,
+          "concejales_max": 2,
+          "real": true,
+          "horquilla": 0
+        },
+        {
+          "nombre": "IA",
+          "color": "#c0392b",
+          "voto": 3,
+          "concejales": 0,
+          "concejales_min": 0,
+          "concejales_max": 1,
+          "real": true,
+          "horquilla": 0
+        },
+        {
+          "nombre": "RA",
+          "color": "#d97706",
+          "voto": 1,
+          "concejales": 0,
+          "real": true,
+          "horquilla": 0
+        },
+        {
+          "nombre": "VDA",
+          "color": "#db2777",
+          "voto": 1,
+          "concejales": 0,
+          "real": true,
+          "horquilla": 0
+        }
+      ],
+      "grupos": {
+        "Jóvenes": {
+          "PAXE": 12,
+          "ACD + CUDS": 38,
+          "NOX": 12,
+          "PDR": 11,
+          "PE": 5,
+          "TPNP": 6,
+          "FOA": 6,
+          "VA": 4,
+          "IA": 2,
+          "RA": 1,
+          "VDA": 3
+        },
+        "Familias": {
+          "PAXE": 9,
+          "ACD + CUDS": 42,
+          "NOX": 13,
+          "PDR": 9,
+          "PE": 5,
+          "TPNP": 6,
+          "FOA": 7,
+          "VA": 5,
+          "IA": 2,
+          "RA": 1,
+          "VDA": 2
+        },
+        "Mayores": {
+          "PAXE": 11,
+          "ACD + CUDS": 42,
+          "NOX": 12,
+          "PDR": 8,
+          "PE": 6,
+          "TPNP": 4,
+          "FOA": 4,
+          "VA": 4,
+          "IA": 3,
+          "RA": 2,
+          "VDA": 0
+        },
+        "Comercio": {
+          "PAXE": 13,
+          "ACD + CUDS": 32,
+          "NOX": 15,
+          "PDR": 12,
+          "PE": 6,
+          "TPNP": 6,
+          "FOA": 5,
+          "VA": 2,
+          "IA": 5,
+          "RA": 1,
+          "VDA": 1
+        },
+        "Total": {
+          "PAXE": 11,
+          "ACD + CUDS": 39,
+          "NOX": 13,
+          "PDR": 10,
+          "PE": 6,
+          "TPNP": 6,
+          "FOA": 5,
+          "VA": 4,
+          "IA": 3,
+          "RA": 1,
+          "VDA": 1
+        }
+      }
+    },
+    "Allariz": {
+      "fecha": "20-12-2026",
+      "pleno": 13,
+      "nota": "Resultado oficial 20-12-2026: PFES + PAXE 44 % y concejales por fuerza según el pleno. Resto de porcentajes: estimación propia.",
+      "partidos": [
+        {
+          "nombre": "PFES + PAXE",
+          "color": "#c0392b",
+          "voto": 44,
+          "concejales": 7,
+          "real": true,
+          "horquilla": 3.0
+        },
+        {
+          "nombre": "BN",
+          "color": "#5b8dd9",
+          "voto": 37.3,
+          "concejales": 4,
+          "horquilla": 3.0
+        },
+        {
+          "nombre": "FC",
+          "color": "#e0a800",
+          "voto": 9.3,
+          "concejales": 1,
+          "horquilla": 3.0
+        },
+        {
+          "nombre": "IA",
+          "color": "#c0392b",
+          "voto": 9.3,
+          "concejales": 1,
+          "horquilla": 3.0
+        }
+      ]
+    },
+    "Arévalo": {
+      "fecha": "22-12-2026",
+      "pleno": 11,
+      "oficial": true,
+      "fuente": "Encuesta de Civoria enviada por Bomboclat",
+      "remitente": "Bomboclat",
+      "nota": "Encuesta oficial de Civoria (intención de voto por grupos) enviada por Bomboclat el 22-12-2026 y validada automáticamente.",
+      "partidos": [
+        {
+          "nombre": "PAXE",
+          "color": "#7fb800",
+          "voto": 20,
+          "concejales": 2,
+          "concejales_min": 2,
+          "concejales_max": 3,
+          "real": true,
+          "horquilla": 0
+        },
+        {
+          "nombre": "PA",
+          "color": "#5b8dd9",
+          "voto": 32,
+          "concejales": 4,
+          "concejales_min": 4,
+          "concejales_max": 5,
+          "real": true,
+          "horquilla": 0
+        },
+        {
+          "nombre": "MIO",
+          "color": "#c0392b",
+          "voto": 14,
+          "concejales": 2,
+          "concejales_min": 1,
+          "concejales_max": 2,
+          "real": true,
+          "horquilla": 0
+        },
+        {
+          "nombre": "PLEE",
+          "color": "#e0a800",
+          "voto": 14,
+          "concejales": 2,
+          "concejales_min": 1,
+          "concejales_max": 2,
+          "real": true,
+          "horquilla": 0
+        },
+        {
+          "nombre": "VA",
+          "color": "#9333ea",
+          "voto": 9,
+          "concejales": 0,
+          "concejales_min": 0,
+          "concejales_max": 1,
+          "real": true,
+          "horquilla": 0
+        },
+        {
+          "nombre": "IA",
+          "color": "#65a30d",
+          "voto": 6,
+          "concejales": 0,
+          "concejales_min": 0,
+          "concejales_max": 1,
+          "real": true,
+          "horquilla": 0
+        },
+        {
+          "nombre": "VDA",
+          "color": "#0e7c86",
+          "voto": 2,
+          "concejales": 0,
+          "real": true,
+          "horquilla": 0
+        },
+        {
+          "nombre": "RA",
+          "color": "#14b8a6",
+          "voto": 2,
+          "concejales": 0,
+          "real": true,
+          "horquilla": 0
+        }
+      ],
+      "grupos": {
+        "Jóvenes": {
+          "PAXE": 31,
+          "PA": 11,
+          "MIO": 22,
+          "PLEE": 21,
+          "VA": 7,
+          "IA": 2,
+          "VDA": 4,
+          "RA": 1
+        },
+        "Familias": {
+          "PAXE": 17,
+          "PA": 37,
+          "MIO": 13,
+          "PLEE": 11,
+          "VA": 12,
+          "IA": 6,
+          "VDA": 3,
+          "RA": 1
+        },
+        "Mayores": {
+          "PAXE": 15,
+          "PA": 43,
+          "MIO": 11,
+          "PLEE": 12,
+          "VA": 8,
+          "IA": 7,
+          "VDA": 1,
+          "RA": 3
+        },
+        "Comercio": {
+          "PAXE": 20,
+          "PA": 33,
+          "MIO": 13,
+          "PLEE": 15,
+          "VA": 4,
+          "IA": 10,
+          "VDA": 1,
+          "RA": 3
+        },
+        "Total": {
+          "PAXE": 20,
+          "PA": 32,
+          "MIO": 14,
+          "PLEE": 14,
+          "VA": 9,
+          "IA": 6,
+          "VDA": 2,
+          "RA": 2
+        }
+      }
+    },
+    "Santa María del Tiétar": {
+      "fecha": "23-12-2026",
+      "pleno": 7,
+      "oficial": true,
+      "fuente": "Encuesta de Civoria enviada por Jorgeitor",
+      "remitente": "Jorgeitor",
+      "nota": "Encuesta oficial de Civoria (intención de voto por grupos) enviada por Jorgeitor el 23-12-2026 y validada automáticamente.",
+      "partidos": [
+        {
+          "nombre": "PAXE",
+          "color": "#7fb800",
+          "voto": 58,
+          "concejales": 5,
+          "real": true,
+          "horquilla": 0
+        },
+        {
+          "nombre": "VSM",
+          "color": "#5b8dd9",
+          "voto": 17,
+          "concejales": 1,
+          "real": true,
+          "horquilla": 0
+        },
+        {
+          "nombre": "ISM",
+          "color": "#c0392b",
+          "voto": 14,
+          "concejales": 1,
+          "real": true,
+          "horquilla": 0
+        },
+        {
+          "nombre": "VDSM",
+          "color": "#e0a800",
+          "voto": 7,
+          "concejales": 0,
+          "real": true,
+          "horquilla": 0
+        },
+        {
+          "nombre": "RSM",
+          "color": "#9333ea",
+          "voto": 4,
+          "concejales": 0,
+          "real": true,
+          "horquilla": 0
+        }
+      ],
+      "grupos": {
+        "Jóvenes": {
+          "PAXE": 61,
+          "VSM": 13,
+          "ISM": 8,
+          "VDSM": 14,
+          "RSM": 3
+        },
+        "Familias": {
+          "PAXE": 58,
+          "VSM": 21,
+          "ISM": 11,
+          "VDSM": 7,
+          "RSM": 3
+        },
+        "Mayores": {
+          "PAXE": 55,
+          "VSM": 20,
+          "ISM": 15,
+          "VDSM": 3,
+          "RSM": 6
+        },
+        "Comercio": {
+          "PAXE": 56,
+          "VSM": 10,
+          "ISM": 26,
+          "VDSM": 2,
+          "RSM": 5
+        },
+        "Total": {
+          "PAXE": 58,
+          "VSM": 17,
+          "ISM": 14,
+          "VDSM": 7,
+          "RSM": 4
+        }
+      }
     }
-   }
+  },
+  "historial_encuestas": {
+    "Fontiveros": [
+      {
+        "fecha": "22-12-2026",
+        "remitente": "amsalejandro27",
+        "pleno": 7,
+        "partidos": [
+          {
+            "nombre": "PAXE",
+            "color": "#7fb800",
+            "voto": 54,
+            "concejales": 5,
+            "real": true,
+            "horquilla": 0
+          },
+          {
+            "nombre": "VF",
+            "color": "#5b8dd9",
+            "voto": 17,
+            "concejales": 1,
+            "real": true,
+            "horquilla": 0
+          },
+          {
+            "nombre": "IF",
+            "color": "#c0392b",
+            "voto": 15,
+            "concejales": 1,
+            "real": true,
+            "horquilla": 0
+          },
+          {
+            "nombre": "RF",
+            "color": "#9333ea",
+            "voto": 7,
+            "concejales": 0,
+            "real": true,
+            "horquilla": 0
+          },
+          {
+            "nombre": "VDF",
+            "color": "#65a30d",
+            "voto": 7,
+            "concejales": 0,
+            "real": true,
+            "horquilla": 0
+          }
+        ],
+        "grupos": {
+          "Jóvenes": {
+            "PAXE": 56,
+            "VF": 15,
+            "IF": 10,
+            "RF": 6,
+            "VDF": 13
+          },
+          "Familias": {
+            "PAXE": 57,
+            "VF": 19,
+            "IF": 10,
+            "RF": 6,
+            "VDF": 8
+          },
+          "Mayores": {
+            "PAXE": 53,
+            "VF": 20,
+            "IF": 15,
+            "RF": 9,
+            "VDF": 3
+          },
+          "Comercio": {
+            "PAXE": 50,
+            "VF": 12,
+            "IF": 28,
+            "RF": 8,
+            "VDF": 2
+          },
+          "Total": {
+            "PAXE": 54,
+            "VF": 17,
+            "IF": 15,
+            "RF": 7,
+            "VDF": 7
+          }
+        }
+      },
+      {
+        "fecha": "23-12-2026",
+        "remitente": "amsalejandro27",
+        "pleno": 7,
+        "partidos": [
+          {
+            "nombre": "PAXE",
+            "color": "#7fb800",
+            "voto": 58,
+            "concejales": 5,
+            "real": true,
+            "horquilla": 0
+          },
+          {
+            "nombre": "VF",
+            "color": "#5b8dd9",
+            "voto": 18,
+            "concejales": 1,
+            "real": true,
+            "horquilla": 0
+          },
+          {
+            "nombre": "IF",
+            "color": "#c0392b",
+            "voto": 15,
+            "concejales": 1,
+            "real": true,
+            "horquilla": 0
+          },
+          {
+            "nombre": "RF",
+            "color": "#9333ea",
+            "voto": 6,
+            "concejales": 0,
+            "real": true,
+            "horquilla": 0
+          },
+          {
+            "nombre": "VDF",
+            "color": "#65a30d",
+            "voto": 8,
+            "concejales": 0,
+            "real": true,
+            "horquilla": 0
+          }
+        ],
+        "grupos": {
+          "Jóvenes": {
+            "PAXE": 55,
+            "VF": 17,
+            "IF": 10,
+            "RF": 5,
+            "VDF": 14
+          },
+          "Familias": {
+            "PAXE": 59,
+            "VF": 20,
+            "IF": 12,
+            "RF": 4,
+            "VDF": 5
+          },
+          "Mayores": {
+            "PAXE": 57,
+            "VF": 19,
+            "IF": 15,
+            "RF": 7,
+            "VDF": 3
+          },
+          "Comercio": {
+            "PAXE": 52,
+            "VF": 13,
+            "IF": 24,
+            "RF": 10,
+            "VDF": 2
+          },
+          "Total": {
+            "PAXE": 58,
+            "VF": 18,
+            "IF": 15,
+            "RF": 6,
+            "VDF": 8
+          }
+        }
+      }
+    ],
+    "Ávila": [
+      {
+        "fecha": "22-12-2026",
+        "remitente": "DVargasss",
+        "pleno": 25,
+        "partidos": [
+          {
+            "nombre": "PAXE",
+            "color": "#7fb800",
+            "voto": 11,
+            "concejales": 3,
+            "concejales_min": 2,
+            "concejales_max": 4,
+            "real": true,
+            "horquilla": 0
+          },
+          {
+            "nombre": "ACD + CUDS",
+            "color": "#5b8dd9",
+            "voto": 39,
+            "concejales": 12,
+            "concejales_min": 11,
+            "concejales_max": 14,
+            "real": true,
+            "horquilla": 0
+          },
+          {
+            "nombre": "NOX",
+            "color": "#c0392b",
+            "voto": 13,
+            "concejales": 4,
+            "concejales_min": 3,
+            "concejales_max": 5,
+            "real": true,
+            "horquilla": 0
+          },
+          {
+            "nombre": "PDR",
+            "color": "#0e7c86",
+            "voto": 10,
+            "concejales": 3,
+            "concejales_min": 2,
+            "concejales_max": 4,
+            "real": true,
+            "horquilla": 0
+          },
+          {
+            "nombre": "PE",
+            "color": "#65a30d",
+            "voto": 6,
+            "concejales": 1,
+            "concejales_min": 0,
+            "concejales_max": 2,
+            "real": true,
+            "horquilla": 0
+          },
+          {
+            "nombre": "TPNP",
+            "color": "#14b8a6",
+            "voto": 6,
+            "concejales": 1,
+            "concejales_min": 0,
+            "concejales_max": 2,
+            "real": true,
+            "horquilla": 0
+          },
+          {
+            "nombre": "FOA",
+            "color": "#9333ea",
+            "voto": 5,
+            "concejales": 1,
+            "concejales_min": 0,
+            "concejales_max": 2,
+            "real": true,
+            "horquilla": 0
+          },
+          {
+            "nombre": "VA",
+            "color": "#5b8dd9",
+            "voto": 4,
+            "concejales": 1,
+            "concejales_min": 0,
+            "concejales_max": 2,
+            "real": true,
+            "horquilla": 0
+          },
+          {
+            "nombre": "IA",
+            "color": "#c0392b",
+            "voto": 3,
+            "concejales": 0,
+            "concejales_min": 0,
+            "concejales_max": 1,
+            "real": true,
+            "horquilla": 0
+          },
+          {
+            "nombre": "RA",
+            "color": "#d97706",
+            "voto": 1,
+            "concejales": 0,
+            "real": true,
+            "horquilla": 0
+          },
+          {
+            "nombre": "VDA",
+            "color": "#db2777",
+            "voto": 1,
+            "concejales": 0,
+            "real": true,
+            "horquilla": 0
+          }
+        ],
+        "grupos": {
+          "Jóvenes": {
+            "PAXE": 12,
+            "ACD + CUDS": 38,
+            "NOX": 12,
+            "PDR": 11,
+            "PE": 5,
+            "TPNP": 6,
+            "FOA": 6,
+            "VA": 4,
+            "IA": 2,
+            "RA": 1,
+            "VDA": 3
+          },
+          "Familias": {
+            "PAXE": 9,
+            "ACD + CUDS": 42,
+            "NOX": 13,
+            "PDR": 9,
+            "PE": 5,
+            "TPNP": 6,
+            "FOA": 7,
+            "VA": 5,
+            "IA": 2,
+            "RA": 1,
+            "VDA": 2
+          },
+          "Mayores": {
+            "PAXE": 11,
+            "ACD + CUDS": 42,
+            "NOX": 12,
+            "PDR": 8,
+            "PE": 6,
+            "TPNP": 4,
+            "FOA": 4,
+            "VA": 4,
+            "IA": 3,
+            "RA": 2,
+            "VDA": 0
+          },
+          "Comercio": {
+            "PAXE": 13,
+            "ACD + CUDS": 32,
+            "NOX": 15,
+            "PDR": 12,
+            "PE": 6,
+            "TPNP": 6,
+            "FOA": 5,
+            "VA": 2,
+            "IA": 5,
+            "RA": 1,
+            "VDA": 1
+          },
+          "Total": {
+            "PAXE": 11,
+            "ACD + CUDS": 39,
+            "NOX": 13,
+            "PDR": 10,
+            "PE": 6,
+            "TPNP": 6,
+            "FOA": 5,
+            "VA": 4,
+            "IA": 3,
+            "RA": 1,
+            "VDA": 1
+          }
+        }
+      }
+    ],
+    "Arévalo": [
+      {
+        "fecha": "22-12-2026",
+        "remitente": "Bomboclat",
+        "pleno": 11,
+        "partidos": [
+          {
+            "nombre": "PAXE",
+            "color": "#7fb800",
+            "voto": 20,
+            "concejales": 2,
+            "concejales_min": 2,
+            "concejales_max": 3,
+            "real": true,
+            "horquilla": 0
+          },
+          {
+            "nombre": "PA",
+            "color": "#5b8dd9",
+            "voto": 32,
+            "concejales": 4,
+            "concejales_min": 4,
+            "concejales_max": 5,
+            "real": true,
+            "horquilla": 0
+          },
+          {
+            "nombre": "MIO",
+            "color": "#c0392b",
+            "voto": 14,
+            "concejales": 2,
+            "concejales_min": 1,
+            "concejales_max": 2,
+            "real": true,
+            "horquilla": 0
+          },
+          {
+            "nombre": "PLEE",
+            "color": "#e0a800",
+            "voto": 14,
+            "concejales": 2,
+            "concejales_min": 1,
+            "concejales_max": 2,
+            "real": true,
+            "horquilla": 0
+          },
+          {
+            "nombre": "VA",
+            "color": "#9333ea",
+            "voto": 9,
+            "concejales": 0,
+            "concejales_min": 0,
+            "concejales_max": 1,
+            "real": true,
+            "horquilla": 0
+          },
+          {
+            "nombre": "IA",
+            "color": "#65a30d",
+            "voto": 6,
+            "concejales": 0,
+            "concejales_min": 0,
+            "concejales_max": 1,
+            "real": true,
+            "horquilla": 0
+          },
+          {
+            "nombre": "VDA",
+            "color": "#0e7c86",
+            "voto": 2,
+            "concejales": 0,
+            "real": true,
+            "horquilla": 0
+          },
+          {
+            "nombre": "RA",
+            "color": "#14b8a6",
+            "voto": 2,
+            "concejales": 0,
+            "real": true,
+            "horquilla": 0
+          }
+        ],
+        "grupos": {
+          "Jóvenes": {
+            "PAXE": 31,
+            "PA": 11,
+            "MIO": 22,
+            "PLEE": 21,
+            "VA": 7,
+            "IA": 2,
+            "VDA": 4,
+            "RA": 1
+          },
+          "Familias": {
+            "PAXE": 17,
+            "PA": 37,
+            "MIO": 13,
+            "PLEE": 11,
+            "VA": 12,
+            "IA": 6,
+            "VDA": 3,
+            "RA": 1
+          },
+          "Mayores": {
+            "PAXE": 15,
+            "PA": 43,
+            "MIO": 11,
+            "PLEE": 12,
+            "VA": 8,
+            "IA": 7,
+            "VDA": 1,
+            "RA": 3
+          },
+          "Comercio": {
+            "PAXE": 20,
+            "PA": 33,
+            "MIO": 13,
+            "PLEE": 15,
+            "VA": 4,
+            "IA": 10,
+            "VDA": 1,
+            "RA": 3
+          },
+          "Total": {
+            "PAXE": 20,
+            "PA": 32,
+            "MIO": 14,
+            "PLEE": 14,
+            "VA": 9,
+            "IA": 6,
+            "VDA": 2,
+            "RA": 2
+          }
+        }
+      }
+    ],
+    "Santa María del Tiétar": [
+      {
+        "fecha": "23-12-2026",
+        "remitente": "Jorgeitor",
+        "pleno": 7,
+        "partidos": [
+          {
+            "nombre": "PAXE",
+            "color": "#7fb800",
+            "voto": 56,
+            "concejales": 5,
+            "real": true,
+            "horquilla": 0
+          },
+          {
+            "nombre": "VSM",
+            "color": "#5b8dd9",
+            "voto": 18,
+            "concejales": 1,
+            "real": true,
+            "horquilla": 0
+          },
+          {
+            "nombre": "ISM",
+            "color": "#c0392b",
+            "voto": 14,
+            "concejales": 1,
+            "real": true,
+            "horquilla": 0
+          },
+          {
+            "nombre": "VDSM",
+            "color": "#e0a800",
+            "voto": 7,
+            "concejales": 0,
+            "real": true,
+            "horquilla": 0
+          },
+          {
+            "nombre": "RSM",
+            "color": "#9333ea",
+            "voto": 5,
+            "concejales": 0,
+            "real": true,
+            "horquilla": 0
+          }
+        ],
+        "grupos": {
+          "Jóvenes": {
+            "PAXE": 62,
+            "VSM": 15,
+            "ISM": 7,
+            "VDSM": 12,
+            "RSM": 5
+          },
+          "Familias": {
+            "PAXE": 54,
+            "VSM": 22,
+            "ISM": 11,
+            "VDSM": 8,
+            "RSM": 4
+          },
+          "Mayores": {
+            "PAXE": 53,
+            "VSM": 22,
+            "ISM": 17,
+            "VDSM": 3,
+            "RSM": 6
+          },
+          "Comercio": {
+            "PAXE": 55,
+            "VSM": 10,
+            "ISM": 25,
+            "VDSM": 4,
+            "RSM": 6
+          },
+          "Total": {
+            "PAXE": 56,
+            "VSM": 18,
+            "ISM": 14,
+            "VDSM": 7,
+            "RSM": 5
+          }
+        }
+      },
+      {
+        "fecha": "23-12-2026",
+        "remitente": "Jorgeitor",
+        "pleno": 7,
+        "partidos": [
+          {
+            "nombre": "PAXE",
+            "color": "#7fb800",
+            "voto": 58,
+            "concejales": 5,
+            "real": true,
+            "horquilla": 0
+          },
+          {
+            "nombre": "VSM",
+            "color": "#5b8dd9",
+            "voto": 17,
+            "concejales": 1,
+            "real": true,
+            "horquilla": 0
+          },
+          {
+            "nombre": "ISM",
+            "color": "#c0392b",
+            "voto": 14,
+            "concejales": 1,
+            "real": true,
+            "horquilla": 0
+          },
+          {
+            "nombre": "VDSM",
+            "color": "#e0a800",
+            "voto": 7,
+            "concejales": 0,
+            "real": true,
+            "horquilla": 0
+          },
+          {
+            "nombre": "RSM",
+            "color": "#9333ea",
+            "voto": 4,
+            "concejales": 0,
+            "real": true,
+            "horquilla": 0
+          }
+        ],
+        "grupos": {
+          "Jóvenes": {
+            "PAXE": 61,
+            "VSM": 13,
+            "ISM": 8,
+            "VDSM": 14,
+            "RSM": 3
+          },
+          "Familias": {
+            "PAXE": 58,
+            "VSM": 21,
+            "ISM": 11,
+            "VDSM": 7,
+            "RSM": 3
+          },
+          "Mayores": {
+            "PAXE": 55,
+            "VSM": 20,
+            "ISM": 15,
+            "VDSM": 3,
+            "RSM": 6
+          },
+          "Comercio": {
+            "PAXE": 56,
+            "VSM": 10,
+            "ISM": 26,
+            "VDSM": 2,
+            "RSM": 5
+          },
+          "Total": {
+            "PAXE": 58,
+            "VSM": 17,
+            "ISM": 14,
+            "VDSM": 7,
+            "RSM": 4
+          }
+        }
+      }
+    ]
+  },
+  "historial": [
+    {
+      "fecha": "2026-12-14",
+      "ranking": null,
+      "afiliados": 1,
+      "alcaldias": 0,
+      "oposicion": 0
+    },
+    {
+      "fecha": "2026-12-20",
+      "ranking": 2266,
+      "afiliados": 5,
+      "alcaldias": 2,
+      "oposicion": 2
+    },
+    {
+      "fecha": "2026-12-21",
+      "ranking": 85,
+      "afiliados": 6,
+      "alcaldias": 3,
+      "oposicion": 2
+    },
+    {
+      "fecha": "2026-12-22",
+      "ranking": 85,
+      "afiliados": 11,
+      "alcaldias": 6,
+      "oposicion": 5
+    },
+    {
+      "fecha": "2026-12-23",
+      "ranking": 85,
+      "afiliados": 13,
+      "alcaldias": 7,
+      "oposicion": 6
+    }
   ]
- },
- "historial": [
-  {
-   "fecha": "2026-12-14",
-   "ranking": null,
-   "afiliados": 1,
-   "alcaldias": 0,
-   "oposicion": 0
-  },
-  {
-   "fecha": "2026-12-20",
-   "ranking": 2266,
-   "afiliados": 5,
-   "alcaldias": 2,
-   "oposicion": 2
-  },
-  {
-   "fecha": "2026-12-21",
-   "ranking": 85,
-   "afiliados": 6,
-   "alcaldias": 3,
-   "oposicion": 2
-  },
-  {
-   "fecha": "2026-12-22",
-   "ranking": 85,
-   "afiliados": 11,
-   "alcaldias": 6,
-   "oposicion": 5
-  },
-  {
-   "fecha": "2026-12-23",
-   "ranking": 85,
-   "afiliados": 13,
-   "alcaldias": 7,
-   "oposicion": 6
-  }
- ]
 }

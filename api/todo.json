@@ -17,7 +17,7 @@
       "lat": 40.9305,
       "lon": -4.96447,
       "cifras": {
-        "satisfaccion": 84,
+        "satisfaccion": 85,
         "vecinos": 941,
         "obras": 9,
         "reputacion": 99,
@@ -91,10 +91,10 @@
       "lat": 40.3684174,
       "lon": -5.0549407,
       "cifras": {
-        "satisfaccion": 76,
-        "vecinos": 233,
+        "satisfaccion": 80,
+        "vecinos": 234,
         "obras": 4,
-        "reputacion": 30,
+        "reputacion": 31,
         "mandatos": 0,
         "comarca": "1.º"
       }
@@ -109,10 +109,10 @@
       "lat": 40.3042531,
       "lon": -4.5541531,
       "cifras": {
-        "satisfaccion": 80,
-        "vecinos": 594,
+        "satisfaccion": 84,
+        "vecinos": 597,
         "obras": 3,
-        "reputacion": 38,
+        "reputacion": 42,
         "mandatos": 0,
         "comarca": "1.º"
       }
@@ -127,10 +127,10 @@
       "lat": 40.5916186,
       "lon": -4.7817538,
       "cifras": {
-        "satisfaccion": 75,
-        "vecinos": 154,
+        "satisfaccion": 78,
+        "vecinos": 156,
         "obras": 3,
-        "reputacion": 28,
+        "reputacion": 31,
         "mandatos": 0,
         "comarca": "1.º"
       }
@@ -141,16 +141,16 @@
       "pueblo": "Valle de Sedano",
       "estado": "alcaldia",
       "etiqueta": "Alcalde de Valle de Sedano",
+      "provincia": "Burgos",
       "lat": 42.7405467,
       "lon": -3.7151121,
-      "provincia": "Burgos",
       "cifras": {
-        "satisfaccion": 52,
+        "satisfaccion": 57,
         "vecinos": 404,
-        "obras": 0,
-        "reputacion": 2,
+        "obras": 1,
+        "reputacion": 5,
         "mandatos": 0,
-        "comarca": "8.º"
+        "comarca": "5.º"
       }
     },
     {
@@ -937,7 +937,7 @@
         {
           "nombre": "PAXE",
           "color": "#7fb800",
-          "voto": 56,
+          "voto": 58,
           "concejales": 5,
           "real": true,
           "horquilla": 0
@@ -945,7 +945,7 @@
         {
           "nombre": "VSM",
           "color": "#5b8dd9",
-          "voto": 18,
+          "voto": 17,
           "concejales": 1,
           "real": true,
           "horquilla": 0
@@ -969,7 +969,7 @@
         {
           "nombre": "RSM",
           "color": "#9333ea",
-          "voto": 5,
+          "voto": 4,
           "concejales": 0,
           "real": true,
           "horquilla": 0
@@ -977,39 +977,39 @@
       ],
       "grupos": {
         "Jóvenes": {
-          "PAXE": 62,
-          "VSM": 15,
-          "ISM": 7,
-          "VDSM": 12,
-          "RSM": 5
+          "PAXE": 61,
+          "VSM": 13,
+          "ISM": 8,
+          "VDSM": 14,
+          "RSM": 3
         },
         "Familias": {
-          "PAXE": 54,
-          "VSM": 22,
+          "PAXE": 58,
+          "VSM": 21,
           "ISM": 11,
-          "VDSM": 8,
-          "RSM": 4
+          "VDSM": 7,
+          "RSM": 3
         },
         "Mayores": {
-          "PAXE": 53,
-          "VSM": 22,
-          "ISM": 17,
+          "PAXE": 55,
+          "VSM": 20,
+          "ISM": 15,
           "VDSM": 3,
           "RSM": 6
         },
         "Comercio": {
-          "PAXE": 55,
+          "PAXE": 56,
           "VSM": 10,
-          "ISM": 25,
-          "VDSM": 4,
-          "RSM": 6
+          "ISM": 26,
+          "VDSM": 2,
+          "RSM": 5
         },
         "Total": {
-          "PAXE": 56,
-          "VSM": 18,
+          "PAXE": 58,
+          "VSM": 17,
           "ISM": 14,
           "VDSM": 7,
-          "RSM": 5
+          "RSM": 4
         }
       }
     }
@@ -1586,6 +1586,90 @@
             "ISM": 14,
             "VDSM": 7,
             "RSM": 5
+          }
+        }
+      },
+      {
+        "fecha": "23-12-2026",
+        "remitente": "Jorgeitor",
+        "pleno": 7,
+        "partidos": [
+          {
+            "nombre": "PAXE",
+            "color": "#7fb800",
+            "voto": 58,
+            "concejales": 5,
+            "real": true,
+            "horquilla": 0
+          },
+          {
+            "nombre": "VSM",
+            "color": "#5b8dd9",
+            "voto": 17,
+            "concejales": 1,
+            "real": true,
+            "horquilla": 0
+          },
+          {
+            "nombre": "ISM",
+            "color": "#c0392b",
+            "voto": 14,
+            "concejales": 1,
+            "real": true,
+            "horquilla": 0
+          },
+          {
+            "nombre": "VDSM",
+            "color": "#e0a800",
+            "voto": 7,
+            "concejales": 0,
+            "real": true,
+            "horquilla": 0
+          },
+          {
+            "nombre": "RSM",
+            "color": "#9333ea",
+            "voto": 4,
+            "concejales": 0,
+            "real": true,
+            "horquilla": 0
+          }
+        ],
+        "grupos": {
+          "Jóvenes": {
+            "PAXE": 61,
+            "VSM": 13,
+            "ISM": 8,
+            "VDSM": 14,
+            "RSM": 3
+          },
+          "Familias": {
+            "PAXE": 58,
+            "VSM": 21,
+            "ISM": 11,
+            "VDSM": 7,
+            "RSM": 3
+          },
+          "Mayores": {
+            "PAXE": 55,
+            "VSM": 20,
+            "ISM": 15,
+            "VDSM": 3,
+            "RSM": 6
+          },
+          "Comercio": {
+            "PAXE": 56,
+            "VSM": 10,
+            "ISM": 26,
+            "VDSM": 2,
+            "RSM": 5
+          },
+          "Total": {
+            "PAXE": 58,
+            "VSM": 17,
+            "ISM": 14,
+            "VDSM": 7,
+            "RSM": 4
           }
         }
       }

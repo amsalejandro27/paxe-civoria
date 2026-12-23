@@ -9,7 +9,7 @@
     "lat": 40.9305,
     "lon": -4.96447,
     "cifras": {
-      "satisfaccion": 84,
+      "satisfaccion": 85,
       "vecinos": 941,
       "obras": 9,
       "reputacion": 99,
@@ -83,10 +83,10 @@
     "lat": 40.3684174,
     "lon": -5.0549407,
     "cifras": {
-      "satisfaccion": 76,
-      "vecinos": 233,
+      "satisfaccion": 80,
+      "vecinos": 234,
       "obras": 4,
-      "reputacion": 30,
+      "reputacion": 31,
       "mandatos": 0,
       "comarca": "1.º"
     }
@@ -101,10 +101,10 @@
     "lat": 40.3042531,
     "lon": -4.5541531,
     "cifras": {
-      "satisfaccion": 80,
-      "vecinos": 594,
+      "satisfaccion": 84,
+      "vecinos": 597,
       "obras": 3,
-      "reputacion": 38,
+      "reputacion": 42,
       "mandatos": 0,
       "comarca": "1.º"
     }
@@ -119,10 +119,10 @@
     "lat": 40.5916186,
     "lon": -4.7817538,
     "cifras": {
-      "satisfaccion": 75,
-      "vecinos": 154,
+      "satisfaccion": 78,
+      "vecinos": 156,
       "obras": 3,
-      "reputacion": 28,
+      "reputacion": 31,
       "mandatos": 0,
       "comarca": "1.º"
     }
@@ -133,16 +133,16 @@
     "pueblo": "Valle de Sedano",
     "estado": "alcaldia",
     "etiqueta": "Alcalde de Valle de Sedano",
+    "provincia": "Burgos",
     "lat": 42.7405467,
     "lon": -3.7151121,
-    "provincia": "Burgos",
     "cifras": {
-      "satisfaccion": 52,
+      "satisfaccion": 57,
       "vecinos": 404,
-      "obras": 0,
-      "reputacion": 2,
+      "obras": 1,
+      "reputacion": 5,
       "mandatos": 0,
-      "comarca": "8.º"
+      "comarca": "5.º"
     }
   },
   {

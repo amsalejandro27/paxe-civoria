@@ -626,7 +626,7 @@
         {
           "nombre": "PAXE",
           "color": "#7fb800",
-          "voto": 56,
+          "voto": 58,
           "concejales": 5,
           "real": true,
           "horquilla": 0
@@ -634,7 +634,7 @@
         {
           "nombre": "VSM",
           "color": "#5b8dd9",
-          "voto": 18,
+          "voto": 17,
           "concejales": 1,
           "real": true,
           "horquilla": 0
@@ -658,7 +658,7 @@
         {
           "nombre": "RSM",
           "color": "#9333ea",
-          "voto": 5,
+          "voto": 4,
           "concejales": 0,
           "real": true,
           "horquilla": 0
@@ -666,39 +666,39 @@
       ],
       "grupos": {
         "Jóvenes": {
-          "PAXE": 62,
-          "VSM": 15,
-          "ISM": 7,
-          "VDSM": 12,
-          "RSM": 5
+          "PAXE": 61,
+          "VSM": 13,
+          "ISM": 8,
+          "VDSM": 14,
+          "RSM": 3
         },
         "Familias": {
-          "PAXE": 54,
-          "VSM": 22,
+          "PAXE": 58,
+          "VSM": 21,
           "ISM": 11,
-          "VDSM": 8,
-          "RSM": 4
+          "VDSM": 7,
+          "RSM": 3
         },
         "Mayores": {
-          "PAXE": 53,
-          "VSM": 22,
-          "ISM": 17,
+          "PAXE": 55,
+          "VSM": 20,
+          "ISM": 15,
           "VDSM": 3,
           "RSM": 6
         },
         "Comercio": {
-          "PAXE": 55,
+          "PAXE": 56,
           "VSM": 10,
-          "ISM": 25,
-          "VDSM": 4,
-          "RSM": 6
+          "ISM": 26,
+          "VDSM": 2,
+          "RSM": 5
         },
         "Total": {
-          "PAXE": 56,
-          "VSM": 18,
+          "PAXE": 58,
+          "VSM": 17,
           "ISM": 14,
           "VDSM": 7,
-          "RSM": 5
+          "RSM": 4
         }
       }
     }
@@ -1275,6 +1275,90 @@
             "ISM": 14,
             "VDSM": 7,
             "RSM": 5
+          }
+        }
+      },
+      {
+        "fecha": "23-12-2026",
+        "remitente": "Jorgeitor",
+        "pleno": 7,
+        "partidos": [
+          {
+            "nombre": "PAXE",
+            "color": "#7fb800",
+            "voto": 58,
+            "concejales": 5,
+            "real": true,
+            "horquilla": 0
+          },
+          {
+            "nombre": "VSM",
+            "color": "#5b8dd9",
+            "voto": 17,
+            "concejales": 1,
+            "real": true,
+            "horquilla": 0
+          },
+          {
+            "nombre": "ISM",
+            "color": "#c0392b",
+            "voto": 14,
+            "concejales": 1,
+            "real": true,
+            "horquilla": 0
+          },
+          {
+            "nombre": "VDSM",
+            "color": "#e0a800",
+            "voto": 7,
+            "concejales": 0,
+            "real": true,
+            "horquilla": 0
+          },
+          {
+            "nombre": "RSM",
+            "color": "#9333ea",
+            "voto": 4,
+            "concejales": 0,
+            "real": true,
+            "horquilla": 0
+          }
+        ],
+        "grupos": {
+          "Jóvenes": {
+            "PAXE": 61,
+            "VSM": 13,
+            "ISM": 8,
+            "VDSM": 14,
+            "RSM": 3
+          },
+          "Familias": {
+            "PAXE": 58,
+            "VSM": 21,
+            "ISM": 11,
+            "VDSM": 7,
+            "RSM": 3
+          },
+          "Mayores": {
+            "PAXE": 55,
+            "VSM": 20,
+            "ISM": 15,
+            "VDSM": 3,
+            "RSM": 6
+          },
+          "Comercio": {
+            "PAXE": 56,
+            "VSM": 10,
+            "ISM": 26,
+            "VDSM": 2,
+            "RSM": 5
+          },
+          "Total": {
+            "PAXE": 58,
+            "VSM": 17,
+            "ISM": 14,
+            "VDSM": 7,
+            "RSM": 4
           }
         }
       }
