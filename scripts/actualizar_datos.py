@@ -189,6 +189,7 @@ def main():
     datos["partidos_rivales"] = anterior.get("partidos_rivales", [])
     datos["ranking_vecinos"] = anterior.get("ranking_vecinos", [])
     datos["sondeos"] = anterior.get("sondeos", {})
+    datos["historial_encuestas"] = anterior.get("historial_encuestas", {})
     historial = [h for h in anterior.get("historial", [])
                  if h.get("fecha") != datos["actualizado"]]
     historial.append({"fecha": datos["actualizado"], "ranking": datos["ranking"],
@@ -226,7 +227,8 @@ def generar_api(datos):
     escribir("miembros.json", datos["miembros"])
     escribir("pueblos.json", [m for m in datos["miembros"] if m.get("pueblo")])
     escribir("historial.json", datos["historial"])
-    escribir("elecciones.json", {"fuerzas": datos["fuerzas"], "sondeos": datos["sondeos"]})
+    escribir("elecciones.json", {"fuerzas": datos["fuerzas"], "sondeos": datos["sondeos"],
+                                "historial_encuestas": datos.get("historial_encuestas", {})})
     escribir("todo.json", datos)
 
 

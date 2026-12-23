@@ -554,6 +554,21 @@ def main():
                    "concejales": [list(c) for c in concejales]}
         if args.publicar:
             datos.setdefault("sondeos", {})[pueblo] = sondeo
+            # Historial de encuestas reales: se añade sin pisar las
+            # anteriores, para ver la evolución por pueblo. Si el mismo
+            # envío se reprocesa (misma fecha, remitente y votos), no
+            # se duplica.
+            entrada_hist = {k: sondeo[k] for k in
+                            ("fecha", "remitente", "pleno", "partidos", "grupos")
+                            if k in sondeo}
+            lista_hist = datos.setdefault("historial_encuestas", {}) \
+                .setdefault(pueblo, [])
+            def _huella(e):
+                return (e.get("fecha"), e.get("remitente"),
+                        tuple((x.get("nombre"), x.get("voto"))
+                              for x in e.get("partidos", [])))
+            if not lista_hist or _huella(lista_hist[-1]) != _huella(entrada_hist):
+                lista_hist.append(entrada_hist)
             with open("data.json", "w", encoding="utf-8") as f:
                 json.dump(datos, f, ensure_ascii=False, indent=1)
                 f.write("\n")

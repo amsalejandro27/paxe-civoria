@@ -1,5 +1,12 @@
 // Patrones dinámicos + palabras sueltas para textos con cifras/nombres
 window.PAXE_I18N_PATRONES = [
+ [/^Todas las encuestas reales guardadas de (.+), de la más antigua a la última\. Cada envío validado por el buzón o por Telegram se añade aquí sin borrar los anteriores\.$/,
+  {gl:'Todas as enquisas reais gardadas de $1, da máis antiga á última. Cada envío validado pola caixa ou por Telegram engádese aquí sen borrar os anteriores.',
+   ca:'Totes les enquestes reals guardades de $1, de la més antiga a l’última. Cada enviament validat per la bústia o per Telegram s’hi afegeix sense esborrar els anteriors.',
+   va:'Totes les enquestes reals guardades de $1, de la més antiga a l’última. Cada enviament validat per la bústia o per Telegram s’hi afig sense esborrar els anteriors.',
+   eu:'$1ko benetako inkesta gordeta guztiak, zaharrenetik azkenera. Postontziak edo Telegramek baliozkotutako bidalketa bakoitza hemen gehitzen da, aurrekoak ezabatu gabe.'}],
+ [/^([+-]?[\d.,]+) puntos$/,
+  {gl:'$1 puntos',ca:'$1 punts',va:'$1 punts',eu:'$1 puntu'}],
  [/^Encuesta real · ([\d-]+) · enviada por (.+)$/,
   {gl:'Enquisa real · $1 · enviada por $2',ca:'Enquesta real · $1 · enviada per $2',
    va:'Enquesta real · $1 · enviada per $2',eu:'Benetako inkesta · $1 · $2k bidalia'}],

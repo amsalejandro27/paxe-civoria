@@ -122,6 +122,26 @@
   .aviso-dato[hidden]{display:none}
   .aviso-dato.real{background:var(--lime-soft);border-color:#7fb800;color:var(--ink)}
   .tag-dato.est{background:#fff3c4;color:#5c4300;border:1px solid var(--gold)}
+  /* Evolución de encuestas reales */
+  .evolucion{margin-top:2rem;border-top:2px solid var(--line);padding-top:1.4rem}
+  .evolucion h4{font-family:var(--serif);font-size:1.45rem;font-weight:900}
+  .evolucion .sub{color:var(--muted);font-weight:600;margin:.3rem 0 1rem;max-width:68ch}
+  .evo-resumen{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1rem}
+  .evo-chip{background:var(--paper);border:1.5px solid var(--line);border-radius:14px;padding:.55rem .9rem;font-weight:700}
+  .evo-chip b{font-family:var(--serif);font-size:1.15rem}
+  .evo-chip .sube{color:#4d7c0f}.evo-chip .baja{color:#b3541e}
+  .evo-grafico{background:var(--paper);border:1.5px solid var(--line);border-radius:18px;padding:1rem .6rem .4rem}
+  .evo-grafico svg{width:100%;height:auto;display:block}
+  .evo-leyenda{display:flex;gap:.9rem;flex-wrap:wrap;padding:.5rem .8rem .8rem;font-weight:800;font-size:.9rem}
+  .evo-tabla-wrap{overflow-x:auto;margin-top:1rem;border:1.5px solid var(--line);border-radius:16px;background:#fff}
+  .evo-tabla{border-collapse:collapse;width:100%;min-width:560px;font-size:.95rem}
+  .evo-tabla th,.evo-tabla td{padding:.6rem .8rem;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+  .evo-tabla th:first-child,.evo-tabla td:first-child,
+  .evo-tabla th:nth-child(2),.evo-tabla td:nth-child(2){text-align:left}
+  .evo-tabla thead th{background:var(--ink);color:var(--cream);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase}
+  .evo-tabla tbody tr:first-child td{background:var(--lime-soft);font-weight:800}
+  .evo-tabla tbody tr:last-child td{border-bottom:none}
+  .evo-tabla td small{color:var(--muted);font-weight:700}
 
   /* Simuladores */
   .resultado-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem;margin-top:1.4rem}
@@ -197,6 +217,11 @@
 
   /* Buzón de encuestas + tabla por grupos */
   .buzon-pasos{margin:0 0 1.4rem;padding-left:1.4rem;display:grid;gap:.45rem;font-weight:600}
+  .buzon-metodo{border:1.5px solid var(--line);border-radius:18px;padding:1.2rem 1.3rem;margin-bottom:1rem;background:#fff}
+  .buzon-metodo.recomendado{border-color:#7fb800;background:var(--lime-soft)}
+  .buzon-metodo h4{font-family:var(--serif);font-size:1.3rem;font-weight:900;display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+  .buzon-metodo .buzon-pasos{margin:.8rem 0 0}
+  .buzon-metodo .nota{margin-top:.8rem}
   .buzon-caja{background:var(--paper);border:1.5px solid var(--line);border-radius:18px;padding:1.4rem}
   .buzon-caja input[type=text]{width:100%;font:inherit;padding:.8rem 1rem;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--ink);letter-spacing:.06em;text-transform:uppercase}
   .buzon-zona{border:2px dashed rgba(109,163,0,.55);border-radius:16px;background:#fff;padding:1.3rem 1rem;text-align:center;cursor:pointer;transition:border-color .15s ease,background .15s ease}
@@ -371,6 +396,7 @@
         <button class="btn secundario" type="button" id="sondeoVerGrupos" aria-haspopup="dialog" hidden>Ver intención de voto por grupos</button>
         <button class="btn" type="button" id="sondeoAlPactometro">Llevar al pactómetro</button>
       </div>
+      <div class="evolucion" id="sondeoEvolucion" hidden></div>
       </section>
 
       <section class="subseccion" id="pactometro" aria-labelledby="tituloPactometro">
@@ -570,18 +596,30 @@
       <div class="panel-cab">
         <div>
           <h3>Buzón de encuestas</h3>
-          <p class="sub">¿Tienes la encuesta de tu pueblo en Civoria? Mándala con tu código de afiliado y la web la publica sola en el Sondeo semanal, sin esperar a nadie.</p>
+          <p class="sub">¿Tienes la encuesta de tu pueblo en Civoria? Mándala por Telegram o con tu código de afiliado y la web la publica sola en el Sondeo semanal, sin esperar a nadie.</p>
         </div>
         <span class="sello-estimacion">Automático · con validación</span>
       </div>
       <div class="grid-2">
         <div>
-          <ol class="buzon-pasos">
-            <li>Escribe tu código personal de afiliado. Tu nombre y tu pueblo salen del código: no hay que teclearlos.</li>
-            <li>Añade las capturas de la tabla «Intención de voto por grupos»: si no cabe entera, haz varias desplazando la tabla y súbelas todas.</li>
-            <li>Pulsa «Enviar encuesta» y luego «Abrir el buzón en GitHub»: la primera captura va copiada, pégala con Ctrl+V (las demás, con el botón de copiar la siguiente) y pulsa «Submit new issue».</li>
-          </ol>
-          <p class="nota">Necesitas una cuenta gratuita de GitHub para el último paso. Tu código es personal y está atado a tu pueblo: no lo compartas. Cada envío consume un uso; el código vale para 50 encuestas.</p>
+          <div class="buzon-metodo recomendado">
+            <h4>Por Telegram <span class="tag-dato real">Recomendado</span></h4>
+            <ol class="buzon-pasos">
+              <li>Abre el bot del buzón en Telegram. <!-- EDITAR: enlace del bot, p. ej. <a href="https://t.me/usuario_del_bot">t.me/usuario_del_bot</a> --> El enlace está en el tablón interno del partido.</li>
+              <li>La primera vez te presentas eligiendo quién eres de la lista de afiliados y el presidente te aprueba con un toque. Solo esa vez.</li>
+              <li>Después ya publicas con tu nombre, sin códigos: mandas las capturas de la tabla «Intención de voto por grupos» (varias si no cabe entera), pulsas «Enviar encuesta» y el bot te responde si se publicó o qué falló.</li>
+            </ol>
+            <p class="nota">Sin cuenta de GitHub y sin claves que guardar: tu chat queda atado a tu nombre y tu pueblo.</p>
+          </div>
+          <div class="buzon-metodo">
+            <h4>Con tu código de afiliado</h4>
+            <ol class="buzon-pasos">
+              <li>Escribe tu código personal de afiliado. Tu nombre y tu pueblo salen del código: no hay que teclearlos.</li>
+              <li>Añade las capturas de la tabla «Intención de voto por grupos»: si no cabe entera, haz varias desplazando la tabla y súbelas todas.</li>
+              <li>Pulsa «Enviar encuesta» y luego «Abrir el buzón en GitHub»: la primera captura va copiada, pégala con Ctrl+V (las demás, con el botón de copiar la siguiente) y pulsa «Submit new issue».</li>
+            </ol>
+            <p class="nota">Necesitas una cuenta gratuita de GitHub para el último paso. Tu código es personal y está atado a tu pueblo: no lo compartas. Cada envío consume un uso; el código vale para 50 encuestas.</p>
+          </div>
         </div>
         <div class="buzon-caja">
           <div class="campo-grupo">
@@ -607,7 +645,7 @@
           <p class="buzon-estado" id="buzonEstado" aria-live="polite"></p>
         </div>
       </div>
-      <p class="nota">Qué pasa después: un robot comprueba tu código, lee la captura y valida que cada fila sume ~100 y que los concejales cuadren con el pleno de tu pueblo. Si todo cuadra, la encuesta se publica en el Sondeo semanal con tu nombre y la fecha, y el envío se cierra con el resumen. Si algo no cuadra, no se publica nada y el envío queda abierto diciéndote qué falló; tu código no se consume.</p>
+      <p class="nota">Qué pasa después, por cualquiera de los dos métodos: un robot comprueba quién eres, lee las capturas y valida que cada fila sume ~100 y que los concejales cuadren con el pleno de tu pueblo. Si todo cuadra, la encuesta se publica en el Sondeo semanal con tu nombre y la fecha, y queda guardada en el historial del pueblo para ver la evolución. Si algo no cuadra, no se publica nada y se te dice qué falló; por la web, tu código no se consume.</p>
     </div>
 
   </div>
@@ -663,7 +701,8 @@ window.PAXE_I18N_EXTRA = {
     'Afíliate al PAXE':'Afíliate ao PAXE','Ver nuestros pueblos':'Ver os nosos pobos',
     'Prueba una coalición':'Proba unha coalición','Mayorías mínimas con el PAXE':'Maiorías mínimas co PAXE',
     'Próximas citas':'Próximas citas','La más próxima':'A máis próxima','Elecciones municipales':'Eleccións municipais',
-    'Elecciones autonómicas':'Eleccións autonómicas','Pueblo':'Pobo'
+    'Elecciones autonómicas':'Eleccións autonómicas','Pueblo':'Pobo',
+    "Por Telegram":"Por Telegram","Recomendado":"Recomendado","Abre el bot del buzón en Telegram.":"Abre o bot da caixa en Telegram.","El enlace está en el tablón interno del partido.":"A ligazón está no taboleiro interno do partido.","La primera vez te presentas eligiendo quién eres de la lista de afiliados y el presidente te aprueba con un toque. Solo esa vez.":"A primeira vez preséntaste elixindo quen es da lista de afiliados e o presidente apróbate cun toque. Só esa vez.","Después ya publicas con tu nombre, sin códigos: mandas las capturas de la tabla «Intención de voto por grupos» (varias si no cabe entera), pulsas «Enviar encuesta» y el bot te responde si se publicó o qué falló.":"Despois xa publicas co teu nome, sen códigos: mandas as capturas da táboa «Intención de voto por grupos» (varias se non cabe enteira), premes «Enviar enquisa» e o bot respóndeche se se publicou ou que fallou.","Sin cuenta de GitHub y sin claves que guardar: tu chat queda atado a tu nombre y tu pueblo.":"Sen conta de GitHub e sen claves que gardar: o teu chat queda atado ao teu nome e ao teu pobo.","Con tu código de afiliado":"Co teu código de afiliado","¿Tienes la encuesta de tu pueblo en Civoria? Mándala por Telegram o con tu código de afiliado y la web la publica sola en el Sondeo semanal, sin esperar a nadie.":"Tes a enquisa do teu pobo en Civoria? Mándaa por Telegram ou co teu código de afiliado e a web publícaa soa na Sondaxe semanal, sen esperar a ninguén.","Evolución de las encuestas":"Evolución das enquisas","encuesta guardada":"enquisa gardada","encuestas guardadas":"enquisas gardadas","Variación del PAXE":"Variación do PAXE","Fecha":"Data","Remitente":"Remitente","De momento hay una sola encuesta guardada: con la próxima se verá la tendencia de cada fuerza.":"De momento hai unha soa enquisa gardada: coa próxima verase a tendencia de cada forza.","Entre paréntesis, los concejales que daría cada encuesta según el pleno del pueblo.":"Entre parénteses, os concelleiros que daría cada enquisa segundo o pleno do pobo."
   },
   ca: {
     'Sondeo y pactómetro':'Sondeig i pactòmetre','Elige un pueblo una sola vez: arriba, su sondeo semanal; debajo, el pactómetro con las mismas fuerzas para probar mayorías.':'Tria un poble una sola vegada: a dalt, el seu sondeig setmanal; a baix, el pactòmetre amb les mateixes forces per provar majories.','Mueve el voto de cada fuerza —los demás se reescalan para que siempre sume 100— y comprueba qué mayorías salen con D\'Hondt y barrera del 5 %.':'Mou el vot de cada força —els altres es reescalen perquè sempre sume 100— i comprova quines majories surten amb D\'Hondt i barrera del 5 %.','Las citas semanales de Civoria: municipales los domingos, autonómicas los miércoles y generales los jueves, siempre a las 21:00 (hora peninsular).':'Les cites setmanals de Civoria: municipals els diumenges, autonòmiques els dimecres i generals els dijous, sempre a les 21:00 (hora peninsular).','Jueves · 21:00':'Dijous · 21:00','Elecciones generales':'Eleccions generals','Generales':'Generals','La cita con el Congreso: 3 escaños por Ávila en juego. Las próximas, el jueves 31 de diciembre de 2026, y desde ahí cada jueves.':'La cita amb el Congrés: 3 escons per Àvila en joc. Les properes, el dijous 31 de desembre de 2026, i des d\'aleshores cada dijous.',
@@ -681,7 +720,8 @@ window.PAXE_I18N_EXTRA = {
     'Afíliate al PAXE':'Afilia\'t al PAXE','Ver nuestros pueblos':'Veure els nostres pobles',
     'Prueba una coalición':'Prova una coalició','Mayorías mínimas con el PAXE':'Majories mínimes amb el PAXE',
     'Próximas citas':'Properes cites','La más próxima':'La més propera','Elecciones municipales':'Eleccions municipals',
-    'Elecciones autonómicas':'Eleccions autonòmiques','Pueblo':'Poble'
+    'Elecciones autonómicas':'Eleccions autonòmiques','Pueblo':'Poble',
+    "Por Telegram":"Per Telegram","Recomendado":"Recomanat","Abre el bot del buzón en Telegram.":"Obre el bot de la bústia a Telegram.","El enlace está en el tablón interno del partido.":"L’enllaç és al tauler intern del partit.","La primera vez te presentas eligiendo quién eres de la lista de afiliados y el presidente te aprueba con un toque. Solo esa vez.":"La primera vegada et presentes triant qui eres de la llista d’afiliats i el president t’aprova amb un toc. Només eixa vegada.","Después ya publicas con tu nombre, sin códigos: mandas las capturas de la tabla «Intención de voto por grupos» (varias si no cabe entera), pulsas «Enviar encuesta» y el bot te responde si se publicó o qué falló.":"Després ja publiques amb el teu nom, sense codis: envies les captures de la taula «Intenció de vot per grups» (diverses si no hi cap sencera), prems «Enviar enquesta» i el bot et respon si es va publicar o què va fallar.","Sin cuenta de GitHub y sin claves que guardar: tu chat queda atado a tu nombre y tu pueblo.":"Sense compte de GitHub i sense claus per guardar: el teu xat queda lligat al teu nom i al teu poble.","Con tu código de afiliado":"Amb el teu codi d’afiliat","¿Tienes la encuesta de tu pueblo en Civoria? Mándala por Telegram o con tu código de afiliado y la web la publica sola en el Sondeo semanal, sin esperar a nadie.":"Tens l’enquesta del teu poble a Civoria? Envia-la per Telegram o amb el teu codi d’afiliat i la web la publica sola al Sondeig setmanal, sense esperar ningú.","Evolución de las encuestas":"Evolució de les enquestes","encuesta guardada":"enquesta guardada","encuestas guardadas":"enquestes guardades","Variación del PAXE":"Variació del PAXE","Fecha":"Data","Remitente":"Remitent","De momento hay una sola encuesta guardada: con la próxima se verá la tendencia de cada fuerza.":"De moment hi ha una sola enquesta guardada: amb la propera es veurà la tendència de cada força.","Entre paréntesis, los concejales que daría cada encuesta según el pleno del pueblo.":"Entre parèntesis, els regidors que donaria cada enquesta segons el ple del poble."
   },
   va: {
     'Sondeo y pactómetro':'Sondeig i pactòmetre','Elige un pueblo una sola vez: arriba, su sondeo semanal; debajo, el pactómetro con las mismas fuerzas para probar mayorías.':'Tria un poble una sola volta: dalt, el seu sondeig setmanal; baix, el pactòmetre amb les mateixes forces per a provar majories.','Mueve el voto de cada fuerza —los demás se reescalan para que siempre sume 100— y comprueba qué mayorías salen con D\'Hondt y barrera del 5 %.':'Mou el vot de cada força —els atres es reescalen per a que sempre sume 100— i comprova quines majories ixen amb D\'Hondt i barrera del 5 %.','Las citas semanales de Civoria: municipales los domingos, autonómicas los miércoles y generales los jueves, siempre a las 21:00 (hora peninsular).':'Les cites setmanals de Civoria: municipals els diumenges, autonòmiques els dimecres i generals els dijous, sempre a les 21:00 (hora peninsular).','Jueves · 21:00':'Dijous · 21:00','Elecciones generales':'Eleccions generals','Generales':'Generals','La cita con el Congreso: 3 escaños por Ávila en juego. Las próximas, el jueves 31 de diciembre de 2026, y desde ahí cada jueves.':'La cita amb el Congrés: 3 escons per Àvila en joc. Les pròximes, el dijous 31 de desembre de 2026, i des d\'aleshores cada dijous.',
@@ -700,7 +740,8 @@ window.PAXE_I18N_EXTRA = {
     'Prueba una coalición':'Prova una coalició',
     'Mayorías mínimas con el PAXE':'Majories mínimes amb el PAXE',
     'Próximas citas':'Pròximes cites','La más próxima':'La més pròxima','Elecciones municipales':'Eleccions municipals',
-    'Elecciones autonómicas':'Eleccions autonòmiques','Pueblo':'Poble'
+    'Elecciones autonómicas':'Eleccions autonòmiques','Pueblo':'Poble',
+    "Por Telegram":"Per Telegram","Recomendado":"Recomanat","Abre el bot del buzón en Telegram.":"Obri el bot de la bústia en Telegram.","El enlace está en el tablón interno del partido.":"L’enllaç està en el tauler intern del partit.","La primera vez te presentas eligiendo quién eres de la lista de afiliados y el presidente te aprueba con un toque. Solo esa vez.":"La primera volta et presentes triant qui eres de la llista d’afiliats i el president t’aprova amb un toc. Només eixa volta.","Después ya publicas con tu nombre, sin códigos: mandas las capturas de la tabla «Intención de voto por grupos» (varias si no cabe entera), pulsas «Enviar encuesta» y el bot te responde si se publicó o qué falló.":"Després ja publiques amb el teu nom, sense codis: envies les captures de la taula «Intenció de vot per grups» (diverses si no hi cap sencera), prems «Enviar enquesta» i el bot et respon si es va publicar o què va fallar.","Sin cuenta de GitHub y sin claves que guardar: tu chat queda atado a tu nombre y tu pueblo.":"Sense compte de GitHub i sense claus per a guardar: el teu xat queda lligat al teu nom i al teu poble.","Con tu código de afiliado":"Amb el teu codi d’afiliat","¿Tienes la encuesta de tu pueblo en Civoria? Mándala por Telegram o con tu código de afiliado y la web la publica sola en el Sondeo semanal, sin esperar a nadie.":"Tens l’enquesta del teu poble en Civoria? Envia-la per Telegram o amb el teu codi d’afiliat i la web la publica sola en el Sondeig setmanal, sense esperar ningú.","Evolución de las encuestas":"Evolució de les enquestes","encuesta guardada":"enquesta guardada","encuestas guardadas":"enquestes guardades","Variación del PAXE":"Variació del PAXE","Fecha":"Data","Remitente":"Remitent","De momento hay una sola encuesta guardada: con la próxima se verá la tendencia de cada fuerza.":"De moment hi ha una sola enquesta guardada: amb la pròxima es vorà la tendència de cada força.","Entre paréntesis, los concejales que daría cada encuesta según el pleno del pueblo.":"Entre parèntesis, els regidors que donaria cada enquesta segons el ple del poble."
   },
   eu: {
     'Sondeo y pactómetro':'Asteko inkesta eta itun-neurgailua','Elige un pueblo una sola vez: arriba, su sondeo semanal; debajo, el pactómetro con las mismas fuerzas para probar mayorías.':'Aukeratu herri bat behin bakarrik: goian, bere asteko inkesta; behean, itun-neurgailua indar berdinekin gehiengoak probatzeko.','Mueve el voto de cada fuerza —los demás se reescalan para que siempre sume 100— y comprueba qué mayorías salen con D\'Hondt y barrera del 5 %.':'Mugitu indar bakoitzaren botoa —besteak berreskalatzen dira beti 100 batze aldera— eta egiaztatu zer gehiengo ateratzen diren D\'Hondt-ekin eta % 5eko hesiarekin.','Las citas semanales de Civoria: municipales los domingos, autonómicas los miércoles y generales los jueves, siempre a las 21:00 (hora peninsular).':'Civoriaren asteko hitzorduak: udal-hauteskundeak igandeetan, autonomikoak asteazkenetan eta orokorrak ostegunetan, beti 21:00etan (penintsulako ordua).','Jueves · 21:00':'Osteguna · 21:00','Elecciones generales':'Hauteskunde orokorrak','Generales':'Orokorrak','La cita con el Congreso: 3 escaños por Ávila en juego. Las próximas, el jueves 31 de diciembre de 2026, y desde ahí cada jueves.':'Kongresuarekiko hitzordua: 3 aulki Ávilagatik jokoan. Hurrengoak, 2026ko abenduaren 31n, osteguna, eta handik aurrera ostegunero.',
@@ -718,7 +759,8 @@ window.PAXE_I18N_EXTRA = {
     'Afíliate al PAXE':'Afiliatu PAXEra','Ver nuestros pueblos':'Ikusi gure herriak',
     'Prueba una coalición':'Probatu koalizio bat','Mayorías mínimas con el PAXE':'Gehiengo minimoak PAXErekin',
     'Próximas citas':'Hurrengo hitzorduak','La más próxima':'Hurbilena','Elecciones municipales':'Udal hauteskundeak',
-    'Elecciones autonómicas':'Hauteskunde autonomikoak','Pueblo':'Herria'
+    'Elecciones autonómicas':'Hauteskunde autonomikoak','Pueblo':'Herria',
+    "Por Telegram":"Telegram bidez","Recomendado":"Gomendatua","Abre el bot del buzón en Telegram.":"Ireki postontziaren bota Telegramen.","El enlace está en el tablón interno del partido.":"Esteka alderdiaren barne-taulan dago.","La primera vez te presentas eligiendo quién eres de la lista de afiliados y el presidente te aprueba con un toque. Solo esa vez.":"Lehen aldian aurkezten zara afiliatuen zerrendatik nor zaren aukeratuz, eta presidenteak ukitu batez onartzen zaitu. Aldi horretan bakarrik.","Después ya publicas con tu nombre, sin códigos: mandas las capturas de la tabla «Intención de voto por grupos» (varias si no cabe entera), pulsas «Enviar encuesta» y el bot te responde si se publicó o qué falló.":"Ondoren zure izenarekin argitaratzen duzu, koderik gabe: «Boto-asmoa taldeka» taularen pantaila-argazkiak bidaltzen dituzu (batzuk, osorik sartzen ez bada), «Bidali inkesta» sakatzen duzu eta botak erantzuten dizu argitaratu den edo zer huts egin duen.","Sin cuenta de GitHub y sin claves que guardar: tu chat queda atado a tu nombre y tu pueblo.":"GitHub konturik gabe eta gorde beharreko gakorik gabe: zure txata zure izenari eta herriari lotuta geratzen da.","Con tu código de afiliado":"Zure afiliatu-kodearekin","¿Tienes la encuesta de tu pueblo en Civoria? Mándala por Telegram o con tu código de afiliado y la web la publica sola en el Sondeo semanal, sin esperar a nadie.":"Baduzu zure herriaren inkesta Civorian? Bidali Telegram bidez edo zure afiliatu-kodearekin, eta webak bakarrik argitaratuko du Asteko inkestan, inori itxaron gabe.","Evolución de las encuestas":"Inkesten bilakaera","encuesta guardada":"inkesta gordeta","encuestas guardadas":"inkesta gordeta","Variación del PAXE":"PAXEren aldaketa","Fecha":"Data","Remitente":"Bidaltzailea","De momento hay una sola encuesta guardada: con la próxima se verá la tendencia de cada fuerza.":"Momentuz inkesta bakarra dago gordeta: hurrengoarekin indar bakoitzaren joera ikusiko da.","Entre paréntesis, los concejales que daría cada encuesta según el pleno del pueblo.":"Parentesi artean, inkesta bakoitzak herriaren osoko bilkuraren arabera emango lituzkeen zinegotziak."
   }
 };
 </script>
@@ -1320,6 +1362,98 @@ window.PAXE_I18N_EXTRA = {
       }
     }
   });
+
+  /* Evolución: historial de encuestas reales guardadas por pueblo
+     (data.json > historial_encuestas; cada encuesta validada por el
+     buzón web o por Telegram se añade sin pisar las anteriores). */
+  function fechaEncuesta(f){
+    const m = /^(\d{2})-(\d{2})-(\d{4})$/.exec(f || '');
+    return m ? new Date(+m[3], +m[2] - 1, +m[1]).getTime() : 0;
+  }
+  function pintarEvolucion(pueblo){
+    const caja = $('sondeoEvolucion');
+    let lista = [...(DATOS?.historial_encuestas?.[pueblo] || [])];
+    // Respaldo: si aún no hay historial pero la última es real, esa.
+    const vigente = DATOS?.sondeos?.[pueblo];
+    if (!lista.length && vigente?.oficial && vigente.partidos?.length)
+      lista = [{fecha: vigente.fecha, remitente: vigente.remitente,
+                pleno: vigente.pleno, partidos: vigente.partidos}];
+    lista = lista.filter(e => e.partidos?.length)
+      .sort((a,b) => fechaEncuesta(a.fecha) - fechaEncuesta(b.fecha));
+    if (!lista.length){ caja.hidden = true; caja.innerHTML = ''; return; }
+    // Fuerzas: unión de todas, ordenadas por el voto de la última.
+    const colores = {}, ultVoto = {};
+    lista.forEach(e => e.partidos.forEach(x => {
+      colores[x.nombre] = x.color || colores[x.nombre] || '#888';
+      ultVoto[x.nombre] = x.voto;
+    }));
+    const fuerzas = Object.keys(colores)
+      .sort((a,b) => (ultVoto[b] || 0) - (ultVoto[a] || 0));
+    const votoDe = (e, n) => e.partidos.find(x => x.nombre === n)?.voto;
+    const ultima = lista[lista.length - 1], anterior = lista[lista.length - 2];
+    const paxeUlt = votoDe(ultima, 'PAXE'), paxeAnt = anterior && votoDe(anterior, 'PAXE');
+    const variacion = (paxeUlt != null && paxeAnt != null) ? paxeUlt - paxeAnt : null;
+    // Gráfico de líneas (SVG propio, sin librerías).
+    const W = 860, H = 340, mL = 44, mR = 62, mT = 18, mB = 42;
+    const maxV = Math.max(10, Math.ceil(Math.max(...lista.flatMap(e =>
+      e.partidos.map(x => x.voto))) / 10) * 10);
+    const t0 = fechaEncuesta(lista[0].fecha), t1 = fechaEncuesta(ultima.fecha);
+    const xDe = (e, i) => lista.length === 1 ? (mL + W - mR) / 2
+      : t1 > t0 ? mL + (fechaEncuesta(e.fecha) - t0) / (t1 - t0) * (W - mL - mR)
+      : mL + i / (lista.length - 1) * (W - mL - mR);
+    const yDe = v => mT + (1 - v / maxV) * (H - mT - mB);
+    let svg = '';
+    for (let v = 0; v <= maxV; v += maxV > 40 ? 10 : 5){
+      svg += `<line x1="${mL}" x2="${W - mR}" y1="${yDe(v)}" y2="${yDe(v)}" stroke="rgba(10,36,24,.14)"/>` +
+        `<text x="${mL - 8}" y="${yDe(v) + 4}" text-anchor="end" font-size="13" font-weight="700" fill="#5c6b5a">${v} %</text>`;
+    }
+    lista.forEach((e, i) => {
+      const ancla = lista.length > 1 && i === 0 ? 'start' : lista.length > 1 && i === lista.length - 1 ? 'end' : 'middle';
+      svg += `<text x="${xDe(e, i)}" y="${H - 14}" text-anchor="${ancla}" font-size="13" font-weight="700" fill="#5c6b5a">${esc(e.fecha || '')}</text>`;
+    });
+    fuerzas.forEach(nombre => {
+      const puntos = lista.map((e, i) => [xDe(e, i), votoDe(e, nombre), e])
+        .filter(pt => pt[1] != null);
+      if (puntos.length > 1)
+        svg += `<polyline fill="none" stroke="${esc(colores[nombre])}" stroke-width="${nombre === 'PAXE' ? 4 : 2.5}" stroke-linejoin="round" stroke-linecap="round" points="${puntos.map(pt => pt[0].toFixed(1) + ',' + yDe(pt[1]).toFixed(1)).join(' ')}"/>`;
+      puntos.forEach(pt => {
+        svg += `<circle cx="${pt[0].toFixed(1)}" cy="${yDe(pt[1]).toFixed(1)}" r="${nombre === 'PAXE' ? 5.5 : 4}" fill="${esc(colores[nombre])}" stroke="#fff" stroke-width="1.6"><title>${esc(nombre)} · ${esc(pt[2].fecha || '')}: ${fmt(pt[1])} %</title></circle>`;
+      });
+      const fin = puntos[puntos.length - 1];
+      if (fin) svg += `<text x="${fin[0] + 9}" y="${yDe(fin[1]) + 4}" font-size="13" font-weight="900" fill="${esc(colores[nombre])}">${fmt(fin[1])} %</text>`;
+    });
+    const leyenda = fuerzas.map(n =>
+      `<span><span class="punto" style="display:inline-block;width:12px;height:12px;border-radius:50%;border:2px solid var(--ink);background:${esc(colores[n])};margin-right:.4rem"></span>${esc(n)}</span>`).join('');
+    const filas = [...lista].reverse().map(e => `<tr>
+      <td>${esc(e.fecha || '')}</td><td>${esc(e.remitente || '—')}</td>` +
+      fuerzas.map(n => {
+        const x = e.partidos.find(y => y.nombre === n);
+        if (!x) return '<td>—</td>';
+        const conc = x.concejales_min != null && x.concejales_max !== x.concejales_min
+          ? ` <small>(${x.concejales_min}-${x.concejales_max})</small>`
+          : x.concejales != null ? ` <small>(${x.concejales})</small>` : '';
+        return `<td>${fmt(x.voto)} %${conc}</td>`;
+      }).join('') + '</tr>').join('');
+    caja.innerHTML = `
+      <h4>Evolución de las encuestas</h4>
+      <p class="sub">Todas las encuestas reales guardadas de ${esc(pueblo)}, de la más antigua a la última. Cada envío validado por el buzón o por Telegram se añade aquí sin borrar los anteriores.</p>
+      <div class="evo-resumen">
+        <span class="evo-chip"><b>${lista.length}</b> ${lista.length === 1 ? 'encuesta guardada' : 'encuestas guardadas'}</span>
+        ${paxeUlt != null ? `<span class="evo-chip">PAXE <b>${fmt(paxeUlt)} %</b></span>` : ''}
+        ${variacion != null ? `<span class="evo-chip">Variación del PAXE <b class="${variacion >= 0 ? 'sube' : 'baja'}">${variacion > 0 ? '+' : ''}${fmt(variacion)} puntos</b></span>` : ''}
+      </div>
+      <div class="evo-grafico" role="img" aria-label="Gráfico de evolución de voto por fuerza en ${esc(pueblo)}">
+        <svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${svg}</svg>
+        <div class="evo-leyenda">${leyenda}</div>
+      </div>
+      ${lista.length === 1 ? '<p class="nota">De momento hay una sola encuesta guardada: con la próxima se verá la tendencia de cada fuerza.</p>' : ''}
+      <div class="evo-tabla-wrap"><table class="evo-tabla">
+        <thead><tr><th>Fecha</th><th>Remitente</th>${fuerzas.map(n => `<th>${esc(n)}</th>`).join('')}</tr></thead>
+        <tbody>${filas}</tbody>
+      </table></div>
+      <p class="nota">Entre paréntesis, los concejales que daría cada encuesta según el pleno del pueblo.</p>`;
+    caja.hidden = false;
+  }
   function pintarSondeo(pueblo){
     const vigente = fuerzasDe(pueblo);
     if (!vigente) return;
@@ -1374,6 +1508,7 @@ window.PAXE_I18N_EXTRA = {
       [sondeo.fecha ? 'Fecha: ' + sondeo.fecha + '.' : '',
        sondeo.remitente ? 'Enviada por ' + sondeo.remitente + '.' : '',
        sondeo.nota || ''].join(' ').trim();
+    pintarEvolucion(pueblo);
   }
   selSondeo.alCambiar(pueblo => pintarSondeo(pueblo));
   $('sondeoAlPactometro').addEventListener('click', () => {
