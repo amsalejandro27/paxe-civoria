@@ -31,14 +31,31 @@
   .subhero-accesos a:hover{background:var(--lime);color:var(--ink);transform:translateY(-2px)}
 
   .herramientas-sec{padding-top:4.5rem}
+  /* Pestañas en una sola fila, con icono propio; en pantallas estrechas
+     la fila se desliza en horizontal en vez de saltar a dos filas */
   .tabs{position:sticky;top:76px;z-index:20;background:color-mix(in srgb,var(--paper) 88%,transparent);
-    backdrop-filter:blur(10px);padding:.7rem;border:1.5px solid var(--line);border-radius:22px}
+    backdrop-filter:blur(10px);padding:.55rem;border:1.5px solid var(--line);border-radius:22px;
+    display:flex;flex-wrap:nowrap;gap:.45rem;overflow-x:auto;overscroll-behavior-x:contain;
+    scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .tabs::-webkit-scrollbar{display:none}
+  .tabs .tab{display:inline-flex;align-items:center;gap:.45rem;flex:none;white-space:nowrap;
+    padding:.55rem .9rem;font-size:.92rem;font-weight:800;min-height:46px}
+  .tabs .tab svg{width:19px;height:19px;flex:none}
+  @media (min-width:761px){.tabs .tab{flex:1 1 auto;justify-content:center}}
+  .tabs .tab[aria-selected="true"] svg{color:var(--lime)}
   .panel{scroll-margin-top:170px}
+  /* Las subsecciones del panel conjunto no heredan el padding de section */
+  .panel section.subseccion{padding:0}
   section.subseccion[id]{scroll-margin-top:215px}
-  .subseccion + .subseccion{margin-top:2.8rem;border-top:2px solid var(--line);padding-top:2.4rem}
-  #sondeo-pactometro > .campo-grupo{margin-bottom:.7rem}
+  .subseccion + .subseccion{margin-top:2.4rem;border-top:2px solid var(--line);padding-top:2rem}
+  #sondeo-pactometro > .campo-grupo{margin-bottom:1.1rem}
   #sondeo .panel-cab .sub{margin-bottom:1rem}
-  @media (max-width:760px){section.subseccion[id]{scroll-margin-top:340px}}
+  @media (max-width:760px){
+    section.subseccion[id]{scroll-margin-top:190px}
+    .tabs{top:64px;padding:.45rem}
+    .tabs .tab{padding:.5rem .75rem;font-size:.88rem;min-height:44px}
+    .tabs .tab svg{width:18px;height:18px}
+  }
   .panel-cab{display:flex;justify-content:space-between;gap:1.5rem;align-items:start;flex-wrap:wrap}
   .sello-estimacion{display:inline-block;background:#fff3c4;border:1.5px solid var(--gold);color:#5c4300;
     border-radius:999px;padding:.32rem .85rem;font-size:.8rem;font-weight:800;white-space:nowrap}
@@ -251,7 +268,6 @@
   html.oscuro .pista .marca{background:var(--lime)}
   html.oscuro .tabs{background:rgba(7,26,16,.88)}
   @media (max-width:760px){
-    .tabs{top:64px;padding:.55rem}
     .panel{scroll-margin-top:190px}
     .arco-caja{padding:1rem .6rem .4rem}
   }
@@ -293,13 +309,13 @@
     </div>
 
     <div class="tabs" role="tablist" aria-label="Herramientas del PAXE">
-      <button class="tab" role="tab" id="tab-sondeo-pactometro" aria-controls="sondeo-pactometro" aria-selected="true" data-panel="sondeo-pactometro">Sondeo y pactómetro</button>
-      <button class="tab" role="tab" id="tab-simulador" aria-controls="simulador" aria-selected="false" data-panel="simulador">Simulador</button>
-      <button class="tab" role="tab" id="tab-escanos" aria-controls="escanos" aria-selected="false" data-panel="escanos">Calculadora de escaños</button>
-      <button class="tab" role="tab" id="tab-calendario" aria-controls="calendario" aria-selected="false" data-panel="calendario">Calendario</button>
-      <button class="tab" role="tab" id="tab-comparador" aria-controls="comparador" aria-selected="false" data-panel="comparador">Comparador de pueblos</button>
-      <button class="tab" role="tab" id="tab-tu-pueblo" aria-controls="tu-pueblo" aria-selected="false" data-panel="tu-pueblo">Tu pueblo</button>
-      <button class="tab" role="tab" id="tab-buzon" aria-controls="buzon" aria-selected="false" data-panel="buzon">Buzón de encuestas</button>
+      <button class="tab" role="tab" id="tab-sondeo-pactometro" aria-controls="sondeo-pactometro" aria-selected="true" data-panel="sondeo-pactometro" aria-label="Sondeo y pactómetro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 20h16"/><path d="M7 20v-6M12 20V6M17 20v-9"/></svg><span>Sondeo y pactos</span></button>
+      <button class="tab" role="tab" id="tab-simulador" aria-controls="simulador" aria-selected="false" data-panel="simulador"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="17" r="2"/></svg><span>Simulador</span></button>
+      <button class="tab" role="tab" id="tab-escanos" aria-controls="escanos" aria-selected="false" data-panel="escanos" aria-label="Calculadora de escaños"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M9 7h6M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01"/></svg><span>Escaños</span></button>
+      <button class="tab" role="tab" id="tab-calendario" aria-controls="calendario" aria-selected="false" data-panel="calendario"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 15h.01M12 15h.01M16 15h.01"/></svg><span>Calendario</span></button>
+      <button class="tab" role="tab" id="tab-comparador" aria-controls="comparador" aria-selected="false" data-panel="comparador" aria-label="Comparador de pueblos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M6 20h12"/><path d="M12 6H5m7 0h7"/><path d="M5 6l-2.5 6a3.6 3.6 0 0 0 5 0L5 6ZM19 6l-2.5 6a3.6 3.6 0 0 0 5 0L19 6Z"/></svg><span>Comparador</span></button>
+      <button class="tab" role="tab" id="tab-tu-pueblo" aria-controls="tu-pueblo" aria-selected="false" data-panel="tu-pueblo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg><span>Tu pueblo</span></button>
+      <button class="tab" role="tab" id="tab-buzon" aria-controls="buzon" aria-selected="false" data-panel="buzon" aria-label="Buzón de encuestas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v9m0 0 3.5-3.5M12 12 8.5 8.5"/><path d="M4 13v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5h-5.5l-1.6 2.4a1.6 1.6 0 0 1-2.7 0L9.5 13H4Z"/></svg><span>Buzón</span></button>
     </div>
 
     <!-- 1 · Sondeo y pactómetro (misma pantalla, selector compartido) -->
@@ -610,6 +626,7 @@ window.PAXE_I18N_EXTRA = {
     'Sondeo y pactómetro':'Sondaxe e pactómetro','Elige un pueblo una sola vez: arriba, su sondeo semanal; debajo, el pactómetro con las mismas fuerzas para probar mayorías.':'Escolle un pobo unha soa vez: arriba, a súa sondaxe semanal; abaixo, o pactómetro coas mesmas forzas para probar maiorías.','Mueve el voto de cada fuerza —los demás se reescalan para que siempre sume 100— y comprueba qué mayorías salen con D\'Hondt y barrera del 5 %.':'Move o voto de cada forza —os demais reescálanse para que sempre sume 100— e comproba que maiorías saen con D\'Hondt e barreira do 5 %.','Las citas semanales de Civoria: municipales los domingos, autonómicas los miércoles y generales los jueves, siempre a las 21:00 (hora peninsular).':'As citas semanais de Civoria: municipais os domingos, autonómicas os mércores e xerais os xoves, sempre ás 21:00 (hora peninsular).','Jueves · 21:00':'Xoves · 21:00','Elecciones generales':'Eleccións xerais','Generales':'Xerais','La cita con el Congreso: 3 escaños por Ávila en juego. Las próximas, el jueves 31 de diciembre de 2026, y desde ahí cada jueves.':'A cita co Congreso: 3 escanos por Ávila en xogo. As próximas, o xoves 31 de decembro de 2026, e desde aí cada xoves.',
     'Con encuesta reciente':'Con enquisa recente','Alcaldías sin encuesta':'Alcaldías sen enquisa','Oposición sin encuesta':'Oposición sen enquisa','Otros pueblos':'Outros pobos','Busca un pueblo…':'Busca un pobo…','sin encuesta todavía':'sen enquisa aínda','encuesta':'enquisa','Ningún pueblo coincide con tu búsqueda':'Ningún pobo coincide coa túa busca','Mostrar pueblos':'Mostrar pobos','Pueblo genérico (rivales de ejemplo)':'Pobo xenérico (rivais de exemplo)','Ver intención de voto por grupos':'Ver intención de voto por grupos','Intención de voto':'Intención de voto','por grupos':'por grupos','Cada barra suma el 100 % del grupo. El PAXE va en lima.':'Cada barra suma o 100 % do grupo. O PAXE vai en lima.','Cerrar':'Pechar','Jóvenes':'Mozos','Familias':'Familias','Mayores':'Maiores','Comercio':'Comercio','Total':'Total',
     'Buzón de encuestas':'Caixa de enquisas','Enviar encuesta':'Enviar enquisa','Tu código de afiliado':'O teu código de afiliado','Captura de la encuesta':'Captura da enquisa','Automático · con validación':'Automático · con validación','Arrastra tus capturas aquí':'Arrastra as túas capturas aquí','pégalas con Ctrl+V o pulsa para elegirlas de tu dispositivo':'pégalas con Ctrl+V ou preme para elixilas do teu dispositivo','Capturas de la encuesta':'Capturas da enquisa','Abrir el buzón en GitHub':'Abrir a caixa en GitHub','Copiar la siguiente captura':'Copiar a seguinte captura','Descargar las capturas':'Descargar as capturas','Cambiar':'Cambiar','Quitar':'Quitar',
+    'Sondeo y pactos':'Sondaxe e pactos','Escaños':'Escanos','Comparador':'Comparador','Buzón':'Caixa',
     'Herramientas':'Ferramentas','para decidir':'para decidir','Pactómetro':'Pactómetro',
     'Sondeo semanal':'Sondaxe semanal','Simulador':'Simulador',
     'Calculadora de escaños':'Calculadora de escanos','Calendario':'Calendario',
@@ -627,6 +644,7 @@ window.PAXE_I18N_EXTRA = {
     'Sondeo y pactómetro':'Sondeig i pactòmetre','Elige un pueblo una sola vez: arriba, su sondeo semanal; debajo, el pactómetro con las mismas fuerzas para probar mayorías.':'Tria un poble una sola vegada: a dalt, el seu sondeig setmanal; a baix, el pactòmetre amb les mateixes forces per provar majories.','Mueve el voto de cada fuerza —los demás se reescalan para que siempre sume 100— y comprueba qué mayorías salen con D\'Hondt y barrera del 5 %.':'Mou el vot de cada força —els altres es reescalen perquè sempre sume 100— i comprova quines majories surten amb D\'Hondt i barrera del 5 %.','Las citas semanales de Civoria: municipales los domingos, autonómicas los miércoles y generales los jueves, siempre a las 21:00 (hora peninsular).':'Les cites setmanals de Civoria: municipals els diumenges, autonòmiques els dimecres i generals els dijous, sempre a les 21:00 (hora peninsular).','Jueves · 21:00':'Dijous · 21:00','Elecciones generales':'Eleccions generals','Generales':'Generals','La cita con el Congreso: 3 escaños por Ávila en juego. Las próximas, el jueves 31 de diciembre de 2026, y desde ahí cada jueves.':'La cita amb el Congrés: 3 escons per Àvila en joc. Les properes, el dijous 31 de desembre de 2026, i des d\'aleshores cada dijous.',
     'Con encuesta reciente':'Amb enquesta recent','Alcaldías sin encuesta':'Alcaldies sense enquesta','Oposición sin encuesta':'Oposició sense enquesta','Otros pueblos':'Altres pobles','Busca un pueblo…':'Cerca un poble…','sin encuesta todavía':'sense enquesta encara','encuesta':'enquesta','Ningún pueblo coincide con tu búsqueda':'Cap poble coincideix amb la teua cerca','Mostrar pueblos':'Mostrar pobles','Pueblo genérico (rivales de ejemplo)':'Poble genèric (rivals d\'exemple)','Ver intención de voto por grupos':'Veure intenció de vot per grups','Intención de voto':'Intenció de vot','por grupos':'per grups','Cada barra suma el 100 % del grupo. El PAXE va en lima.':'Cada barra suma el 100 % del grup. El PAXE va en llima.','Cerrar':'Tancar','Jóvenes':'Joves','Familias':'Famílies','Mayores':'Majors','Comercio':'Comerç','Total':'Total',
     'Buzón de encuestas':'Bústia d\'enquestes','Enviar encuesta':'Enviar enquesta','Tu código de afiliado':'El teu codi d\'afiliat','Captura de la encuesta':'Captura de l\'enquesta','Automático · con validación':'Automàtic · amb validació','Arrastra tus capturas aquí':'Arrossega les teues captures ací','pégalas con Ctrl+V o pulsa para elegirlas de tu dispositivo':'enganxa-les amb Ctrl+V o prem per triar-les del teu dispositiu','Capturas de la encuesta':'Captures de l\'enquesta','Abrir el buzón en GitHub':'Obrir la bústia a GitHub','Copiar la siguiente captura':'Copiar la següent captura','Descargar las capturas':'Descarregar les captures','Cambiar':'Canviar','Quitar':'Treure',
+    'Sondeo y pactos':'Sondeig i pactes','Escaños':'Escons','Comparador':'Comparador','Buzón':'Bústia',
     'Herramientas':'Eines','para decidir':'per decidir','Pactómetro':'Pactòmetre',
     'Sondeo semanal':'Sondeig setmanal','Simulador':'Simulador',
     'Calculadora de escaños':'Calculadora d\'escons','Calendario':'Calendari',
@@ -644,6 +662,7 @@ window.PAXE_I18N_EXTRA = {
     'Sondeo y pactómetro':'Sondeig i pactòmetre','Elige un pueblo una sola vez: arriba, su sondeo semanal; debajo, el pactómetro con las mismas fuerzas para probar mayorías.':'Tria un poble una sola volta: dalt, el seu sondeig setmanal; baix, el pactòmetre amb les mateixes forces per a provar majories.','Mueve el voto de cada fuerza —los demás se reescalan para que siempre sume 100— y comprueba qué mayorías salen con D\'Hondt y barrera del 5 %.':'Mou el vot de cada força —els atres es reescalen per a que sempre sume 100— i comprova quines majories ixen amb D\'Hondt i barrera del 5 %.','Las citas semanales de Civoria: municipales los domingos, autonómicas los miércoles y generales los jueves, siempre a las 21:00 (hora peninsular).':'Les cites setmanals de Civoria: municipals els diumenges, autonòmiques els dimecres i generals els dijous, sempre a les 21:00 (hora peninsular).','Jueves · 21:00':'Dijous · 21:00','Elecciones generales':'Eleccions generals','Generales':'Generals','La cita con el Congreso: 3 escaños por Ávila en juego. Las próximas, el jueves 31 de diciembre de 2026, y desde ahí cada jueves.':'La cita amb el Congrés: 3 escons per Àvila en joc. Les pròximes, el dijous 31 de desembre de 2026, i des d\'aleshores cada dijous.',
     'Con encuesta reciente':'Amb enquesta recent','Alcaldías sin encuesta':'Alcaldies sense enquesta','Oposición sin encuesta':'Oposició sense enquesta','Otros pueblos':'Atres pobles','Busca un pueblo…':'Busca un poble…','sin encuesta todavía':'sense enquesta encara','encuesta':'enquesta','Ningún pueblo coincide con tu búsqueda':'Cap poble coincidix amb la teua busca','Mostrar pueblos':'Mostrar pobles','Pueblo genérico (rivales de ejemplo)':'Poble genèric (rivals d\'exemple)','Ver intención de voto por grupos':'Vore intenció de vot per grups','Intención de voto':'Intenció de vot','por grupos':'per grups','Cada barra suma el 100 % del grupo. El PAXE va en lima.':'Cada barra suma el 100 % del grup. El PAXE va en llima.','Cerrar':'Tancar','Jóvenes':'Jóvens','Familias':'Famílies','Mayores':'Majors','Comercio':'Comerç','Total':'Total',
     'Buzón de encuestas':'Bústia d\'enquestes','Enviar encuesta':'Enviar enquesta','Tu código de afiliado':'El teu codi d\'afiliat','Captura de la encuesta':'Captura de l\'enquesta','Automático · con validación':'Automàtic · amb validació','Arrastra tus capturas aquí':'Arrossega les teues captures ací','pégalas con Ctrl+V o pulsa para elegirlas de tu dispositivo':'enganxa-les amb Ctrl+V o prem per triar-les del teu dispositiu','Capturas de la encuesta':'Captures de l\'enquesta','Abrir el buzón en GitHub':'Obrir la bústia a GitHub','Copiar la siguiente captura':'Copiar la següent captura','Descargar las capturas':'Descarregar les captures','Cambiar':'Canviar','Quitar':'Treure',
+    'Sondeo y pactos':'Sondeig i pactes','Escaños':'Escons','Comparador':'Comparador','Buzón':'Bústia',
     'Herramientas':'Ferramentes','para decidir':'per a decidir','Pactómetro':'Pactòmetre',
     'Sondeo semanal':'Sondeig setmanal','Simulador':'Simulador',
     'Calculadora de escaños':'Calculadora d\'escons','Calendario':'Calendari',
@@ -662,6 +681,7 @@ window.PAXE_I18N_EXTRA = {
     'Sondeo y pactómetro':'Asteko inkesta eta itun-neurgailua','Elige un pueblo una sola vez: arriba, su sondeo semanal; debajo, el pactómetro con las mismas fuerzas para probar mayorías.':'Aukeratu herri bat behin bakarrik: goian, bere asteko inkesta; behean, itun-neurgailua indar berdinekin gehiengoak probatzeko.','Mueve el voto de cada fuerza —los demás se reescalan para que siempre sume 100— y comprueba qué mayorías salen con D\'Hondt y barrera del 5 %.':'Mugitu indar bakoitzaren botoa —besteak berreskalatzen dira beti 100 batze aldera— eta egiaztatu zer gehiengo ateratzen diren D\'Hondt-ekin eta % 5eko hesiarekin.','Las citas semanales de Civoria: municipales los domingos, autonómicas los miércoles y generales los jueves, siempre a las 21:00 (hora peninsular).':'Civoriaren asteko hitzorduak: udal-hauteskundeak igandeetan, autonomikoak asteazkenetan eta orokorrak ostegunetan, beti 21:00etan (penintsulako ordua).','Jueves · 21:00':'Osteguna · 21:00','Elecciones generales':'Hauteskunde orokorrak','Generales':'Orokorrak','La cita con el Congreso: 3 escaños por Ávila en juego. Las próximas, el jueves 31 de diciembre de 2026, y desde ahí cada jueves.':'Kongresuarekiko hitzordua: 3 aulki Ávilagatik jokoan. Hurrengoak, 2026ko abenduaren 31n, osteguna, eta handik aurrera ostegunero.',
     'Con encuesta reciente':'Inkesta berriarekin','Alcaldías sin encuesta':'Alkatetzak inkestarik gabe','Oposición sin encuesta':'Oposizioa inkestarik gabe','Otros pueblos':'Beste herri batzuk','Busca un pueblo…':'Bilatu herri bat…','sin encuesta todavía':'oraindik inkestarik gabe','encuesta':'inkesta','Ningún pueblo coincide con tu búsqueda':'Herri bat ere ez dator bat zure bilaketarekin','Mostrar pueblos':'Erakutsi herriak','Pueblo genérico (rivales de ejemplo)':'Herri generikoa (adibidezko arerioak)','Ver intención de voto por grupos':'Ikusi boto-asmoa taldeka','Intención de voto':'Boto-asmoa','por grupos':'taldeka','Cada barra suma el 100 % del grupo. El PAXE va en lima.':'Barra bakoitzak taldearen % 100 batzen du. PAXE lima kolorez doa.','Cerrar':'Itxi','Jóvenes':'Gazteak','Familias':'Familiak','Mayores':'Adinekoak','Comercio':'Merkataritza','Total':'Guztira',
     'Buzón de encuestas':'Inkesta-postontzia','Enviar encuesta':'Bidali inkesta','Tu código de afiliado':'Zure afiliatu-kodea','Captura de la encuesta':'Inkestaren pantaila-argazkia','Automático · con validación':'Automatikoa · baliozkotzearekin','Arrastra tus capturas aquí':'Arrastatu zure pantaila-argazkiak hona','pégalas con Ctrl+V o pulsa para elegirlas de tu dispositivo':'itsatsi Ctrl+V-rekin edo sakatu gailutik aukeratzeko','Capturas de la encuesta':'Inkestaren pantaila-argazkiak','Abrir el buzón en GitHub':'Ireki postontzia GitHuben','Copiar la siguiente captura':'Kopiatu hurrengo pantaila-argazkia','Descargar las capturas':'Deskargatu pantaila-argazkiak','Cambiar':'Aldatu','Quitar':'Kendu',
+    'Sondeo y pactos':'Inkesta eta itunak','Escaños':'Aulkiak','Comparador':'Konparatzailea','Buzón':'Postontzia',
     'Herramientas':'Tresnak','para decidir':'erabakitzeko','Pactómetro':'Itun-neurgailua',
     'Sondeo semanal':'Asteko inkesta','Simulador':'Simulatzailea',
     'Calculadora de escaños':'Aulki-kalkulagailua','Calendario':'Egutegia',
@@ -914,6 +934,11 @@ window.PAXE_I18N_EXTRA = {
       const panel = $(t.dataset.panel);
       panel.classList.toggle('activo', activo);
       panel.hidden = !activo;
+      // En pantallas estrechas la fila se desliza: que la activa se vea
+      if (activo && t.parentElement.scrollWidth > t.parentElement.clientWidth)
+        t.parentElement.scrollTo({left: Math.max(0,
+          t.offsetLeft - (t.parentElement.clientWidth - t.offsetWidth) / 2),
+          behavior:'smooth'});
     });
     if (moverFoco) ($(id) || $(panelId))
       .scrollIntoView({behavior:'smooth', block:'start'});
