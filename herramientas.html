@@ -141,6 +141,31 @@
   .cita-card .cuando{color:var(--lime-soft);font-weight:800;margin:.3rem 0 .4rem}
   .cita-card p{color:#cfdcc4}
   .cita-card .cuenta-atras div{background:rgba(244,239,226,.1);border:1px solid rgba(184,230,46,.35)}
+  /* Orden por proximidad: la más próxima sola y destacada, el resto de 2 en 2 */
+  .citas-grid{grid-template-columns:repeat(2,1fr);align-items:stretch}
+  .cita-card{display:flex;flex-direction:column}
+  .cita-card .chip{align-self:flex-start;white-space:nowrap}
+  .cita-card .chip-proxima{background:var(--lime);color:var(--ink);margin-left:.4rem}
+  .cita-card .chip-proxima[hidden]{display:none}
+  .cita-card .cuenta-atras{flex-wrap:nowrap;margin:auto 0 0;padding-top:1.2rem}
+  .cita-card .cuenta-atras div{flex:1 1 0;min-width:0;padding:.9rem .35rem}
+  .cita-card .cuenta-atras b{font-size:1.9rem}
+  .cita-card .cuenta-atras span{font-size:.64rem;letter-spacing:.1em}
+  .cita-card.proxima{grid-column:1/-1;border:1.5px solid rgba(184,230,46,.6);
+    box-shadow:0 18px 40px rgba(10,36,24,.22)}
+  .cita-card.proxima h4{font-size:2.15rem}
+  .cita-card.proxima .cuenta-atras div{padding:1.15rem .6rem}
+  .cita-card.proxima .cuenta-atras b{font-size:2.5rem}
+  .cita-card.proxima .cuenta-atras span{font-size:.72rem;letter-spacing:.16em}
+  @media (max-width:760px){
+    .citas-grid{grid-template-columns:1fr}
+    .cita-card.proxima{grid-column:auto}
+    .cita-card.proxima h4{font-size:1.8rem}
+    .cita-card .cuenta-atras{gap:.55rem}
+    .cita-card .cuenta-atras div{padding:.75rem .15rem}
+    .cita-card .cuenta-atras b,.cita-card.proxima .cuenta-atras b{font-size:1.55rem}
+    .cita-card .cuenta-atras span,.cita-card.proxima .cuenta-atras span{font-size:.58rem;letter-spacing:.07em}
+  }
 
   /* Comparador */
   .comp-foto{height:190px;border-radius:16px;overflow:hidden;margin:-.4rem -.4rem 1.2rem}
@@ -472,23 +497,23 @@
         </div>
         <span class="sello-estimacion">Hora peninsular</span>
       </div>
-      <div class="grid">
-        <article class="cita-card">
-          <span class="chip">Domingos · 21:00</span>
+      <div class="grid citas-grid" id="citasGrid">
+        <article class="cita-card" data-cita="municipal">
+          <div><span class="chip">Domingos · 21:00</span><span class="chip chip-proxima" hidden>La más próxima</span></div>
           <h4>Elecciones municipales</h4>
           <p class="cuando" id="citaMunicipalFecha"></p>
           <p data-paxe="plenos">Se renuevan los plenos de nuestros pueblos: Fontiveros, Mironcillo, Gemuño, Allariz, Tolbaños, San Martín del Pimpollar, Santa María del Tiétar y Ávila.</p>
           <div class="cuenta-atras" id="cuentaMunicipal" aria-label="Cuenta atrás para las municipales"></div>
         </article>
-        <article class="cita-card">
-          <span class="chip">Miércoles · 21:00</span>
+        <article class="cita-card" data-cita="autonomica">
+          <div><span class="chip">Miércoles · 21:00</span><span class="chip chip-proxima" hidden>La más próxima</span></div>
           <h4>Elecciones autonómicas</h4>
           <p class="cuando" id="citaAutonomicaFecha"></p>
           <p>La cita con las Cortes de Castilla y León: 7 escaños por Ávila en juego cada semana.</p>
           <div class="cuenta-atras" id="cuentaAutonomica" aria-label="Cuenta atrás para las autonómicas"></div>
         </article>
-        <article class="cita-card">
-          <span class="chip">Jueves · 21:00</span>
+        <article class="cita-card" data-cita="general">
+          <div><span class="chip">Jueves · 21:00</span><span class="chip chip-proxima" hidden>La más próxima</span></div>
           <h4>Elecciones generales</h4>
           <p class="cuando" id="citaGeneralFecha"></p>
           <p>La cita con el Congreso: 3 escaños por Ávila en juego. Las próximas, el jueves 31 de diciembre de 2026, y desde ahí cada jueves.</p>
@@ -637,7 +662,7 @@ window.PAXE_I18N_EXTRA = {
     'Llevar al pactómetro':'Levar ao pactómetro','Buscar':'Buscar',
     'Afíliate al PAXE':'Afíliate ao PAXE','Ver nuestros pueblos':'Ver os nosos pobos',
     'Prueba una coalición':'Proba unha coalición','Mayorías mínimas con el PAXE':'Maiorías mínimas co PAXE',
-    'Próximas citas':'Próximas citas','Elecciones municipales':'Eleccións municipais',
+    'Próximas citas':'Próximas citas','La más próxima':'A máis próxima','Elecciones municipales':'Eleccións municipais',
     'Elecciones autonómicas':'Eleccións autonómicas','Pueblo':'Pobo'
   },
   ca: {
@@ -655,7 +680,7 @@ window.PAXE_I18N_EXTRA = {
     'Llevar al pactómetro':'Portar al pactòmetre','Buscar':'Cercar',
     'Afíliate al PAXE':'Afilia\'t al PAXE','Ver nuestros pueblos':'Veure els nostres pobles',
     'Prueba una coalición':'Prova una coalició','Mayorías mínimas con el PAXE':'Majories mínimes amb el PAXE',
-    'Próximas citas':'Properes cites','Elecciones municipales':'Eleccions municipals',
+    'Próximas citas':'Properes cites','La más próxima':'La més propera','Elecciones municipales':'Eleccions municipals',
     'Elecciones autonómicas':'Eleccions autonòmiques','Pueblo':'Poble'
   },
   va: {
@@ -674,7 +699,7 @@ window.PAXE_I18N_EXTRA = {
     'Afíliate al PAXE':'Afilia\'t al PAXE','Ver nuestros pueblos':'Vore els nostres pobles',
     'Prueba una coalición':'Prova una coalició',
     'Mayorías mínimas con el PAXE':'Majories mínimes amb el PAXE',
-    'Próximas citas':'Pròximes cites','Elecciones municipales':'Eleccions municipals',
+    'Próximas citas':'Pròximes cites','La más próxima':'La més pròxima','Elecciones municipales':'Eleccions municipals',
     'Elecciones autonómicas':'Eleccions autonòmiques','Pueblo':'Poble'
   },
   eu: {
@@ -692,7 +717,7 @@ window.PAXE_I18N_EXTRA = {
     'Llevar al pactómetro':'Eraman itun-neurgailura','Buscar':'Bilatu',
     'Afíliate al PAXE':'Afiliatu PAXEra','Ver nuestros pueblos':'Ikusi gure herriak',
     'Prueba una coalición':'Probatu koalizio bat','Mayorías mínimas con el PAXE':'Gehiengo minimoak PAXErekin',
-    'Próximas citas':'Hurrengo hitzorduak','Elecciones municipales':'Udal hauteskundeak',
+    'Próximas citas':'Hurrengo hitzorduak','La más próxima':'Hurbilena','Elecciones municipales':'Udal hauteskundeak',
     'Elecciones autonómicas':'Hauteskunde autonomikoak','Pueblo':'Herria'
   }
 };
@@ -1488,6 +1513,16 @@ window.PAXE_I18N_EXTRA = {
     $('citaMunicipalFecha').textContent = 'Próxima cita: ' + fechaLarga(municipal);
     $('citaAutonomicaFecha').textContent = 'Próxima cita: ' + fechaLarga(autonomica);
     $('citaGeneralFecha').textContent = 'Próxima cita: ' + fechaLarga(general);
+    // Orden por proximidad: la más próxima sola en su fila y destacada,
+    // las demás de 2 en 2. Mover los nodos no corta las cuentas atrás.
+    const orden = [['municipal', municipal], ['autonomica', autonomica], ['general', general]]
+      .sort((a, b) => a[1] - b[1]);
+    orden.forEach(([clave], i) => {
+      const tarjeta = document.querySelector(`[data-cita="${clave}"]`);
+      tarjeta.classList.toggle('proxima', i === 0);
+      tarjeta.querySelector('.chip-proxima').hidden = i !== 0;
+      $('citasGrid').appendChild(tarjeta);
+    });
     window.PAXE.cuentaAtras($('cuentaMunicipal'), municipal);
     window.PAXE.cuentaAtras($('cuentaAutonomica'), autonomica);
     window.PAXE.cuentaAtras($('cuentaGeneral'), general);
