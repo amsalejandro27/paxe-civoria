@@ -1,5 +1,8 @@
 // Patrones dinámicos + palabras sueltas para textos con cifras/nombres
 window.PAXE_I18N_PATRONES = [
+ [/^Puesto ([\d.]+) · ([\d.,]+) % · (\d+) procuradores$/,
+  {gl:'Posto $1 · $2 % · $3 procuradores',ca:'Lloc $1 · $2 % · $3 procuradors',
+   va:'Lloc $1 · $2 % · $3 procuradors',eu:'$1. postua · % $2 · $3 prokuradore'}],
  [/^Todas las encuestas reales guardadas de (.+), de la más antigua a la última\. Cada envío validado por el buzón o por Telegram se añade aquí sin borrar los anteriores\.$/,
   {gl:'Todas as enquisas reais gardadas de $1, da máis antiga á última. Cada envío validado pola caixa ou por Telegram engádese aquí sen borrar os anteriores.',
    ca:'Totes les enquestes reals guardades de $1, de la més antiga a l’última. Cada enviament validat per la bústia o per Telegram s’hi afegeix sense esborrar els anteriors.',

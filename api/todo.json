@@ -1718,5 +1718,1853 @@
       "alcaldias": 7,
       "oposicion": 6
     }
-  ]
+  ],
+  "autonomicas_cyl_20261223": {
+    "fecha": "2026-12-23",
+    "camara": "Cortes de Castilla y León",
+    "escanos_total": 81,
+    "mayoria_absoluta": 41,
+    "gobierna": "NOX",
+    "candidaturas": 306,
+    "con_representacion": 71,
+    "nota": "Civoria repitió el recuento con los mismos votos porque el primero repartió mal los escaños; este es el resultado que vale. El fichero facilitado por Alejandro recoge Castilla y León; no incluye Galicia.",
+    "resultados": [
+      {
+        "puesto": 1,
+        "partido": "NOX",
+        "voto_pct": 3.0,
+        "procuradores": 6
+      },
+      {
+        "puesto": 2,
+        "partido": "Partido de Centro Democratico",
+        "voto_pct": 1.6,
+        "procuradores": 3
+      },
+      {
+        "puesto": 3,
+        "partido": "Fuerza Nueva",
+        "voto_pct": 1.1,
+        "procuradores": 2
+      },
+      {
+        "puesto": 4,
+        "partido": "Nuestra Tierra - Municipalistas",
+        "voto_pct": 1.0,
+        "procuradores": 2
+      },
+      {
+        "puesto": 5,
+        "partido": "Núcleo conservador leonés",
+        "voto_pct": 0.9,
+        "procuradores": 2
+      },
+      {
+        "puesto": 6,
+        "partido": "Salamanca Toma la Plaza",
+        "voto_pct": 0.8,
+        "procuradores": 1
+      },
+      {
+        "puesto": 7,
+        "partido": "España Rural y Autónoma",
+        "voto_pct": 0.8,
+        "procuradores": 1
+      },
+      {
+        "puesto": 8,
+        "partido": "Gente",
+        "voto_pct": 0.7,
+        "procuradores": 1
+      },
+      {
+        "puesto": 9,
+        "partido": "Partido de Unión y Centro",
+        "voto_pct": 0.7,
+        "procuradores": 1
+      },
+      {
+        "puesto": 10,
+        "partido": "Cives",
+        "voto_pct": 0.7,
+        "procuradores": 1
+      },
+      {
+        "puesto": 11,
+        "partido": "Partido del liberalismo",
+        "voto_pct": 0.7,
+        "procuradores": 1
+      },
+      {
+        "puesto": 12,
+        "partido": "Partido Social Demócrata",
+        "voto_pct": 0.7,
+        "procuradores": 1
+      },
+      {
+        "puesto": 13,
+        "partido": "Real Valladolid C.F.",
+        "voto_pct": 0.6,
+        "procuradores": 1
+      },
+      {
+        "puesto": 14,
+        "partido": "FRENTE ANTIFA",
+        "voto_pct": 0.6,
+        "procuradores": 1
+      },
+      {
+        "puesto": 15,
+        "partido": "Partido Demócrata Reformista",
+        "voto_pct": 0.6,
+        "procuradores": 1
+      },
+      {
+        "puesto": 16,
+        "partido": "Candidatura vecinal",
+        "voto_pct": 0.6,
+        "procuradores": 1
+      },
+      {
+        "puesto": 17,
+        "partido": "Centro Democrático",
+        "voto_pct": 0.6,
+        "procuradores": 1
+      },
+      {
+        "puesto": 18,
+        "partido": "Partido piedralaveño",
+        "voto_pct": 0.6,
+        "procuradores": 1
+      },
+      {
+        "puesto": 19,
+        "partido": "POR Y PARA EL PUEBLO",
+        "voto_pct": 0.6,
+        "procuradores": 1
+      },
+      {
+        "puesto": 20,
+        "partido": "Nueva Unión Ciudadana",
+        "voto_pct": 0.6,
+        "procuradores": 1
+      },
+      {
+        "puesto": 21,
+        "partido": "Juntas Castellanas de Actuación",
+        "voto_pct": 0.5,
+        "procuradores": 1
+      },
+      {
+        "puesto": 22,
+        "partido": "Partido Socialdemócrata Leonés",
+        "voto_pct": 0.5,
+        "procuradores": 1
+      },
+      {
+        "puesto": 23,
+        "partido": "Vanguardia Nacional",
+        "voto_pct": 0.5,
+        "procuradores": 1
+      },
+      {
+        "puesto": 24,
+        "partido": "Adelante el pueblo",
+        "voto_pct": 0.5,
+        "procuradores": 1
+      },
+      {
+        "puesto": 25,
+        "partido": "Buen trabajo",
+        "voto_pct": 0.5,
+        "procuradores": 1
+      },
+      {
+        "puesto": 26,
+        "partido": "Política Lógica",
+        "voto_pct": 0.5,
+        "procuradores": 1
+      },
+      {
+        "puesto": 27,
+        "partido": "Frente Social de Unidad",
+        "voto_pct": 0.5,
+        "procuradores": 1
+      },
+      {
+        "puesto": 28,
+        "partido": "Imperio",
+        "voto_pct": 0.5,
+        "procuradores": 1
+      },
+      {
+        "puesto": 29,
+        "partido": "Movimiento 1901",
+        "voto_pct": 0.5,
+        "procuradores": 1
+      },
+      {
+        "puesto": 30,
+        "partido": "Por el futuro",
+        "voto_pct": 0.5,
+        "procuradores": 1
+      },
+      {
+        "puesto": 31,
+        "partido": "Futuro Popular",
+        "voto_pct": 0.5,
+        "procuradores": 1
+      },
+      {
+        "puesto": 32,
+        "partido": "Patria Viva",
+        "voto_pct": 0.5,
+        "procuradores": 1
+      },
+      {
+        "puesto": 33,
+        "partido": "Fuerza Unida",
+        "voto_pct": 0.5,
+        "procuradores": 1
+      },
+      {
+        "puesto": 34,
+        "partido": "Unión Por el Progreso",
+        "voto_pct": 0.5,
+        "procuradores": 1
+      },
+      {
+        "puesto": 35,
+        "partido": "Partido Peculiar",
+        "voto_pct": 0.5,
+        "procuradores": 1
+      },
+      {
+        "puesto": 36,
+        "partido": "Zamora sí",
+        "voto_pct": 0.5,
+        "procuradores": 1
+      },
+      {
+        "puesto": 37,
+        "partido": "Unión balmorista",
+        "voto_pct": 0.5,
+        "procuradores": 1
+      },
+      {
+        "puesto": 38,
+        "partido": "Unión Democratica Española",
+        "voto_pct": 0.5,
+        "procuradores": 1
+      },
+      {
+        "puesto": 39,
+        "partido": "Alianza del Orden",
+        "voto_pct": 0.5,
+        "procuradores": 1
+      },
+      {
+        "puesto": 40,
+        "partido": "Public Master",
+        "voto_pct": 0.5,
+        "procuradores": 1
+      },
+      {
+        "puesto": 41,
+        "partido": "Alternativa Para España",
+        "voto_pct": 0.5,
+        "procuradores": 1
+      },
+      {
+        "puesto": 42,
+        "partido": "Alianza Liberal",
+        "voto_pct": 0.5,
+        "procuradores": 1
+      },
+      {
+        "puesto": 43,
+        "partido": "Vente España",
+        "voto_pct": 0.5,
+        "procuradores": 1
+      },
+      {
+        "puesto": 44,
+        "partido": "Marca de Buen gobierno Centrista",
+        "voto_pct": 0.5,
+        "procuradores": 1
+      },
+      {
+        "puesto": 45,
+        "partido": "Bienestar, Economía y Unidad",
+        "voto_pct": 0.5,
+        "procuradores": 1
+      },
+      {
+        "puesto": 46,
+        "partido": "Partido Regionalista Leonés",
+        "voto_pct": 0.5,
+        "procuradores": 1
+      },
+      {
+        "puesto": 47,
+        "partido": "Frente Republicano Español",
+        "voto_pct": 0.5,
+        "procuradores": 1
+      },
+      {
+        "puesto": 48,
+        "partido": "Medina común y social",
+        "voto_pct": 0.5,
+        "procuradores": 1
+      },
+      {
+        "puesto": 49,
+        "partido": "Partido Laborista Español",
+        "voto_pct": 0.5,
+        "procuradores": 1
+      },
+      {
+        "puesto": 50,
+        "partido": "España avanza",
+        "voto_pct": 0.5,
+        "procuradores": 1
+      },
+      {
+        "puesto": 51,
+        "partido": "Unión por España",
+        "voto_pct": 0.5,
+        "procuradores": 1
+      },
+      {
+        "puesto": 52,
+        "partido": "Nexo 21",
+        "voto_pct": 0.5,
+        "procuradores": 1
+      },
+      {
+        "puesto": 53,
+        "partido": "Partido Independiente nacional",
+        "voto_pct": 0.5,
+        "procuradores": 1
+      },
+      {
+        "puesto": 54,
+        "partido": "Frente Judaico Popular",
+        "voto_pct": 0.5,
+        "procuradores": 1
+      },
+      {
+        "puesto": 55,
+        "partido": "Fuerza Nacional Conservadora",
+        "voto_pct": 0.5,
+        "procuradores": 1
+      },
+      {
+        "puesto": 56,
+        "partido": "Todo por Pucela",
+        "voto_pct": 0.5,
+        "procuradores": 1
+      },
+      {
+        "puesto": 57,
+        "partido": "Defensa Autónoma Municipal",
+        "voto_pct": 0.5,
+        "procuradores": 1
+      },
+      {
+        "puesto": 58,
+        "partido": "Izquierda Republicana",
+        "voto_pct": 0.5,
+        "procuradores": 1
+      },
+      {
+        "puesto": 59,
+        "partido": "Partido por la Libertad",
+        "voto_pct": 0.5,
+        "procuradores": 1
+      },
+      {
+        "puesto": 60,
+        "partido": "FRENTE ANARQUISTA",
+        "voto_pct": 0.4,
+        "procuradores": 1
+      },
+      {
+        "puesto": 61,
+        "partido": "Partido Moderado",
+        "voto_pct": 0.4,
+        "procuradores": 1
+      },
+      {
+        "puesto": 62,
+        "partido": "Futuro cotidiano",
+        "voto_pct": 0.4,
+        "procuradores": 1
+      },
+      {
+        "puesto": 63,
+        "partido": "En común",
+        "voto_pct": 0.4,
+        "procuradores": 1
+      },
+      {
+        "puesto": 64,
+        "partido": "Partido Obrero Social",
+        "voto_pct": 0.4,
+        "procuradores": 1
+      },
+      {
+        "puesto": 65,
+        "partido": "Esperanza Española",
+        "voto_pct": 0.4,
+        "procuradores": 1
+      },
+      {
+        "puesto": 66,
+        "partido": "Partido Español por la Tradición",
+        "voto_pct": 0.4,
+        "procuradores": 1
+      },
+      {
+        "puesto": 67,
+        "partido": "POR ESPAÑA",
+        "voto_pct": 0.4,
+        "procuradores": 1
+      },
+      {
+        "puesto": 68,
+        "partido": "Judes ALE",
+        "voto_pct": 0.4,
+        "procuradores": 1
+      },
+      {
+        "puesto": 69,
+        "partido": "Partido Verde Nacional",
+        "voto_pct": 0.4,
+        "procuradores": 1
+      },
+      {
+        "puesto": 70,
+        "partido": "Banda del Peugox",
+        "voto_pct": 0.4,
+        "procuradores": 1
+      },
+      {
+        "puesto": 71,
+        "partido": "Carrión independiente",
+        "voto_pct": 0.4,
+        "procuradores": 1
+      },
+      {
+        "puesto": 72,
+        "partido": "Partido patriótico nacional",
+        "voto_pct": 0.4,
+        "procuradores": 0
+      },
+      {
+        "puesto": 73,
+        "partido": "CASTILLA AVANZA",
+        "voto_pct": 0.4,
+        "procuradores": 0
+      },
+      {
+        "puesto": 74,
+        "partido": "Por un país",
+        "voto_pct": 0.4,
+        "procuradores": 0
+      },
+      {
+        "puesto": 75,
+        "partido": "Iberia Europea Unida",
+        "voto_pct": 0.4,
+        "procuradores": 0
+      },
+      {
+        "puesto": 76,
+        "partido": "Raices de España",
+        "voto_pct": 0.4,
+        "procuradores": 0
+      },
+      {
+        "puesto": 77,
+        "partido": "PPAR",
+        "voto_pct": 0.4,
+        "procuradores": 0
+      },
+      {
+        "puesto": 78,
+        "partido": "Sulibar",
+        "voto_pct": 0.4,
+        "procuradores": 0
+      },
+      {
+        "puesto": 79,
+        "partido": "Comunista independiente",
+        "voto_pct": 0.4,
+        "procuradores": 0
+      },
+      {
+        "puesto": 80,
+        "partido": "Partido Rural Español",
+        "voto_pct": 0.4,
+        "procuradores": 0
+      },
+      {
+        "puesto": 81,
+        "partido": "Iberia fuerte",
+        "voto_pct": 0.4,
+        "procuradores": 0
+      },
+      {
+        "puesto": 82,
+        "partido": "Partido Regionalista Burgales",
+        "voto_pct": 0.4,
+        "procuradores": 0
+      },
+      {
+        "puesto": 83,
+        "partido": "Vamos Palencia",
+        "voto_pct": 0.4,
+        "procuradores": 0
+      },
+      {
+        "puesto": 84,
+        "partido": "Ciudadanoos",
+        "voto_pct": 0.4,
+        "procuradores": 0
+      },
+      {
+        "puesto": 85,
+        "partido": "Sentido Común",
+        "voto_pct": 0.4,
+        "procuradores": 0
+      },
+      {
+        "puesto": 86,
+        "partido": "AHORA REFORMA",
+        "voto_pct": 0.4,
+        "procuradores": 0
+      },
+      {
+        "puesto": 87,
+        "partido": "Cambio,pueblo y compromiso",
+        "voto_pct": 0.4,
+        "procuradores": 0
+      },
+      {
+        "puesto": 88,
+        "partido": "Régimen ciudadano",
+        "voto_pct": 0.4,
+        "procuradores": 0
+      },
+      {
+        "puesto": 89,
+        "partido": "Partido Centrista",
+        "voto_pct": 0.4,
+        "procuradores": 0
+      },
+      {
+        "puesto": 90,
+        "partido": "Numantinos",
+        "voto_pct": 0.4,
+        "procuradores": 0
+      },
+      {
+        "puesto": 91,
+        "partido": "TERCIA VIVA",
+        "voto_pct": 0.4,
+        "procuradores": 0
+      },
+      {
+        "puesto": 92,
+        "partido": "GAMBA",
+        "voto_pct": 0.4,
+        "procuradores": 0
+      },
+      {
+        "puesto": 93,
+        "partido": "Opistodomos",
+        "voto_pct": 0.4,
+        "procuradores": 0
+      },
+      {
+        "puesto": 94,
+        "partido": "Centro Centrado",
+        "voto_pct": 0.4,
+        "procuradores": 0
+      },
+      {
+        "puesto": 95,
+        "partido": "Vida En Calma",
+        "voto_pct": 0.4,
+        "procuradores": 0
+      },
+      {
+        "puesto": 96,
+        "partido": "SBR MANDA",
+        "voto_pct": 0.4,
+        "procuradores": 0
+      },
+      {
+        "puesto": 97,
+        "partido": "Crackeados",
+        "voto_pct": 0.4,
+        "procuradores": 0
+      },
+      {
+        "puesto": 98,
+        "partido": "Futuro Comun",
+        "voto_pct": 0.4,
+        "procuradores": 0
+      },
+      {
+        "puesto": 99,
+        "partido": "Plan por el Avance de Los Altos",
+        "voto_pct": 0.4,
+        "procuradores": 0
+      },
+      {
+        "puesto": 100,
+        "partido": "Partido del centro",
+        "voto_pct": 0.4,
+        "procuradores": 0
+      },
+      {
+        "puesto": 101,
+        "partido": "Snail Team",
+        "voto_pct": 0.4,
+        "procuradores": 0
+      },
+      {
+        "puesto": 102,
+        "partido": "Futuro Narros",
+        "voto_pct": 0.4,
+        "procuradores": 0
+      },
+      {
+        "puesto": 103,
+        "partido": "Terre",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 104,
+        "partido": "Por España",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 105,
+        "partido": "Podiamos",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 106,
+        "partido": "Banda peugeot",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 107,
+        "partido": "ALTERNATIVA MIRANDESA",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 108,
+        "partido": "PUERTA DEL ÁNGEL",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 109,
+        "partido": "X Coyanza",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 110,
+        "partido": "Democracia Española",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 111,
+        "partido": "Por España",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 112,
+        "partido": "Renovación Democrática 21",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 113,
+        "partido": "Unión nacional",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 114,
+        "partido": "Vecinos Unidos",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 115,
+        "partido": "Partido Abulense por España",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 116,
+        "partido": "Partido Democrático Tecnócrata",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 117,
+        "partido": "Fasci española",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 118,
+        "partido": "Los de Siempre",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 119,
+        "partido": "Futuro del Norte",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 120,
+        "partido": "Futuro Progreso",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 121,
+        "partido": "Unión Vecinal",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 122,
+        "partido": "Melque Independiente",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 123,
+        "partido": "Unión Vecinal de Vozmediano",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 124,
+        "partido": "Empezó la fiesta",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 125,
+        "partido": "Demócrata Nacionalista Español",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 126,
+        "partido": "Partido Demócrata del Pueblo",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 127,
+        "partido": "Pokemon y Croquetas",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 128,
+        "partido": "Justicia y progreso",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 129,
+        "partido": "Adelante Berrocal",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 130,
+        "partido": "Social Unión Nacional",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 131,
+        "partido": "Rojo y Claro",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 132,
+        "partido": "Por Arevalo",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 133,
+        "partido": "Avilax",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 134,
+        "partido": "Partido Liberal Derechista",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 135,
+        "partido": "Partido Liberal Berciano",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 136,
+        "partido": "Partido Socialdemócrata",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 137,
+        "partido": "Partido impopular",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 138,
+        "partido": "Unión de Centro Reformista",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 139,
+        "partido": "El Pueblo Manda",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 140,
+        "partido": "FRENTE NACIONAL ESPAÑOL",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 141,
+        "partido": "Partido x Castilla",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 142,
+        "partido": "Partido de los Trabajadores",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 143,
+        "partido": "El PUEBLO",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 144,
+        "partido": "Futuro en sociedad",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 145,
+        "partido": "Partido Comunista Fulano Españo",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 146,
+        "partido": "Frente obrero",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 147,
+        "partido": "Futuro mejor",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 148,
+        "partido": "Partido Vecillano",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 149,
+        "partido": "Unión del pueblo Republicano",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 150,
+        "partido": "Siempre España",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 151,
+        "partido": "Unión por el Sentido Común",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 152,
+        "partido": "Espinosa Independiente",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 153,
+        "partido": "Arrabal Capital Española",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 154,
+        "partido": "Unidos por Castillas",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 155,
+        "partido": "Frente alcubillense",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 156,
+        "partido": "Frente de Unidad Nacional",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 157,
+        "partido": "Partido Cucaños Unidos",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 158,
+        "partido": "Villalovox",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 159,
+        "partido": "Pueblerinos",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 160,
+        "partido": "Partido Desarrollista Español",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 161,
+        "partido": "Nueva España",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 162,
+        "partido": "Democracia Española",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 163,
+        "partido": "Alianza Social Progresista",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 164,
+        "partido": "Progreso Comarcal",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 165,
+        "partido": "Pgb",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 166,
+        "partido": "Cucuyos Unidos No Serán Vencidos",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 167,
+        "partido": "Bien Nacional del Común",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 168,
+        "partido": "Unión Española",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 169,
+        "partido": "LPV",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 170,
+        "partido": "Impulso Español",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 171,
+        "partido": "Rural",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 172,
+        "partido": "Proyecto Islero",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 173,
+        "partido": "Capitalismo real",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 174,
+        "partido": "Acción ciudadana",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 175,
+        "partido": "Adelante Villalube",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 176,
+        "partido": "Centro Central",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 177,
+        "partido": "Partido conservador castellano",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 178,
+        "partido": "NovAria",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 179,
+        "partido": "SOX",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 180,
+        "partido": "Partido del nuevo amanecer",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 181,
+        "partido": "Partido joven inovador",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 182,
+        "partido": "arriba españa",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 183,
+        "partido": "Unión Cívica Social",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 184,
+        "partido": "AldeaFutura",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 185,
+        "partido": "La España Vaciada",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 186,
+        "partido": "Union monarquica Española",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 187,
+        "partido": "N O X de Antonio Recio",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 188,
+        "partido": "Progreso de futuro",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 189,
+        "partido": "POR MIS SANTOS COJONES",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 190,
+        "partido": "Partido Liberal Moralista",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 191,
+        "partido": "Juntas Españolas de Revolución",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 192,
+        "partido": "Partido Patakoril Español",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 193,
+        "partido": "Partido de Nuevas Generaciones",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 194,
+        "partido": "Reino comun",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 195,
+        "partido": "Union De Franquistas Españolas",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 196,
+        "partido": "Frente Cumplidor",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 197,
+        "partido": "Futuro mundo nuevo",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 198,
+        "partido": "Partido Por España",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 199,
+        "partido": "Realidad",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 200,
+        "partido": "Votos para botar",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 201,
+        "partido": "Partido STQ",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 202,
+        "partido": "La Polilla Masonica",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 203,
+        "partido": "ACCIÓN POPULAR DEMÓCRATA",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 204,
+        "partido": "Sentido Común por España",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 205,
+        "partido": "Mancomunidad Hispanica",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 206,
+        "partido": "Janetis 21",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 207,
+        "partido": "el amor no es delito",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 208,
+        "partido": "Partido pochista",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 209,
+        "partido": "Progreso Patiño",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 210,
+        "partido": "MAS VALLELADO",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 211,
+        "partido": "España Primero",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 212,
+        "partido": "Partido Kamikaze Sotillano",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 213,
+        "partido": "Populares Samireños",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 214,
+        "partido": "Dedeo y Joseo Socialista",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 215,
+        "partido": "Partido Molón",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 216,
+        "partido": "Juntos por León",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 217,
+        "partido": "Plus Ultra",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 218,
+        "partido": "La vuelta del patrón",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 219,
+        "partido": "Viva el vicio",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 220,
+        "partido": "NOX",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 221,
+        "partido": "Centralizar España X",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 222,
+        "partido": "Bubillos por España",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 223,
+        "partido": "Partido luchador de la voz popul",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 224,
+        "partido": "Fuerza futura",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 225,
+        "partido": "Historia por hacer",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 226,
+        "partido": "Partido Español DOminador",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 227,
+        "partido": "Partido nacional cristiano",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 228,
+        "partido": "HFC",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 229,
+        "partido": "Partido Gordacos Españoles Rural",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 230,
+        "partido": "Sentido comun",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 231,
+        "partido": "CONECTA",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 232,
+        "partido": "Impulso España",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 233,
+        "partido": "NOX",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 234,
+        "partido": "Partido Socialdemócrata Federal",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 235,
+        "partido": "Partido de los Pueblos Hispanos",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 236,
+        "partido": "Duruelanos nacionales españoles",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 237,
+        "partido": "Partido Español",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 238,
+        "partido": "Frente Imperial Hispánico",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 239,
+        "partido": "Alar Libre",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 240,
+        "partido": "Partido Zamorano de Centro",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 241,
+        "partido": "Adelante Españoles",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 242,
+        "partido": "Alianza de Centro LIberal",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 243,
+        "partido": "MAR",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 244,
+        "partido": "Frente Demócrata Español",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 245,
+        "partido": "Frente Obrero",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 246,
+        "partido": "Zamora Si",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 247,
+        "partido": "Partido nacionalista popular sc",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 248,
+        "partido": "Voz Propia",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 249,
+        "partido": "A x todos",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 250,
+        "partido": "Movimiento Ciudadano",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 251,
+        "partido": "FE de Torlengua",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 252,
+        "partido": "España lucha",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 253,
+        "partido": "Pisoe",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 254,
+        "partido": "Jovenes Franquistas",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 255,
+        "partido": "Fiesta Común",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 256,
+        "partido": "Partido de los Trabajadores",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 257,
+        "partido": "ANOTOP AT",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 258,
+        "partido": "Seremos fuertes siempre",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 259,
+        "partido": "Alianza Socialpatriota de España",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 260,
+        "partido": "Frente Obrero Avanza",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 261,
+        "partido": "Alcazarén vivo",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 262,
+        "partido": "Avanza",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 263,
+        "partido": "Por la Montaña Leonesa",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 264,
+        "partido": "Nueva España Plural",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 265,
+        "partido": "Independientes Agrupados",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 266,
+        "partido": "Partido Daniel Aguado",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 267,
+        "partido": "frente reducido",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 268,
+        "partido": "Partido Los Pacos",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 269,
+        "partido": "Rox",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 270,
+        "partido": "Renacimiento",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 271,
+        "partido": "Partido Anarquista Avulense",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 272,
+        "partido": "Valderas Independiente",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 273,
+        "partido": "Centro anarkiko",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 274,
+        "partido": "FLG",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 275,
+        "partido": "Gran Union de España",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 276,
+        "partido": "Partido kebab barruelano",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 277,
+        "partido": "Partido Independiente Sajambre",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 278,
+        "partido": "Por el pueblo español",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 279,
+        "partido": "Viva calzada de valdunciel",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 280,
+        "partido": "Candidatura vecinal",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 281,
+        "partido": "Partido Barruelano Español",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 282,
+        "partido": "Plataforma España Vaciada",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 283,
+        "partido": "Todo Por Villena",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 284,
+        "partido": "Por España Juntos",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 285,
+        "partido": "Ultra paloma",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 286,
+        "partido": "Fruitis",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 287,
+        "partido": "La Horra Independiente",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 288,
+        "partido": "Partido ExDemocrático Feudalista",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 289,
+        "partido": "Junta Democrática",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 290,
+        "partido": "ARRIBA ESPAÑA",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 291,
+        "partido": "Vota Pisoe",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 292,
+        "partido": "Punto de partida",
+        "voto_pct": 0.1,
+        "procuradores": 0
+      },
+      {
+        "puesto": 293,
+        "partido": "Absolute Cinema Después de zisto",
+        "voto_pct": 0.1,
+        "procuradores": 0
+      },
+      {
+        "puesto": 294,
+        "partido": "España Unida",
+        "voto_pct": 0.1,
+        "procuradores": 0
+      },
+      {
+        "puesto": 295,
+        "partido": "Más vida, menos dinero.",
+        "voto_pct": 0.1,
+        "procuradores": 0
+      },
+      {
+        "puesto": 296,
+        "partido": "Adelante España",
+        "voto_pct": 0.1,
+        "procuradores": 0
+      },
+      {
+        "puesto": 297,
+        "partido": "Box",
+        "voto_pct": 0.1,
+        "procuradores": 0
+      },
+      {
+        "puesto": 298,
+        "partido": "Conceyu País Llïonés",
+        "voto_pct": 0.1,
+        "procuradores": 0
+      },
+      {
+        "puesto": 299,
+        "partido": "Democracia Libre de Capullos.",
+        "voto_pct": 0.1,
+        "procuradores": 0
+      },
+      {
+        "puesto": 300,
+        "partido": "Partido Pratiotista Español",
+        "voto_pct": 0.1,
+        "procuradores": 0
+      },
+      {
+        "puesto": 301,
+        "partido": "Todo porque SÍ",
+        "voto_pct": 0.1,
+        "procuradores": 0
+      },
+      {
+        "puesto": 302,
+        "partido": "Horizonte Verde",
+        "voto_pct": 0.1,
+        "procuradores": 0
+      },
+      {
+        "puesto": 303,
+        "partido": "Alianza Rural y Tradicional",
+        "voto_pct": 0.1,
+        "procuradores": 0
+      },
+      {
+        "puesto": 304,
+        "partido": "Amigos",
+        "voto_pct": 0.1,
+        "procuradores": 0
+      },
+      {
+        "puesto": 305,
+        "partido": "Renovación Municipal",
+        "voto_pct": 0.1,
+        "procuradores": 0
+      },
+      {
+        "puesto": 306,
+        "partido": "Meseta Viva",
+        "voto_pct": 0.0,
+        "procuradores": 0
+      }
+    ]
+  }
 }

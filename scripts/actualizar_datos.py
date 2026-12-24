@@ -190,6 +190,9 @@ def main():
     datos["ranking_vecinos"] = anterior.get("ranking_vecinos", [])
     datos["sondeos"] = anterior.get("sondeos", {})
     datos["historial_encuestas"] = anterior.get("historial_encuestas", {})
+    # Resultado autonómico guardado a mano: el actualizador no lo pisa.
+    if anterior.get("autonomicas_cyl_20261223"):
+        datos["autonomicas_cyl_20261223"] = anterior["autonomicas_cyl_20261223"]
     historial = [h for h in anterior.get("historial", [])
                  if h.get("fecha") != datos["actualizado"]]
     historial.append({"fecha": datos["actualizado"], "ranking": datos["ranking"],
@@ -228,7 +231,8 @@ def generar_api(datos):
     escribir("pueblos.json", [m for m in datos["miembros"] if m.get("pueblo")])
     escribir("historial.json", datos["historial"])
     escribir("elecciones.json", {"fuerzas": datos["fuerzas"], "sondeos": datos["sondeos"],
-                                "historial_encuestas": datos.get("historial_encuestas", {})})
+                                "historial_encuestas": datos.get("historial_encuestas", {}),
+                                "autonomicas_cyl_20261223": datos.get("autonomicas_cyl_20261223")})
     escribir("todo.json", datos)
 
 
