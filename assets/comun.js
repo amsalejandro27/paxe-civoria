@@ -32,7 +32,7 @@
     if (pie) pie.innerHTML = `<footer><div class="wrap">
       <p><b>PAXE · Partido Abulense por España</b> — Ávila, en el mapa.</p>
       <nav class="foot-links" aria-label="Pie de página">
-        ${PAGINAS.map(([h,t]) => `<a href="${h}">${t}</a>`).join(' · ')}
+        ${PAGINAS.map(([h,t]) => `<a href="${h}">${t}</a>`).join(' · ')} · <a href="legal.html">Aviso legal, privacidad y cookies</a>
       </nav>
 
       <nav class="redes" aria-label="Redes del PAXE" style="display:flex;gap:1.2rem;flex-wrap:wrap;margin:1rem 0">
