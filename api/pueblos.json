@@ -10,7 +10,7 @@
     "lon": -4.96447,
     "cifras": {
       "satisfaccion": 85,
-      "vecinos": 945,
+      "vecinos": 947,
       "obras": 9,
       "reputacion": 101,
       "mandatos": 1,
@@ -65,10 +65,10 @@
     "lat": 40.7515462,
     "lon": -4.5818637,
     "cifras": {
-      "satisfaccion": 62,
-      "vecinos": 91,
-      "obras": 3,
-      "reputacion": 20,
+      "satisfaccion": 77,
+      "vecinos": 95,
+      "obras": 5,
+      "reputacion": 35,
       "mandatos": 0,
       "comarca": "1.º"
     }
@@ -83,8 +83,8 @@
     "lat": 40.3684174,
     "lon": -5.0549407,
     "cifras": {
-      "satisfaccion": 76,
-      "vecinos": 235,
+      "satisfaccion": 75,
+      "vecinos": 236,
       "obras": 4,
       "reputacion": 34,
       "mandatos": 0,
@@ -101,10 +101,10 @@
     "lat": 40.3042531,
     "lon": -4.5541531,
     "cifras": {
-      "satisfaccion": 86,
-      "vecinos": 597,
-      "obras": 4,
-      "reputacion": 45,
+      "satisfaccion": 97,
+      "vecinos": 606,
+      "obras": 5,
+      "reputacion": 56,
       "mandatos": 0,
       "comarca": "1.º"
     }
@@ -119,10 +119,10 @@
     "lat": 40.5916186,
     "lon": -4.7817538,
     "cifras": {
-      "satisfaccion": 78,
-      "vecinos": 156,
-      "obras": 3,
-      "reputacion": 31,
+      "satisfaccion": 89,
+      "vecinos": 158,
+      "obras": 4,
+      "reputacion": 38,
       "mandatos": 0,
       "comarca": "1.º"
     }
@@ -137,12 +137,12 @@
     "lat": 42.7405467,
     "lon": -3.7151121,
     "cifras": {
-      "satisfaccion": 60,
-      "vecinos": 406,
-      "obras": 1,
-      "reputacion": 7,
+      "satisfaccion": 65,
+      "vecinos": 408,
+      "obras": 2,
+      "reputacion": 17,
       "mandatos": 0,
-      "comarca": "4.º"
+      "comarca": "2.º"
     }
   },
   {
