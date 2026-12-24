@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-23",
+  "actualizado": "2026-12-24",
   "fuente": "https://civoria.es/partido/p_UYa1BA7Cit88",
   "ranking": 85,
   "alcaldias": 7,
@@ -17,10 +17,10 @@
       "lat": 40.9305,
       "lon": -4.96447,
       "cifras": {
-        "satisfaccion": 85,
-        "vecinos": 941,
+        "satisfaccion": 86,
+        "vecinos": 943,
         "obras": 9,
-        "reputacion": 99,
+        "reputacion": 100,
         "mandatos": 1,
         "comarca": "1.º"
       }
@@ -94,7 +94,7 @@
         "satisfaccion": 80,
         "vecinos": 234,
         "obras": 4,
-        "reputacion": 31,
+        "reputacion": 34,
         "mandatos": 0,
         "comarca": "1.º"
       }
@@ -109,10 +109,10 @@
       "lat": 40.3042531,
       "lon": -4.5541531,
       "cifras": {
-        "satisfaccion": 84,
+        "satisfaccion": 86,
         "vecinos": 597,
-        "obras": 3,
-        "reputacion": 42,
+        "obras": 4,
+        "reputacion": 45,
         "mandatos": 0,
         "comarca": "1.º"
       }
@@ -145,10 +145,10 @@
       "lat": 42.7405467,
       "lon": -3.7151121,
       "cifras": {
-        "satisfaccion": 57,
-        "vecinos": 404,
+        "satisfaccion": 59,
+        "vecinos": 405,
         "obras": 1,
-        "reputacion": 5,
+        "reputacion": 7,
         "mandatos": 0,
         "comarca": "5.º"
       }
@@ -1706,6 +1706,13 @@
     },
     {
       "fecha": "2026-12-23",
+      "ranking": 85,
+      "afiliados": 13,
+      "alcaldias": 7,
+      "oposicion": 6
+    },
+    {
+      "fecha": "2026-12-24",
       "ranking": 85,
       "afiliados": 13,
       "alcaldias": 7,
