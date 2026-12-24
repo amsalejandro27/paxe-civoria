@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
-"""Responde al afiliado por DM de Discord con el resultado de su encuesta.
+"""Responde al afiliado por DM de Discord con el resultado de su envío.
 
-Lee comentario-encuesta.md (lo escribe procesar_encuesta.py), adapta la
-tabla a texto legible en Discord y lo manda por DM al usuario del envío.
-Si el procesamiento ni siquiera llegó a escribir comentario, manda un
-aviso genérico. Nunca falla el workflow por no poder notificar: solo
-avisa en el log.
+Lee el comentario que le diga el workflow en COMENTARIO
+(comentario-encuesta.md de procesar_encuesta.py, o
+comentario-resultados.md de procesar_resultados.py), adapta la tabla a
+texto legible en Discord y lo manda por DM al usuario del envío. Si el
+procesamiento ni siquiera llegó a escribir comentario, manda un aviso
+genérico. Nunca falla el workflow por no poder notificar: solo avisa en
+el log.
 """
 import json
 import os
@@ -26,6 +28,9 @@ def texto_discord(md):
     texto = "\n".join(lineas).strip()
     texto = texto.replace("vuelve a enviarla desde el buzón de la web",
                           "vuelve a mandármela con el comando /encuesta")
+    # El comentario de resultados dice solo «desde el buzón» (sin «de la web»).
+    texto = texto.replace("vuelve a enviarla desde el buzón",
+                          "vuelve a mandármela con el comando /resultado")
     texto = texto.replace(" Tu código sigue valiendo: no se ha consumido.", "")
     return texto[:1900]
 
@@ -46,12 +51,18 @@ def main():
     if not token or not user_id:
         print("Sin BOT_TOKEN o USER_ID: no se notifica.")
         return
+    comentario = os.environ.get("COMENTARIO", "comentario-encuesta.md")
     try:
-        texto = texto_discord(open("comentario-encuesta.md",
-                                   encoding="utf-8").read())
+        texto = texto_discord(open(comentario, encoding="utf-8").read())
     except OSError:
-        texto = ("❌ Algo falló al procesar tu encuesta y no se ha publicado "
-                 "nada. Vuelve a mandármela en un rato con /encuesta.")
+        if "resultados" in comentario:
+            texto = ("❌ Algo falló al procesar tu resultado electoral y no "
+                     "se ha publicado nada. Vuelve a mandármelo en un rato "
+                     "con /resultado.")
+        else:
+            texto = ("❌ Algo falló al procesar tu encuesta y no se ha "
+                     "publicado nada. Vuelve a mandármela en un rato con "
+                     "/encuesta.")
     try:
         canal = pedir(token, "/users/@me/channels",
                       {"recipient_id": str(user_id)})

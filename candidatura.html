@@ -285,6 +285,23 @@ html.oscuro .cierre{background:#04120a}
   </div>
 </section>
 
+<!-- Generales del 31 de diciembre -->
+<section id="generales" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Generales · jueves 31 de diciembre de 2026</span>
+      <h2>Y después, <em>el Congreso.</em></h2>
+      <p class="lead">El jueves 31 de diciembre de 2026 a las 21:00 son las primeras generales
+      del PAXE, y desde ahí cada jueves. Iremos con voz propia, sin diluirnos, y dispuestos
+      a pactar de cara a una escala mayor.</p>
+      <p>Cuando haya resultado real entrará por el buzón y la calculadora se hará sobre ese
+      reparto, como la autonómica: sin inventar ningún escaño antes de tiempo.</p>
+    </div>
+    <div class="cuenta-atras" id="cuentaGenerales" aria-label="Cuenta atrás para las generales"></div>
+    <p style="margin-top:1.2rem"><a class="btn" href="elecciones.html#generales-titulo">Generales en Elecciones</a></p>
+  </div>
+</section>
+
 <!-- Cuenta atrás y afiliación -->
 <section id="unete">
   <div class="wrap">
@@ -494,6 +511,8 @@ window.PAXE_I18N_EXTRA = {
       { weekday: 'long', day: 'numeric', month: 'long' }) + ' a las 21:00';
   }
   window.PAXE.cuentaAtras(document.getElementById('cuentaAtras'), cita);
+  window.PAXE.cuentaAtras(document.getElementById('cuentaGenerales'),
+    (function(){var g=window.PAXE.proximaCita(4,21);var primera=new Date(2026,11,31,21);return g<primera?primera:g;})());
 
   // Datos dinámicos del partido (con los valores actuales como respaldo en el HTML).
   window.PAXE.datos().then(function (d) {
@@ -514,6 +533,15 @@ window.PAXE_I18N_EXTRA = {
     if (d.ranking != null) document.getElementById('statRanking').textContent = d.ranking + '.º';
   }).catch(function () { /* quedan las cifras de respaldo del HTML */ });
 })();
+</script>
+<script>
+(function(){var N={
+gl:{'Generales · jueves 31 de diciembre de 2026':'Xerais · xoves 31 de decembro de 2026','Y después,':'E despois,','el Congreso.':'o Congreso.','El jueves 31 de diciembre de 2026 a las 21:00 son las primeras generales del PAXE, y desde ahí cada jueves. Iremos con voz propia, sin diluirnos, y dispuestos a pactar de cara a una escala mayor.':'O xoves 31 de decembro de 2026 ás 21:00 son as primeiras xerais do PAXE, e desde aí cada xoves. Iremos con voz propia, sen diluírmonos, e dispostos a pactar de cara a unha escala maior.','Cuando haya resultado real entrará por el buzón y la calculadora se hará sobre ese reparto, como la autonómica: sin inventar ningún escaño antes de tiempo.':'Cando haxa resultado real entrará pola caixa e a calculadora farase sobre ese reparto, como a autonómica: sen inventar ningún escano antes de tempo.','Generales en Elecciones':'Xerais en Eleccións'},
+ca:{'Generales · jueves 31 de diciembre de 2026':'Generals · dijous 31 de desembre de 2026','Y después,':'I després,','el Congreso.':'el Congrés.','El jueves 31 de diciembre de 2026 a las 21:00 son las primeras generales del PAXE, y desde ahí cada jueves. Iremos con voz propia, sin diluirnos, y dispuestos a pactar de cara a una escala mayor.':'El dijous 31 de desembre de 2026 a les 21:00 són les primeres generals del PAXE, i des d’aleshores cada dijous. Anirem amb veu pròpia, sense diluir-nos, i disposats a pactar de cara a una escala més gran.','Cuando haya resultado real entrará por el buzón y la calculadora se hará sobre ese reparto, como la autonómica: sin inventar ningún escaño antes de tiempo.':'Quan hi hagi resultat real entrarà per la bústia i la calculadora es farà sobre aquest repartiment, com l’autonòmica: sense inventar cap escó abans d’hora.','Generales en Elecciones':'Generals a Eleccions'},
+va:{'Generales · jueves 31 de diciembre de 2026':'Generals · dijous 31 de desembre de 2026','Y después,':'I després,','el Congreso.':'el Congrés.','El jueves 31 de diciembre de 2026 a las 21:00 son las primeras generales del PAXE, y desde ahí cada jueves. Iremos con voz propia, sin diluirnos, y dispuestos a pactar de cara a una escala mayor.':'El dijous 31 de desembre de 2026 a les 21:00 són les primeres generals del PAXE, i des d’aleshores cada dijous. Anirem amb veu pròpia, sense diluir-nos, i disposats a pactar de cara a una escala major.','Cuando haya resultado real entrará por el buzón y la calculadora se hará sobre ese reparto, como la autonómica: sin inventar ningún escaño antes de tiempo.':'Quan hi haja resultat real entrarà per la bústia i la calculadora es farà sobre eixe repartiment, com l’autonòmica: sense inventar cap escaló abans d’hora.','Generales en Elecciones':'Generals en Eleccions'},
+eu:{'Generales · jueves 31 de diciembre de 2026':'Orokorrak · 2026ko abenduaren 31a, osteguna','Y después,':'Eta gero,','el Congreso.':'Kongresua.','El jueves 31 de diciembre de 2026 a las 21:00 son las primeras generales del PAXE, y desde ahí cada jueves. Iremos con voz propia, sin diluirnos, y dispuestos a pactar de cara a una escala mayor.':'2026ko abenduaren 31n, osteguna, 21:00etan dira PAXEren lehen hauteskunde orokorrak, eta handik aurrera ostegunero. Ahots propioarekin joango gara, diluitu gabe, eta eskala handiago batera begira ituntzeko prest.','Cuando haya resultado real entrará por el buzón y la calculadora se hará sobre ese reparto, como la autonómica: sin inventar ningún escaño antes de tiempo.':'Benetako emaitza dagoenean postontzitik sartuko da eta kalkulagailua banaketa horren gainean egingo da, autonomikoa bezala: aulkirik asmatu gabe garaia baino lehen.','Generales en Elecciones':'Orokorrak Hauteskundeetan'}};
+window.PAXE_I18N_EXTRA=window.PAXE_I18N_EXTRA||{};
+for(var k in N){window.PAXE_I18N_EXTRA[k]=Object.assign(window.PAXE_I18N_EXTRA[k]||{},N[k]);}})();
 </script>
 <script src="assets/i18n-datos.js"></script>
 <script src="assets/i18n.js"></script>

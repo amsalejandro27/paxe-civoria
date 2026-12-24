@@ -1,4 +1,5 @@
-// Bot de Discord del buzón de encuestas del PAXE (Cloudflare Worker).
+// Bot de Discord del buzón de encuestas y resultados del PAXE
+// (Cloudflare Worker).
 //
 // Mismo flujo que el de Telegram, pero la aprobación se centraliza en
 // Telegram, que es donde Alejandro quiere aprobar: el afiliado se presenta
@@ -9,6 +10,13 @@
 // /encuesta adjuntándolas al comando -> este Worker dispara el workflow
 // de GitHub (repository_dispatch) que valida con OCR y publica, y ese
 // workflow le responde por DM de Discord si se publicó o qué falló.
+//
+// Resultados electorales: /resultado adjuntando el HTML guardado de la
+// pantalla de resultados de Civoria (.htm/.html) -> este Worker dispara
+// el evento resultado-discord con la URL del adjunto (solo hosts de
+// Discord, que caduca: el workflow la descarga al momento) -> el mismo
+// workflow lo valida con scripts/procesar_resultados.py --verificado,
+// publica en data.json si cuadra y responde por DM con el comentario.
 //
 // Sin servidor ni gateway: Discord manda las interacciones por HTTP a
 // este Worker (slash commands + adjuntos en el propio comando, que es
@@ -36,12 +44,17 @@ const REPO = "amsalejandro27/paxe-civoria";
 const DATOS_URL = "https://amsalejandro27.github.io/paxe-civoria/data.json";
 const API = "https://discord.com/api/v10";
 const EFIMERO = 64; // flag: solo lo ve quien usa el comando
+// Tope del HTML de resultados, el mismo que en Telegram: el ejemplo del
+// repo pesa ~19 KB; 10 MiB sobra y corta abusos. El workflow lo vuelve
+// a comprobar al descargar.
+const MAX_HTML_BYTES = 10 * 1024 * 1024;
+const HOSTS_DISCORD = ["cdn.discordapp.com", "media.discordapp.net"];
 
 // Comandos que registra registrar-comandos.mjs (una sola fuente).
 export const COMANDOS = [
   {
     name: "presentarme",
-    description: "Preséntate como afiliado para poder mandar encuestas",
+    description: "Preséntate como afiliado para poder mandar encuestas y resultados",
     options: [{
       name: "nombre", type: 3, required: true, autocomplete: true,
       description: "Quién eres en la lista de afiliados del PAXE",
@@ -57,8 +70,16 @@ export const COMANDOS = [
         : "Captura extra, si la tabla no cabe en una",
     })),
   },
+  {
+    name: "resultado",
+    description: "Manda el HTML de un resultado electoral de Civoria",
+    options: [{
+      name: "fichero", type: 11, required: true,
+      description: "Página de resultados guardada como HTML (.htm/.html)",
+    }],
+  },
   { name: "quien", description: "Comprueba si estás verificado y como quién" },
-  { name: "ayuda", description: "Cómo funciona el buzón de encuestas" },
+  { name: "ayuda", description: "Cómo funciona el buzón de encuestas y resultados" },
 ].map((c) => ({ ...c, integration_types: [0], contexts: [0, 1, 2] }));
 
 export default {
@@ -140,13 +161,14 @@ async function procesarComando(env, interaccion) {
 
   if (comando === "ayuda") {
     return responder(
-      "📬 **Buzón de encuestas del PAXE**\n" +
+      "📬 **Buzón de encuestas y resultados del PAXE**\n" +
       "1. La primera vez, `/presentarme` eligiendo quién eres. Alejandro " +
       "te aprueba con un botón en Telegram; solo esa vez.\n" +
       "2. Después, `/encuesta` adjuntando las capturas de la tabla " +
       "«Intención de voto por grupos» de tu pueblo (hasta seis si no " +
-      "cabe entera). Se valida sola y te digo por DM si se publicó o " +
-      "qué falló.\n" +
+      "cabe entera), o `/resultado` adjuntando el HTML (.htm/.html) " +
+      "guardado de la pantalla de resultados electorales de Civoria. " +
+      "Se valida solo y te digo por DM si se publicó o qué falló.\n" +
       "Sin cuenta de GitHub y sin claves: tu cuenta de Discord queda " +
       "atada a tu nombre y tu pueblo.");
   }
@@ -157,7 +179,8 @@ async function procesarComando(env, interaccion) {
       const actual = (await miembros()).find((m) => m.nombre === v.nombre);
       const pueblo = actual?.pueblo || v.pueblo;
       return responder(`✅ Estás verificado como **${v.nombre}** (${pueblo}). ` +
-        "Manda tu encuesta con `/encuesta`.");
+        "Manda tu encuesta con `/encuesta` y los resultados electorales " +
+        "con `/resultado`.");
     }
     const p = await env.BUZON.get("discord:pendiente:" + uid, "json");
     return responder(p
@@ -170,7 +193,8 @@ async function procesarComando(env, interaccion) {
     const ya = await env.BUZON.get("discord:verificado:" + uid, "json");
     if (ya) return responder(
       `Ya estás verificado como **${ya.nombre}** (${ya.pueblo}). ` +
-      "Manda tu encuesta con `/encuesta`.");
+      "Manda tu encuesta con `/encuesta` y los resultados electorales " +
+      "con `/resultado`.");
     const ms = await miembros();
     const m = ms.find((x) => x.nombre === opciones.nombre) ||
               ms.find((x) => plano(x.nombre) === plano(String(opciones.nombre || "")));
@@ -222,7 +246,7 @@ async function procesarComando(env, interaccion) {
       await env.BUZON.put("discord:verificado:" + uid,
         JSON.stringify({ ...v, pueblo: actual.pueblo }));
     }
-    const ok = await dispararWorkflow(env, {
+    const ok = await dispararWorkflow(env, "encuesta-discord", {
       afiliado: v.nombre,
       pueblo: actual.pueblo,
       user_id: String(uid),
@@ -236,6 +260,55 @@ async function procesarComando(env, interaccion) {
         "se publica o qué falló."
       : "No he podido entregar la encuesta al sistema. Vuelve a usar " +
         "`/encuesta` en un rato.");
+  }
+
+  if (comando === "resultado") {
+    const v = await env.BUZON.get("discord:verificado:" + uid, "json");
+    if (!v) return responder(
+      "Primero preséntate con `/presentarme` y espera la aprobación de " +
+      "Alejandro. Después podrás mandar resultados sin claves.");
+    const adjunto = (interaccion.data.resolved?.attachments || {})[opciones.fichero];
+    if (!adjunto) return responder("No me ha llegado ningún fichero.");
+    // Tipo: extensión .htm/.html o MIME text/html. El contenido lo valida
+    // el procesador en GitHub; aquí solo se corta lo que ni es HTML ni cabe.
+    const esHtml = /\.(htm|html)$/i.test(adjunto.filename || "") ||
+      (adjunto.content_type || "").startsWith("text/html");
+    if (!esHtml) return responder(
+      "Eso no parece un HTML. Adjunta la página de resultados de Civoria " +
+      "guardada como fichero .htm/.html.");
+    if (adjunto.size && adjunto.size > MAX_HTML_BYTES) return responder(
+      `Ese fichero pesa más de ${MAX_HTML_BYTES / 1024 / 1024} MB y no lo ` +
+      "puedo procesar. Guarda solo la página de resultados como HTML y " +
+      "vuelve a mandármela con `/resultado`.");
+    // Solo adjuntos de Discord: nada de disparar descargas de URL ajenas.
+    // El workflow lo vuelve a comprobar antes de descargar.
+    let host = "";
+    try { host = new URL(adjunto.url).hostname; } catch { /* sin URL válida */ }
+    if (!HOSTS_DISCORD.includes(host)) return responder(
+      "No he podido leer ese adjunto. Vuelve a usar `/resultado` en un rato.");
+    // Igual que en /encuesta: manda la ficha actual, no la de cuando se
+    // verificó (el procesador comprueba que el afiliado sigue en ella).
+    const actual = (await miembros()).find((m) => m.nombre === v.nombre);
+    if (!actual) return responder(
+      `Ya no apareces en la ficha del partido como **${v.nombre}**, así ` +
+      "que no puedo publicar tu resultado. Habla con Alejandro.");
+    if (actual.pueblo !== v.pueblo) {
+      await env.BUZON.put("discord:verificado:" + uid,
+        JSON.stringify({ ...v, pueblo: actual.pueblo }));
+    }
+    const ok = await dispararWorkflow(env, "resultado-discord", {
+      afiliado: v.nombre,
+      pueblo: actual.pueblo,
+      user_id: String(uid),
+      // La URL del adjunto caduca: el workflow la descarga al momento.
+      fichero: adjunto.url,
+      nombre_fichero: String(adjunto.filename || "resultado.htm").slice(0, 200),
+    });
+    return responder(ok
+      ? "📨 Resultado entregado. Lo estoy validando; te digo por DM en un " +
+        "minuto si se publica o qué falló."
+      : "No he podido entregar el resultado al sistema. Vuelve a usar " +
+        "`/resultado` en un rato.");
   }
 
   return responder("No sé hacer eso.");
@@ -270,7 +343,7 @@ async function pedirAprobacionTelegram(env, uid, usuario, m) {
 
 // Solo quien tiene el PAT puede disparar esto: la identidad del afiliado
 // ya la garantizó la aprobación en Telegram, no hace falta código.
-async function dispararWorkflow(env, payload) {
+async function dispararWorkflow(env, evento, payload) {
   const r = await fetch(`https://api.github.com/repos/${REPO}/dispatches`, {
     method: "POST",
     headers: {
@@ -279,7 +352,7 @@ async function dispararWorkflow(env, payload) {
       "user-agent": "paxe-buzon-discord",
       "content-type": "application/json",
     },
-    body: JSON.stringify({ event_type: "encuesta-discord", client_payload: payload }),
+    body: JSON.stringify({ event_type: evento, client_payload: payload }),
   });
   if (!r.ok) console.log("dispatch", r.status, await r.text());
   return r.status === 204;

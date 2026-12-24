@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Elecciones · PAXE — Partido Abulense por España</title>
-<meta name="description" content="Escrutinio y resultados del PAXE en Civoria: municipales los domingos y autonómicas los miércoles, a las 21:00. Ávila, en el mapa.">
+<meta name="description" content="Escrutinio y resultados del PAXE en Civoria: municipales los domingos, autonómicas los miércoles y generales los jueves, a las 21:00. Ávila, en el mapa.">
 <link rel="icon" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,7 +18,7 @@
     background:linear-gradient(100deg,rgba(6,26,16,.94) 0%,rgba(6,26,16,.78) 52%,rgba(6,26,16,.34) 100%),
                linear-gradient(to top,rgba(6,26,16,.92),transparent 55%)}
   .subhero .kicker{color:var(--lime)}
-  .citas-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem}
+  .citas-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
   .cita-card{border-top:8px solid var(--lime)}
   .cita-card h3{font-size:1.9rem}
   .cita-fecha{font-weight:800;color:#4d7c0f}
@@ -169,10 +169,10 @@
   <header class="subhero">
     <div class="subhero-foto" aria-hidden="true"><img src="assets/avila-noche.jpg" alt=""></div>
     <div class="wrap">
-      <span class="kicker">Domingos y miércoles, 21:00</span>
+      <span class="kicker">Domingos, miércoles y jueves, 21:00</span>
       <h1><em>Elecciones</em></h1>
-      <p class="lead">En Civoria se vota cada semana: municipales los domingos y autonómicas los
-      miércoles, siempre a las 21:00. Aquí están la cuenta atrás, el escrutinio de la última noche
+      <p class="lead">En Civoria se vota cada semana: municipales los domingos, autonómicas los
+      miércoles y generales los jueves, siempre a las 21:00. Aquí están la cuenta atrás, el escrutinio de la última noche
       electoral y el archivo completo del PAXE.</p>
     </div>
   </header>
@@ -199,6 +199,13 @@
           <p class="cita-fecha" id="fechaAutonomicas"></p>
           <div class="cuenta-atras" id="cuentaAutonomicas" aria-label="Cuenta atrás para las autonómicas"></div>
           <p>El siguiente escalón: llevar la voz de los pueblos a las Cortes de Castilla y León.</p>
+        </article>
+        <article class="card cita-card">
+          <p class="meta">Jueves · 21:00</p>
+          <h3>Generales</h3>
+          <p class="cita-fecha" id="fechaGenerales"></p>
+          <div class="cuenta-atras" id="cuentaGenerales" aria-label="Cuenta atrás para las generales"></div>
+          <p>La primera cita con el Congreso: el jueves 31 de diciembre de 2026, y desde ahí cada jueves.</p>
         </article>
       </div>
     </div>
@@ -262,6 +269,23 @@
     </div>
   </section>
 
+  <section aria-labelledby="generales-titulo" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Generales · jueves 31 de diciembre de 2026</span>
+        <h2 id="generales-titulo">Rumbo al <em>Congreso</em></h2>
+        <p class="lead">El jueves 31 de diciembre de 2026 a las 21:00 son las primeras generales
+        del PAXE, y desde ahí cada jueves. Sin diluirnos: voz propia y dispuestos a pactar
+        de cara a una escala mayor.</p>
+      </div>
+      <div id="generalesCaja"><p class="nota">Aún no hay resultado de generales: cuando lo haya,
+      entrará por el buzón y aquí saldrá el reparto real con su calculadora, sin inventar ningún escaño.
+      Mientras tanto, la calculadora con datos reales es la autonómica.</p>
+      <p><a class="btn" href="herramientas.html#escanos">Calculadora de escaños</a>
+      <a class="btn ghost" href="herramientas.html#buzon">Buzón de resultados</a></p></div>
+    </div>
+  </section>
+
   <section class="escrutinio-sec" aria-labelledby="escrutinio-titulo">
     <div class="wrap">
       <div class="sec-head">
@@ -274,6 +298,10 @@
       <div class="grid" id="escrutinioTarjetas"><p class="nota">Cargando el escrutinio…</p></div>
       <p class="nota">Fuente: resultados oficiales de Civoria recogidos en la ficha del partido.
       Donde no hay desglose público de concejales, se dice tal cual: no se inventa ningún reparto.</p>
+      <p class="nota" id="escrutinioPlantilla">Plantilla lista para las municipales del domingo
+      27 de diciembre de 2026: en cuanto un afiliado suba el resultado de su pueblo por el
+      <a href="herramientas.html#buzon" style="color:var(--lime);font-weight:800">buzón</a>,
+      esta página lo pinta aquí solo, pueblo a pueblo, con el refresco de noche electoral.</p>
     </div>
   </section>
 
@@ -501,15 +529,18 @@ window.PAXE_I18N_EXTRA = {
     : (f || '').split('-').reverse().join('-');
 
   // ---- Cuenta atrás: municipales domingo 21:00, autonómicas miércoles 21:00 ----
-  const municipales = proximaCita(0, 21), autonomicas = proximaCita(3, 21);
+  const municipales = proximaCita(0, 21), autonomicas = proximaCita(3, 21), generales = (() => { const g = proximaCita(4, 21); const primera = new Date(2026, 11, 31, 21); return g < primera ? primera : g; })();
   const isoLocal = f => f.getFullYear() + '-' + String(f.getMonth() + 1).padStart(2,'0') +
     '-' + String(f.getDate()).padStart(2,'0');
   document.getElementById('fechaMunicipales').textContent =
     fechaLarga(isoLocal(municipales)) + ' · 21:00';
   document.getElementById('fechaAutonomicas').textContent =
     fechaLarga(isoLocal(autonomicas)) + ' · 21:00';
+  document.getElementById('fechaGenerales').textContent =
+    fechaLarga(isoLocal(generales)) + ' · 21:00';
   cuentaAtras(document.getElementById('cuentaMunicipales'), municipales);
   cuentaAtras(document.getElementById('cuentaAutonomicas'), autonomicas);
+  cuentaAtras(document.getElementById('cuentaGenerales'), generales);
 
   function parteSemanal(historial){
     const h = [...(historial || [])].filter(r => r && r.fecha)
@@ -539,7 +570,18 @@ window.PAXE_I18N_EXTRA = {
 
   // ---- Escrutinio ----
   function escrutinio(d){
-    const fuerzas = d.fuerzas || {};
+    const fuerzas = {...(d.fuerzas || {})};
+    // Resultados municipales entrados por el buzón: mandan sobre fuerzas.
+    const coloresMuni = ['#b8e62e','#e08a00','#2563eb','#c0392b','#0e7c86','#c99a3c','#8a8f7a'];
+    Object.keys(d).filter(k => k.startsWith('municipales_')).sort().forEach(k => {
+      const b = d[k];
+      const pueblo = String(b.camara || '').replace(/^(Ayuntamiento|Pleno)( de)?\s+/i, '');
+      if (!pueblo || !(b.resultados || []).length) return;
+      fuerzas[pueblo] = {pleno:b.escanos_total, fecha:b.fecha, nota:b.nota || '',
+        partidos:b.resultados.map((r, i) => ({nombre:r.partido, voto:r.voto_pct,
+          concejales:r.procuradores, real:true,
+          color:/PAXE|Abulense/.test(r.partido) ? '#b8e62e' : coloresMuni[(i + 1) % coloresMuni.length]}))};
+    });
     const miembros = (d.miembros || []).filter(m => m.pueblo);
     const fechas = Object.values(fuerzas).map(f => aISO(f.fecha)).filter(Boolean).sort();
     if (fechas.length) document.getElementById('escrutinioFecha').textContent =
@@ -820,7 +862,24 @@ window.PAXE_I18N_EXTRA = {
     pintarDetalle(buscar('NOX')); // detalle inicial sin atenuar el resto
   }
 
-  datos().then(d => {
+  function generalesCaja(d){
+    const claves = Object.keys(d).filter(k => k.startsWith('generales_')).sort();
+    if (!claves.length) return;
+    const g = d[claves[claves.length - 1]];
+    const paxe = (g.resultados || []).find(r => /PAXE|Abulense/.test(r.partido));
+    document.getElementById('generalesCaja').innerHTML =
+      '<div class="grid"><article class="card"><p class="meta">' + esc(g.camara) + '</p>' +
+      '<h3>' + num(g.escanos_total) + ' escaños</h3><p>Mayoría absoluta: ' +
+      num(g.mayoria_absoluta) + ' · gobierna ' + esc(g.gobierna || '—') + '.</p></article>' +
+      '<article class="card"><p class="meta">Resultado del PAXE</p><h3>' +
+      (paxe ? pct(paxe.voto_pct) + ' · ' + num(paxe.procuradores) + ' escaños' : 'Sin escaños') +
+      '</h3><p>' + (paxe ? 'Puesto ' + num(paxe.puesto) + ' de ' + num(g.candidaturas) +
+      ' candidaturas.' : 'El PAXE no aparece en el reparto.') + '</p></article></div>' +
+      '<p style="margin-top:1.2rem"><a class="btn" href="herramientas.html#escanos">Calculadora de escaños</a></p>';
+  }
+
+  function pintar(d){
+    generalesCaja(d);
     hemiciclo(d);
     escrutinio(d);
     resultados(d);
@@ -831,14 +890,35 @@ window.PAXE_I18N_EXTRA = {
       (d.actualizado ? ', actualizada el ' + esc(fechaCorta(d.actualizado)) : '') +
       (d.fuente ? '. <a href="' + esc(d.fuente) + '" target="_blank" rel="noopener">Ver la ficha oficial</a>.' : '.');
     if (window.PAXE_APLICAR_IDIOMA) window.PAXE_APLICAR_IDIOMA();
-  }).catch(() => {
+  }
+  datos().then(pintar).catch(() => {
     document.getElementById('escrutinioTarjetas').innerHTML =
       '<p class="nota">No se han podido cargar los datos ahora mismo. Vuelve a intentarlo en unos minutos.</p>';
     document.getElementById('resultados').innerHTML = '';
     document.getElementById('archivo').innerHTML = '';
     document.getElementById('parteSemanal').innerHTML = '';
   });
+  // Refresco real en noche electoral (dom/mié/jue desde las 21:00 peninsulares):
+  // redescarga data.json cada 3 minutos y repinta sin recargar la página.
+  const esNocheElectoral = () => {
+    const p = new Intl.DateTimeFormat('en-GB', {timeZone:'Europe/Madrid',
+      weekday:'short', hour:'2-digit', hourCycle:'h23'}).formatToParts(new Date());
+    const dia = p.find(x => x.type === 'weekday').value;
+    const hora = Number(p.find(x => x.type === 'hour').value);
+    return ['Sun','Wed','Thu'].includes(dia) && hora >= 21;
+  };
+  if (esNocheElectoral())
+    setInterval(() => datos().then(pintar).catch(() => {}), 180000);
 })();
+</script>
+<script>
+(function(){var N={
+gl:{'Domingos, miércoles y jueves, 21:00':'Domingos, mércores e xoves, 21:00','Jueves · 21:00':'Xoves · 21:00','Generales':'Xerais','La primera cita con el Congreso: el jueves 31 de diciembre de 2026, y desde ahí cada jueves.':'A primeira cita co Congreso: o xoves 31 de decembro de 2026, e desde aí cada xoves.','Generales · jueves 31 de diciembre de 2026':'Xerais · xoves 31 de decembro de 2026','Rumbo al':'Rumbo ao','Congreso':'Congreso','El jueves 31 de diciembre de 2026 a las 21:00 son las primeras generales del PAXE, y desde ahí cada jueves. Sin diluirnos: voz propia y dispuestos a pactar de cara a una escala mayor.':'O xoves 31 de decembro de 2026 ás 21:00 son as primeiras xerais do PAXE, e desde aí cada xoves. Sen diluírmonos: voz propia e dispostos a pactar de cara a unha escala maior.','Calculadora de escaños':'Calculadora de escanos','Buzón de resultados':'Caixa de resultados'},
+ca:{'Domingos, miércoles y jueves, 21:00':'Diumenges, dimecres i dijous, 21:00','Jueves · 21:00':'Dijous · 21:00','Generales':'Generals','La primera cita con el Congreso: el jueves 31 de diciembre de 2026, y desde ahí cada jueves.':'La primera cita amb el Congrés: el dijous 31 de desembre de 2026, i des d’aleshores cada dijous.','Generales · jueves 31 de diciembre de 2026':'Generals · dijous 31 de desembre de 2026','Rumbo al':'Rumb al','Congreso':'Congrés','El jueves 31 de diciembre de 2026 a las 21:00 son las primeras generales del PAXE, y desde ahí cada jueves. Sin diluirnos: voz propia y dispuestos a pactar de cara a una escala mayor.':'El dijous 31 de desembre de 2026 a les 21:00 són les primeres generals del PAXE, i des d’aleshores cada dijous. Sense diluir-nos: veu pròpia i disposats a pactar de cara a una escala més gran.','Calculadora de escaños':'Calculadora d’escons','Buzón de resultados':'Bústia de resultats'},
+va:{'Domingos, miércoles y jueves, 21:00':'Diumenges, dimecres i dijous, 21:00','Jueves · 21:00':'Dijous · 21:00','Generales':'Generals','La primera cita con el Congreso: el jueves 31 de diciembre de 2026, y desde ahí cada jueves.':'La primera cita amb el Congrés: el dijous 31 de desembre de 2026, i des d’aleshores cada dijous.','Generales · jueves 31 de diciembre de 2026':'Generals · dijous 31 de desembre de 2026','Rumbo al':'Rumb al','Congreso':'Congrés','El jueves 31 de diciembre de 2026 a las 21:00 son las primeras generales del PAXE, y desde ahí cada jueves. Sin diluirnos: voz propia y dispuestos a pactar de cara a una escala mayor.':'El dijous 31 de desembre de 2026 a les 21:00 són les primeres generals del PAXE, i des d’aleshores cada dijous. Sense diluir-nos: veu pròpia i disposats a pactar de cara a una escala major.','Calculadora de escaños':'Calculadora d’escalons','Buzón de resultados':'Bústia de resultats'},
+eu:{'Domingos, miércoles y jueves, 21:00':'Igande, asteazken eta ostegunetan, 21:00','Jueves · 21:00':'Osteguna · 21:00','Generales':'Orokorrak','La primera cita con el Congreso: el jueves 31 de diciembre de 2026, y desde ahí cada jueves.':'Kongresuarekiko lehen hitzordua: 2026ko abenduaren 31n, osteguna, eta handik aurrera ostegunero.','Generales · jueves 31 de diciembre de 2026':'Orokorrak · 2026ko abenduaren 31a, osteguna','Rumbo al':'Bidean:','Congreso':'Kongresua','El jueves 31 de diciembre de 2026 a las 21:00 son las primeras generales del PAXE, y desde ahí cada jueves. Sin diluirnos: voz propia y dispuestos a pactar de cara a una escala mayor.':'2026ko abenduaren 31n, osteguna, 21:00etan dira PAXEren lehen hauteskunde orokorrak, eta handik aurrera ostegunero. Diluitu gabe: ahots propioa eta eskala handiago batera begira ituntzeko prest.','Calculadora de escaños':'Aulkien kalkulagailua','Buzón de resultados':'Emaitzen postontzia'}};
+window.PAXE_I18N_EXTRA=window.PAXE_I18N_EXTRA||{};
+for(var k in N){window.PAXE_I18N_EXTRA[k]=Object.assign(window.PAXE_I18N_EXTRA[k]||{},N[k]);}})();
 </script>
 <script src="assets/i18n-datos.js"></script>
 <script src="assets/i18n.js"></script>

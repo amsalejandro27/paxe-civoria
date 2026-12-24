@@ -1,4 +1,4 @@
-# Bot de Telegram del buzón de encuestas
+# Bot de Telegram del buzón de encuestas y resultados
 
 El afiliado manda las capturas de su encuesta por Telegram, sin cuenta de
 GitHub y sin claves. La primera vez se presenta («soy Bomboclat, de
@@ -7,17 +7,33 @@ Rechazar**. Una vez aprobado, su chat queda atado a su nombre y su pueblo:
 manda las fotos, pulsa «Enviar encuesta» y el bot le responde si se
 publicó o qué falló. El buzón web con código sigue funcionando igual.
 
+También acepta **resultados electorales**: el afiliado verificado manda
+como documento el HTML guardado de la pantalla de resultados de Civoria
+(.htm/.html, hasta 10 MB) y se valida y publica igual, con respuesta por
+Telegram. Es el mismo procesador del buzón web de resultados
+(`scripts/procesar_resultados.py`), sin código de un solo uso porque la
+identidad ya está aprobada. Ver «Actualización: resultados electorales»
+más abajo para desplegarlo si el bot ya estaba en marcha.
+
 ## Cómo está montado
 
 - `bot/worker.js` — Cloudflare Worker (gratis, sin servidor propio).
   Recibe los mensajes de Telegram por webhook, guarda verificados /
   pendientes / capturas sin enviar en Cloudflare KV, y al enviar dispara
-  GitHub con `repository_dispatch` (evento `encuesta-telegram`).
-- `.github/workflows/encuestas-telegram.yml` — descarga las capturas de
-  Telegram, valida con el mismo OCR del buzón web
-  (`scripts/procesar_encuesta.py --verificado`, sin código de un solo uso
-  porque la identidad ya la aprobó Alejandro), publica en `data.json` si
-  cuadra y responde al afiliado por Telegram.
+  GitHub con `repository_dispatch` (evento `encuesta-telegram`). Si el
+  documento es un HTML .htm/.html de un verificado (máx. 10 MB), dispara
+  al momento el evento `resultado-telegram` con el `file_id`; un
+  documento que no sea imagen ni HTML se rechaza con explicación, y a un
+  no verificado se le pide presentarse primero.
+- `.github/workflows/encuestas-telegram.yml` — según el evento: descarga
+  las capturas y valida con el mismo OCR del buzón web
+  (`scripts/procesar_encuesta.py --verificado`), o descarga el HTML
+  (con el mismo tope de 10 MB) y valida con
+  `scripts/procesar_resultados.py --verificado --publicar --fichero …`.
+  Sin código de un solo uso en ninguno de los dos, porque la identidad ya
+  la aprobó Alejandro. Publica en `data.json` si cuadra y responde al
+  afiliado por Telegram con el comentario del procesador
+  (`comentario-encuesta.md` o `comentario-resultados.md`).
 - Solo quien tiene el token de GitHub del bot puede disparar el workflow,
   así que nadie puede falsificar un envío haciéndose pasar por el bot.
   Y el procesador comprueba además que el pueblo sea el del afiliado en
@@ -112,17 +128,48 @@ Tiene que responder `{"ok":true,...}`.
    el tablón interno. Cada uno se presenta una vez y tú apruebas con un
    toque; ya no hay claves que repartir.
 
+## Actualización: resultados electorales (si el bot ya estaba desplegado)
+
+El código queda dormido hasta que hagas estos dos pasos; no hay secretos
+nuevos (se reutilizan `BOT_TOKEN`, `GITHUB_TOKEN`, `WEBHOOK_SECRET`,
+`ADMIN_CHAT_ID` y el `TELEGRAM_BOT_TOKEN` de GitHub):
+
+1. **Sube el repo a `main`** como siempre: el workflow actualizado
+   (`.github/workflows/encuestas-telegram.yml`, ahora también escucha
+   `resultado-telegram`) solo corre desde la rama por defecto, así que
+   tiene que estar en `main` antes de que el bot dispare nada.
+2. **Redespliega el Worker**: en la carpeta `bot/`, `wrangler deploy`.
+   Sin esto, el bot seguirá tratando el HTML como un documento más y no
+   disparará el workflow. El webhook y los secretos no se tocan.
+3. **Prueba**: mándate al bot, como documento, cualquier HTML que no sea
+   de resultados (p. ej. una página guardada cualquiera): tiene que
+   responderte en ~1 minuto que no ha pasado la validación y que no se
+   ha publicado nada. La prueba buena hazla solo con un resultado real
+   del día: si valida, se publica en `data.json` con la fecha de hoy
+   (`autonomicas_<comunidad>_<AAAAMMDD>`), así que **no pruebes con el
+   HTML de ejemplo del repo** salvo que quieras esa entrada publicada
+   con fecha de hoy.
+4. Avisa a los afiliados verificados: ya pueden mandar el HTML de
+   resultados como documento, sin presentarse otra vez. En Discord es
+   el comando `/resultado` (ver `bot-discord/README.md`).
+
 ## Si algo falla
 
 - **El bot no responde**: revisa el webhook con
   `https://api.telegram.org/bot<TOKEN_BOT>/getWebhookInfo` (campo
   `last_error_message`) y los logs en Cloudflare → Workers →
   paxe-buzon-bot → Logs.
-- **«No he podido entregar la encuesta»**: el token de GitHub caducó o
-  le falta Contents:write. Genera otro y `wrangler secret put
-  GITHUB_TOKEN`.
+- **«No he podido entregar la encuesta/el resultado»**: el token de
+  GitHub caducó o le falta Contents:write. Genera otro y
+  `wrangler secret put GITHUB_TOKEN`.
+- **El bot no reacciona al HTML de resultados** (o dice que no lo sabe
+  procesar): el Worker desplegado es el antiguo; redespliega con
+  `wrangler deploy` en `bot/` (ver «Actualización» arriba). Si responde
+  que lo ha entregado pero nunca llega el veredicto, mira que el
+  workflow actualizado esté en `main`.
 - **El workflow falla en GitHub** (repo → Actions → «Buzón de encuestas
-  (Telegram)»): casi seguro falta el secreto `TELEGRAM_BOT_TOKEN`.
+  y resultados (Telegram)»): casi seguro falta el secreto
+  `TELEGRAM_BOT_TOKEN`.
 - **Alguien cambia de cuenta de Telegram**: `/revocar <nombre>` y que se
   presente de nuevo.
 - Coste: 0 €. Workers y KV gratuitos sobran (100.000 peticiones/día) y

@@ -1,5 +1,7 @@
 // Registra los slash commands del bot de Discord (una sola vez, y otra
-// vez si cambian los comandos en worker.js).
+// vez si cambian los comandos en worker.js: p. ej. al añadir /resultado
+// hay que volver a ejecutarlo para que Discord lo ofrezca). La lista sale
+// de COMANDOS en worker.js, así que aquí no hay nada que tocar.
 //
 // Uso, sin que el token pase por el chat ni quede en el historial si se
 // puede evitar (variables de la sesión del terminal):

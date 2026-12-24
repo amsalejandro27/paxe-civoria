@@ -1,10 +1,18 @@
-// Bot de Telegram del buzón de encuestas del PAXE (Cloudflare Worker).
+// Bot de Telegram del buzón de encuestas y resultados del PAXE
+// (Cloudflare Worker).
 //
 // Flujo: el afiliado se presenta diciendo quién es -> a Alejandro le llega
 // la petición con botones Aprobar/Rechazar -> una vez aprobado, el afiliado
 // manda sus capturas al bot y pulsa «Enviar encuesta» -> el Worker dispara
 // el workflow de GitHub (repository_dispatch) que valida con OCR y publica,
 // y ese workflow le responde por Telegram si se publicó o qué falló.
+//
+// Resultados electorales: el afiliado verificado manda como documento el
+// HTML guardado de la pantalla de resultados de Civoria (.htm/.html) y el
+// Worker dispara al momento el evento resultado-telegram; el mismo
+// workflow descarga el documento, lo valida con
+// scripts/procesar_resultados.py --verificado, publica en data.json si
+// cuadra y responde por Telegram con el comentario del procesador.
 //
 // Sin cuenta de GitHub para el afiliado y sin claves que repartir: la
 // identidad la garantiza la aprobación manual de Alejandro, atada al
@@ -30,6 +38,10 @@
 const REPO = "amsalejandro27/paxe-civoria";
 const DATOS_URL = "https://amsalejandro27.github.io/paxe-civoria/data.json";
 const MAX_CAPTURAS = 6;
+// Tope del HTML de resultados: el ejemplo del repo pesa ~19 KB; 10 MiB
+// sobra para una página guardada y corta abusos. El workflow vuelve a
+// comprobarlo al descargar (la Bot API tampoco deja bajar más de 20 MB).
+const MAX_HTML_BYTES = 10 * 1024 * 1024;
 
 export default {
   async fetch(request, env) {
@@ -113,10 +125,21 @@ async function onMessage(env, msg) {
     return decir(env, chat, `Revocado ${nombre}.`);
   }
 
+  // Documento HTML de resultados electorales (.htm/.html): se entrega al
+  // momento, sin pasar por la cola de capturas de encuestas.
+  if (msg.document && esHtml(msg.document)) {
+    return onResultado(env, chat, msg.document);
+  }
   // Capturas: foto (la mayor resolución) o documento imagen.
   const fileId = msg.photo?.length ? msg.photo[msg.photo.length - 1].file_id
     : (msg.document?.mime_type?.startsWith("image/") ? msg.document.file_id : null);
   if (fileId) return onCaptura(env, chat, fileId);
+  if (msg.document) {
+    return decir(env, chat,
+      "Eso no lo sé procesar. Para una encuesta mándame las capturas como " +
+      "fotos; para un resultado electoral, el fichero HTML (.htm/.html) " +
+      "guardado de la pantalla de resultados de Civoria, como documento.");
+  }
 
   const verificado = await env.BUZON.get("verificado:" + chat, "json");
   if (texto === "/start" || texto === "/ayuda") {
@@ -124,7 +147,9 @@ async function onMessage(env, msg) {
       return decir(env, chat,
         `Hola, ${verificado.nombre}. Mándame las capturas de la encuesta de ` +
         `${verificado.pueblo} (una o varias, que entre todas se vea la tabla ` +
-        `entera) y pulsa «Enviar encuesta». Yo la valido y te digo si se publica.`);
+        `entera) y pulsa «Enviar encuesta». Y para un resultado electoral, ` +
+        `mándame como documento el HTML (.htm/.html) guardado de la pantalla ` +
+        `de resultados de Civoria. Yo lo valido y te digo si se publica.`);
     }
     return presentarse(env, chat);
   }
@@ -147,7 +172,9 @@ async function onMessage(env, msg) {
   }
   if (verificado) {
     return decir(env, chat,
-      "Mándame las capturas de la encuesta como fotos y luego pulsa «Enviar encuesta».");
+      "Mándame las capturas de la encuesta como fotos y luego pulsa " +
+      "«Enviar encuesta». Para un resultado electoral, mándame como " +
+      "documento el HTML (.htm/.html) de la pantalla de resultados.");
   }
   return presentarse(env, chat);
 }
@@ -162,8 +189,9 @@ async function presentarse(env, chat) {
     })));
   }
   return decir(env, chat,
-    "Buzón de encuestas del PAXE. ¿Quién eres? Alejandro tiene que aprobarte " +
-    "una sola vez; después podrás mandar las capturas de tu pueblo sin claves.",
+    "Buzón de encuestas y resultados del PAXE. ¿Quién eres? Alejandro tiene " +
+    "que aprobarte una sola vez; después podrás mandar las capturas de tu " +
+    "pueblo y los resultados electorales sin claves.",
     botones(filas));
 }
 
@@ -212,6 +240,41 @@ async function onCaptura(env, chat, fileId) {
     ]]));
 }
 
+// ---------- Resultados electorales (HTML) ----------
+// Tipo: extensión .htm/.html o MIME text/html. El contenido lo valida el
+// procesador en GitHub; aquí solo se corta lo que ni es HTML ni cabe.
+const esHtml = (doc) =>
+  /\.(htm|html)$/i.test(doc.file_name || "") ||
+  (doc.mime_type || "").startsWith("text/html");
+
+async function onResultado(env, chat, doc) {
+  const verificado = await env.BUZON.get("verificado:" + chat, "json");
+  if (!verificado) {
+    await decir(env, chat, "Primero dime quién eres y espera la aprobación:");
+    return presentarse(env, chat);
+  }
+  if (doc.file_size && doc.file_size > MAX_HTML_BYTES) {
+    return decir(env, chat,
+      `Ese fichero pesa más de ${MAX_HTML_BYTES / 1024 / 1024} MB y no lo ` +
+      `puedo procesar. Guarda solo la página de resultados de Civoria ` +
+      `como HTML y vuelve a mandármela.`);
+  }
+  const ok = await dispararWorkflow(env, "resultado-telegram", {
+    afiliado: verificado.nombre,
+    pueblo: verificado.pueblo,
+    chat_id: String(chat),
+    file_id: doc.file_id,
+    nombre_fichero: String(doc.file_name || "resultado.htm").slice(0, 200),
+  });
+  if (!ok) {
+    return decir(env, chat,
+      "No he podido entregar el resultado al sistema. Vuelve a mandarme " +
+      "el fichero HTML en un rato.");
+  }
+  return decir(env, chat,
+    "📨 Resultado entregado. Lo estoy validando; te digo en un minuto si se publica.");
+}
+
 // ---------- Botones ----------
 async function onCallback(env, cb) {
   const chat = cb.message.chat.id;
@@ -244,7 +307,8 @@ async function onCallback(env, cb) {
       await avisarDiscord(env, destino,
         `✅ Ya estás verificado como **${pend.nombre}** (${pend.pueblo}). ` +
         `Manda las capturas de la encuesta de tu pueblo con el comando ` +
-        "`/encuesta` cuando quieras.");
+        "`/encuesta`, y los resultados electorales adjuntando el HTML " +
+        "con `/resultado`, cuando quieras.");
       await responder(`Aprobado ${pend.nombre} (Discord)`);
       return decir(env, chat, `✅ ${pend.nombre} (${pend.pueblo}) verificado en Discord.`);
     }
@@ -267,7 +331,8 @@ async function onCallback(env, cb) {
       await env.BUZON.put("nombre:" + pend.nombre, String(destino));
       await decir(env, destino,
         `✅ Ya estás verificado como ${pend.nombre} (${pend.pueblo}). ` +
-        `Mándame las capturas de la encuesta de tu pueblo cuando quieras.`);
+        `Mándame las capturas de la encuesta de tu pueblo cuando quieras, ` +
+        `y los resultados electorales como documento HTML (.htm/.html).`);
       await responder(`Aprobado ${pend.nombre}`);
       return decir(env, chat, `✅ ${pend.nombre} (${pend.pueblo}) verificado.`);
     }
@@ -289,7 +354,7 @@ async function onCallback(env, cb) {
     if (!verificado) return responder("No estás verificado.");
     if (!capturas.length) return responder("No hay capturas que enviar.");
     await responder("Enviando…");
-    const ok = await dispararWorkflow(env, {
+    const ok = await dispararWorkflow(env, "encuesta-telegram", {
       afiliado: verificado.nombre,
       pueblo: verificado.pueblo,
       chat_id: String(chat),
@@ -308,7 +373,7 @@ async function onCallback(env, cb) {
 
 // Solo quien tiene el PAT puede disparar esto: la identidad del afiliado
 // ya la garantizó la aprobación, no hace falta código de un solo uso.
-async function dispararWorkflow(env, payload) {
+async function dispararWorkflow(env, evento, payload) {
   const r = await fetch(`https://api.github.com/repos/${REPO}/dispatches`, {
     method: "POST",
     headers: {
@@ -317,7 +382,7 @@ async function dispararWorkflow(env, payload) {
       "user-agent": "paxe-buzon-bot",
       "content-type": "application/json",
     },
-    body: JSON.stringify({ event_type: "encuesta-telegram", client_payload: payload }),
+    body: JSON.stringify({ event_type: evento, client_payload: payload }),
   });
   if (!r.ok) console.log("dispatch", r.status, await r.text());
   return r.status === 204;

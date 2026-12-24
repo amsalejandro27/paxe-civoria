@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-"""Responde al afiliado por Telegram con el resultado de su encuesta.
+"""Responde al afiliado por Telegram con el resultado de su envío.
 
-Lee comentario-encuesta.md (lo escribe procesar_encuesta.py), lo deja en
-texto plano y lo manda al chat del envío. Si el procesamiento ni siquiera
+Lee el comentario que le diga el workflow en COMENTARIO
+(comentario-encuesta.md de procesar_encuesta.py, o
+comentario-resultados.md de procesar_resultados.py), lo deja en texto
+plano y lo manda al chat del envío. Si el procesamiento ni siquiera
 llegó a escribir comentario, manda un aviso genérico. Nunca falla el
 workflow por no poder notificar: solo avisa en el log.
 """
@@ -25,6 +27,9 @@ def texto_plano(md):
     texto = "\n".join(lineas).strip()
     texto = texto.replace("vuelve a enviarla desde el buzón de la web",
                           "vuelve a mandármela por aquí")
+    # El comentario de resultados dice solo «desde el buzón» (sin «de la web»).
+    texto = texto.replace("vuelve a enviarla desde el buzón",
+                          "vuelve a mandármela por aquí")
     texto = texto.replace(" Tu código sigue valiendo: no se ha consumido.", "")
     return texto
 
@@ -35,12 +40,14 @@ def main():
     if not token or not chat:
         print("Sin BOT_TOKEN o CHAT_ID: no se notifica.")
         return
+    comentario = os.environ.get("COMENTARIO", "comentario-encuesta.md")
     try:
-        texto = texto_plano(open("comentario-encuesta.md",
-                                 encoding="utf-8").read())
+        texto = texto_plano(open(comentario, encoding="utf-8").read())
     except OSError:
-        texto = ("❌ Algo falló al procesar tu encuesta y no se ha publicado "
-                 "nada. Vuelve a mandármela en un rato.")
+        que, lo = ("tu resultado electoral", "lo") \
+            if "resultados" in comentario else ("tu encuesta", "la")
+        texto = (f"❌ Algo falló al procesar {que} y no se ha publicado "
+                 f"nada. Vuelve a mandárme{lo} en un rato.")
     datos = json.dumps({"chat_id": chat, "text": texto[:4000]}).encode()
     req = urllib.request.Request(
         f"https://api.telegram.org/bot{token}/sendMessage", data=datos,

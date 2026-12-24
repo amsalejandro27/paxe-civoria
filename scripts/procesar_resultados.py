@@ -3,15 +3,16 @@
 publica en su web).
 
 Acepta el fichero HTML guardado de la pantalla de resultados de Civoria
-(formato de ResultadosAutonomicas.htm: «Cortes de Castilla y León · 81
-escaños», «Gobierna X. Tu plataforma saca N escaños (P %)» y triples
+(«Cortes de Castilla y León · 81 escaños», «Congreso de los Diputados ·
+350 escaños» o «Ayuntamiento de Fontiveros · 7 concejales», con triples
 partido / porcentaje / escaños) o el JSON equivalente incrustado en el
 cuerpo del issue por el buzón de la web (```json-resultados ... ```).
 
-Valida cámara, total de escaños, suma del reparto y partidos, y publica
-en data.json como autonomicas_<slug>_<AAAAMMDD> con el mismo formato que
-autonomicas_cyl_20261223. Mismo flujo de verificación que las encuestas:
-código de afiliado de un solo uso (web) o --verificado (bots).
+Valida cámara, total, suma del reparto y partidos, y publica en
+data.json como autonomicas_<slug>_<AAAAMMDD>, generales_<AAAAMMDD> o
+municipales_<pueblo>_<AAAAMMDD> según la cámara. Mismo flujo de
+verificación que las encuestas: código de afiliado de un solo uso (web)
+o --verificado (bots).
 """
 import argparse
 import hashlib
@@ -58,14 +59,15 @@ def parsear_lineas(lineas):
     """Devuelve dict del resultado o lanza ValueError con el motivo."""
     cab = None
     for i, l in enumerate(lineas):
-        m = re.match(r"(.+?)\s*·\s*(\d+)\s+escaños?$", l)
+        m = re.match(r"(.+?)\s*·\s*(\d+)\s+(?:escaños?|concejales?)$", l)
         if m and ("Cortes" in l or "Parlamento" in l or "Asamblea" in l
-                  or "Congreso" in l or "Senado" in l):
+                  or "Congreso" in l or "Senado" in l
+                  or "Ayuntamiento" in l or "Pleno" in l):
             cab = (i, m.group(1).strip(), int(m.group(2)))
             break
     if not cab:
-        raise ValueError("no se reconoce la cabecera de la cámara "
-                         "(«Cortes de … · N escaños»)")
+        raise ValueError("no se reconoce la cabecera "
+                         "(«Cortes de … · N escaños» o «Ayuntamiento de … · N concejales»)")
     i, camara, total = cab
     gobierna, nota = "", ""
     j = i + 1
@@ -98,10 +100,20 @@ def parsear_lineas(lineas):
             "nota": nota, "resultados": resultados}
 
 
+def tipo_de(camara):
+    cam = sin_acentos(camara)
+    if "ayuntamiento" in cam or "pleno" in cam:
+        return "municipales"
+    if "congreso" in cam or "senado" in cam:
+        return "generales"
+    return "autonomicas"
+
+
 def validar(res):
     fallos = []
     r = res.get("resultados") or []
-    if len(r) < 10:
+    minimo = 2 if tipo_de(res.get("camara", "")) == "municipales" else 10
+    if len(r) < minimo:
         fallos.append(f"solo se han leído {len(r)} candidaturas; "
                       "parece que el fichero no trae el reparto entero")
     suma = sum(x["procuradores"] for x in r)
@@ -124,6 +136,14 @@ def validar(res):
 
 def clave_de(res, fecha_iso):
     cam = sin_acentos(res["camara"])
+    fecha = fecha_iso.replace("-", "")
+    tipo = tipo_de(res["camara"])
+    if tipo == "generales":
+        return f"generales_{fecha}"
+    if tipo == "municipales":
+        pueblo = re.sub(r"^(ayuntamiento|pleno)( de)? ", "", cam)
+        slug = re.sub(r"[^a-z0-9]+", "-", pueblo).strip("-")[:40]
+        return f"municipales_{slug}_{fecha}"
     slug = None
     for nombre, s in SLUGS.items():
         if nombre in cam:
@@ -131,7 +151,7 @@ def clave_de(res, fecha_iso):
             break
     if not slug:
         slug = re.sub(r"[^a-z0-9]+", "-", cam).strip("-")[:24]
-    return f"autonomicas_{slug}_{fecha_iso.replace('-', '')}"
+    return f"autonomicas_{slug}_{fecha}"
 
 
 def campo(cuerpo, nombre):
@@ -208,8 +228,9 @@ def main():
         hoy = datetime.now(ZoneInfo("Europe/Madrid")).date().isoformat()
         clave = clave_de(res, hoy)
         paxe = next((x for x in res["resultados"]
-                     if "Abulense" in x["partido"]), None)
+                     if "Abulense" in x["partido"] or x["partido"].strip() == "PAXE" or "PAXE" in x["partido"]), None)
         bloque = {
+            "tipo": tipo_de(res["camara"]),
             "fecha": hoy,
             "camara": res["camara"],
             "escanos_total": res["escanos_total"],

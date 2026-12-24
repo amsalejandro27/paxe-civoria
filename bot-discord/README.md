@@ -1,4 +1,4 @@
-# Bot de Discord del buzón de encuestas
+# Bot de Discord del buzón de encuestas y resultados
 
 El mismo buzón que el de Telegram, pero en Discord: el afiliado se
 presenta con `/presentarme` eligiendo quién es, y **la aprobación le
@@ -11,7 +11,17 @@ qué falló. Sin cuenta de GitHub y sin claves. Los buzones de Telegram y
 de la web con código siguen funcionando igual, y un afiliado puede estar
 verificado en Telegram y en Discord a la vez: son independientes.
 
-Comandos en Discord: `/presentarme`, `/encuesta`, `/quien`, `/ayuda`.
+También acepta **resultados electorales** con `/resultado`, adjuntando
+el HTML guardado de la pantalla de resultados de Civoria (.htm/.html,
+hasta 10 MB): se valida con el mismo procesador del buzón web de
+resultados (`scripts/procesar_resultados.py`), sin código de un solo
+uso porque la identidad ya está aprobada, y el veredicto llega por DM.
+Ver «Actualización: resultados electorales» más abajo para desplegarlo
+si el bot ya estaba en marcha (hay que redesplegar y registrar el
+comando nuevo).
+
+Comandos en Discord: `/presentarme`, `/encuesta`, `/resultado`,
+`/quien`, `/ayuda`.
 La administración sigue en Telegram: `/verificados` lista los de
 Telegram y los de Discord, y `/revocar-discord <nombre>` quita una
 verificación de Discord (`/revocar <nombre>` sigue siendo la de
@@ -27,11 +37,15 @@ Telegram).
 - Comparte el **mismo espacio KV** que el bot de Telegram (claves con
   prefijo `discord:`), porque es el bot de Telegram quien procesa los
   botones de aprobación y tiene que leer/escribir ese estado.
-- `.github/workflows/encuestas-discord.yml` — descarga las capturas de
-  Discord (las URL de adjuntos caducan, se bajan nada más dispararse),
-  valida con `scripts/procesar_encuesta.py --verificado`, publica en
-  `data.json` si cuadra y responde al afiliado por DM
-  (`scripts/notificar_discord.py`).
+- `.github/workflows/encuestas-discord.yml` — según el evento: descarga
+  las capturas de Discord (las URL de adjuntos caducan, se bajan nada más
+  dispararse) y valida con `scripts/procesar_encuesta.py --verificado`,
+  o descarga el HTML de `/resultado` (evento `resultado-discord`, solo
+  hosts de Discord y máx. 10 MB, comprobado en el Worker y otra vez al
+  descargar) y valida con
+  `scripts/procesar_resultados.py --verificado --publicar --fichero …`.
+  Publica en `data.json` si cuadra y responde al afiliado por DM con el
+  comentario del procesador (`scripts/notificar_discord.py`).
 - Solo quien tiene el token de GitHub del bot puede disparar el
   workflow, y el procesador comprueba además que el pueblo sea el del
   afiliado en la ficha actual (si se ha mudado, manda el pueblo nuevo).
@@ -147,6 +161,35 @@ partido, con guild es lo suyo.
 4. Di a los afiliados que usen `/presentarme` en el servidor. Cada uno
    se presenta una vez, tú apruebas en Telegram y ya no hay claves.
 
+## Actualización: resultados electorales (si el bot ya estaba desplegado)
+
+El código queda dormido hasta que hagas estos pasos; no hay secretos
+nuevos (se reutilizan los del Worker y el `DISCORD_BOT_TOKEN` de
+GitHub). Si aún no habías desplegado el bot de Discord, no necesitas
+esta sección: la puesta en marcha de arriba ya registra `/resultado`.
+
+1. **Sube el repo a `main`** como siempre: el workflow actualizado
+   (`.github/workflows/encuestas-discord.yml`, ahora también escucha
+   `resultado-discord`) solo corre desde la rama por defecto.
+2. **Redespliega el Worker de Discord**: en `bot-discord/`,
+   `wrangler deploy`.
+3. **Registra los comandos otra vez** para que aparezca `/resultado`
+   (paso 7 de la puesta en marcha, con el mismo `DISCORD_GUILD_ID` si
+   lo usaste): `node registrar-comandos.mjs`. Sin esto, Discord ni
+   siquiera ofrece el comando.
+4. **Redespliega también el bot de Telegram** (`wrangler deploy` en
+   `bot/`): su mensaje de aprobación ya menciona `/resultado` y de paso
+   activa los resultados por Telegram (ver `bot/README.md`).
+5. **Prueba**: `/resultado` adjuntando cualquier HTML que no sea de
+   resultados: tiene que llegarte por DM en ~1 minuto que no ha pasado
+   la validación y que no se ha publicado nada. La prueba buena hazla
+   solo con un resultado real del día: si valida, se publica en
+   `data.json` con la fecha de hoy, así que **no pruebes con el HTML de
+   ejemplo del repo** salvo que quieras esa entrada publicada con fecha
+   de hoy.
+6. Avisa a los afiliados verificados: ya pueden usar `/resultado`, sin
+   presentarse otra vez.
+
 ## Si algo falla
 
 - **Discord no acepta la Interactions Endpoint URL**: Public Key mal
@@ -163,10 +206,14 @@ partido, con guild es lo suyo.
 - **Al afiliado no le llega el DM**: tiene los DM de miembros del
   servidor cerrados, o falta el paso 5. Puede comprobarlo con
   `/quien`.
-- **«No he podido entregar la encuesta»**: el token de GitHub caducó o
-  le falta Contents:write.
+- **No aparece `/resultado`**: falta registrar los comandos tras la
+  actualización (paso 3 de «Actualización» arriba), o registraste en
+  otro servidor/global y aún no ha propagado.
+- **«No he podido entregar la encuesta/el resultado»**: el token de
+  GitHub caducó o le falta Contents:write.
 - **El workflow falla en GitHub** (repo → Actions → «Buzón de encuestas
-  (Discord)»): casi seguro falta el secreto `DISCORD_BOT_TOKEN`.
+  y resultados (Discord)»): casi seguro falta el secreto
+  `DISCORD_BOT_TOKEN`.
 - **Alguien cambia de cuenta de Discord**: `/revocar-discord <nombre>`
   en Telegram y que se presente de nuevo.
 - Coste: 0 €. Workers y KV gratuitos sobran y GitHub Actions en repo

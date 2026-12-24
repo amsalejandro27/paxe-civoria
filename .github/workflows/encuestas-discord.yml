@@ -1,26 +1,33 @@
-name: Buzón de encuestas (Discord)
+name: Buzón de encuestas y resultados (Discord)
 
 # El bot de Discord (bot-discord/worker.js, en Cloudflare) dispara este
 # workflow con repository_dispatch cuando un afiliado verificado manda sus
-# capturas con /encuesta. Solo quien tiene el PAT del bot puede dispararlo,
-# y la identidad del afiliado ya la aprobó Alejandro en Telegram (la
-# aprobación se centraliza ahí): no hay código de un solo uso.
-# Valida con el mismo OCR del buzón web, publica si cuadra y responde al
-# afiliado por DM de Discord si se publicó o qué falló.
+# capturas con /encuesta (evento encuesta-discord) o el HTML de un
+# resultado electoral con /resultado (evento resultado-discord). Solo
+# quien tiene el PAT del bot puede dispararlo, y la identidad del
+# afiliado ya la aprobó Alejandro en Telegram (la aprobación se
+# centraliza ahí): no hay código de un solo uso.
+# Encuestas: valida con el mismo OCR del buzón web. Resultados: valida con
+# scripts/procesar_resultados.py --verificado. En ambos casos publica en
+# data.json si cuadra y responde al afiliado por DM de Discord si se
+# publicó o qué falló (comentario-encuesta.md o comentario-resultados.md).
 #
 # Secreto necesario en el repo: DISCORD_BOT_TOKEN (el token del bot de
-# Discord, para responder por DM). Las capturas se descargan de las URL de
-# adjuntos de Discord, que caducan: por eso se bajan nada más dispararse.
-# Sin el secreto, este workflow falla al dispararse pero no afecta a la
-# web ni a los otros buzones.
+# Discord, para responder por DM; no hace falta ninguno nuevo para
+# resultados). Las capturas y el HTML se descargan de las URL de adjuntos
+# de Discord, que caducan: por eso se bajan nada más dispararse. Sin el
+# secreto, este workflow falla al dispararse pero no afecta a la web ni a
+# los otros buzones.
 
 on:
   repository_dispatch:
-    types: [encuesta-discord]
+    types: [encuesta-discord, resultado-discord]
 
 permissions:
   contents: write
 
+# Serializa las escrituras en data.json de los bots (encuestas y
+# resultados, Telegram y Discord comparten grupo).
 concurrency:
   group: buzon-encuestas
   cancel-in-progress: false
@@ -31,12 +38,19 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # El repo trae un comentario-encuesta.md de un envío anterior: sin
+      # limpiar, un fallo antes de procesar respondería con ese texto viejo.
+      - name: Limpiar comentarios de envíos anteriores
+        run: rm -f comentario-encuesta.md comentario-resultados.md
+
       - name: Instalar OCR
+        if: github.event.action == 'encuesta-discord'
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq tesseract-ocr tesseract-ocr-spa python3-pil
 
       - name: Descargar las capturas de Discord
+        if: github.event.action == 'encuesta-discord'
         env:
           CAPTURAS: ${{ github.event.client_payload.capturas }}
         run: |
@@ -65,19 +79,59 @@ jobs:
           print(f"{len(rutas)} captura(s) descargada(s)")
           PYEOF
 
+      - name: Descargar el HTML de resultados de Discord
+        if: github.event.action == 'resultado-discord'
+        env:
+          FICHERO: ${{ github.event.client_payload.fichero }}
+        run: |
+          python3 - <<'PYEOF'
+          import os, urllib.parse, urllib.request
+          url = os.environ["FICHERO"].strip()
+          # Solo adjuntos de Discord: nada de descargar URL arbitrarias
+          # (el Worker ya lo comprueba; esto es la segunda barrera).
+          if urllib.parse.urlparse(url).hostname not in (
+                  "cdn.discordapp.com", "media.discordapp.net"):
+              raise SystemExit(f"URL no permitida: {url}")
+          # Mismo tope que en el Worker, comprobado también al descargar.
+          destino, total = "/tmp/resultado.htm", 0
+          req = urllib.request.Request(
+              url, headers={"user-agent": "paxe-buzon-discord"})
+          with urllib.request.urlopen(req, timeout=60) as r, \
+                  open(destino, "wb") as f:
+              while True:
+                  trozo = r.read(65536)
+                  if not trozo:
+                      break
+                  total += len(trozo)
+                  if total > 10 * 1024 * 1024:
+                      raise SystemExit("El HTML supera los 10 MB.")
+                  f.write(trozo)
+          if not total:
+              raise SystemExit("El HTML descargado está vacío.")
+          print(f"HTML de resultados descargado ({total} bytes)")
+          PYEOF
+
       - name: Validar y publicar si cuadra
         id: procesar
         env:
+          EVENTO: ${{ github.event.action }}
           AFILIADO: ${{ github.event.client_payload.afiliado }}
           PUEBLO: ${{ github.event.client_payload.pueblo }}
         run: |
           set +e
-          python3 scripts/procesar_encuesta.py --publicar --verificado \
-            --imagen "$RUTAS" --pueblo "$PUEBLO" --afiliado "$AFILIADO"
+          if [ "$EVENTO" = "resultado-discord" ]; then
+            python3 scripts/procesar_resultados.py --publicar --verificado \
+              --fichero /tmp/resultado.htm --afiliado "$AFILIADO"
+          else
+            python3 scripts/procesar_encuesta.py --publicar --verificado \
+              --imagen "$RUTAS" --pueblo "$PUEBLO" --afiliado "$AFILIADO"
+          fi
           echo "codigo=$?" >> "$GITHUB_OUTPUT"
 
-      - name: Publicar el sondeo si validó
+      - name: Publicar si validó
         if: steps.procesar.outputs.codigo == '0'
+        env:
+          EVENTO: ${{ github.event.action }}
         run: |
           if git diff --quiet -- data.json codigos.json; then
             echo "Sin cambios que publicar."
@@ -85,14 +139,20 @@ jobs:
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add data.json codigos.json
-            git commit -m "Encuesta de Discord validada automáticamente"
+            if [ "$EVENTO" = "resultado-discord" ]; then
+              MENSAJE="Resultado electoral de Discord validado automáticamente"
+            else
+              MENSAJE="Encuesta de Discord validada automáticamente"
+            fi
+            git commit -m "$MENSAJE"
             git pull --rebase origin main
             git push
           fi
 
-      - name: Responder al afiliado por Discord
+      - name: Responder al afiliado por DM de Discord
         if: always()
         env:
           BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
           USER_ID: ${{ github.event.client_payload.user_id }}
+          COMENTARIO: ${{ github.event.action == 'resultado-discord' && 'comentario-resultados.md' || 'comentario-encuesta.md' }}
         run: python3 scripts/notificar_discord.py

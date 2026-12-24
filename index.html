@@ -3093,6 +3093,16 @@ initTablon();
 initCalculadora();
 initCalendario();
 cargarDatos();
+// Refresco real en noche electoral (dom/mié/jue desde las 21:00 peninsulares):
+// el banner promete datos cada pocos minutos y aquí se cumple.
+(function(){
+  const p = new Intl.DateTimeFormat('en-GB', {timeZone:'Europe/Madrid',
+    weekday:'short', hour:'2-digit', hourCycle:'h23'}).formatToParts(new Date());
+  const dia = p.find(x => x.type === 'weekday').value;
+  const hora = Number(p.find(x => x.type === 'hour').value);
+  if (['Sun','Wed','Thu'].includes(dia) && hora >= 21)
+    setInterval(cargarDatos, 180000);
+})();
 </script>
 <script>
 window.PAXE_I18N_EXTRA = {

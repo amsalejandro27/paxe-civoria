@@ -190,9 +190,9 @@ def main():
     datos["ranking_vecinos"] = anterior.get("ranking_vecinos", [])
     datos["sondeos"] = anterior.get("sondeos", {})
     datos["historial_encuestas"] = anterior.get("historial_encuestas", {})
-    # Resultados autonómicos (a mano o por el buzón): no se pisan.
+    # Resultados electorales (a mano o por el buzón): no se pisan.
     for clave, valor in anterior.items():
-        if clave.startswith("autonomicas_"):
+        if clave.startswith(("autonomicas_", "generales_", "municipales_")):
             datos[clave] = valor
     historial = [h for h in anterior.get("historial", [])
                  if h.get("fecha") != datos["actualizado"]]
@@ -234,7 +234,8 @@ def generar_api(datos):
     escribir("elecciones.json", {"fuerzas": datos["fuerzas"], "sondeos": datos["sondeos"],
                                 "historial_encuestas": datos.get("historial_encuestas", {}),
                                 **{k: v for k, v in datos.items()
-                                   if k.startswith("autonomicas_")}})
+                                   if k.startswith(("autonomicas_", "generales_",
+                                                     "municipales_"))}})
     escribir("todo.json", datos)
 
 
