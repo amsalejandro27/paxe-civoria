@@ -2721,6 +2721,7 @@ function initCronologia(d){
   if (!cont) return;
   const hitos = [
     {fecha:'2026-12-14', texto:'Fundación del Partido Abulense por España en Civoria.'},
+    {fecha:'2026-12-23', texto:'Primera cita autonómica del PAXE: 0,3 % del total, sin representación. Candidaturas por Ávila y Ourense.'},
     ...(d.historial || []).filter(h => h.fecha !== '2026-12-14').map(h => ({
       fecha:h.fecha,
       texto:`${h.afiliados} afiliados, ${h.alcaldias} alcaldías, ${h.oposicion} en oposición` +
@@ -3092,6 +3093,14 @@ initTablon();
 initCalculadora();
 initCalendario();
 cargarDatos();
+</script>
+<script>
+window.PAXE_I18N_EXTRA = {
+  gl:{'Primera cita autonómica del PAXE: 0,3 % del total, sin representación. Candidaturas por Ávila y Ourense.':'Primeira cita autonómica do PAXE: 0,3 % do total, sen representación. Candidaturas por Ávila e Ourense.'},
+  ca:{'Primera cita autonómica del PAXE: 0,3 % del total, sin representación. Candidaturas por Ávila y Ourense.':'Primera cita autonòmica del PAXE: 0,3 % del total, sense representació. Candidatures per Àvila i Ourense.'},
+  va:{'Primera cita autonómica del PAXE: 0,3 % del total, sin representación. Candidaturas por Ávila y Ourense.':'Primera cita autonòmica del PAXE: 0,3 % del total, sense representació. Candidatures per Àvila i Ourense.'},
+  eu:{'Primera cita autonómica del PAXE: 0,3 % del total, sin representación. Candidaturas por Ávila y Ourense.':'PAXEren lehen hitzordu autonomikoa: guztizkoaren % 0,3, ordezkaritzarik gabe. Ávila eta Ourenseko hautagaitzak.'}
+};
 </script>
 <script src="assets/i18n-datos.js"></script>
 <script src="assets/i18n.js"></script>
