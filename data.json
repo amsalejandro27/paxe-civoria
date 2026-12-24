@@ -1,3654 +1,3654 @@
 {
- "actualizado": "2026-12-24",
- "fuente": "https://civoria.es/partido/p_UYa1BA7Cit88",
- "ranking": 85,
- "alcaldias": 7,
- "oposicion": 6,
- "parlamentos": 0,
- "congreso": 0,
- "miembros": [
-  {
-   "nombre": "amsalejandro27",
-   "cargo": "Secretaría general · Fundador",
-   "pueblo": "Fontiveros",
-   "estado": "alcaldia",
-   "etiqueta": "Alcalde de Fontiveros",
-   "provincia": "Ávila",
-   "lat": 40.9305,
-   "lon": -4.96447,
-   "cifras": {
-    "satisfaccion": 85,
-    "vecinos": 947,
-    "obras": 9,
-    "reputacion": 101,
-    "mandatos": 1,
-    "comarca": "1.º"
-   }
-  },
-  {
-   "nombre": "Laplace",
-   "cargo": "Comunicación",
-   "pueblo": "Mironcillo",
-   "estado": "alcaldia",
-   "etiqueta": "Alcalde de Mironcillo",
-   "provincia": "Ávila",
-   "lat": 40.55544,
-   "lon": -4.82304,
-   "cifras": {
-    "satisfaccion": 87,
-    "vecinos": 146,
-    "obras": 7,
-    "reputacion": 92,
-    "mandatos": 1,
-    "comarca": "1.º"
-   }
-  },
-  {
-   "nombre": "Boloncho",
-   "cargo": "Secretaría de organización",
-   "pueblo": "Allariz",
-   "estado": "oposicion",
-   "etiqueta": "En la oposición",
-   "provincia": "Ourense",
-   "lat": 42.18967,
-   "lon": -7.80336
-  },
-  {
-   "nombre": "DVargasss",
-   "cargo": "Portavoz",
-   "pueblo": "Ávila",
-   "estado": "oposicion",
-   "etiqueta": "En la oposición",
-   "provincia": "Ávila",
-   "lat": 40.657195,
-   "lon": -4.6626677
-  },
-  {
-   "nombre": "Isabel I",
-   "cargo": "Afiliada",
-   "pueblo": "Tolbaños",
-   "estado": "alcaldia",
-   "etiqueta": "Alcalde de Tolbaños",
-   "provincia": "Ávila",
-   "lat": 40.7515462,
-   "lon": -4.5818637,
-   "cifras": {
-    "satisfaccion": 77,
-    "vecinos": 95,
-    "obras": 5,
-    "reputacion": 35,
-    "mandatos": 0,
-    "comarca": "1.º"
-   }
-  },
-  {
-   "nombre": "Marketes",
-   "cargo": "Afiliado/a",
-   "pueblo": "San Martín del Pimpollar",
-   "estado": "alcaldia",
-   "etiqueta": "Alcalde de San Martín del Pimpollar",
-   "provincia": "Ávila",
-   "lat": 40.3684174,
-   "lon": -5.0549407,
-   "cifras": {
-    "satisfaccion": 75,
-    "vecinos": 236,
-    "obras": 4,
-    "reputacion": 34,
-    "mandatos": 0,
-    "comarca": "1.º"
-   }
-  },
-  {
-   "nombre": "Jorgeitor",
-   "cargo": "Tesorero",
-   "pueblo": "Santa María del Tiétar",
-   "estado": "alcaldia",
-   "etiqueta": "Alcalde de Santa María del Tiétar",
-   "provincia": "Ávila",
-   "lat": 40.3042531,
-   "lon": -4.5541531,
-   "cifras": {
-    "satisfaccion": 97,
-    "vecinos": 606,
-    "obras": 5,
-    "reputacion": 56,
-    "mandatos": 0,
-    "comarca": "1.º"
-   }
-  },
-  {
-   "nombre": "Martín",
-   "cargo": "Portavoz",
-   "pueblo": "Gemuño",
-   "estado": "alcaldia",
-   "etiqueta": "Alcalde de Gemuño",
-   "provincia": "Ávila",
-   "lat": 40.5916186,
-   "lon": -4.7817538,
-   "cifras": {
-    "satisfaccion": 89,
-    "vecinos": 158,
-    "obras": 4,
-    "reputacion": 38,
-    "mandatos": 0,
-    "comarca": "1.º"
-   }
-  },
-  {
-   "nombre": "Tuco Salamanca",
-   "cargo": "Afiliado/a",
-   "pueblo": "Valle de Sedano",
-   "estado": "alcaldia",
-   "etiqueta": "Alcalde de Valle de Sedano",
-   "provincia": "Burgos",
-   "lat": 42.7405467,
-   "lon": -3.7151121,
-   "cifras": {
-    "satisfaccion": 65,
-    "vecinos": 408,
-    "obras": 2,
-    "reputacion": 17,
-    "mandatos": 0,
-    "comarca": "2.º"
-   }
-  },
-  {
-   "nombre": "Arca",
-   "cargo": "Afiliado/a",
-   "pueblo": "San Pedro del Arroyo",
-   "estado": "oposicion",
-   "etiqueta": "En la oposición",
-   "provincia": "Ávila",
-   "lat": 40.8023476,
-   "lon": -4.8708817
-  },
-  {
-   "nombre": "Bomboclat",
-   "cargo": "Afiliado/a",
-   "pueblo": "Arévalo",
-   "estado": "oposicion",
-   "etiqueta": "En la oposición",
-   "provincia": "Ávila",
-   "lat": 41.0632758,
-   "lon": -4.7198921
-  },
-  {
-   "nombre": "Mesi",
-   "cargo": "Afiliado/a",
-   "pueblo": "Candeleda",
-   "estado": "oposicion",
-   "etiqueta": "En la oposición",
-   "provincia": "Ávila",
-   "lat": 40.1557248,
-   "lon": -5.2409617
-  },
-  {
-   "nombre": "Héctor",
-   "cargo": "Afiliado/a",
-   "pueblo": "Villanueva de Ávila",
-   "estado": "oposicion",
-   "etiqueta": "En la oposición",
-   "provincia": "Ávila",
-   "lat": 40.3799296,
-   "lon": -4.8211749
-  }
- ],
- "noticias": [
-  {
-   "fecha": "2026-12-14",
-   "texto": "amsalejandro27 funda el PAXE en Civoria con un ideario claro: centro conservador, municipalista, y tres pilares —vivienda, transporte y mundo rural— bajo el lema «Ávila, en el mapa».",
-   "titulo": "Nace el Partido Abulense por España"
-  },
-  {
-   "fecha": "2026-12-20",
-   "texto": "El partido entra en el ranking nacional en el puesto 2266.º, con dos alcaldías en la provincia de Ávila y presencia en cuatro municipios. Esto acaba de empezar.",
-   "titulo": "Primera semana: 2266.º del ranking"
-  }
- ],
- "fuerzas": {
-  "Fontiveros": {
-   "fecha": "20-12-2026",
-   "pleno": 7,
-   "nota": "Resultado oficial 20-12-2026: PAXE 51 % y 4 de 7 concejales, mayoría absoluta. Resto de porcentajes: estimación propia.",
-   "partidos": [
+  "actualizado": "2026-12-24",
+  "fuente": "https://civoria.es/partido/p_UYa1BA7Cit88",
+  "ranking": 85,
+  "alcaldias": 7,
+  "oposicion": 6,
+  "parlamentos": 0,
+  "congreso": 0,
+  "miembros": [
     {
-     "nombre": "PAXE",
-     "color": "#7fb800",
-     "voto": 51,
-     "real": true,
-     "concejales": 4
+      "nombre": "amsalejandro27",
+      "cargo": "Secretaría general · Fundador",
+      "pueblo": "Fontiveros",
+      "estado": "alcaldia",
+      "etiqueta": "Alcalde de Fontiveros",
+      "provincia": "Ávila",
+      "lat": 40.9305,
+      "lon": -4.96447,
+      "cifras": {
+        "satisfaccion": 85,
+        "vecinos": 949,
+        "obras": 9,
+        "reputacion": 102,
+        "mandatos": 1,
+        "comarca": "1.º"
+      }
     },
     {
-     "nombre": "IF",
-     "color": "#c0392b",
-     "voto": 27,
-     "concejales": 2
+      "nombre": "Laplace",
+      "cargo": "Comunicación",
+      "pueblo": "Mironcillo",
+      "estado": "alcaldia",
+      "etiqueta": "Alcalde de Mironcillo",
+      "provincia": "Ávila",
+      "lat": 40.55544,
+      "lon": -4.82304,
+      "cifras": {
+        "satisfaccion": 87,
+        "vecinos": 146,
+        "obras": 7,
+        "reputacion": 92,
+        "mandatos": 1,
+        "comarca": "1.º"
+      }
     },
     {
-     "nombre": "VF",
-     "color": "#5b8dd9",
-     "voto": 22,
-     "concejales": 1
+      "nombre": "Boloncho",
+      "cargo": "Secretaría de organización",
+      "pueblo": "Allariz",
+      "estado": "oposicion",
+      "etiqueta": "En la oposición",
+      "provincia": "Ourense",
+      "lat": 42.18967,
+      "lon": -7.80336
+    },
+    {
+      "nombre": "DVargasss",
+      "cargo": "Portavoz",
+      "pueblo": "Ávila",
+      "estado": "oposicion",
+      "etiqueta": "En la oposición",
+      "provincia": "Ávila",
+      "lat": 40.657195,
+      "lon": -4.6626677
+    },
+    {
+      "nombre": "Isabel I",
+      "cargo": "Afiliada",
+      "pueblo": "Tolbaños",
+      "estado": "alcaldia",
+      "etiqueta": "Alcalde de Tolbaños",
+      "provincia": "Ávila",
+      "lat": 40.7515462,
+      "lon": -4.5818637,
+      "cifras": {
+        "satisfaccion": 77,
+        "vecinos": 95,
+        "obras": 5,
+        "reputacion": 35,
+        "mandatos": 0,
+        "comarca": "1.º"
+      }
+    },
+    {
+      "nombre": "Marketes",
+      "cargo": "Afiliado/a",
+      "pueblo": "San Martín del Pimpollar",
+      "estado": "alcaldia",
+      "etiqueta": "Alcalde de San Martín del Pimpollar",
+      "provincia": "Ávila",
+      "lat": 40.3684174,
+      "lon": -5.0549407,
+      "cifras": {
+        "satisfaccion": 74,
+        "vecinos": 237,
+        "obras": 5,
+        "reputacion": 35,
+        "mandatos": 0,
+        "comarca": "1.º"
+      }
+    },
+    {
+      "nombre": "Jorgeitor",
+      "cargo": "Tesorero",
+      "pueblo": "Santa María del Tiétar",
+      "estado": "alcaldia",
+      "etiqueta": "Alcalde de Santa María del Tiétar",
+      "provincia": "Ávila",
+      "lat": 40.3042531,
+      "lon": -4.5541531,
+      "cifras": {
+        "satisfaccion": 97,
+        "vecinos": 606,
+        "obras": 5,
+        "reputacion": 56,
+        "mandatos": 0,
+        "comarca": "1.º"
+      }
+    },
+    {
+      "nombre": "Martín",
+      "cargo": "Portavoz",
+      "pueblo": "Gemuño",
+      "estado": "alcaldia",
+      "etiqueta": "Alcalde de Gemuño",
+      "provincia": "Ávila",
+      "lat": 40.5916186,
+      "lon": -4.7817538,
+      "cifras": {
+        "satisfaccion": 89,
+        "vecinos": 158,
+        "obras": 4,
+        "reputacion": 38,
+        "mandatos": 0,
+        "comarca": "1.º"
+      }
+    },
+    {
+      "nombre": "Tuco Salamanca",
+      "cargo": "Afiliado/a",
+      "pueblo": "Valle de Sedano",
+      "estado": "alcaldia",
+      "etiqueta": "Alcalde de Valle de Sedano",
+      "provincia": "Burgos",
+      "lat": 42.7405467,
+      "lon": -3.7151121,
+      "cifras": {
+        "satisfaccion": 69,
+        "vecinos": 410,
+        "obras": 3,
+        "reputacion": 25,
+        "mandatos": 0,
+        "comarca": "1.º"
+      }
+    },
+    {
+      "nombre": "Arca",
+      "cargo": "Afiliado/a",
+      "pueblo": "San Pedro del Arroyo",
+      "estado": "oposicion",
+      "etiqueta": "En la oposición",
+      "provincia": "Ávila",
+      "lat": 40.8023476,
+      "lon": -4.8708817
+    },
+    {
+      "nombre": "Bomboclat",
+      "cargo": "Afiliado/a",
+      "pueblo": "Arévalo",
+      "estado": "oposicion",
+      "etiqueta": "En la oposición",
+      "provincia": "Ávila",
+      "lat": 41.0632758,
+      "lon": -4.7198921
+    },
+    {
+      "nombre": "Mesi",
+      "cargo": "Afiliado/a",
+      "pueblo": "Candeleda",
+      "estado": "oposicion",
+      "etiqueta": "En la oposición",
+      "provincia": "Ávila",
+      "lat": 40.1557248,
+      "lon": -5.2409617
+    },
+    {
+      "nombre": "Héctor",
+      "cargo": "Afiliado/a",
+      "pueblo": "Villanueva de Ávila",
+      "estado": "oposicion",
+      "etiqueta": "En la oposición",
+      "provincia": "Ávila",
+      "lat": 40.3799296,
+      "lon": -4.8211749
     }
-   ]
-  },
-  "Mironcillo": {
-   "fecha": "20-12-2026",
-   "pleno": 5,
-   "nota": "Resultado oficial 20-12-2026: PAXE 46 % y concejales por fuerza según el pleno. Resto de porcentajes: estimación propia.",
-   "partidos": [
-    {
-     "nombre": "PAXE",
-     "color": "#7fb800",
-     "voto": 46,
-     "concejales": 3,
-     "real": true
-    },
-    {
-     "nombre": "VM",
-     "color": "#5b8dd9",
-     "voto": 27.0,
-     "concejales": 1
-    },
-    {
-     "nombre": "IM",
-     "color": "#c0392b",
-     "voto": 27.0,
-     "concejales": 1
-    }
-   ]
-  },
-  "Ávila": {
-   "fecha": "20-12-2026",
-   "pleno": 25,
-   "nota": "Resultado oficial 20-12-2026: ACD 46 % y concejales por fuerza según el pleno. Resto de porcentajes: estimación propia.",
-   "partidos": [
-    {
-     "nombre": "ACD",
-     "color": "#2563eb",
-     "voto": 46,
-     "concejales": 14,
-     "real": true
-    },
-    {
-     "nombre": "PDR",
-     "color": "#0e7c86",
-     "voto": 14.7,
-     "concejales": 3
-    },
-    {
-     "nombre": "TPNP",
-     "color": "#14b8a6",
-     "voto": 14.7,
-     "concejales": 3
-    },
-    {
-     "nombre": "PAXE",
-     "color": "#7fb800",
-     "voto": 4.9,
-     "concejales": 1
-    },
-    {
-     "nombre": "PE",
-     "color": "#65a30d",
-     "voto": 4.9,
-     "concejales": 1
-    },
-    {
-     "nombre": "FOA",
-     "color": "#9333ea",
-     "voto": 4.9,
-     "concejales": 1
-    },
-    {
-     "nombre": "VA",
-     "color": "#5b8dd9",
-     "voto": 4.9,
-     "concejales": 1
-    },
-    {
-     "nombre": "IA",
-     "color": "#c0392b",
-     "voto": 4.9,
-     "concejales": 1
-    }
-   ]
-  },
-  "Allariz": {
-   "fecha": "20-12-2026",
-   "pleno": 13,
-   "nota": "Resultado oficial 20-12-2026: PFES + PAXE 44 % y concejales por fuerza según el pleno. Resto de porcentajes: estimación propia.",
-   "partidos": [
-    {
-     "nombre": "PFES + PAXE",
-     "color": "#c0392b",
-     "voto": 44,
-     "concejales": 7,
-     "real": true
-    },
-    {
-     "nombre": "BN",
-     "color": "#5b8dd9",
-     "voto": 37.3,
-     "concejales": 4
-    },
-    {
-     "nombre": "FC",
-     "color": "#e0a800",
-     "voto": 9.3,
-     "concejales": 1
-    },
-    {
-     "nombre": "IA",
-     "color": "#c0392b",
-     "voto": 9.3,
-     "concejales": 1
-    }
-   ]
-  }
- },
- "partidos_rivales": [
-  {
-   "siglas": "ACD",
-   "nombre": "Alianza Centro Derecha",
-   "ideologia": "Centroderecha, estatal",
-   "pilares": "Sanidad · Empleo · Vivienda",
-   "fundacion": "08-12-2026",
-   "afiliados": 1,
-   "alcaldias": 1,
-   "oposicion": 0,
-   "parlamentos": 0,
-   "congreso": 0,
-   "ranking": 295,
-   "color": "#2563eb",
-   "fecha": "20-12-2026"
-  },
-  {
-   "siglas": "PFES",
-   "nombre": "Partido Federal Español",
-   "ideologia": "Izquierda progresista, autonomista",
-   "pilares": "Vivienda · Educación · Sanidad",
-   "fundacion": "08-12-2026",
-   "afiliados": 10,
-   "alcaldias": 5,
-   "oposicion": 5,
-   "parlamentos": 0,
-   "congreso": 0,
-   "ranking": 49,
-   "color": "#c0392b",
-   "fecha": "20-12-2026"
-  }
- ],
- "ranking_vecinos": [
-  {
-   "puesto": 7,
-   "nombre": "PRCE — P.Republicano Comunista Español",
-   "puntos": 80,
-   "alcaldias": 8,
-   "oposicion": 1,
-   "afiliados": 9,
-   "propio": false,
-   "fecha": "22-12-2026"
-  },
-  {
-   "puesto": 8,
-   "nombre": "FNVA — Fuerza Nueva",
-   "puntos": 73,
-   "alcaldias": 16,
-   "oposicion": 33,
-   "afiliados": 50,
-   "propio": false,
-   "fecha": "22-12-2026"
-  },
-  {
-   "puesto": 9,
-   "nombre": "FA — FRENTE ANTIFA",
-   "puntos": 72,
-   "alcaldias": 78,
-   "oposicion": 39,
-   "afiliados": 125,
-   "propio": false,
-   "fecha": "22-12-2026"
-  },
-  {
-   "puesto": 10,
-   "nombre": "PAXE — Partido Abulense por España",
-   "puntos": 61,
-   "alcaldias": 6,
-   "oposicion": 2,
-   "afiliados": 8,
-   "propio": true,
-   "fecha": "22-12-2026"
-  },
-  {
-   "puesto": 11,
-   "nombre": "PSDM — Partido Socialdemócrata",
-   "puntos": 45,
-   "alcaldias": 42,
-   "oposicion": 47,
-   "afiliados": 92,
-   "propio": false,
-   "fecha": "22-12-2026"
-  },
-  {
-   "puesto": 12,
-   "nombre": "STLP — Salamanca Toma la Plaza",
-   "puntos": 44,
-   "alcaldias": 4,
-   "oposicion": 4,
-   "afiliados": 8,
-   "propio": false,
-   "fecha": "22-12-2026"
-  },
-  {
-   "puesto": 13,
-   "nombre": "FST — Frente Socialista Trabajador",
-   "puntos": 42,
-   "alcaldias": 10,
-   "oposicion": 9,
-   "afiliados": 20,
-   "propio": false,
-   "fecha": "22-12-2026"
-  }
- ],
- "sondeos": {
-  "Fontiveros": {
-   "fecha": "24-12-2026",
-   "pleno": 7,
-   "oficial": true,
-   "fuente": "Encuesta de Civoria enviada por amsalejandro27",
-   "remitente": "amsalejandro27",
-   "nota": "Encuesta oficial de Civoria (intención de voto por grupos) enviada por amsalejandro27 el 24-12-2026 y validada automáticamente.",
-   "partidos": [
-    {
-     "nombre": "PAXE",
-     "color": "#7fb800",
-     "voto": 57,
-     "concejales": 5,
-     "real": true,
-     "horquilla": 0
-    },
-    {
-     "nombre": "VF",
-     "color": "#5b8dd9",
-     "voto": 17,
-     "concejales": 1,
-     "real": true,
-     "horquilla": 0
-    },
-    {
-     "nombre": "IF",
-     "color": "#c0392b",
-     "voto": 14,
-     "concejales": 1,
-     "real": true,
-     "horquilla": 0
-    },
-    {
-     "nombre": "RF",
-     "color": "#9333ea",
-     "voto": 7,
-     "concejales": 0,
-     "real": true,
-     "horquilla": 0
-    },
-    {
-     "nombre": "VDF",
-     "color": "#65a30d",
-     "voto": 6,
-     "concejales": 0,
-     "real": true,
-     "horquilla": 0
-    }
-   ],
-   "grupos": {
-    "Jóvenes": {
-     "PAXE": 60,
-     "VF": 15,
-     "IF": 9,
-     "RF": 6,
-     "VDF": 11
-    },
-    "Familias": {
-     "PAXE": 59,
-     "VF": 19,
-     "IF": 10,
-     "RF": 6,
-     "VDF": 7
-    },
-    "Mayores": {
-     "PAXE": 56,
-     "VF": 19,
-     "IF": 15,
-     "RF": 7,
-     "VDF": 2
-    },
-    "Comercio": {
-     "PAXE": 53,
-     "VF": 12,
-     "IF": 23,
-     "RF": 8,
-     "VDF": 3
-    },
-    "Total": {
-     "PAXE": 57,
-     "VF": 17,
-     "IF": 14,
-     "RF": 7,
-     "VDF": 6
-    }
-   }
-  },
-  "Mironcillo": {
-   "fecha": "20-12-2026",
-   "pleno": 5,
-   "nota": "Resultado oficial 20-12-2026: PAXE 46 % y concejales por fuerza según el pleno. Resto de porcentajes: estimación propia.",
-   "partidos": [
-    {
-     "nombre": "PAXE",
-     "color": "#7fb800",
-     "voto": 46,
-     "concejales": 3,
-     "real": true,
-     "horquilla": 3.0
-    },
-    {
-     "nombre": "VM",
-     "color": "#5b8dd9",
-     "voto": 27.0,
-     "concejales": 1,
-     "horquilla": 3.0
-    },
-    {
-     "nombre": "IM",
-     "color": "#c0392b",
-     "voto": 27.0,
-     "concejales": 1,
-     "horquilla": 3.0
-    }
-   ]
-  },
-  "Ávila": {
-   "fecha": "22-12-2026",
-   "pleno": 25,
-   "oficial": true,
-   "fuente": "Encuesta de Civoria enviada por DVargasss",
-   "remitente": "DVargasss",
-   "nota": "Encuesta oficial de Civoria (intención de voto por grupos) enviada por DVargasss el 22-12-2026 y validada automáticamente.",
-   "partidos": [
-    {
-     "nombre": "PAXE",
-     "color": "#7fb800",
-     "voto": 11,
-     "concejales": 3,
-     "concejales_min": 2,
-     "concejales_max": 4,
-     "real": true,
-     "horquilla": 0
-    },
-    {
-     "nombre": "ACD + CUDS",
-     "color": "#5b8dd9",
-     "voto": 39,
-     "concejales": 12,
-     "concejales_min": 11,
-     "concejales_max": 14,
-     "real": true,
-     "horquilla": 0
-    },
-    {
-     "nombre": "NOX",
-     "color": "#c0392b",
-     "voto": 13,
-     "concejales": 4,
-     "concejales_min": 3,
-     "concejales_max": 5,
-     "real": true,
-     "horquilla": 0
-    },
-    {
-     "nombre": "PDR",
-     "color": "#0e7c86",
-     "voto": 10,
-     "concejales": 3,
-     "concejales_min": 2,
-     "concejales_max": 4,
-     "real": true,
-     "horquilla": 0
-    },
-    {
-     "nombre": "PE",
-     "color": "#65a30d",
-     "voto": 6,
-     "concejales": 1,
-     "concejales_min": 0,
-     "concejales_max": 2,
-     "real": true,
-     "horquilla": 0
-    },
-    {
-     "nombre": "TPNP",
-     "color": "#14b8a6",
-     "voto": 6,
-     "concejales": 1,
-     "concejales_min": 0,
-     "concejales_max": 2,
-     "real": true,
-     "horquilla": 0
-    },
-    {
-     "nombre": "FOA",
-     "color": "#9333ea",
-     "voto": 5,
-     "concejales": 1,
-     "concejales_min": 0,
-     "concejales_max": 2,
-     "real": true,
-     "horquilla": 0
-    },
-    {
-     "nombre": "VA",
-     "color": "#5b8dd9",
-     "voto": 4,
-     "concejales": 1,
-     "concejales_min": 0,
-     "concejales_max": 2,
-     "real": true,
-     "horquilla": 0
-    },
-    {
-     "nombre": "IA",
-     "color": "#c0392b",
-     "voto": 3,
-     "concejales": 0,
-     "concejales_min": 0,
-     "concejales_max": 1,
-     "real": true,
-     "horquilla": 0
-    },
-    {
-     "nombre": "RA",
-     "color": "#d97706",
-     "voto": 1,
-     "concejales": 0,
-     "real": true,
-     "horquilla": 0
-    },
-    {
-     "nombre": "VDA",
-     "color": "#db2777",
-     "voto": 1,
-     "concejales": 0,
-     "real": true,
-     "horquilla": 0
-    }
-   ],
-   "grupos": {
-    "Jóvenes": {
-     "PAXE": 12,
-     "ACD + CUDS": 38,
-     "NOX": 12,
-     "PDR": 11,
-     "PE": 5,
-     "TPNP": 6,
-     "FOA": 6,
-     "VA": 4,
-     "IA": 2,
-     "RA": 1,
-     "VDA": 3
-    },
-    "Familias": {
-     "PAXE": 9,
-     "ACD + CUDS": 42,
-     "NOX": 13,
-     "PDR": 9,
-     "PE": 5,
-     "TPNP": 6,
-     "FOA": 7,
-     "VA": 5,
-     "IA": 2,
-     "RA": 1,
-     "VDA": 2
-    },
-    "Mayores": {
-     "PAXE": 11,
-     "ACD + CUDS": 42,
-     "NOX": 12,
-     "PDR": 8,
-     "PE": 6,
-     "TPNP": 4,
-     "FOA": 4,
-     "VA": 4,
-     "IA": 3,
-     "RA": 2,
-     "VDA": 0
-    },
-    "Comercio": {
-     "PAXE": 13,
-     "ACD + CUDS": 32,
-     "NOX": 15,
-     "PDR": 12,
-     "PE": 6,
-     "TPNP": 6,
-     "FOA": 5,
-     "VA": 2,
-     "IA": 5,
-     "RA": 1,
-     "VDA": 1
-    },
-    "Total": {
-     "PAXE": 11,
-     "ACD + CUDS": 39,
-     "NOX": 13,
-     "PDR": 10,
-     "PE": 6,
-     "TPNP": 6,
-     "FOA": 5,
-     "VA": 4,
-     "IA": 3,
-     "RA": 1,
-     "VDA": 1
-    }
-   }
-  },
-  "Allariz": {
-   "fecha": "20-12-2026",
-   "pleno": 13,
-   "nota": "Resultado oficial 20-12-2026: PFES + PAXE 44 % y concejales por fuerza según el pleno. Resto de porcentajes: estimación propia.",
-   "partidos": [
-    {
-     "nombre": "PFES + PAXE",
-     "color": "#c0392b",
-     "voto": 44,
-     "concejales": 7,
-     "real": true,
-     "horquilla": 3.0
-    },
-    {
-     "nombre": "BN",
-     "color": "#5b8dd9",
-     "voto": 37.3,
-     "concejales": 4,
-     "horquilla": 3.0
-    },
-    {
-     "nombre": "FC",
-     "color": "#e0a800",
-     "voto": 9.3,
-     "concejales": 1,
-     "horquilla": 3.0
-    },
-    {
-     "nombre": "IA",
-     "color": "#c0392b",
-     "voto": 9.3,
-     "concejales": 1,
-     "horquilla": 3.0
-    }
-   ]
-  },
-  "Arévalo": {
-   "fecha": "22-12-2026",
-   "pleno": 11,
-   "oficial": true,
-   "fuente": "Encuesta de Civoria enviada por Bomboclat",
-   "remitente": "Bomboclat",
-   "nota": "Encuesta oficial de Civoria (intención de voto por grupos) enviada por Bomboclat el 22-12-2026 y validada automáticamente.",
-   "partidos": [
-    {
-     "nombre": "PAXE",
-     "color": "#7fb800",
-     "voto": 20,
-     "concejales": 2,
-     "concejales_min": 2,
-     "concejales_max": 3,
-     "real": true,
-     "horquilla": 0
-    },
-    {
-     "nombre": "PA",
-     "color": "#5b8dd9",
-     "voto": 32,
-     "concejales": 4,
-     "concejales_min": 4,
-     "concejales_max": 5,
-     "real": true,
-     "horquilla": 0
-    },
-    {
-     "nombre": "MIO",
-     "color": "#c0392b",
-     "voto": 14,
-     "concejales": 2,
-     "concejales_min": 1,
-     "concejales_max": 2,
-     "real": true,
-     "horquilla": 0
-    },
-    {
-     "nombre": "PLEE",
-     "color": "#e0a800",
-     "voto": 14,
-     "concejales": 2,
-     "concejales_min": 1,
-     "concejales_max": 2,
-     "real": true,
-     "horquilla": 0
-    },
-    {
-     "nombre": "VA",
-     "color": "#9333ea",
-     "voto": 9,
-     "concejales": 0,
-     "concejales_min": 0,
-     "concejales_max": 1,
-     "real": true,
-     "horquilla": 0
-    },
-    {
-     "nombre": "IA",
-     "color": "#65a30d",
-     "voto": 6,
-     "concejales": 0,
-     "concejales_min": 0,
-     "concejales_max": 1,
-     "real": true,
-     "horquilla": 0
-    },
-    {
-     "nombre": "VDA",
-     "color": "#0e7c86",
-     "voto": 2,
-     "concejales": 0,
-     "real": true,
-     "horquilla": 0
-    },
-    {
-     "nombre": "RA",
-     "color": "#14b8a6",
-     "voto": 2,
-     "concejales": 0,
-     "real": true,
-     "horquilla": 0
-    }
-   ],
-   "grupos": {
-    "Jóvenes": {
-     "PAXE": 31,
-     "PA": 11,
-     "MIO": 22,
-     "PLEE": 21,
-     "VA": 7,
-     "IA": 2,
-     "VDA": 4,
-     "RA": 1
-    },
-    "Familias": {
-     "PAXE": 17,
-     "PA": 37,
-     "MIO": 13,
-     "PLEE": 11,
-     "VA": 12,
-     "IA": 6,
-     "VDA": 3,
-     "RA": 1
-    },
-    "Mayores": {
-     "PAXE": 15,
-     "PA": 43,
-     "MIO": 11,
-     "PLEE": 12,
-     "VA": 8,
-     "IA": 7,
-     "VDA": 1,
-     "RA": 3
-    },
-    "Comercio": {
-     "PAXE": 20,
-     "PA": 33,
-     "MIO": 13,
-     "PLEE": 15,
-     "VA": 4,
-     "IA": 10,
-     "VDA": 1,
-     "RA": 3
-    },
-    "Total": {
-     "PAXE": 20,
-     "PA": 32,
-     "MIO": 14,
-     "PLEE": 14,
-     "VA": 9,
-     "IA": 6,
-     "VDA": 2,
-     "RA": 2
-    }
-   }
-  },
-  "Santa María del Tiétar": {
-   "fecha": "23-12-2026",
-   "pleno": 7,
-   "oficial": true,
-   "fuente": "Encuesta de Civoria enviada por Jorgeitor",
-   "remitente": "Jorgeitor",
-   "nota": "Encuesta oficial de Civoria (intención de voto por grupos) enviada por Jorgeitor el 23-12-2026 y validada automáticamente.",
-   "partidos": [
-    {
-     "nombre": "PAXE",
-     "color": "#7fb800",
-     "voto": 58,
-     "concejales": 5,
-     "real": true,
-     "horquilla": 0
-    },
-    {
-     "nombre": "VSM",
-     "color": "#5b8dd9",
-     "voto": 17,
-     "concejales": 1,
-     "real": true,
-     "horquilla": 0
-    },
-    {
-     "nombre": "ISM",
-     "color": "#c0392b",
-     "voto": 14,
-     "concejales": 1,
-     "real": true,
-     "horquilla": 0
-    },
-    {
-     "nombre": "VDSM",
-     "color": "#e0a800",
-     "voto": 7,
-     "concejales": 0,
-     "real": true,
-     "horquilla": 0
-    },
-    {
-     "nombre": "RSM",
-     "color": "#9333ea",
-     "voto": 4,
-     "concejales": 0,
-     "real": true,
-     "horquilla": 0
-    }
-   ],
-   "grupos": {
-    "Jóvenes": {
-     "PAXE": 61,
-     "VSM": 13,
-     "ISM": 8,
-     "VDSM": 14,
-     "RSM": 3
-    },
-    "Familias": {
-     "PAXE": 58,
-     "VSM": 21,
-     "ISM": 11,
-     "VDSM": 7,
-     "RSM": 3
-    },
-    "Mayores": {
-     "PAXE": 55,
-     "VSM": 20,
-     "ISM": 15,
-     "VDSM": 3,
-     "RSM": 6
-    },
-    "Comercio": {
-     "PAXE": 56,
-     "VSM": 10,
-     "ISM": 26,
-     "VDSM": 2,
-     "RSM": 5
-    },
-    "Total": {
-     "PAXE": 58,
-     "VSM": 17,
-     "ISM": 14,
-     "VDSM": 7,
-     "RSM": 4
-    }
-   }
-  }
- },
- "historial_encuestas": {
-  "Fontiveros": [
-   {
-    "fecha": "22-12-2026",
-    "remitente": "amsalejandro27",
-    "pleno": 7,
-    "partidos": [
-     {
-      "nombre": "PAXE",
-      "color": "#7fb800",
-      "voto": 54,
-      "concejales": 5,
-      "real": true,
-      "horquilla": 0
-     },
-     {
-      "nombre": "VF",
-      "color": "#5b8dd9",
-      "voto": 17,
-      "concejales": 1,
-      "real": true,
-      "horquilla": 0
-     },
-     {
-      "nombre": "IF",
-      "color": "#c0392b",
-      "voto": 15,
-      "concejales": 1,
-      "real": true,
-      "horquilla": 0
-     },
-     {
-      "nombre": "RF",
-      "color": "#9333ea",
-      "voto": 7,
-      "concejales": 0,
-      "real": true,
-      "horquilla": 0
-     },
-     {
-      "nombre": "VDF",
-      "color": "#65a30d",
-      "voto": 7,
-      "concejales": 0,
-      "real": true,
-      "horquilla": 0
-     }
-    ],
-    "grupos": {
-     "Jóvenes": {
-      "PAXE": 56,
-      "VF": 15,
-      "IF": 10,
-      "RF": 6,
-      "VDF": 13
-     },
-     "Familias": {
-      "PAXE": 57,
-      "VF": 19,
-      "IF": 10,
-      "RF": 6,
-      "VDF": 8
-     },
-     "Mayores": {
-      "PAXE": 53,
-      "VF": 20,
-      "IF": 15,
-      "RF": 9,
-      "VDF": 3
-     },
-     "Comercio": {
-      "PAXE": 50,
-      "VF": 12,
-      "IF": 28,
-      "RF": 8,
-      "VDF": 2
-     },
-     "Total": {
-      "PAXE": 54,
-      "VF": 17,
-      "IF": 15,
-      "RF": 7,
-      "VDF": 7
-     }
-    }
-   },
-   {
-    "fecha": "23-12-2026",
-    "remitente": "amsalejandro27",
-    "pleno": 7,
-    "partidos": [
-     {
-      "nombre": "PAXE",
-      "color": "#7fb800",
-      "voto": 58,
-      "concejales": 5,
-      "real": true,
-      "horquilla": 0
-     },
-     {
-      "nombre": "VF",
-      "color": "#5b8dd9",
-      "voto": 18,
-      "concejales": 1,
-      "real": true,
-      "horquilla": 0
-     },
-     {
-      "nombre": "IF",
-      "color": "#c0392b",
-      "voto": 15,
-      "concejales": 1,
-      "real": true,
-      "horquilla": 0
-     },
-     {
-      "nombre": "RF",
-      "color": "#9333ea",
-      "voto": 6,
-      "concejales": 0,
-      "real": true,
-      "horquilla": 0
-     },
-     {
-      "nombre": "VDF",
-      "color": "#65a30d",
-      "voto": 8,
-      "concejales": 0,
-      "real": true,
-      "horquilla": 0
-     }
-    ],
-    "grupos": {
-     "Jóvenes": {
-      "PAXE": 55,
-      "VF": 17,
-      "IF": 10,
-      "RF": 5,
-      "VDF": 14
-     },
-     "Familias": {
-      "PAXE": 59,
-      "VF": 20,
-      "IF": 12,
-      "RF": 4,
-      "VDF": 5
-     },
-     "Mayores": {
-      "PAXE": 57,
-      "VF": 19,
-      "IF": 15,
-      "RF": 7,
-      "VDF": 3
-     },
-     "Comercio": {
-      "PAXE": 52,
-      "VF": 13,
-      "IF": 24,
-      "RF": 10,
-      "VDF": 2
-     },
-     "Total": {
-      "PAXE": 58,
-      "VF": 18,
-      "IF": 15,
-      "RF": 6,
-      "VDF": 8
-     }
-    }
-   },
-   {
-    "fecha": "24-12-2026",
-    "remitente": "amsalejandro27",
-    "pleno": 7,
-    "partidos": [
-     {
-      "nombre": "PAXE",
-      "color": "#7fb800",
-      "voto": 57,
-      "concejales": 5,
-      "real": true,
-      "horquilla": 0
-     },
-     {
-      "nombre": "VF",
-      "color": "#5b8dd9",
-      "voto": 17,
-      "concejales": 1,
-      "real": true,
-      "horquilla": 0
-     },
-     {
-      "nombre": "IF",
-      "color": "#c0392b",
-      "voto": 14,
-      "concejales": 1,
-      "real": true,
-      "horquilla": 0
-     },
-     {
-      "nombre": "RF",
-      "color": "#9333ea",
-      "voto": 7,
-      "concejales": 0,
-      "real": true,
-      "horquilla": 0
-     },
-     {
-      "nombre": "VDF",
-      "color": "#65a30d",
-      "voto": 6,
-      "concejales": 0,
-      "real": true,
-      "horquilla": 0
-     }
-    ],
-    "grupos": {
-     "Jóvenes": {
-      "PAXE": 60,
-      "VF": 15,
-      "IF": 9,
-      "RF": 6,
-      "VDF": 11
-     },
-     "Familias": {
-      "PAXE": 59,
-      "VF": 19,
-      "IF": 10,
-      "RF": 6,
-      "VDF": 7
-     },
-     "Mayores": {
-      "PAXE": 56,
-      "VF": 19,
-      "IF": 15,
-      "RF": 7,
-      "VDF": 2
-     },
-     "Comercio": {
-      "PAXE": 53,
-      "VF": 12,
-      "IF": 23,
-      "RF": 8,
-      "VDF": 3
-     },
-     "Total": {
-      "PAXE": 57,
-      "VF": 17,
-      "IF": 14,
-      "RF": 7,
-      "VDF": 6
-     }
-    }
-   }
   ],
-  "Ávila": [
-   {
-    "fecha": "22-12-2026",
-    "remitente": "DVargasss",
-    "pleno": 25,
-    "partidos": [
-     {
-      "nombre": "PAXE",
-      "color": "#7fb800",
-      "voto": 11,
-      "concejales": 3,
-      "concejales_min": 2,
-      "concejales_max": 4,
-      "real": true,
-      "horquilla": 0
-     },
-     {
-      "nombre": "ACD + CUDS",
-      "color": "#5b8dd9",
-      "voto": 39,
-      "concejales": 12,
-      "concejales_min": 11,
-      "concejales_max": 14,
-      "real": true,
-      "horquilla": 0
-     },
-     {
-      "nombre": "NOX",
-      "color": "#c0392b",
-      "voto": 13,
-      "concejales": 4,
-      "concejales_min": 3,
-      "concejales_max": 5,
-      "real": true,
-      "horquilla": 0
-     },
-     {
-      "nombre": "PDR",
-      "color": "#0e7c86",
-      "voto": 10,
-      "concejales": 3,
-      "concejales_min": 2,
-      "concejales_max": 4,
-      "real": true,
-      "horquilla": 0
-     },
-     {
-      "nombre": "PE",
-      "color": "#65a30d",
-      "voto": 6,
-      "concejales": 1,
-      "concejales_min": 0,
-      "concejales_max": 2,
-      "real": true,
-      "horquilla": 0
-     },
-     {
-      "nombre": "TPNP",
-      "color": "#14b8a6",
-      "voto": 6,
-      "concejales": 1,
-      "concejales_min": 0,
-      "concejales_max": 2,
-      "real": true,
-      "horquilla": 0
-     },
-     {
-      "nombre": "FOA",
-      "color": "#9333ea",
-      "voto": 5,
-      "concejales": 1,
-      "concejales_min": 0,
-      "concejales_max": 2,
-      "real": true,
-      "horquilla": 0
-     },
-     {
-      "nombre": "VA",
-      "color": "#5b8dd9",
-      "voto": 4,
-      "concejales": 1,
-      "concejales_min": 0,
-      "concejales_max": 2,
-      "real": true,
-      "horquilla": 0
-     },
-     {
-      "nombre": "IA",
-      "color": "#c0392b",
-      "voto": 3,
-      "concejales": 0,
-      "concejales_min": 0,
-      "concejales_max": 1,
-      "real": true,
-      "horquilla": 0
-     },
-     {
-      "nombre": "RA",
-      "color": "#d97706",
-      "voto": 1,
-      "concejales": 0,
-      "real": true,
-      "horquilla": 0
-     },
-     {
-      "nombre": "VDA",
-      "color": "#db2777",
-      "voto": 1,
-      "concejales": 0,
-      "real": true,
-      "horquilla": 0
-     }
-    ],
-    "grupos": {
-     "Jóvenes": {
-      "PAXE": 12,
-      "ACD + CUDS": 38,
-      "NOX": 12,
-      "PDR": 11,
-      "PE": 5,
-      "TPNP": 6,
-      "FOA": 6,
-      "VA": 4,
-      "IA": 2,
-      "RA": 1,
-      "VDA": 3
-     },
-     "Familias": {
-      "PAXE": 9,
-      "ACD + CUDS": 42,
-      "NOX": 13,
-      "PDR": 9,
-      "PE": 5,
-      "TPNP": 6,
-      "FOA": 7,
-      "VA": 5,
-      "IA": 2,
-      "RA": 1,
-      "VDA": 2
-     },
-     "Mayores": {
-      "PAXE": 11,
-      "ACD + CUDS": 42,
-      "NOX": 12,
-      "PDR": 8,
-      "PE": 6,
-      "TPNP": 4,
-      "FOA": 4,
-      "VA": 4,
-      "IA": 3,
-      "RA": 2,
-      "VDA": 0
-     },
-     "Comercio": {
-      "PAXE": 13,
-      "ACD + CUDS": 32,
-      "NOX": 15,
-      "PDR": 12,
-      "PE": 6,
-      "TPNP": 6,
-      "FOA": 5,
-      "VA": 2,
-      "IA": 5,
-      "RA": 1,
-      "VDA": 1
-     },
-     "Total": {
-      "PAXE": 11,
-      "ACD + CUDS": 39,
-      "NOX": 13,
-      "PDR": 10,
-      "PE": 6,
-      "TPNP": 6,
-      "FOA": 5,
-      "VA": 4,
-      "IA": 3,
-      "RA": 1,
-      "VDA": 1
-     }
+  "noticias": [
+    {
+      "fecha": "2026-12-14",
+      "texto": "amsalejandro27 funda el PAXE en Civoria con un ideario claro: centro conservador, municipalista, y tres pilares —vivienda, transporte y mundo rural— bajo el lema «Ávila, en el mapa».",
+      "titulo": "Nace el Partido Abulense por España"
+    },
+    {
+      "fecha": "2026-12-20",
+      "texto": "El partido entra en el ranking nacional en el puesto 2266.º, con dos alcaldías en la provincia de Ávila y presencia en cuatro municipios. Esto acaba de empezar.",
+      "titulo": "Primera semana: 2266.º del ranking"
     }
-   }
   ],
-  "Arévalo": [
-   {
-    "fecha": "22-12-2026",
-    "remitente": "Bomboclat",
-    "pleno": 11,
-    "partidos": [
-     {
-      "nombre": "PAXE",
-      "color": "#7fb800",
-      "voto": 20,
-      "concejales": 2,
-      "concejales_min": 2,
-      "concejales_max": 3,
-      "real": true,
-      "horquilla": 0
-     },
-     {
-      "nombre": "PA",
-      "color": "#5b8dd9",
-      "voto": 32,
-      "concejales": 4,
-      "concejales_min": 4,
-      "concejales_max": 5,
-      "real": true,
-      "horquilla": 0
-     },
-     {
-      "nombre": "MIO",
-      "color": "#c0392b",
-      "voto": 14,
-      "concejales": 2,
-      "concejales_min": 1,
-      "concejales_max": 2,
-      "real": true,
-      "horquilla": 0
-     },
-     {
-      "nombre": "PLEE",
-      "color": "#e0a800",
-      "voto": 14,
-      "concejales": 2,
-      "concejales_min": 1,
-      "concejales_max": 2,
-      "real": true,
-      "horquilla": 0
-     },
-     {
-      "nombre": "VA",
-      "color": "#9333ea",
-      "voto": 9,
-      "concejales": 0,
-      "concejales_min": 0,
-      "concejales_max": 1,
-      "real": true,
-      "horquilla": 0
-     },
-     {
-      "nombre": "IA",
-      "color": "#65a30d",
-      "voto": 6,
-      "concejales": 0,
-      "concejales_min": 0,
-      "concejales_max": 1,
-      "real": true,
-      "horquilla": 0
-     },
-     {
-      "nombre": "VDA",
-      "color": "#0e7c86",
-      "voto": 2,
-      "concejales": 0,
-      "real": true,
-      "horquilla": 0
-     },
-     {
-      "nombre": "RA",
-      "color": "#14b8a6",
-      "voto": 2,
-      "concejales": 0,
-      "real": true,
-      "horquilla": 0
-     }
-    ],
-    "grupos": {
-     "Jóvenes": {
-      "PAXE": 31,
-      "PA": 11,
-      "MIO": 22,
-      "PLEE": 21,
-      "VA": 7,
-      "IA": 2,
-      "VDA": 4,
-      "RA": 1
-     },
-     "Familias": {
-      "PAXE": 17,
-      "PA": 37,
-      "MIO": 13,
-      "PLEE": 11,
-      "VA": 12,
-      "IA": 6,
-      "VDA": 3,
-      "RA": 1
-     },
-     "Mayores": {
-      "PAXE": 15,
-      "PA": 43,
-      "MIO": 11,
-      "PLEE": 12,
-      "VA": 8,
-      "IA": 7,
-      "VDA": 1,
-      "RA": 3
-     },
-     "Comercio": {
-      "PAXE": 20,
-      "PA": 33,
-      "MIO": 13,
-      "PLEE": 15,
-      "VA": 4,
-      "IA": 10,
-      "VDA": 1,
-      "RA": 3
-     },
-     "Total": {
-      "PAXE": 20,
-      "PA": 32,
-      "MIO": 14,
-      "PLEE": 14,
-      "VA": 9,
-      "IA": 6,
-      "VDA": 2,
-      "RA": 2
-     }
+  "fuerzas": {
+    "Fontiveros": {
+      "fecha": "20-12-2026",
+      "pleno": 7,
+      "nota": "Resultado oficial 20-12-2026: PAXE 51 % y 4 de 7 concejales, mayoría absoluta. Resto de porcentajes: estimación propia.",
+      "partidos": [
+        {
+          "nombre": "PAXE",
+          "color": "#7fb800",
+          "voto": 51,
+          "real": true,
+          "concejales": 4
+        },
+        {
+          "nombre": "IF",
+          "color": "#c0392b",
+          "voto": 27,
+          "concejales": 2
+        },
+        {
+          "nombre": "VF",
+          "color": "#5b8dd9",
+          "voto": 22,
+          "concejales": 1
+        }
+      ]
+    },
+    "Mironcillo": {
+      "fecha": "20-12-2026",
+      "pleno": 5,
+      "nota": "Resultado oficial 20-12-2026: PAXE 46 % y concejales por fuerza según el pleno. Resto de porcentajes: estimación propia.",
+      "partidos": [
+        {
+          "nombre": "PAXE",
+          "color": "#7fb800",
+          "voto": 46,
+          "concejales": 3,
+          "real": true
+        },
+        {
+          "nombre": "VM",
+          "color": "#5b8dd9",
+          "voto": 27.0,
+          "concejales": 1
+        },
+        {
+          "nombre": "IM",
+          "color": "#c0392b",
+          "voto": 27.0,
+          "concejales": 1
+        }
+      ]
+    },
+    "Ávila": {
+      "fecha": "20-12-2026",
+      "pleno": 25,
+      "nota": "Resultado oficial 20-12-2026: ACD 46 % y concejales por fuerza según el pleno. Resto de porcentajes: estimación propia.",
+      "partidos": [
+        {
+          "nombre": "ACD",
+          "color": "#2563eb",
+          "voto": 46,
+          "concejales": 14,
+          "real": true
+        },
+        {
+          "nombre": "PDR",
+          "color": "#0e7c86",
+          "voto": 14.7,
+          "concejales": 3
+        },
+        {
+          "nombre": "TPNP",
+          "color": "#14b8a6",
+          "voto": 14.7,
+          "concejales": 3
+        },
+        {
+          "nombre": "PAXE",
+          "color": "#7fb800",
+          "voto": 4.9,
+          "concejales": 1
+        },
+        {
+          "nombre": "PE",
+          "color": "#65a30d",
+          "voto": 4.9,
+          "concejales": 1
+        },
+        {
+          "nombre": "FOA",
+          "color": "#9333ea",
+          "voto": 4.9,
+          "concejales": 1
+        },
+        {
+          "nombre": "VA",
+          "color": "#5b8dd9",
+          "voto": 4.9,
+          "concejales": 1
+        },
+        {
+          "nombre": "IA",
+          "color": "#c0392b",
+          "voto": 4.9,
+          "concejales": 1
+        }
+      ]
+    },
+    "Allariz": {
+      "fecha": "20-12-2026",
+      "pleno": 13,
+      "nota": "Resultado oficial 20-12-2026: PFES + PAXE 44 % y concejales por fuerza según el pleno. Resto de porcentajes: estimación propia.",
+      "partidos": [
+        {
+          "nombre": "PFES + PAXE",
+          "color": "#c0392b",
+          "voto": 44,
+          "concejales": 7,
+          "real": true
+        },
+        {
+          "nombre": "BN",
+          "color": "#5b8dd9",
+          "voto": 37.3,
+          "concejales": 4
+        },
+        {
+          "nombre": "FC",
+          "color": "#e0a800",
+          "voto": 9.3,
+          "concejales": 1
+        },
+        {
+          "nombre": "IA",
+          "color": "#c0392b",
+          "voto": 9.3,
+          "concejales": 1
+        }
+      ]
     }
-   }
+  },
+  "partidos_rivales": [
+    {
+      "siglas": "ACD",
+      "nombre": "Alianza Centro Derecha",
+      "ideologia": "Centroderecha, estatal",
+      "pilares": "Sanidad · Empleo · Vivienda",
+      "fundacion": "08-12-2026",
+      "afiliados": 1,
+      "alcaldias": 1,
+      "oposicion": 0,
+      "parlamentos": 0,
+      "congreso": 0,
+      "ranking": 295,
+      "color": "#2563eb",
+      "fecha": "20-12-2026"
+    },
+    {
+      "siglas": "PFES",
+      "nombre": "Partido Federal Español",
+      "ideologia": "Izquierda progresista, autonomista",
+      "pilares": "Vivienda · Educación · Sanidad",
+      "fundacion": "08-12-2026",
+      "afiliados": 10,
+      "alcaldias": 5,
+      "oposicion": 5,
+      "parlamentos": 0,
+      "congreso": 0,
+      "ranking": 49,
+      "color": "#c0392b",
+      "fecha": "20-12-2026"
+    }
   ],
-  "Santa María del Tiétar": [
-   {
-    "fecha": "23-12-2026",
-    "remitente": "Jorgeitor",
-    "pleno": 7,
-    "partidos": [
-     {
-      "nombre": "PAXE",
-      "color": "#7fb800",
-      "voto": 56,
-      "concejales": 5,
-      "real": true,
-      "horquilla": 0
-     },
-     {
-      "nombre": "VSM",
-      "color": "#5b8dd9",
-      "voto": 18,
-      "concejales": 1,
-      "real": true,
-      "horquilla": 0
-     },
-     {
-      "nombre": "ISM",
-      "color": "#c0392b",
-      "voto": 14,
-      "concejales": 1,
-      "real": true,
-      "horquilla": 0
-     },
-     {
-      "nombre": "VDSM",
-      "color": "#e0a800",
-      "voto": 7,
-      "concejales": 0,
-      "real": true,
-      "horquilla": 0
-     },
-     {
-      "nombre": "RSM",
-      "color": "#9333ea",
-      "voto": 5,
-      "concejales": 0,
-      "real": true,
-      "horquilla": 0
-     }
-    ],
-    "grupos": {
-     "Jóvenes": {
-      "PAXE": 62,
-      "VSM": 15,
-      "ISM": 7,
-      "VDSM": 12,
-      "RSM": 5
-     },
-     "Familias": {
-      "PAXE": 54,
-      "VSM": 22,
-      "ISM": 11,
-      "VDSM": 8,
-      "RSM": 4
-     },
-     "Mayores": {
-      "PAXE": 53,
-      "VSM": 22,
-      "ISM": 17,
-      "VDSM": 3,
-      "RSM": 6
-     },
-     "Comercio": {
-      "PAXE": 55,
-      "VSM": 10,
-      "ISM": 25,
-      "VDSM": 4,
-      "RSM": 6
-     },
-     "Total": {
-      "PAXE": 56,
-      "VSM": 18,
-      "ISM": 14,
-      "VDSM": 7,
-      "RSM": 5
-     }
+  "ranking_vecinos": [
+    {
+      "puesto": 7,
+      "nombre": "PRCE — P.Republicano Comunista Español",
+      "puntos": 80,
+      "alcaldias": 8,
+      "oposicion": 1,
+      "afiliados": 9,
+      "propio": false,
+      "fecha": "22-12-2026"
+    },
+    {
+      "puesto": 8,
+      "nombre": "FNVA — Fuerza Nueva",
+      "puntos": 73,
+      "alcaldias": 16,
+      "oposicion": 33,
+      "afiliados": 50,
+      "propio": false,
+      "fecha": "22-12-2026"
+    },
+    {
+      "puesto": 9,
+      "nombre": "FA — FRENTE ANTIFA",
+      "puntos": 72,
+      "alcaldias": 78,
+      "oposicion": 39,
+      "afiliados": 125,
+      "propio": false,
+      "fecha": "22-12-2026"
+    },
+    {
+      "puesto": 10,
+      "nombre": "PAXE — Partido Abulense por España",
+      "puntos": 61,
+      "alcaldias": 6,
+      "oposicion": 2,
+      "afiliados": 8,
+      "propio": true,
+      "fecha": "22-12-2026"
+    },
+    {
+      "puesto": 11,
+      "nombre": "PSDM — Partido Socialdemócrata",
+      "puntos": 45,
+      "alcaldias": 42,
+      "oposicion": 47,
+      "afiliados": 92,
+      "propio": false,
+      "fecha": "22-12-2026"
+    },
+    {
+      "puesto": 12,
+      "nombre": "STLP — Salamanca Toma la Plaza",
+      "puntos": 44,
+      "alcaldias": 4,
+      "oposicion": 4,
+      "afiliados": 8,
+      "propio": false,
+      "fecha": "22-12-2026"
+    },
+    {
+      "puesto": 13,
+      "nombre": "FST — Frente Socialista Trabajador",
+      "puntos": 42,
+      "alcaldias": 10,
+      "oposicion": 9,
+      "afiliados": 20,
+      "propio": false,
+      "fecha": "22-12-2026"
     }
-   },
-   {
-    "fecha": "23-12-2026",
-    "remitente": "Jorgeitor",
-    "pleno": 7,
-    "partidos": [
-     {
-      "nombre": "PAXE",
-      "color": "#7fb800",
-      "voto": 58,
-      "concejales": 5,
-      "real": true,
-      "horquilla": 0
-     },
-     {
-      "nombre": "VSM",
-      "color": "#5b8dd9",
-      "voto": 17,
-      "concejales": 1,
-      "real": true,
-      "horquilla": 0
-     },
-     {
-      "nombre": "ISM",
-      "color": "#c0392b",
-      "voto": 14,
-      "concejales": 1,
-      "real": true,
-      "horquilla": 0
-     },
-     {
-      "nombre": "VDSM",
-      "color": "#e0a800",
-      "voto": 7,
-      "concejales": 0,
-      "real": true,
-      "horquilla": 0
-     },
-     {
-      "nombre": "RSM",
-      "color": "#9333ea",
-      "voto": 4,
-      "concejales": 0,
-      "real": true,
-      "horquilla": 0
-     }
-    ],
-    "grupos": {
-     "Jóvenes": {
-      "PAXE": 61,
-      "VSM": 13,
-      "ISM": 8,
-      "VDSM": 14,
-      "RSM": 3
-     },
-     "Familias": {
-      "PAXE": 58,
-      "VSM": 21,
-      "ISM": 11,
-      "VDSM": 7,
-      "RSM": 3
-     },
-     "Mayores": {
-      "PAXE": 55,
-      "VSM": 20,
-      "ISM": 15,
-      "VDSM": 3,
-      "RSM": 6
-     },
-     "Comercio": {
-      "PAXE": 56,
-      "VSM": 10,
-      "ISM": 26,
-      "VDSM": 2,
-      "RSM": 5
-     },
-     "Total": {
-      "PAXE": 58,
-      "VSM": 17,
-      "ISM": 14,
-      "VDSM": 7,
-      "RSM": 4
-     }
+  ],
+  "sondeos": {
+    "Fontiveros": {
+      "fecha": "24-12-2026",
+      "pleno": 7,
+      "oficial": true,
+      "fuente": "Encuesta de Civoria enviada por amsalejandro27",
+      "remitente": "amsalejandro27",
+      "nota": "Encuesta oficial de Civoria (intención de voto por grupos) enviada por amsalejandro27 el 24-12-2026 y validada automáticamente.",
+      "partidos": [
+        {
+          "nombre": "PAXE",
+          "color": "#7fb800",
+          "voto": 57,
+          "concejales": 5,
+          "real": true,
+          "horquilla": 0
+        },
+        {
+          "nombre": "VF",
+          "color": "#5b8dd9",
+          "voto": 17,
+          "concejales": 1,
+          "real": true,
+          "horquilla": 0
+        },
+        {
+          "nombre": "IF",
+          "color": "#c0392b",
+          "voto": 14,
+          "concejales": 1,
+          "real": true,
+          "horquilla": 0
+        },
+        {
+          "nombre": "RF",
+          "color": "#9333ea",
+          "voto": 7,
+          "concejales": 0,
+          "real": true,
+          "horquilla": 0
+        },
+        {
+          "nombre": "VDF",
+          "color": "#65a30d",
+          "voto": 6,
+          "concejales": 0,
+          "real": true,
+          "horquilla": 0
+        }
+      ],
+      "grupos": {
+        "Jóvenes": {
+          "PAXE": 60,
+          "VF": 15,
+          "IF": 9,
+          "RF": 6,
+          "VDF": 11
+        },
+        "Familias": {
+          "PAXE": 59,
+          "VF": 19,
+          "IF": 10,
+          "RF": 6,
+          "VDF": 7
+        },
+        "Mayores": {
+          "PAXE": 56,
+          "VF": 19,
+          "IF": 15,
+          "RF": 7,
+          "VDF": 2
+        },
+        "Comercio": {
+          "PAXE": 53,
+          "VF": 12,
+          "IF": 23,
+          "RF": 8,
+          "VDF": 3
+        },
+        "Total": {
+          "PAXE": 57,
+          "VF": 17,
+          "IF": 14,
+          "RF": 7,
+          "VDF": 6
+        }
+      }
+    },
+    "Mironcillo": {
+      "fecha": "20-12-2026",
+      "pleno": 5,
+      "nota": "Resultado oficial 20-12-2026: PAXE 46 % y concejales por fuerza según el pleno. Resto de porcentajes: estimación propia.",
+      "partidos": [
+        {
+          "nombre": "PAXE",
+          "color": "#7fb800",
+          "voto": 46,
+          "concejales": 3,
+          "real": true,
+          "horquilla": 3.0
+        },
+        {
+          "nombre": "VM",
+          "color": "#5b8dd9",
+          "voto": 27.0,
+          "concejales": 1,
+          "horquilla": 3.0
+        },
+        {
+          "nombre": "IM",
+          "color": "#c0392b",
+          "voto": 27.0,
+          "concejales": 1,
+          "horquilla": 3.0
+        }
+      ]
+    },
+    "Ávila": {
+      "fecha": "22-12-2026",
+      "pleno": 25,
+      "oficial": true,
+      "fuente": "Encuesta de Civoria enviada por DVargasss",
+      "remitente": "DVargasss",
+      "nota": "Encuesta oficial de Civoria (intención de voto por grupos) enviada por DVargasss el 22-12-2026 y validada automáticamente.",
+      "partidos": [
+        {
+          "nombre": "PAXE",
+          "color": "#7fb800",
+          "voto": 11,
+          "concejales": 3,
+          "concejales_min": 2,
+          "concejales_max": 4,
+          "real": true,
+          "horquilla": 0
+        },
+        {
+          "nombre": "ACD + CUDS",
+          "color": "#5b8dd9",
+          "voto": 39,
+          "concejales": 12,
+          "concejales_min": 11,
+          "concejales_max": 14,
+          "real": true,
+          "horquilla": 0
+        },
+        {
+          "nombre": "NOX",
+          "color": "#c0392b",
+          "voto": 13,
+          "concejales": 4,
+          "concejales_min": 3,
+          "concejales_max": 5,
+          "real": true,
+          "horquilla": 0
+        },
+        {
+          "nombre": "PDR",
+          "color": "#0e7c86",
+          "voto": 10,
+          "concejales": 3,
+          "concejales_min": 2,
+          "concejales_max": 4,
+          "real": true,
+          "horquilla": 0
+        },
+        {
+          "nombre": "PE",
+          "color": "#65a30d",
+          "voto": 6,
+          "concejales": 1,
+          "concejales_min": 0,
+          "concejales_max": 2,
+          "real": true,
+          "horquilla": 0
+        },
+        {
+          "nombre": "TPNP",
+          "color": "#14b8a6",
+          "voto": 6,
+          "concejales": 1,
+          "concejales_min": 0,
+          "concejales_max": 2,
+          "real": true,
+          "horquilla": 0
+        },
+        {
+          "nombre": "FOA",
+          "color": "#9333ea",
+          "voto": 5,
+          "concejales": 1,
+          "concejales_min": 0,
+          "concejales_max": 2,
+          "real": true,
+          "horquilla": 0
+        },
+        {
+          "nombre": "VA",
+          "color": "#5b8dd9",
+          "voto": 4,
+          "concejales": 1,
+          "concejales_min": 0,
+          "concejales_max": 2,
+          "real": true,
+          "horquilla": 0
+        },
+        {
+          "nombre": "IA",
+          "color": "#c0392b",
+          "voto": 3,
+          "concejales": 0,
+          "concejales_min": 0,
+          "concejales_max": 1,
+          "real": true,
+          "horquilla": 0
+        },
+        {
+          "nombre": "RA",
+          "color": "#d97706",
+          "voto": 1,
+          "concejales": 0,
+          "real": true,
+          "horquilla": 0
+        },
+        {
+          "nombre": "VDA",
+          "color": "#db2777",
+          "voto": 1,
+          "concejales": 0,
+          "real": true,
+          "horquilla": 0
+        }
+      ],
+      "grupos": {
+        "Jóvenes": {
+          "PAXE": 12,
+          "ACD + CUDS": 38,
+          "NOX": 12,
+          "PDR": 11,
+          "PE": 5,
+          "TPNP": 6,
+          "FOA": 6,
+          "VA": 4,
+          "IA": 2,
+          "RA": 1,
+          "VDA": 3
+        },
+        "Familias": {
+          "PAXE": 9,
+          "ACD + CUDS": 42,
+          "NOX": 13,
+          "PDR": 9,
+          "PE": 5,
+          "TPNP": 6,
+          "FOA": 7,
+          "VA": 5,
+          "IA": 2,
+          "RA": 1,
+          "VDA": 2
+        },
+        "Mayores": {
+          "PAXE": 11,
+          "ACD + CUDS": 42,
+          "NOX": 12,
+          "PDR": 8,
+          "PE": 6,
+          "TPNP": 4,
+          "FOA": 4,
+          "VA": 4,
+          "IA": 3,
+          "RA": 2,
+          "VDA": 0
+        },
+        "Comercio": {
+          "PAXE": 13,
+          "ACD + CUDS": 32,
+          "NOX": 15,
+          "PDR": 12,
+          "PE": 6,
+          "TPNP": 6,
+          "FOA": 5,
+          "VA": 2,
+          "IA": 5,
+          "RA": 1,
+          "VDA": 1
+        },
+        "Total": {
+          "PAXE": 11,
+          "ACD + CUDS": 39,
+          "NOX": 13,
+          "PDR": 10,
+          "PE": 6,
+          "TPNP": 6,
+          "FOA": 5,
+          "VA": 4,
+          "IA": 3,
+          "RA": 1,
+          "VDA": 1
+        }
+      }
+    },
+    "Allariz": {
+      "fecha": "20-12-2026",
+      "pleno": 13,
+      "nota": "Resultado oficial 20-12-2026: PFES + PAXE 44 % y concejales por fuerza según el pleno. Resto de porcentajes: estimación propia.",
+      "partidos": [
+        {
+          "nombre": "PFES + PAXE",
+          "color": "#c0392b",
+          "voto": 44,
+          "concejales": 7,
+          "real": true,
+          "horquilla": 3.0
+        },
+        {
+          "nombre": "BN",
+          "color": "#5b8dd9",
+          "voto": 37.3,
+          "concejales": 4,
+          "horquilla": 3.0
+        },
+        {
+          "nombre": "FC",
+          "color": "#e0a800",
+          "voto": 9.3,
+          "concejales": 1,
+          "horquilla": 3.0
+        },
+        {
+          "nombre": "IA",
+          "color": "#c0392b",
+          "voto": 9.3,
+          "concejales": 1,
+          "horquilla": 3.0
+        }
+      ]
+    },
+    "Arévalo": {
+      "fecha": "22-12-2026",
+      "pleno": 11,
+      "oficial": true,
+      "fuente": "Encuesta de Civoria enviada por Bomboclat",
+      "remitente": "Bomboclat",
+      "nota": "Encuesta oficial de Civoria (intención de voto por grupos) enviada por Bomboclat el 22-12-2026 y validada automáticamente.",
+      "partidos": [
+        {
+          "nombre": "PAXE",
+          "color": "#7fb800",
+          "voto": 20,
+          "concejales": 2,
+          "concejales_min": 2,
+          "concejales_max": 3,
+          "real": true,
+          "horquilla": 0
+        },
+        {
+          "nombre": "PA",
+          "color": "#5b8dd9",
+          "voto": 32,
+          "concejales": 4,
+          "concejales_min": 4,
+          "concejales_max": 5,
+          "real": true,
+          "horquilla": 0
+        },
+        {
+          "nombre": "MIO",
+          "color": "#c0392b",
+          "voto": 14,
+          "concejales": 2,
+          "concejales_min": 1,
+          "concejales_max": 2,
+          "real": true,
+          "horquilla": 0
+        },
+        {
+          "nombre": "PLEE",
+          "color": "#e0a800",
+          "voto": 14,
+          "concejales": 2,
+          "concejales_min": 1,
+          "concejales_max": 2,
+          "real": true,
+          "horquilla": 0
+        },
+        {
+          "nombre": "VA",
+          "color": "#9333ea",
+          "voto": 9,
+          "concejales": 0,
+          "concejales_min": 0,
+          "concejales_max": 1,
+          "real": true,
+          "horquilla": 0
+        },
+        {
+          "nombre": "IA",
+          "color": "#65a30d",
+          "voto": 6,
+          "concejales": 0,
+          "concejales_min": 0,
+          "concejales_max": 1,
+          "real": true,
+          "horquilla": 0
+        },
+        {
+          "nombre": "VDA",
+          "color": "#0e7c86",
+          "voto": 2,
+          "concejales": 0,
+          "real": true,
+          "horquilla": 0
+        },
+        {
+          "nombre": "RA",
+          "color": "#14b8a6",
+          "voto": 2,
+          "concejales": 0,
+          "real": true,
+          "horquilla": 0
+        }
+      ],
+      "grupos": {
+        "Jóvenes": {
+          "PAXE": 31,
+          "PA": 11,
+          "MIO": 22,
+          "PLEE": 21,
+          "VA": 7,
+          "IA": 2,
+          "VDA": 4,
+          "RA": 1
+        },
+        "Familias": {
+          "PAXE": 17,
+          "PA": 37,
+          "MIO": 13,
+          "PLEE": 11,
+          "VA": 12,
+          "IA": 6,
+          "VDA": 3,
+          "RA": 1
+        },
+        "Mayores": {
+          "PAXE": 15,
+          "PA": 43,
+          "MIO": 11,
+          "PLEE": 12,
+          "VA": 8,
+          "IA": 7,
+          "VDA": 1,
+          "RA": 3
+        },
+        "Comercio": {
+          "PAXE": 20,
+          "PA": 33,
+          "MIO": 13,
+          "PLEE": 15,
+          "VA": 4,
+          "IA": 10,
+          "VDA": 1,
+          "RA": 3
+        },
+        "Total": {
+          "PAXE": 20,
+          "PA": 32,
+          "MIO": 14,
+          "PLEE": 14,
+          "VA": 9,
+          "IA": 6,
+          "VDA": 2,
+          "RA": 2
+        }
+      }
+    },
+    "Santa María del Tiétar": {
+      "fecha": "23-12-2026",
+      "pleno": 7,
+      "oficial": true,
+      "fuente": "Encuesta de Civoria enviada por Jorgeitor",
+      "remitente": "Jorgeitor",
+      "nota": "Encuesta oficial de Civoria (intención de voto por grupos) enviada por Jorgeitor el 23-12-2026 y validada automáticamente.",
+      "partidos": [
+        {
+          "nombre": "PAXE",
+          "color": "#7fb800",
+          "voto": 58,
+          "concejales": 5,
+          "real": true,
+          "horquilla": 0
+        },
+        {
+          "nombre": "VSM",
+          "color": "#5b8dd9",
+          "voto": 17,
+          "concejales": 1,
+          "real": true,
+          "horquilla": 0
+        },
+        {
+          "nombre": "ISM",
+          "color": "#c0392b",
+          "voto": 14,
+          "concejales": 1,
+          "real": true,
+          "horquilla": 0
+        },
+        {
+          "nombre": "VDSM",
+          "color": "#e0a800",
+          "voto": 7,
+          "concejales": 0,
+          "real": true,
+          "horquilla": 0
+        },
+        {
+          "nombre": "RSM",
+          "color": "#9333ea",
+          "voto": 4,
+          "concejales": 0,
+          "real": true,
+          "horquilla": 0
+        }
+      ],
+      "grupos": {
+        "Jóvenes": {
+          "PAXE": 61,
+          "VSM": 13,
+          "ISM": 8,
+          "VDSM": 14,
+          "RSM": 3
+        },
+        "Familias": {
+          "PAXE": 58,
+          "VSM": 21,
+          "ISM": 11,
+          "VDSM": 7,
+          "RSM": 3
+        },
+        "Mayores": {
+          "PAXE": 55,
+          "VSM": 20,
+          "ISM": 15,
+          "VDSM": 3,
+          "RSM": 6
+        },
+        "Comercio": {
+          "PAXE": 56,
+          "VSM": 10,
+          "ISM": 26,
+          "VDSM": 2,
+          "RSM": 5
+        },
+        "Total": {
+          "PAXE": 58,
+          "VSM": 17,
+          "ISM": 14,
+          "VDSM": 7,
+          "RSM": 4
+        }
+      }
     }
-   }
+  },
+  "historial_encuestas": {
+    "Fontiveros": [
+      {
+        "fecha": "22-12-2026",
+        "remitente": "amsalejandro27",
+        "pleno": 7,
+        "partidos": [
+          {
+            "nombre": "PAXE",
+            "color": "#7fb800",
+            "voto": 54,
+            "concejales": 5,
+            "real": true,
+            "horquilla": 0
+          },
+          {
+            "nombre": "VF",
+            "color": "#5b8dd9",
+            "voto": 17,
+            "concejales": 1,
+            "real": true,
+            "horquilla": 0
+          },
+          {
+            "nombre": "IF",
+            "color": "#c0392b",
+            "voto": 15,
+            "concejales": 1,
+            "real": true,
+            "horquilla": 0
+          },
+          {
+            "nombre": "RF",
+            "color": "#9333ea",
+            "voto": 7,
+            "concejales": 0,
+            "real": true,
+            "horquilla": 0
+          },
+          {
+            "nombre": "VDF",
+            "color": "#65a30d",
+            "voto": 7,
+            "concejales": 0,
+            "real": true,
+            "horquilla": 0
+          }
+        ],
+        "grupos": {
+          "Jóvenes": {
+            "PAXE": 56,
+            "VF": 15,
+            "IF": 10,
+            "RF": 6,
+            "VDF": 13
+          },
+          "Familias": {
+            "PAXE": 57,
+            "VF": 19,
+            "IF": 10,
+            "RF": 6,
+            "VDF": 8
+          },
+          "Mayores": {
+            "PAXE": 53,
+            "VF": 20,
+            "IF": 15,
+            "RF": 9,
+            "VDF": 3
+          },
+          "Comercio": {
+            "PAXE": 50,
+            "VF": 12,
+            "IF": 28,
+            "RF": 8,
+            "VDF": 2
+          },
+          "Total": {
+            "PAXE": 54,
+            "VF": 17,
+            "IF": 15,
+            "RF": 7,
+            "VDF": 7
+          }
+        }
+      },
+      {
+        "fecha": "23-12-2026",
+        "remitente": "amsalejandro27",
+        "pleno": 7,
+        "partidos": [
+          {
+            "nombre": "PAXE",
+            "color": "#7fb800",
+            "voto": 58,
+            "concejales": 5,
+            "real": true,
+            "horquilla": 0
+          },
+          {
+            "nombre": "VF",
+            "color": "#5b8dd9",
+            "voto": 18,
+            "concejales": 1,
+            "real": true,
+            "horquilla": 0
+          },
+          {
+            "nombre": "IF",
+            "color": "#c0392b",
+            "voto": 15,
+            "concejales": 1,
+            "real": true,
+            "horquilla": 0
+          },
+          {
+            "nombre": "RF",
+            "color": "#9333ea",
+            "voto": 6,
+            "concejales": 0,
+            "real": true,
+            "horquilla": 0
+          },
+          {
+            "nombre": "VDF",
+            "color": "#65a30d",
+            "voto": 8,
+            "concejales": 0,
+            "real": true,
+            "horquilla": 0
+          }
+        ],
+        "grupos": {
+          "Jóvenes": {
+            "PAXE": 55,
+            "VF": 17,
+            "IF": 10,
+            "RF": 5,
+            "VDF": 14
+          },
+          "Familias": {
+            "PAXE": 59,
+            "VF": 20,
+            "IF": 12,
+            "RF": 4,
+            "VDF": 5
+          },
+          "Mayores": {
+            "PAXE": 57,
+            "VF": 19,
+            "IF": 15,
+            "RF": 7,
+            "VDF": 3
+          },
+          "Comercio": {
+            "PAXE": 52,
+            "VF": 13,
+            "IF": 24,
+            "RF": 10,
+            "VDF": 2
+          },
+          "Total": {
+            "PAXE": 58,
+            "VF": 18,
+            "IF": 15,
+            "RF": 6,
+            "VDF": 8
+          }
+        }
+      },
+      {
+        "fecha": "24-12-2026",
+        "remitente": "amsalejandro27",
+        "pleno": 7,
+        "partidos": [
+          {
+            "nombre": "PAXE",
+            "color": "#7fb800",
+            "voto": 57,
+            "concejales": 5,
+            "real": true,
+            "horquilla": 0
+          },
+          {
+            "nombre": "VF",
+            "color": "#5b8dd9",
+            "voto": 17,
+            "concejales": 1,
+            "real": true,
+            "horquilla": 0
+          },
+          {
+            "nombre": "IF",
+            "color": "#c0392b",
+            "voto": 14,
+            "concejales": 1,
+            "real": true,
+            "horquilla": 0
+          },
+          {
+            "nombre": "RF",
+            "color": "#9333ea",
+            "voto": 7,
+            "concejales": 0,
+            "real": true,
+            "horquilla": 0
+          },
+          {
+            "nombre": "VDF",
+            "color": "#65a30d",
+            "voto": 6,
+            "concejales": 0,
+            "real": true,
+            "horquilla": 0
+          }
+        ],
+        "grupos": {
+          "Jóvenes": {
+            "PAXE": 60,
+            "VF": 15,
+            "IF": 9,
+            "RF": 6,
+            "VDF": 11
+          },
+          "Familias": {
+            "PAXE": 59,
+            "VF": 19,
+            "IF": 10,
+            "RF": 6,
+            "VDF": 7
+          },
+          "Mayores": {
+            "PAXE": 56,
+            "VF": 19,
+            "IF": 15,
+            "RF": 7,
+            "VDF": 2
+          },
+          "Comercio": {
+            "PAXE": 53,
+            "VF": 12,
+            "IF": 23,
+            "RF": 8,
+            "VDF": 3
+          },
+          "Total": {
+            "PAXE": 57,
+            "VF": 17,
+            "IF": 14,
+            "RF": 7,
+            "VDF": 6
+          }
+        }
+      }
+    ],
+    "Ávila": [
+      {
+        "fecha": "22-12-2026",
+        "remitente": "DVargasss",
+        "pleno": 25,
+        "partidos": [
+          {
+            "nombre": "PAXE",
+            "color": "#7fb800",
+            "voto": 11,
+            "concejales": 3,
+            "concejales_min": 2,
+            "concejales_max": 4,
+            "real": true,
+            "horquilla": 0
+          },
+          {
+            "nombre": "ACD + CUDS",
+            "color": "#5b8dd9",
+            "voto": 39,
+            "concejales": 12,
+            "concejales_min": 11,
+            "concejales_max": 14,
+            "real": true,
+            "horquilla": 0
+          },
+          {
+            "nombre": "NOX",
+            "color": "#c0392b",
+            "voto": 13,
+            "concejales": 4,
+            "concejales_min": 3,
+            "concejales_max": 5,
+            "real": true,
+            "horquilla": 0
+          },
+          {
+            "nombre": "PDR",
+            "color": "#0e7c86",
+            "voto": 10,
+            "concejales": 3,
+            "concejales_min": 2,
+            "concejales_max": 4,
+            "real": true,
+            "horquilla": 0
+          },
+          {
+            "nombre": "PE",
+            "color": "#65a30d",
+            "voto": 6,
+            "concejales": 1,
+            "concejales_min": 0,
+            "concejales_max": 2,
+            "real": true,
+            "horquilla": 0
+          },
+          {
+            "nombre": "TPNP",
+            "color": "#14b8a6",
+            "voto": 6,
+            "concejales": 1,
+            "concejales_min": 0,
+            "concejales_max": 2,
+            "real": true,
+            "horquilla": 0
+          },
+          {
+            "nombre": "FOA",
+            "color": "#9333ea",
+            "voto": 5,
+            "concejales": 1,
+            "concejales_min": 0,
+            "concejales_max": 2,
+            "real": true,
+            "horquilla": 0
+          },
+          {
+            "nombre": "VA",
+            "color": "#5b8dd9",
+            "voto": 4,
+            "concejales": 1,
+            "concejales_min": 0,
+            "concejales_max": 2,
+            "real": true,
+            "horquilla": 0
+          },
+          {
+            "nombre": "IA",
+            "color": "#c0392b",
+            "voto": 3,
+            "concejales": 0,
+            "concejales_min": 0,
+            "concejales_max": 1,
+            "real": true,
+            "horquilla": 0
+          },
+          {
+            "nombre": "RA",
+            "color": "#d97706",
+            "voto": 1,
+            "concejales": 0,
+            "real": true,
+            "horquilla": 0
+          },
+          {
+            "nombre": "VDA",
+            "color": "#db2777",
+            "voto": 1,
+            "concejales": 0,
+            "real": true,
+            "horquilla": 0
+          }
+        ],
+        "grupos": {
+          "Jóvenes": {
+            "PAXE": 12,
+            "ACD + CUDS": 38,
+            "NOX": 12,
+            "PDR": 11,
+            "PE": 5,
+            "TPNP": 6,
+            "FOA": 6,
+            "VA": 4,
+            "IA": 2,
+            "RA": 1,
+            "VDA": 3
+          },
+          "Familias": {
+            "PAXE": 9,
+            "ACD + CUDS": 42,
+            "NOX": 13,
+            "PDR": 9,
+            "PE": 5,
+            "TPNP": 6,
+            "FOA": 7,
+            "VA": 5,
+            "IA": 2,
+            "RA": 1,
+            "VDA": 2
+          },
+          "Mayores": {
+            "PAXE": 11,
+            "ACD + CUDS": 42,
+            "NOX": 12,
+            "PDR": 8,
+            "PE": 6,
+            "TPNP": 4,
+            "FOA": 4,
+            "VA": 4,
+            "IA": 3,
+            "RA": 2,
+            "VDA": 0
+          },
+          "Comercio": {
+            "PAXE": 13,
+            "ACD + CUDS": 32,
+            "NOX": 15,
+            "PDR": 12,
+            "PE": 6,
+            "TPNP": 6,
+            "FOA": 5,
+            "VA": 2,
+            "IA": 5,
+            "RA": 1,
+            "VDA": 1
+          },
+          "Total": {
+            "PAXE": 11,
+            "ACD + CUDS": 39,
+            "NOX": 13,
+            "PDR": 10,
+            "PE": 6,
+            "TPNP": 6,
+            "FOA": 5,
+            "VA": 4,
+            "IA": 3,
+            "RA": 1,
+            "VDA": 1
+          }
+        }
+      }
+    ],
+    "Arévalo": [
+      {
+        "fecha": "22-12-2026",
+        "remitente": "Bomboclat",
+        "pleno": 11,
+        "partidos": [
+          {
+            "nombre": "PAXE",
+            "color": "#7fb800",
+            "voto": 20,
+            "concejales": 2,
+            "concejales_min": 2,
+            "concejales_max": 3,
+            "real": true,
+            "horquilla": 0
+          },
+          {
+            "nombre": "PA",
+            "color": "#5b8dd9",
+            "voto": 32,
+            "concejales": 4,
+            "concejales_min": 4,
+            "concejales_max": 5,
+            "real": true,
+            "horquilla": 0
+          },
+          {
+            "nombre": "MIO",
+            "color": "#c0392b",
+            "voto": 14,
+            "concejales": 2,
+            "concejales_min": 1,
+            "concejales_max": 2,
+            "real": true,
+            "horquilla": 0
+          },
+          {
+            "nombre": "PLEE",
+            "color": "#e0a800",
+            "voto": 14,
+            "concejales": 2,
+            "concejales_min": 1,
+            "concejales_max": 2,
+            "real": true,
+            "horquilla": 0
+          },
+          {
+            "nombre": "VA",
+            "color": "#9333ea",
+            "voto": 9,
+            "concejales": 0,
+            "concejales_min": 0,
+            "concejales_max": 1,
+            "real": true,
+            "horquilla": 0
+          },
+          {
+            "nombre": "IA",
+            "color": "#65a30d",
+            "voto": 6,
+            "concejales": 0,
+            "concejales_min": 0,
+            "concejales_max": 1,
+            "real": true,
+            "horquilla": 0
+          },
+          {
+            "nombre": "VDA",
+            "color": "#0e7c86",
+            "voto": 2,
+            "concejales": 0,
+            "real": true,
+            "horquilla": 0
+          },
+          {
+            "nombre": "RA",
+            "color": "#14b8a6",
+            "voto": 2,
+            "concejales": 0,
+            "real": true,
+            "horquilla": 0
+          }
+        ],
+        "grupos": {
+          "Jóvenes": {
+            "PAXE": 31,
+            "PA": 11,
+            "MIO": 22,
+            "PLEE": 21,
+            "VA": 7,
+            "IA": 2,
+            "VDA": 4,
+            "RA": 1
+          },
+          "Familias": {
+            "PAXE": 17,
+            "PA": 37,
+            "MIO": 13,
+            "PLEE": 11,
+            "VA": 12,
+            "IA": 6,
+            "VDA": 3,
+            "RA": 1
+          },
+          "Mayores": {
+            "PAXE": 15,
+            "PA": 43,
+            "MIO": 11,
+            "PLEE": 12,
+            "VA": 8,
+            "IA": 7,
+            "VDA": 1,
+            "RA": 3
+          },
+          "Comercio": {
+            "PAXE": 20,
+            "PA": 33,
+            "MIO": 13,
+            "PLEE": 15,
+            "VA": 4,
+            "IA": 10,
+            "VDA": 1,
+            "RA": 3
+          },
+          "Total": {
+            "PAXE": 20,
+            "PA": 32,
+            "MIO": 14,
+            "PLEE": 14,
+            "VA": 9,
+            "IA": 6,
+            "VDA": 2,
+            "RA": 2
+          }
+        }
+      }
+    ],
+    "Santa María del Tiétar": [
+      {
+        "fecha": "23-12-2026",
+        "remitente": "Jorgeitor",
+        "pleno": 7,
+        "partidos": [
+          {
+            "nombre": "PAXE",
+            "color": "#7fb800",
+            "voto": 56,
+            "concejales": 5,
+            "real": true,
+            "horquilla": 0
+          },
+          {
+            "nombre": "VSM",
+            "color": "#5b8dd9",
+            "voto": 18,
+            "concejales": 1,
+            "real": true,
+            "horquilla": 0
+          },
+          {
+            "nombre": "ISM",
+            "color": "#c0392b",
+            "voto": 14,
+            "concejales": 1,
+            "real": true,
+            "horquilla": 0
+          },
+          {
+            "nombre": "VDSM",
+            "color": "#e0a800",
+            "voto": 7,
+            "concejales": 0,
+            "real": true,
+            "horquilla": 0
+          },
+          {
+            "nombre": "RSM",
+            "color": "#9333ea",
+            "voto": 5,
+            "concejales": 0,
+            "real": true,
+            "horquilla": 0
+          }
+        ],
+        "grupos": {
+          "Jóvenes": {
+            "PAXE": 62,
+            "VSM": 15,
+            "ISM": 7,
+            "VDSM": 12,
+            "RSM": 5
+          },
+          "Familias": {
+            "PAXE": 54,
+            "VSM": 22,
+            "ISM": 11,
+            "VDSM": 8,
+            "RSM": 4
+          },
+          "Mayores": {
+            "PAXE": 53,
+            "VSM": 22,
+            "ISM": 17,
+            "VDSM": 3,
+            "RSM": 6
+          },
+          "Comercio": {
+            "PAXE": 55,
+            "VSM": 10,
+            "ISM": 25,
+            "VDSM": 4,
+            "RSM": 6
+          },
+          "Total": {
+            "PAXE": 56,
+            "VSM": 18,
+            "ISM": 14,
+            "VDSM": 7,
+            "RSM": 5
+          }
+        }
+      },
+      {
+        "fecha": "23-12-2026",
+        "remitente": "Jorgeitor",
+        "pleno": 7,
+        "partidos": [
+          {
+            "nombre": "PAXE",
+            "color": "#7fb800",
+            "voto": 58,
+            "concejales": 5,
+            "real": true,
+            "horquilla": 0
+          },
+          {
+            "nombre": "VSM",
+            "color": "#5b8dd9",
+            "voto": 17,
+            "concejales": 1,
+            "real": true,
+            "horquilla": 0
+          },
+          {
+            "nombre": "ISM",
+            "color": "#c0392b",
+            "voto": 14,
+            "concejales": 1,
+            "real": true,
+            "horquilla": 0
+          },
+          {
+            "nombre": "VDSM",
+            "color": "#e0a800",
+            "voto": 7,
+            "concejales": 0,
+            "real": true,
+            "horquilla": 0
+          },
+          {
+            "nombre": "RSM",
+            "color": "#9333ea",
+            "voto": 4,
+            "concejales": 0,
+            "real": true,
+            "horquilla": 0
+          }
+        ],
+        "grupos": {
+          "Jóvenes": {
+            "PAXE": 61,
+            "VSM": 13,
+            "ISM": 8,
+            "VDSM": 14,
+            "RSM": 3
+          },
+          "Familias": {
+            "PAXE": 58,
+            "VSM": 21,
+            "ISM": 11,
+            "VDSM": 7,
+            "RSM": 3
+          },
+          "Mayores": {
+            "PAXE": 55,
+            "VSM": 20,
+            "ISM": 15,
+            "VDSM": 3,
+            "RSM": 6
+          },
+          "Comercio": {
+            "PAXE": 56,
+            "VSM": 10,
+            "ISM": 26,
+            "VDSM": 2,
+            "RSM": 5
+          },
+          "Total": {
+            "PAXE": 58,
+            "VSM": 17,
+            "ISM": 14,
+            "VDSM": 7,
+            "RSM": 4
+          }
+        }
+      }
+    ]
+  },
+  "autonomicas_cyl_20261223": {
+    "fecha": "2026-12-23",
+    "camara": "Cortes de Castilla y León",
+    "escanos_total": 81,
+    "mayoria_absoluta": 41,
+    "gobierna": "NOX",
+    "candidaturas": 306,
+    "con_representacion": 71,
+    "nota": "Civoria repitió el recuento con los mismos votos porque el primero repartió mal los escaños; este es el resultado que vale. El fichero facilitado por Alejandro recoge Castilla y León; no incluye Galicia.",
+    "resultados": [
+      {
+        "puesto": 1,
+        "partido": "NOX",
+        "voto_pct": 3.0,
+        "procuradores": 6
+      },
+      {
+        "puesto": 2,
+        "partido": "Partido de Centro Democratico",
+        "voto_pct": 1.6,
+        "procuradores": 3
+      },
+      {
+        "puesto": 3,
+        "partido": "Fuerza Nueva",
+        "voto_pct": 1.1,
+        "procuradores": 2
+      },
+      {
+        "puesto": 4,
+        "partido": "Nuestra Tierra - Municipalistas",
+        "voto_pct": 1.0,
+        "procuradores": 2
+      },
+      {
+        "puesto": 5,
+        "partido": "Núcleo conservador leonés",
+        "voto_pct": 0.9,
+        "procuradores": 2
+      },
+      {
+        "puesto": 6,
+        "partido": "Salamanca Toma la Plaza",
+        "voto_pct": 0.8,
+        "procuradores": 1
+      },
+      {
+        "puesto": 7,
+        "partido": "España Rural y Autónoma",
+        "voto_pct": 0.8,
+        "procuradores": 1
+      },
+      {
+        "puesto": 8,
+        "partido": "Gente",
+        "voto_pct": 0.7,
+        "procuradores": 1
+      },
+      {
+        "puesto": 9,
+        "partido": "Partido de Unión y Centro",
+        "voto_pct": 0.7,
+        "procuradores": 1
+      },
+      {
+        "puesto": 10,
+        "partido": "Cives",
+        "voto_pct": 0.7,
+        "procuradores": 1
+      },
+      {
+        "puesto": 11,
+        "partido": "Partido del liberalismo",
+        "voto_pct": 0.7,
+        "procuradores": 1
+      },
+      {
+        "puesto": 12,
+        "partido": "Partido Social Demócrata",
+        "voto_pct": 0.7,
+        "procuradores": 1
+      },
+      {
+        "puesto": 13,
+        "partido": "Real Valladolid C.F.",
+        "voto_pct": 0.6,
+        "procuradores": 1
+      },
+      {
+        "puesto": 14,
+        "partido": "FRENTE ANTIFA",
+        "voto_pct": 0.6,
+        "procuradores": 1
+      },
+      {
+        "puesto": 15,
+        "partido": "Partido Demócrata Reformista",
+        "voto_pct": 0.6,
+        "procuradores": 1
+      },
+      {
+        "puesto": 16,
+        "partido": "Candidatura vecinal",
+        "voto_pct": 0.6,
+        "procuradores": 1
+      },
+      {
+        "puesto": 17,
+        "partido": "Centro Democrático",
+        "voto_pct": 0.6,
+        "procuradores": 1
+      },
+      {
+        "puesto": 18,
+        "partido": "Partido piedralaveño",
+        "voto_pct": 0.6,
+        "procuradores": 1
+      },
+      {
+        "puesto": 19,
+        "partido": "POR Y PARA EL PUEBLO",
+        "voto_pct": 0.6,
+        "procuradores": 1
+      },
+      {
+        "puesto": 20,
+        "partido": "Nueva Unión Ciudadana",
+        "voto_pct": 0.6,
+        "procuradores": 1
+      },
+      {
+        "puesto": 21,
+        "partido": "Juntas Castellanas de Actuación",
+        "voto_pct": 0.5,
+        "procuradores": 1
+      },
+      {
+        "puesto": 22,
+        "partido": "Partido Socialdemócrata Leonés",
+        "voto_pct": 0.5,
+        "procuradores": 1
+      },
+      {
+        "puesto": 23,
+        "partido": "Vanguardia Nacional",
+        "voto_pct": 0.5,
+        "procuradores": 1
+      },
+      {
+        "puesto": 24,
+        "partido": "Adelante el pueblo",
+        "voto_pct": 0.5,
+        "procuradores": 1
+      },
+      {
+        "puesto": 25,
+        "partido": "Buen trabajo",
+        "voto_pct": 0.5,
+        "procuradores": 1
+      },
+      {
+        "puesto": 26,
+        "partido": "Política Lógica",
+        "voto_pct": 0.5,
+        "procuradores": 1
+      },
+      {
+        "puesto": 27,
+        "partido": "Frente Social de Unidad",
+        "voto_pct": 0.5,
+        "procuradores": 1
+      },
+      {
+        "puesto": 28,
+        "partido": "Imperio",
+        "voto_pct": 0.5,
+        "procuradores": 1
+      },
+      {
+        "puesto": 29,
+        "partido": "Movimiento 1901",
+        "voto_pct": 0.5,
+        "procuradores": 1
+      },
+      {
+        "puesto": 30,
+        "partido": "Por el futuro",
+        "voto_pct": 0.5,
+        "procuradores": 1
+      },
+      {
+        "puesto": 31,
+        "partido": "Futuro Popular",
+        "voto_pct": 0.5,
+        "procuradores": 1
+      },
+      {
+        "puesto": 32,
+        "partido": "Patria Viva",
+        "voto_pct": 0.5,
+        "procuradores": 1
+      },
+      {
+        "puesto": 33,
+        "partido": "Fuerza Unida",
+        "voto_pct": 0.5,
+        "procuradores": 1
+      },
+      {
+        "puesto": 34,
+        "partido": "Unión Por el Progreso",
+        "voto_pct": 0.5,
+        "procuradores": 1
+      },
+      {
+        "puesto": 35,
+        "partido": "Partido Peculiar",
+        "voto_pct": 0.5,
+        "procuradores": 1
+      },
+      {
+        "puesto": 36,
+        "partido": "Zamora sí",
+        "voto_pct": 0.5,
+        "procuradores": 1
+      },
+      {
+        "puesto": 37,
+        "partido": "Unión balmorista",
+        "voto_pct": 0.5,
+        "procuradores": 1
+      },
+      {
+        "puesto": 38,
+        "partido": "Unión Democratica Española",
+        "voto_pct": 0.5,
+        "procuradores": 1
+      },
+      {
+        "puesto": 39,
+        "partido": "Alianza del Orden",
+        "voto_pct": 0.5,
+        "procuradores": 1
+      },
+      {
+        "puesto": 40,
+        "partido": "Public Master",
+        "voto_pct": 0.5,
+        "procuradores": 1
+      },
+      {
+        "puesto": 41,
+        "partido": "Alternativa Para España",
+        "voto_pct": 0.5,
+        "procuradores": 1
+      },
+      {
+        "puesto": 42,
+        "partido": "Alianza Liberal",
+        "voto_pct": 0.5,
+        "procuradores": 1
+      },
+      {
+        "puesto": 43,
+        "partido": "Vente España",
+        "voto_pct": 0.5,
+        "procuradores": 1
+      },
+      {
+        "puesto": 44,
+        "partido": "Marca de Buen gobierno Centrista",
+        "voto_pct": 0.5,
+        "procuradores": 1
+      },
+      {
+        "puesto": 45,
+        "partido": "Bienestar, Economía y Unidad",
+        "voto_pct": 0.5,
+        "procuradores": 1
+      },
+      {
+        "puesto": 46,
+        "partido": "Partido Regionalista Leonés",
+        "voto_pct": 0.5,
+        "procuradores": 1
+      },
+      {
+        "puesto": 47,
+        "partido": "Frente Republicano Español",
+        "voto_pct": 0.5,
+        "procuradores": 1
+      },
+      {
+        "puesto": 48,
+        "partido": "Medina común y social",
+        "voto_pct": 0.5,
+        "procuradores": 1
+      },
+      {
+        "puesto": 49,
+        "partido": "Partido Laborista Español",
+        "voto_pct": 0.5,
+        "procuradores": 1
+      },
+      {
+        "puesto": 50,
+        "partido": "España avanza",
+        "voto_pct": 0.5,
+        "procuradores": 1
+      },
+      {
+        "puesto": 51,
+        "partido": "Unión por España",
+        "voto_pct": 0.5,
+        "procuradores": 1
+      },
+      {
+        "puesto": 52,
+        "partido": "Nexo 21",
+        "voto_pct": 0.5,
+        "procuradores": 1
+      },
+      {
+        "puesto": 53,
+        "partido": "Partido Independiente nacional",
+        "voto_pct": 0.5,
+        "procuradores": 1
+      },
+      {
+        "puesto": 54,
+        "partido": "Frente Judaico Popular",
+        "voto_pct": 0.5,
+        "procuradores": 1
+      },
+      {
+        "puesto": 55,
+        "partido": "Fuerza Nacional Conservadora",
+        "voto_pct": 0.5,
+        "procuradores": 1
+      },
+      {
+        "puesto": 56,
+        "partido": "Todo por Pucela",
+        "voto_pct": 0.5,
+        "procuradores": 1
+      },
+      {
+        "puesto": 57,
+        "partido": "Defensa Autónoma Municipal",
+        "voto_pct": 0.5,
+        "procuradores": 1
+      },
+      {
+        "puesto": 58,
+        "partido": "Izquierda Republicana",
+        "voto_pct": 0.5,
+        "procuradores": 1
+      },
+      {
+        "puesto": 59,
+        "partido": "Partido por la Libertad",
+        "voto_pct": 0.5,
+        "procuradores": 1
+      },
+      {
+        "puesto": 60,
+        "partido": "FRENTE ANARQUISTA",
+        "voto_pct": 0.4,
+        "procuradores": 1
+      },
+      {
+        "puesto": 61,
+        "partido": "Partido Moderado",
+        "voto_pct": 0.4,
+        "procuradores": 1
+      },
+      {
+        "puesto": 62,
+        "partido": "Futuro cotidiano",
+        "voto_pct": 0.4,
+        "procuradores": 1
+      },
+      {
+        "puesto": 63,
+        "partido": "En común",
+        "voto_pct": 0.4,
+        "procuradores": 1
+      },
+      {
+        "puesto": 64,
+        "partido": "Partido Obrero Social",
+        "voto_pct": 0.4,
+        "procuradores": 1
+      },
+      {
+        "puesto": 65,
+        "partido": "Esperanza Española",
+        "voto_pct": 0.4,
+        "procuradores": 1
+      },
+      {
+        "puesto": 66,
+        "partido": "Partido Español por la Tradición",
+        "voto_pct": 0.4,
+        "procuradores": 1
+      },
+      {
+        "puesto": 67,
+        "partido": "POR ESPAÑA",
+        "voto_pct": 0.4,
+        "procuradores": 1
+      },
+      {
+        "puesto": 68,
+        "partido": "Judes ALE",
+        "voto_pct": 0.4,
+        "procuradores": 1
+      },
+      {
+        "puesto": 69,
+        "partido": "Partido Verde Nacional",
+        "voto_pct": 0.4,
+        "procuradores": 1
+      },
+      {
+        "puesto": 70,
+        "partido": "Banda del Peugox",
+        "voto_pct": 0.4,
+        "procuradores": 1
+      },
+      {
+        "puesto": 71,
+        "partido": "Carrión independiente",
+        "voto_pct": 0.4,
+        "procuradores": 1
+      },
+      {
+        "puesto": 72,
+        "partido": "Partido patriótico nacional",
+        "voto_pct": 0.4,
+        "procuradores": 0
+      },
+      {
+        "puesto": 73,
+        "partido": "CASTILLA AVANZA",
+        "voto_pct": 0.4,
+        "procuradores": 0
+      },
+      {
+        "puesto": 74,
+        "partido": "Por un país",
+        "voto_pct": 0.4,
+        "procuradores": 0
+      },
+      {
+        "puesto": 75,
+        "partido": "Iberia Europea Unida",
+        "voto_pct": 0.4,
+        "procuradores": 0
+      },
+      {
+        "puesto": 76,
+        "partido": "Raices de España",
+        "voto_pct": 0.4,
+        "procuradores": 0
+      },
+      {
+        "puesto": 77,
+        "partido": "PPAR",
+        "voto_pct": 0.4,
+        "procuradores": 0
+      },
+      {
+        "puesto": 78,
+        "partido": "Sulibar",
+        "voto_pct": 0.4,
+        "procuradores": 0
+      },
+      {
+        "puesto": 79,
+        "partido": "Comunista independiente",
+        "voto_pct": 0.4,
+        "procuradores": 0
+      },
+      {
+        "puesto": 80,
+        "partido": "Partido Rural Español",
+        "voto_pct": 0.4,
+        "procuradores": 0
+      },
+      {
+        "puesto": 81,
+        "partido": "Iberia fuerte",
+        "voto_pct": 0.4,
+        "procuradores": 0
+      },
+      {
+        "puesto": 82,
+        "partido": "Partido Regionalista Burgales",
+        "voto_pct": 0.4,
+        "procuradores": 0
+      },
+      {
+        "puesto": 83,
+        "partido": "Vamos Palencia",
+        "voto_pct": 0.4,
+        "procuradores": 0
+      },
+      {
+        "puesto": 84,
+        "partido": "Ciudadanoos",
+        "voto_pct": 0.4,
+        "procuradores": 0
+      },
+      {
+        "puesto": 85,
+        "partido": "Sentido Común",
+        "voto_pct": 0.4,
+        "procuradores": 0
+      },
+      {
+        "puesto": 86,
+        "partido": "AHORA REFORMA",
+        "voto_pct": 0.4,
+        "procuradores": 0
+      },
+      {
+        "puesto": 87,
+        "partido": "Cambio,pueblo y compromiso",
+        "voto_pct": 0.4,
+        "procuradores": 0
+      },
+      {
+        "puesto": 88,
+        "partido": "Régimen ciudadano",
+        "voto_pct": 0.4,
+        "procuradores": 0
+      },
+      {
+        "puesto": 89,
+        "partido": "Partido Centrista",
+        "voto_pct": 0.4,
+        "procuradores": 0
+      },
+      {
+        "puesto": 90,
+        "partido": "Numantinos",
+        "voto_pct": 0.4,
+        "procuradores": 0
+      },
+      {
+        "puesto": 91,
+        "partido": "TERCIA VIVA",
+        "voto_pct": 0.4,
+        "procuradores": 0
+      },
+      {
+        "puesto": 92,
+        "partido": "GAMBA",
+        "voto_pct": 0.4,
+        "procuradores": 0
+      },
+      {
+        "puesto": 93,
+        "partido": "Opistodomos",
+        "voto_pct": 0.4,
+        "procuradores": 0
+      },
+      {
+        "puesto": 94,
+        "partido": "Centro Centrado",
+        "voto_pct": 0.4,
+        "procuradores": 0
+      },
+      {
+        "puesto": 95,
+        "partido": "Vida En Calma",
+        "voto_pct": 0.4,
+        "procuradores": 0
+      },
+      {
+        "puesto": 96,
+        "partido": "SBR MANDA",
+        "voto_pct": 0.4,
+        "procuradores": 0
+      },
+      {
+        "puesto": 97,
+        "partido": "Crackeados",
+        "voto_pct": 0.4,
+        "procuradores": 0
+      },
+      {
+        "puesto": 98,
+        "partido": "Futuro Comun",
+        "voto_pct": 0.4,
+        "procuradores": 0
+      },
+      {
+        "puesto": 99,
+        "partido": "Plan por el Avance de Los Altos",
+        "voto_pct": 0.4,
+        "procuradores": 0
+      },
+      {
+        "puesto": 100,
+        "partido": "Partido del centro",
+        "voto_pct": 0.4,
+        "procuradores": 0
+      },
+      {
+        "puesto": 101,
+        "partido": "Snail Team",
+        "voto_pct": 0.4,
+        "procuradores": 0
+      },
+      {
+        "puesto": 102,
+        "partido": "Futuro Narros",
+        "voto_pct": 0.4,
+        "procuradores": 0
+      },
+      {
+        "puesto": 103,
+        "partido": "Terre",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 104,
+        "partido": "Por España",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 105,
+        "partido": "Podiamos",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 106,
+        "partido": "Banda peugeot",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 107,
+        "partido": "ALTERNATIVA MIRANDESA",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 108,
+        "partido": "PUERTA DEL ÁNGEL",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 109,
+        "partido": "X Coyanza",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 110,
+        "partido": "Democracia Española",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 111,
+        "partido": "Por España",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 112,
+        "partido": "Renovación Democrática 21",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 113,
+        "partido": "Unión nacional",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 114,
+        "partido": "Vecinos Unidos",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 115,
+        "partido": "Partido Abulense por España",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 116,
+        "partido": "Partido Democrático Tecnócrata",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 117,
+        "partido": "Fasci española",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 118,
+        "partido": "Los de Siempre",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 119,
+        "partido": "Futuro del Norte",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 120,
+        "partido": "Futuro Progreso",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 121,
+        "partido": "Unión Vecinal",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 122,
+        "partido": "Melque Independiente",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 123,
+        "partido": "Unión Vecinal de Vozmediano",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 124,
+        "partido": "Empezó la fiesta",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 125,
+        "partido": "Demócrata Nacionalista Español",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 126,
+        "partido": "Partido Demócrata del Pueblo",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 127,
+        "partido": "Pokemon y Croquetas",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 128,
+        "partido": "Justicia y progreso",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 129,
+        "partido": "Adelante Berrocal",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 130,
+        "partido": "Social Unión Nacional",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 131,
+        "partido": "Rojo y Claro",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 132,
+        "partido": "Por Arevalo",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 133,
+        "partido": "Avilax",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 134,
+        "partido": "Partido Liberal Derechista",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 135,
+        "partido": "Partido Liberal Berciano",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 136,
+        "partido": "Partido Socialdemócrata",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 137,
+        "partido": "Partido impopular",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 138,
+        "partido": "Unión de Centro Reformista",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 139,
+        "partido": "El Pueblo Manda",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 140,
+        "partido": "FRENTE NACIONAL ESPAÑOL",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 141,
+        "partido": "Partido x Castilla",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 142,
+        "partido": "Partido de los Trabajadores",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 143,
+        "partido": "El PUEBLO",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 144,
+        "partido": "Futuro en sociedad",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 145,
+        "partido": "Partido Comunista Fulano Españo",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 146,
+        "partido": "Frente obrero",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 147,
+        "partido": "Futuro mejor",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 148,
+        "partido": "Partido Vecillano",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 149,
+        "partido": "Unión del pueblo Republicano",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 150,
+        "partido": "Siempre España",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 151,
+        "partido": "Unión por el Sentido Común",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 152,
+        "partido": "Espinosa Independiente",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 153,
+        "partido": "Arrabal Capital Española",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 154,
+        "partido": "Unidos por Castillas",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 155,
+        "partido": "Frente alcubillense",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 156,
+        "partido": "Frente de Unidad Nacional",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 157,
+        "partido": "Partido Cucaños Unidos",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 158,
+        "partido": "Villalovox",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 159,
+        "partido": "Pueblerinos",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 160,
+        "partido": "Partido Desarrollista Español",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 161,
+        "partido": "Nueva España",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 162,
+        "partido": "Democracia Española",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 163,
+        "partido": "Alianza Social Progresista",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 164,
+        "partido": "Progreso Comarcal",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 165,
+        "partido": "Pgb",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 166,
+        "partido": "Cucuyos Unidos No Serán Vencidos",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 167,
+        "partido": "Bien Nacional del Común",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 168,
+        "partido": "Unión Española",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 169,
+        "partido": "LPV",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 170,
+        "partido": "Impulso Español",
+        "voto_pct": 0.3,
+        "procuradores": 0
+      },
+      {
+        "puesto": 171,
+        "partido": "Rural",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 172,
+        "partido": "Proyecto Islero",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 173,
+        "partido": "Capitalismo real",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 174,
+        "partido": "Acción ciudadana",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 175,
+        "partido": "Adelante Villalube",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 176,
+        "partido": "Centro Central",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 177,
+        "partido": "Partido conservador castellano",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 178,
+        "partido": "NovAria",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 179,
+        "partido": "SOX",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 180,
+        "partido": "Partido del nuevo amanecer",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 181,
+        "partido": "Partido joven inovador",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 182,
+        "partido": "arriba españa",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 183,
+        "partido": "Unión Cívica Social",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 184,
+        "partido": "AldeaFutura",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 185,
+        "partido": "La España Vaciada",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 186,
+        "partido": "Union monarquica Española",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 187,
+        "partido": "N O X de Antonio Recio",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 188,
+        "partido": "Progreso de futuro",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 189,
+        "partido": "POR MIS SANTOS COJONES",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 190,
+        "partido": "Partido Liberal Moralista",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 191,
+        "partido": "Juntas Españolas de Revolución",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 192,
+        "partido": "Partido Patakoril Español",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 193,
+        "partido": "Partido de Nuevas Generaciones",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 194,
+        "partido": "Reino comun",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 195,
+        "partido": "Union De Franquistas Españolas",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 196,
+        "partido": "Frente Cumplidor",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 197,
+        "partido": "Futuro mundo nuevo",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 198,
+        "partido": "Partido Por España",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 199,
+        "partido": "Realidad",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 200,
+        "partido": "Votos para botar",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 201,
+        "partido": "Partido STQ",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 202,
+        "partido": "La Polilla Masonica",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 203,
+        "partido": "ACCIÓN POPULAR DEMÓCRATA",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 204,
+        "partido": "Sentido Común por España",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 205,
+        "partido": "Mancomunidad Hispanica",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 206,
+        "partido": "Janetis 21",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 207,
+        "partido": "el amor no es delito",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 208,
+        "partido": "Partido pochista",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 209,
+        "partido": "Progreso Patiño",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 210,
+        "partido": "MAS VALLELADO",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 211,
+        "partido": "España Primero",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 212,
+        "partido": "Partido Kamikaze Sotillano",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 213,
+        "partido": "Populares Samireños",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 214,
+        "partido": "Dedeo y Joseo Socialista",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 215,
+        "partido": "Partido Molón",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 216,
+        "partido": "Juntos por León",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 217,
+        "partido": "Plus Ultra",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 218,
+        "partido": "La vuelta del patrón",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 219,
+        "partido": "Viva el vicio",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 220,
+        "partido": "NOX",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 221,
+        "partido": "Centralizar España X",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 222,
+        "partido": "Bubillos por España",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 223,
+        "partido": "Partido luchador de la voz popul",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 224,
+        "partido": "Fuerza futura",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 225,
+        "partido": "Historia por hacer",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 226,
+        "partido": "Partido Español DOminador",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 227,
+        "partido": "Partido nacional cristiano",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 228,
+        "partido": "HFC",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 229,
+        "partido": "Partido Gordacos Españoles Rural",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 230,
+        "partido": "Sentido comun",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 231,
+        "partido": "CONECTA",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 232,
+        "partido": "Impulso España",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 233,
+        "partido": "NOX",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 234,
+        "partido": "Partido Socialdemócrata Federal",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 235,
+        "partido": "Partido de los Pueblos Hispanos",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 236,
+        "partido": "Duruelanos nacionales españoles",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 237,
+        "partido": "Partido Español",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 238,
+        "partido": "Frente Imperial Hispánico",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 239,
+        "partido": "Alar Libre",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 240,
+        "partido": "Partido Zamorano de Centro",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 241,
+        "partido": "Adelante Españoles",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 242,
+        "partido": "Alianza de Centro LIberal",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 243,
+        "partido": "MAR",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 244,
+        "partido": "Frente Demócrata Español",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 245,
+        "partido": "Frente Obrero",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 246,
+        "partido": "Zamora Si",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 247,
+        "partido": "Partido nacionalista popular sc",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 248,
+        "partido": "Voz Propia",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 249,
+        "partido": "A x todos",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 250,
+        "partido": "Movimiento Ciudadano",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 251,
+        "partido": "FE de Torlengua",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 252,
+        "partido": "España lucha",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 253,
+        "partido": "Pisoe",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 254,
+        "partido": "Jovenes Franquistas",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 255,
+        "partido": "Fiesta Común",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 256,
+        "partido": "Partido de los Trabajadores",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 257,
+        "partido": "ANOTOP AT",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 258,
+        "partido": "Seremos fuertes siempre",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 259,
+        "partido": "Alianza Socialpatriota de España",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 260,
+        "partido": "Frente Obrero Avanza",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 261,
+        "partido": "Alcazarén vivo",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 262,
+        "partido": "Avanza",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 263,
+        "partido": "Por la Montaña Leonesa",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 264,
+        "partido": "Nueva España Plural",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 265,
+        "partido": "Independientes Agrupados",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 266,
+        "partido": "Partido Daniel Aguado",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 267,
+        "partido": "frente reducido",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 268,
+        "partido": "Partido Los Pacos",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 269,
+        "partido": "Rox",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 270,
+        "partido": "Renacimiento",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 271,
+        "partido": "Partido Anarquista Avulense",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 272,
+        "partido": "Valderas Independiente",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 273,
+        "partido": "Centro anarkiko",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 274,
+        "partido": "FLG",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 275,
+        "partido": "Gran Union de España",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 276,
+        "partido": "Partido kebab barruelano",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 277,
+        "partido": "Partido Independiente Sajambre",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 278,
+        "partido": "Por el pueblo español",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 279,
+        "partido": "Viva calzada de valdunciel",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 280,
+        "partido": "Candidatura vecinal",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 281,
+        "partido": "Partido Barruelano Español",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 282,
+        "partido": "Plataforma España Vaciada",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 283,
+        "partido": "Todo Por Villena",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 284,
+        "partido": "Por España Juntos",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 285,
+        "partido": "Ultra paloma",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 286,
+        "partido": "Fruitis",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 287,
+        "partido": "La Horra Independiente",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 288,
+        "partido": "Partido ExDemocrático Feudalista",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 289,
+        "partido": "Junta Democrática",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 290,
+        "partido": "ARRIBA ESPAÑA",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 291,
+        "partido": "Vota Pisoe",
+        "voto_pct": 0.2,
+        "procuradores": 0
+      },
+      {
+        "puesto": 292,
+        "partido": "Punto de partida",
+        "voto_pct": 0.1,
+        "procuradores": 0
+      },
+      {
+        "puesto": 293,
+        "partido": "Absolute Cinema Después de zisto",
+        "voto_pct": 0.1,
+        "procuradores": 0
+      },
+      {
+        "puesto": 294,
+        "partido": "España Unida",
+        "voto_pct": 0.1,
+        "procuradores": 0
+      },
+      {
+        "puesto": 295,
+        "partido": "Más vida, menos dinero.",
+        "voto_pct": 0.1,
+        "procuradores": 0
+      },
+      {
+        "puesto": 296,
+        "partido": "Adelante España",
+        "voto_pct": 0.1,
+        "procuradores": 0
+      },
+      {
+        "puesto": 297,
+        "partido": "Box",
+        "voto_pct": 0.1,
+        "procuradores": 0
+      },
+      {
+        "puesto": 298,
+        "partido": "Conceyu País Llïonés",
+        "voto_pct": 0.1,
+        "procuradores": 0
+      },
+      {
+        "puesto": 299,
+        "partido": "Democracia Libre de Capullos.",
+        "voto_pct": 0.1,
+        "procuradores": 0
+      },
+      {
+        "puesto": 300,
+        "partido": "Partido Pratiotista Español",
+        "voto_pct": 0.1,
+        "procuradores": 0
+      },
+      {
+        "puesto": 301,
+        "partido": "Todo porque SÍ",
+        "voto_pct": 0.1,
+        "procuradores": 0
+      },
+      {
+        "puesto": 302,
+        "partido": "Horizonte Verde",
+        "voto_pct": 0.1,
+        "procuradores": 0
+      },
+      {
+        "puesto": 303,
+        "partido": "Alianza Rural y Tradicional",
+        "voto_pct": 0.1,
+        "procuradores": 0
+      },
+      {
+        "puesto": 304,
+        "partido": "Amigos",
+        "voto_pct": 0.1,
+        "procuradores": 0
+      },
+      {
+        "puesto": 305,
+        "partido": "Renovación Municipal",
+        "voto_pct": 0.1,
+        "procuradores": 0
+      },
+      {
+        "puesto": 306,
+        "partido": "Meseta Viva",
+        "voto_pct": 0.0,
+        "procuradores": 0
+      }
+    ]
+  },
+  "historial": [
+    {
+      "fecha": "2026-12-14",
+      "ranking": null,
+      "afiliados": 1,
+      "alcaldias": 0,
+      "oposicion": 0
+    },
+    {
+      "fecha": "2026-12-20",
+      "ranking": 2266,
+      "afiliados": 5,
+      "alcaldias": 2,
+      "oposicion": 2
+    },
+    {
+      "fecha": "2026-12-21",
+      "ranking": 85,
+      "afiliados": 6,
+      "alcaldias": 3,
+      "oposicion": 2
+    },
+    {
+      "fecha": "2026-12-22",
+      "ranking": 85,
+      "afiliados": 11,
+      "alcaldias": 6,
+      "oposicion": 5
+    },
+    {
+      "fecha": "2026-12-23",
+      "ranking": 85,
+      "afiliados": 13,
+      "alcaldias": 7,
+      "oposicion": 6
+    },
+    {
+      "fecha": "2026-12-24",
+      "ranking": 85,
+      "afiliados": 13,
+      "alcaldias": 7,
+      "oposicion": 6
+    }
   ]
- },
- "autonomicas_cyl_20261223": {
-  "fecha": "2026-12-23",
-  "camara": "Cortes de Castilla y León",
-  "escanos_total": 81,
-  "mayoria_absoluta": 41,
-  "gobierna": "NOX",
-  "candidaturas": 306,
-  "con_representacion": 71,
-  "nota": "Civoria repitió el recuento con los mismos votos porque el primero repartió mal los escaños; este es el resultado que vale. El fichero facilitado por Alejandro recoge Castilla y León; no incluye Galicia.",
-  "resultados": [
-   {
-    "puesto": 1,
-    "partido": "NOX",
-    "voto_pct": 3.0,
-    "procuradores": 6
-   },
-   {
-    "puesto": 2,
-    "partido": "Partido de Centro Democratico",
-    "voto_pct": 1.6,
-    "procuradores": 3
-   },
-   {
-    "puesto": 3,
-    "partido": "Fuerza Nueva",
-    "voto_pct": 1.1,
-    "procuradores": 2
-   },
-   {
-    "puesto": 4,
-    "partido": "Nuestra Tierra - Municipalistas",
-    "voto_pct": 1.0,
-    "procuradores": 2
-   },
-   {
-    "puesto": 5,
-    "partido": "Núcleo conservador leonés",
-    "voto_pct": 0.9,
-    "procuradores": 2
-   },
-   {
-    "puesto": 6,
-    "partido": "Salamanca Toma la Plaza",
-    "voto_pct": 0.8,
-    "procuradores": 1
-   },
-   {
-    "puesto": 7,
-    "partido": "España Rural y Autónoma",
-    "voto_pct": 0.8,
-    "procuradores": 1
-   },
-   {
-    "puesto": 8,
-    "partido": "Gente",
-    "voto_pct": 0.7,
-    "procuradores": 1
-   },
-   {
-    "puesto": 9,
-    "partido": "Partido de Unión y Centro",
-    "voto_pct": 0.7,
-    "procuradores": 1
-   },
-   {
-    "puesto": 10,
-    "partido": "Cives",
-    "voto_pct": 0.7,
-    "procuradores": 1
-   },
-   {
-    "puesto": 11,
-    "partido": "Partido del liberalismo",
-    "voto_pct": 0.7,
-    "procuradores": 1
-   },
-   {
-    "puesto": 12,
-    "partido": "Partido Social Demócrata",
-    "voto_pct": 0.7,
-    "procuradores": 1
-   },
-   {
-    "puesto": 13,
-    "partido": "Real Valladolid C.F.",
-    "voto_pct": 0.6,
-    "procuradores": 1
-   },
-   {
-    "puesto": 14,
-    "partido": "FRENTE ANTIFA",
-    "voto_pct": 0.6,
-    "procuradores": 1
-   },
-   {
-    "puesto": 15,
-    "partido": "Partido Demócrata Reformista",
-    "voto_pct": 0.6,
-    "procuradores": 1
-   },
-   {
-    "puesto": 16,
-    "partido": "Candidatura vecinal",
-    "voto_pct": 0.6,
-    "procuradores": 1
-   },
-   {
-    "puesto": 17,
-    "partido": "Centro Democrático",
-    "voto_pct": 0.6,
-    "procuradores": 1
-   },
-   {
-    "puesto": 18,
-    "partido": "Partido piedralaveño",
-    "voto_pct": 0.6,
-    "procuradores": 1
-   },
-   {
-    "puesto": 19,
-    "partido": "POR Y PARA EL PUEBLO",
-    "voto_pct": 0.6,
-    "procuradores": 1
-   },
-   {
-    "puesto": 20,
-    "partido": "Nueva Unión Ciudadana",
-    "voto_pct": 0.6,
-    "procuradores": 1
-   },
-   {
-    "puesto": 21,
-    "partido": "Juntas Castellanas de Actuación",
-    "voto_pct": 0.5,
-    "procuradores": 1
-   },
-   {
-    "puesto": 22,
-    "partido": "Partido Socialdemócrata Leonés",
-    "voto_pct": 0.5,
-    "procuradores": 1
-   },
-   {
-    "puesto": 23,
-    "partido": "Vanguardia Nacional",
-    "voto_pct": 0.5,
-    "procuradores": 1
-   },
-   {
-    "puesto": 24,
-    "partido": "Adelante el pueblo",
-    "voto_pct": 0.5,
-    "procuradores": 1
-   },
-   {
-    "puesto": 25,
-    "partido": "Buen trabajo",
-    "voto_pct": 0.5,
-    "procuradores": 1
-   },
-   {
-    "puesto": 26,
-    "partido": "Política Lógica",
-    "voto_pct": 0.5,
-    "procuradores": 1
-   },
-   {
-    "puesto": 27,
-    "partido": "Frente Social de Unidad",
-    "voto_pct": 0.5,
-    "procuradores": 1
-   },
-   {
-    "puesto": 28,
-    "partido": "Imperio",
-    "voto_pct": 0.5,
-    "procuradores": 1
-   },
-   {
-    "puesto": 29,
-    "partido": "Movimiento 1901",
-    "voto_pct": 0.5,
-    "procuradores": 1
-   },
-   {
-    "puesto": 30,
-    "partido": "Por el futuro",
-    "voto_pct": 0.5,
-    "procuradores": 1
-   },
-   {
-    "puesto": 31,
-    "partido": "Futuro Popular",
-    "voto_pct": 0.5,
-    "procuradores": 1
-   },
-   {
-    "puesto": 32,
-    "partido": "Patria Viva",
-    "voto_pct": 0.5,
-    "procuradores": 1
-   },
-   {
-    "puesto": 33,
-    "partido": "Fuerza Unida",
-    "voto_pct": 0.5,
-    "procuradores": 1
-   },
-   {
-    "puesto": 34,
-    "partido": "Unión Por el Progreso",
-    "voto_pct": 0.5,
-    "procuradores": 1
-   },
-   {
-    "puesto": 35,
-    "partido": "Partido Peculiar",
-    "voto_pct": 0.5,
-    "procuradores": 1
-   },
-   {
-    "puesto": 36,
-    "partido": "Zamora sí",
-    "voto_pct": 0.5,
-    "procuradores": 1
-   },
-   {
-    "puesto": 37,
-    "partido": "Unión balmorista",
-    "voto_pct": 0.5,
-    "procuradores": 1
-   },
-   {
-    "puesto": 38,
-    "partido": "Unión Democratica Española",
-    "voto_pct": 0.5,
-    "procuradores": 1
-   },
-   {
-    "puesto": 39,
-    "partido": "Alianza del Orden",
-    "voto_pct": 0.5,
-    "procuradores": 1
-   },
-   {
-    "puesto": 40,
-    "partido": "Public Master",
-    "voto_pct": 0.5,
-    "procuradores": 1
-   },
-   {
-    "puesto": 41,
-    "partido": "Alternativa Para España",
-    "voto_pct": 0.5,
-    "procuradores": 1
-   },
-   {
-    "puesto": 42,
-    "partido": "Alianza Liberal",
-    "voto_pct": 0.5,
-    "procuradores": 1
-   },
-   {
-    "puesto": 43,
-    "partido": "Vente España",
-    "voto_pct": 0.5,
-    "procuradores": 1
-   },
-   {
-    "puesto": 44,
-    "partido": "Marca de Buen gobierno Centrista",
-    "voto_pct": 0.5,
-    "procuradores": 1
-   },
-   {
-    "puesto": 45,
-    "partido": "Bienestar, Economía y Unidad",
-    "voto_pct": 0.5,
-    "procuradores": 1
-   },
-   {
-    "puesto": 46,
-    "partido": "Partido Regionalista Leonés",
-    "voto_pct": 0.5,
-    "procuradores": 1
-   },
-   {
-    "puesto": 47,
-    "partido": "Frente Republicano Español",
-    "voto_pct": 0.5,
-    "procuradores": 1
-   },
-   {
-    "puesto": 48,
-    "partido": "Medina común y social",
-    "voto_pct": 0.5,
-    "procuradores": 1
-   },
-   {
-    "puesto": 49,
-    "partido": "Partido Laborista Español",
-    "voto_pct": 0.5,
-    "procuradores": 1
-   },
-   {
-    "puesto": 50,
-    "partido": "España avanza",
-    "voto_pct": 0.5,
-    "procuradores": 1
-   },
-   {
-    "puesto": 51,
-    "partido": "Unión por España",
-    "voto_pct": 0.5,
-    "procuradores": 1
-   },
-   {
-    "puesto": 52,
-    "partido": "Nexo 21",
-    "voto_pct": 0.5,
-    "procuradores": 1
-   },
-   {
-    "puesto": 53,
-    "partido": "Partido Independiente nacional",
-    "voto_pct": 0.5,
-    "procuradores": 1
-   },
-   {
-    "puesto": 54,
-    "partido": "Frente Judaico Popular",
-    "voto_pct": 0.5,
-    "procuradores": 1
-   },
-   {
-    "puesto": 55,
-    "partido": "Fuerza Nacional Conservadora",
-    "voto_pct": 0.5,
-    "procuradores": 1
-   },
-   {
-    "puesto": 56,
-    "partido": "Todo por Pucela",
-    "voto_pct": 0.5,
-    "procuradores": 1
-   },
-   {
-    "puesto": 57,
-    "partido": "Defensa Autónoma Municipal",
-    "voto_pct": 0.5,
-    "procuradores": 1
-   },
-   {
-    "puesto": 58,
-    "partido": "Izquierda Republicana",
-    "voto_pct": 0.5,
-    "procuradores": 1
-   },
-   {
-    "puesto": 59,
-    "partido": "Partido por la Libertad",
-    "voto_pct": 0.5,
-    "procuradores": 1
-   },
-   {
-    "puesto": 60,
-    "partido": "FRENTE ANARQUISTA",
-    "voto_pct": 0.4,
-    "procuradores": 1
-   },
-   {
-    "puesto": 61,
-    "partido": "Partido Moderado",
-    "voto_pct": 0.4,
-    "procuradores": 1
-   },
-   {
-    "puesto": 62,
-    "partido": "Futuro cotidiano",
-    "voto_pct": 0.4,
-    "procuradores": 1
-   },
-   {
-    "puesto": 63,
-    "partido": "En común",
-    "voto_pct": 0.4,
-    "procuradores": 1
-   },
-   {
-    "puesto": 64,
-    "partido": "Partido Obrero Social",
-    "voto_pct": 0.4,
-    "procuradores": 1
-   },
-   {
-    "puesto": 65,
-    "partido": "Esperanza Española",
-    "voto_pct": 0.4,
-    "procuradores": 1
-   },
-   {
-    "puesto": 66,
-    "partido": "Partido Español por la Tradición",
-    "voto_pct": 0.4,
-    "procuradores": 1
-   },
-   {
-    "puesto": 67,
-    "partido": "POR ESPAÑA",
-    "voto_pct": 0.4,
-    "procuradores": 1
-   },
-   {
-    "puesto": 68,
-    "partido": "Judes ALE",
-    "voto_pct": 0.4,
-    "procuradores": 1
-   },
-   {
-    "puesto": 69,
-    "partido": "Partido Verde Nacional",
-    "voto_pct": 0.4,
-    "procuradores": 1
-   },
-   {
-    "puesto": 70,
-    "partido": "Banda del Peugox",
-    "voto_pct": 0.4,
-    "procuradores": 1
-   },
-   {
-    "puesto": 71,
-    "partido": "Carrión independiente",
-    "voto_pct": 0.4,
-    "procuradores": 1
-   },
-   {
-    "puesto": 72,
-    "partido": "Partido patriótico nacional",
-    "voto_pct": 0.4,
-    "procuradores": 0
-   },
-   {
-    "puesto": 73,
-    "partido": "CASTILLA AVANZA",
-    "voto_pct": 0.4,
-    "procuradores": 0
-   },
-   {
-    "puesto": 74,
-    "partido": "Por un país",
-    "voto_pct": 0.4,
-    "procuradores": 0
-   },
-   {
-    "puesto": 75,
-    "partido": "Iberia Europea Unida",
-    "voto_pct": 0.4,
-    "procuradores": 0
-   },
-   {
-    "puesto": 76,
-    "partido": "Raices de España",
-    "voto_pct": 0.4,
-    "procuradores": 0
-   },
-   {
-    "puesto": 77,
-    "partido": "PPAR",
-    "voto_pct": 0.4,
-    "procuradores": 0
-   },
-   {
-    "puesto": 78,
-    "partido": "Sulibar",
-    "voto_pct": 0.4,
-    "procuradores": 0
-   },
-   {
-    "puesto": 79,
-    "partido": "Comunista independiente",
-    "voto_pct": 0.4,
-    "procuradores": 0
-   },
-   {
-    "puesto": 80,
-    "partido": "Partido Rural Español",
-    "voto_pct": 0.4,
-    "procuradores": 0
-   },
-   {
-    "puesto": 81,
-    "partido": "Iberia fuerte",
-    "voto_pct": 0.4,
-    "procuradores": 0
-   },
-   {
-    "puesto": 82,
-    "partido": "Partido Regionalista Burgales",
-    "voto_pct": 0.4,
-    "procuradores": 0
-   },
-   {
-    "puesto": 83,
-    "partido": "Vamos Palencia",
-    "voto_pct": 0.4,
-    "procuradores": 0
-   },
-   {
-    "puesto": 84,
-    "partido": "Ciudadanoos",
-    "voto_pct": 0.4,
-    "procuradores": 0
-   },
-   {
-    "puesto": 85,
-    "partido": "Sentido Común",
-    "voto_pct": 0.4,
-    "procuradores": 0
-   },
-   {
-    "puesto": 86,
-    "partido": "AHORA REFORMA",
-    "voto_pct": 0.4,
-    "procuradores": 0
-   },
-   {
-    "puesto": 87,
-    "partido": "Cambio,pueblo y compromiso",
-    "voto_pct": 0.4,
-    "procuradores": 0
-   },
-   {
-    "puesto": 88,
-    "partido": "Régimen ciudadano",
-    "voto_pct": 0.4,
-    "procuradores": 0
-   },
-   {
-    "puesto": 89,
-    "partido": "Partido Centrista",
-    "voto_pct": 0.4,
-    "procuradores": 0
-   },
-   {
-    "puesto": 90,
-    "partido": "Numantinos",
-    "voto_pct": 0.4,
-    "procuradores": 0
-   },
-   {
-    "puesto": 91,
-    "partido": "TERCIA VIVA",
-    "voto_pct": 0.4,
-    "procuradores": 0
-   },
-   {
-    "puesto": 92,
-    "partido": "GAMBA",
-    "voto_pct": 0.4,
-    "procuradores": 0
-   },
-   {
-    "puesto": 93,
-    "partido": "Opistodomos",
-    "voto_pct": 0.4,
-    "procuradores": 0
-   },
-   {
-    "puesto": 94,
-    "partido": "Centro Centrado",
-    "voto_pct": 0.4,
-    "procuradores": 0
-   },
-   {
-    "puesto": 95,
-    "partido": "Vida En Calma",
-    "voto_pct": 0.4,
-    "procuradores": 0
-   },
-   {
-    "puesto": 96,
-    "partido": "SBR MANDA",
-    "voto_pct": 0.4,
-    "procuradores": 0
-   },
-   {
-    "puesto": 97,
-    "partido": "Crackeados",
-    "voto_pct": 0.4,
-    "procuradores": 0
-   },
-   {
-    "puesto": 98,
-    "partido": "Futuro Comun",
-    "voto_pct": 0.4,
-    "procuradores": 0
-   },
-   {
-    "puesto": 99,
-    "partido": "Plan por el Avance de Los Altos",
-    "voto_pct": 0.4,
-    "procuradores": 0
-   },
-   {
-    "puesto": 100,
-    "partido": "Partido del centro",
-    "voto_pct": 0.4,
-    "procuradores": 0
-   },
-   {
-    "puesto": 101,
-    "partido": "Snail Team",
-    "voto_pct": 0.4,
-    "procuradores": 0
-   },
-   {
-    "puesto": 102,
-    "partido": "Futuro Narros",
-    "voto_pct": 0.4,
-    "procuradores": 0
-   },
-   {
-    "puesto": 103,
-    "partido": "Terre",
-    "voto_pct": 0.3,
-    "procuradores": 0
-   },
-   {
-    "puesto": 104,
-    "partido": "Por España",
-    "voto_pct": 0.3,
-    "procuradores": 0
-   },
-   {
-    "puesto": 105,
-    "partido": "Podiamos",
-    "voto_pct": 0.3,
-    "procuradores": 0
-   },
-   {
-    "puesto": 106,
-    "partido": "Banda peugeot",
-    "voto_pct": 0.3,
-    "procuradores": 0
-   },
-   {
-    "puesto": 107,
-    "partido": "ALTERNATIVA MIRANDESA",
-    "voto_pct": 0.3,
-    "procuradores": 0
-   },
-   {
-    "puesto": 108,
-    "partido": "PUERTA DEL ÁNGEL",
-    "voto_pct": 0.3,
-    "procuradores": 0
-   },
-   {
-    "puesto": 109,
-    "partido": "X Coyanza",
-    "voto_pct": 0.3,
-    "procuradores": 0
-   },
-   {
-    "puesto": 110,
-    "partido": "Democracia Española",
-    "voto_pct": 0.3,
-    "procuradores": 0
-   },
-   {
-    "puesto": 111,
-    "partido": "Por España",
-    "voto_pct": 0.3,
-    "procuradores": 0
-   },
-   {
-    "puesto": 112,
-    "partido": "Renovación Democrática 21",
-    "voto_pct": 0.3,
-    "procuradores": 0
-   },
-   {
-    "puesto": 113,
-    "partido": "Unión nacional",
-    "voto_pct": 0.3,
-    "procuradores": 0
-   },
-   {
-    "puesto": 114,
-    "partido": "Vecinos Unidos",
-    "voto_pct": 0.3,
-    "procuradores": 0
-   },
-   {
-    "puesto": 115,
-    "partido": "Partido Abulense por España",
-    "voto_pct": 0.3,
-    "procuradores": 0
-   },
-   {
-    "puesto": 116,
-    "partido": "Partido Democrático Tecnócrata",
-    "voto_pct": 0.3,
-    "procuradores": 0
-   },
-   {
-    "puesto": 117,
-    "partido": "Fasci española",
-    "voto_pct": 0.3,
-    "procuradores": 0
-   },
-   {
-    "puesto": 118,
-    "partido": "Los de Siempre",
-    "voto_pct": 0.3,
-    "procuradores": 0
-   },
-   {
-    "puesto": 119,
-    "partido": "Futuro del Norte",
-    "voto_pct": 0.3,
-    "procuradores": 0
-   },
-   {
-    "puesto": 120,
-    "partido": "Futuro Progreso",
-    "voto_pct": 0.3,
-    "procuradores": 0
-   },
-   {
-    "puesto": 121,
-    "partido": "Unión Vecinal",
-    "voto_pct": 0.3,
-    "procuradores": 0
-   },
-   {
-    "puesto": 122,
-    "partido": "Melque Independiente",
-    "voto_pct": 0.3,
-    "procuradores": 0
-   },
-   {
-    "puesto": 123,
-    "partido": "Unión Vecinal de Vozmediano",
-    "voto_pct": 0.3,
-    "procuradores": 0
-   },
-   {
-    "puesto": 124,
-    "partido": "Empezó la fiesta",
-    "voto_pct": 0.3,
-    "procuradores": 0
-   },
-   {
-    "puesto": 125,
-    "partido": "Demócrata Nacionalista Español",
-    "voto_pct": 0.3,
-    "procuradores": 0
-   },
-   {
-    "puesto": 126,
-    "partido": "Partido Demócrata del Pueblo",
-    "voto_pct": 0.3,
-    "procuradores": 0
-   },
-   {
-    "puesto": 127,
-    "partido": "Pokemon y Croquetas",
-    "voto_pct": 0.3,
-    "procuradores": 0
-   },
-   {
-    "puesto": 128,
-    "partido": "Justicia y progreso",
-    "voto_pct": 0.3,
-    "procuradores": 0
-   },
-   {
-    "puesto": 129,
-    "partido": "Adelante Berrocal",
-    "voto_pct": 0.3,
-    "procuradores": 0
-   },
-   {
-    "puesto": 130,
-    "partido": "Social Unión Nacional",
-    "voto_pct": 0.3,
-    "procuradores": 0
-   },
-   {
-    "puesto": 131,
-    "partido": "Rojo y Claro",
-    "voto_pct": 0.3,
-    "procuradores": 0
-   },
-   {
-    "puesto": 132,
-    "partido": "Por Arevalo",
-    "voto_pct": 0.3,
-    "procuradores": 0
-   },
-   {
-    "puesto": 133,
-    "partido": "Avilax",
-    "voto_pct": 0.3,
-    "procuradores": 0
-   },
-   {
-    "puesto": 134,
-    "partido": "Partido Liberal Derechista",
-    "voto_pct": 0.3,
-    "procuradores": 0
-   },
-   {
-    "puesto": 135,
-    "partido": "Partido Liberal Berciano",
-    "voto_pct": 0.3,
-    "procuradores": 0
-   },
-   {
-    "puesto": 136,
-    "partido": "Partido Socialdemócrata",
-    "voto_pct": 0.3,
-    "procuradores": 0
-   },
-   {
-    "puesto": 137,
-    "partido": "Partido impopular",
-    "voto_pct": 0.3,
-    "procuradores": 0
-   },
-   {
-    "puesto": 138,
-    "partido": "Unión de Centro Reformista",
-    "voto_pct": 0.3,
-    "procuradores": 0
-   },
-   {
-    "puesto": 139,
-    "partido": "El Pueblo Manda",
-    "voto_pct": 0.3,
-    "procuradores": 0
-   },
-   {
-    "puesto": 140,
-    "partido": "FRENTE NACIONAL ESPAÑOL",
-    "voto_pct": 0.3,
-    "procuradores": 0
-   },
-   {
-    "puesto": 141,
-    "partido": "Partido x Castilla",
-    "voto_pct": 0.3,
-    "procuradores": 0
-   },
-   {
-    "puesto": 142,
-    "partido": "Partido de los Trabajadores",
-    "voto_pct": 0.3,
-    "procuradores": 0
-   },
-   {
-    "puesto": 143,
-    "partido": "El PUEBLO",
-    "voto_pct": 0.3,
-    "procuradores": 0
-   },
-   {
-    "puesto": 144,
-    "partido": "Futuro en sociedad",
-    "voto_pct": 0.3,
-    "procuradores": 0
-   },
-   {
-    "puesto": 145,
-    "partido": "Partido Comunista Fulano Españo",
-    "voto_pct": 0.3,
-    "procuradores": 0
-   },
-   {
-    "puesto": 146,
-    "partido": "Frente obrero",
-    "voto_pct": 0.3,
-    "procuradores": 0
-   },
-   {
-    "puesto": 147,
-    "partido": "Futuro mejor",
-    "voto_pct": 0.3,
-    "procuradores": 0
-   },
-   {
-    "puesto": 148,
-    "partido": "Partido Vecillano",
-    "voto_pct": 0.3,
-    "procuradores": 0
-   },
-   {
-    "puesto": 149,
-    "partido": "Unión del pueblo Republicano",
-    "voto_pct": 0.3,
-    "procuradores": 0
-   },
-   {
-    "puesto": 150,
-    "partido": "Siempre España",
-    "voto_pct": 0.3,
-    "procuradores": 0
-   },
-   {
-    "puesto": 151,
-    "partido": "Unión por el Sentido Común",
-    "voto_pct": 0.3,
-    "procuradores": 0
-   },
-   {
-    "puesto": 152,
-    "partido": "Espinosa Independiente",
-    "voto_pct": 0.3,
-    "procuradores": 0
-   },
-   {
-    "puesto": 153,
-    "partido": "Arrabal Capital Española",
-    "voto_pct": 0.3,
-    "procuradores": 0
-   },
-   {
-    "puesto": 154,
-    "partido": "Unidos por Castillas",
-    "voto_pct": 0.3,
-    "procuradores": 0
-   },
-   {
-    "puesto": 155,
-    "partido": "Frente alcubillense",
-    "voto_pct": 0.3,
-    "procuradores": 0
-   },
-   {
-    "puesto": 156,
-    "partido": "Frente de Unidad Nacional",
-    "voto_pct": 0.3,
-    "procuradores": 0
-   },
-   {
-    "puesto": 157,
-    "partido": "Partido Cucaños Unidos",
-    "voto_pct": 0.3,
-    "procuradores": 0
-   },
-   {
-    "puesto": 158,
-    "partido": "Villalovox",
-    "voto_pct": 0.3,
-    "procuradores": 0
-   },
-   {
-    "puesto": 159,
-    "partido": "Pueblerinos",
-    "voto_pct": 0.3,
-    "procuradores": 0
-   },
-   {
-    "puesto": 160,
-    "partido": "Partido Desarrollista Español",
-    "voto_pct": 0.3,
-    "procuradores": 0
-   },
-   {
-    "puesto": 161,
-    "partido": "Nueva España",
-    "voto_pct": 0.3,
-    "procuradores": 0
-   },
-   {
-    "puesto": 162,
-    "partido": "Democracia Española",
-    "voto_pct": 0.3,
-    "procuradores": 0
-   },
-   {
-    "puesto": 163,
-    "partido": "Alianza Social Progresista",
-    "voto_pct": 0.3,
-    "procuradores": 0
-   },
-   {
-    "puesto": 164,
-    "partido": "Progreso Comarcal",
-    "voto_pct": 0.3,
-    "procuradores": 0
-   },
-   {
-    "puesto": 165,
-    "partido": "Pgb",
-    "voto_pct": 0.3,
-    "procuradores": 0
-   },
-   {
-    "puesto": 166,
-    "partido": "Cucuyos Unidos No Serán Vencidos",
-    "voto_pct": 0.3,
-    "procuradores": 0
-   },
-   {
-    "puesto": 167,
-    "partido": "Bien Nacional del Común",
-    "voto_pct": 0.3,
-    "procuradores": 0
-   },
-   {
-    "puesto": 168,
-    "partido": "Unión Española",
-    "voto_pct": 0.3,
-    "procuradores": 0
-   },
-   {
-    "puesto": 169,
-    "partido": "LPV",
-    "voto_pct": 0.3,
-    "procuradores": 0
-   },
-   {
-    "puesto": 170,
-    "partido": "Impulso Español",
-    "voto_pct": 0.3,
-    "procuradores": 0
-   },
-   {
-    "puesto": 171,
-    "partido": "Rural",
-    "voto_pct": 0.2,
-    "procuradores": 0
-   },
-   {
-    "puesto": 172,
-    "partido": "Proyecto Islero",
-    "voto_pct": 0.2,
-    "procuradores": 0
-   },
-   {
-    "puesto": 173,
-    "partido": "Capitalismo real",
-    "voto_pct": 0.2,
-    "procuradores": 0
-   },
-   {
-    "puesto": 174,
-    "partido": "Acción ciudadana",
-    "voto_pct": 0.2,
-    "procuradores": 0
-   },
-   {
-    "puesto": 175,
-    "partido": "Adelante Villalube",
-    "voto_pct": 0.2,
-    "procuradores": 0
-   },
-   {
-    "puesto": 176,
-    "partido": "Centro Central",
-    "voto_pct": 0.2,
-    "procuradores": 0
-   },
-   {
-    "puesto": 177,
-    "partido": "Partido conservador castellano",
-    "voto_pct": 0.2,
-    "procuradores": 0
-   },
-   {
-    "puesto": 178,
-    "partido": "NovAria",
-    "voto_pct": 0.2,
-    "procuradores": 0
-   },
-   {
-    "puesto": 179,
-    "partido": "SOX",
-    "voto_pct": 0.2,
-    "procuradores": 0
-   },
-   {
-    "puesto": 180,
-    "partido": "Partido del nuevo amanecer",
-    "voto_pct": 0.2,
-    "procuradores": 0
-   },
-   {
-    "puesto": 181,
-    "partido": "Partido joven inovador",
-    "voto_pct": 0.2,
-    "procuradores": 0
-   },
-   {
-    "puesto": 182,
-    "partido": "arriba españa",
-    "voto_pct": 0.2,
-    "procuradores": 0
-   },
-   {
-    "puesto": 183,
-    "partido": "Unión Cívica Social",
-    "voto_pct": 0.2,
-    "procuradores": 0
-   },
-   {
-    "puesto": 184,
-    "partido": "AldeaFutura",
-    "voto_pct": 0.2,
-    "procuradores": 0
-   },
-   {
-    "puesto": 185,
-    "partido": "La España Vaciada",
-    "voto_pct": 0.2,
-    "procuradores": 0
-   },
-   {
-    "puesto": 186,
-    "partido": "Union monarquica Española",
-    "voto_pct": 0.2,
-    "procuradores": 0
-   },
-   {
-    "puesto": 187,
-    "partido": "N O X de Antonio Recio",
-    "voto_pct": 0.2,
-    "procuradores": 0
-   },
-   {
-    "puesto": 188,
-    "partido": "Progreso de futuro",
-    "voto_pct": 0.2,
-    "procuradores": 0
-   },
-   {
-    "puesto": 189,
-    "partido": "POR MIS SANTOS COJONES",
-    "voto_pct": 0.2,
-    "procuradores": 0
-   },
-   {
-    "puesto": 190,
-    "partido": "Partido Liberal Moralista",
-    "voto_pct": 0.2,
-    "procuradores": 0
-   },
-   {
-    "puesto": 191,
-    "partido": "Juntas Españolas de Revolución",
-    "voto_pct": 0.2,
-    "procuradores": 0
-   },
-   {
-    "puesto": 192,
-    "partido": "Partido Patakoril Español",
-    "voto_pct": 0.2,
-    "procuradores": 0
-   },
-   {
-    "puesto": 193,
-    "partido": "Partido de Nuevas Generaciones",
-    "voto_pct": 0.2,
-    "procuradores": 0
-   },
-   {
-    "puesto": 194,
-    "partido": "Reino comun",
-    "voto_pct": 0.2,
-    "procuradores": 0
-   },
-   {
-    "puesto": 195,
-    "partido": "Union De Franquistas Españolas",
-    "voto_pct": 0.2,
-    "procuradores": 0
-   },
-   {
-    "puesto": 196,
-    "partido": "Frente Cumplidor",
-    "voto_pct": 0.2,
-    "procuradores": 0
-   },
-   {
-    "puesto": 197,
-    "partido": "Futuro mundo nuevo",
-    "voto_pct": 0.2,
-    "procuradores": 0
-   },
-   {
-    "puesto": 198,
-    "partido": "Partido Por España",
-    "voto_pct": 0.2,
-    "procuradores": 0
-   },
-   {
-    "puesto": 199,
-    "partido": "Realidad",
-    "voto_pct": 0.2,
-    "procuradores": 0
-   },
-   {
-    "puesto": 200,
-    "partido": "Votos para botar",
-    "voto_pct": 0.2,
-    "procuradores": 0
-   },
-   {
-    "puesto": 201,
-    "partido": "Partido STQ",
-    "voto_pct": 0.2,
-    "procuradores": 0
-   },
-   {
-    "puesto": 202,
-    "partido": "La Polilla Masonica",
-    "voto_pct": 0.2,
-    "procuradores": 0
-   },
-   {
-    "puesto": 203,
-    "partido": "ACCIÓN POPULAR DEMÓCRATA",
-    "voto_pct": 0.2,
-    "procuradores": 0
-   },
-   {
-    "puesto": 204,
-    "partido": "Sentido Común por España",
-    "voto_pct": 0.2,
-    "procuradores": 0
-   },
-   {
-    "puesto": 205,
-    "partido": "Mancomunidad Hispanica",
-    "voto_pct": 0.2,
-    "procuradores": 0
-   },
-   {
-    "puesto": 206,
-    "partido": "Janetis 21",
-    "voto_pct": 0.2,
-    "procuradores": 0
-   },
-   {
-    "puesto": 207,
-    "partido": "el amor no es delito",
-    "voto_pct": 0.2,
-    "procuradores": 0
-   },
-   {
-    "puesto": 208,
-    "partido": "Partido pochista",
-    "voto_pct": 0.2,
-    "procuradores": 0
-   },
-   {
-    "puesto": 209,
-    "partido": "Progreso Patiño",
-    "voto_pct": 0.2,
-    "procuradores": 0
-   },
-   {
-    "puesto": 210,
-    "partido": "MAS VALLELADO",
-    "voto_pct": 0.2,
-    "procuradores": 0
-   },
-   {
-    "puesto": 211,
-    "partido": "España Primero",
-    "voto_pct": 0.2,
-    "procuradores": 0
-   },
-   {
-    "puesto": 212,
-    "partido": "Partido Kamikaze Sotillano",
-    "voto_pct": 0.2,
-    "procuradores": 0
-   },
-   {
-    "puesto": 213,
-    "partido": "Populares Samireños",
-    "voto_pct": 0.2,
-    "procuradores": 0
-   },
-   {
-    "puesto": 214,
-    "partido": "Dedeo y Joseo Socialista",
-    "voto_pct": 0.2,
-    "procuradores": 0
-   },
-   {
-    "puesto": 215,
-    "partido": "Partido Molón",
-    "voto_pct": 0.2,
-    "procuradores": 0
-   },
-   {
-    "puesto": 216,
-    "partido": "Juntos por León",
-    "voto_pct": 0.2,
-    "procuradores": 0
-   },
-   {
-    "puesto": 217,
-    "partido": "Plus Ultra",
-    "voto_pct": 0.2,
-    "procuradores": 0
-   },
-   {
-    "puesto": 218,
-    "partido": "La vuelta del patrón",
-    "voto_pct": 0.2,
-    "procuradores": 0
-   },
-   {
-    "puesto": 219,
-    "partido": "Viva el vicio",
-    "voto_pct": 0.2,
-    "procuradores": 0
-   },
-   {
-    "puesto": 220,
-    "partido": "NOX",
-    "voto_pct": 0.2,
-    "procuradores": 0
-   },
-   {
-    "puesto": 221,
-    "partido": "Centralizar España X",
-    "voto_pct": 0.2,
-    "procuradores": 0
-   },
-   {
-    "puesto": 222,
-    "partido": "Bubillos por España",
-    "voto_pct": 0.2,
-    "procuradores": 0
-   },
-   {
-    "puesto": 223,
-    "partido": "Partido luchador de la voz popul",
-    "voto_pct": 0.2,
-    "procuradores": 0
-   },
-   {
-    "puesto": 224,
-    "partido": "Fuerza futura",
-    "voto_pct": 0.2,
-    "procuradores": 0
-   },
-   {
-    "puesto": 225,
-    "partido": "Historia por hacer",
-    "voto_pct": 0.2,
-    "procuradores": 0
-   },
-   {
-    "puesto": 226,
-    "partido": "Partido Español DOminador",
-    "voto_pct": 0.2,
-    "procuradores": 0
-   },
-   {
-    "puesto": 227,
-    "partido": "Partido nacional cristiano",
-    "voto_pct": 0.2,
-    "procuradores": 0
-   },
-   {
-    "puesto": 228,
-    "partido": "HFC",
-    "voto_pct": 0.2,
-    "procuradores": 0
-   },
-   {
-    "puesto": 229,
-    "partido": "Partido Gordacos Españoles Rural",
-    "voto_pct": 0.2,
-    "procuradores": 0
-   },
-   {
-    "puesto": 230,
-    "partido": "Sentido comun",
-    "voto_pct": 0.2,
-    "procuradores": 0
-   },
-   {
-    "puesto": 231,
-    "partido": "CONECTA",
-    "voto_pct": 0.2,
-    "procuradores": 0
-   },
-   {
-    "puesto": 232,
-    "partido": "Impulso España",
-    "voto_pct": 0.2,
-    "procuradores": 0
-   },
-   {
-    "puesto": 233,
-    "partido": "NOX",
-    "voto_pct": 0.2,
-    "procuradores": 0
-   },
-   {
-    "puesto": 234,
-    "partido": "Partido Socialdemócrata Federal",
-    "voto_pct": 0.2,
-    "procuradores": 0
-   },
-   {
-    "puesto": 235,
-    "partido": "Partido de los Pueblos Hispanos",
-    "voto_pct": 0.2,
-    "procuradores": 0
-   },
-   {
-    "puesto": 236,
-    "partido": "Duruelanos nacionales españoles",
-    "voto_pct": 0.2,
-    "procuradores": 0
-   },
-   {
-    "puesto": 237,
-    "partido": "Partido Español",
-    "voto_pct": 0.2,
-    "procuradores": 0
-   },
-   {
-    "puesto": 238,
-    "partido": "Frente Imperial Hispánico",
-    "voto_pct": 0.2,
-    "procuradores": 0
-   },
-   {
-    "puesto": 239,
-    "partido": "Alar Libre",
-    "voto_pct": 0.2,
-    "procuradores": 0
-   },
-   {
-    "puesto": 240,
-    "partido": "Partido Zamorano de Centro",
-    "voto_pct": 0.2,
-    "procuradores": 0
-   },
-   {
-    "puesto": 241,
-    "partido": "Adelante Españoles",
-    "voto_pct": 0.2,
-    "procuradores": 0
-   },
-   {
-    "puesto": 242,
-    "partido": "Alianza de Centro LIberal",
-    "voto_pct": 0.2,
-    "procuradores": 0
-   },
-   {
-    "puesto": 243,
-    "partido": "MAR",
-    "voto_pct": 0.2,
-    "procuradores": 0
-   },
-   {
-    "puesto": 244,
-    "partido": "Frente Demócrata Español",
-    "voto_pct": 0.2,
-    "procuradores": 0
-   },
-   {
-    "puesto": 245,
-    "partido": "Frente Obrero",
-    "voto_pct": 0.2,
-    "procuradores": 0
-   },
-   {
-    "puesto": 246,
-    "partido": "Zamora Si",
-    "voto_pct": 0.2,
-    "procuradores": 0
-   },
-   {
-    "puesto": 247,
-    "partido": "Partido nacionalista popular sc",
-    "voto_pct": 0.2,
-    "procuradores": 0
-   },
-   {
-    "puesto": 248,
-    "partido": "Voz Propia",
-    "voto_pct": 0.2,
-    "procuradores": 0
-   },
-   {
-    "puesto": 249,
-    "partido": "A x todos",
-    "voto_pct": 0.2,
-    "procuradores": 0
-   },
-   {
-    "puesto": 250,
-    "partido": "Movimiento Ciudadano",
-    "voto_pct": 0.2,
-    "procuradores": 0
-   },
-   {
-    "puesto": 251,
-    "partido": "FE de Torlengua",
-    "voto_pct": 0.2,
-    "procuradores": 0
-   },
-   {
-    "puesto": 252,
-    "partido": "España lucha",
-    "voto_pct": 0.2,
-    "procuradores": 0
-   },
-   {
-    "puesto": 253,
-    "partido": "Pisoe",
-    "voto_pct": 0.2,
-    "procuradores": 0
-   },
-   {
-    "puesto": 254,
-    "partido": "Jovenes Franquistas",
-    "voto_pct": 0.2,
-    "procuradores": 0
-   },
-   {
-    "puesto": 255,
-    "partido": "Fiesta Común",
-    "voto_pct": 0.2,
-    "procuradores": 0
-   },
-   {
-    "puesto": 256,
-    "partido": "Partido de los Trabajadores",
-    "voto_pct": 0.2,
-    "procuradores": 0
-   },
-   {
-    "puesto": 257,
-    "partido": "ANOTOP AT",
-    "voto_pct": 0.2,
-    "procuradores": 0
-   },
-   {
-    "puesto": 258,
-    "partido": "Seremos fuertes siempre",
-    "voto_pct": 0.2,
-    "procuradores": 0
-   },
-   {
-    "puesto": 259,
-    "partido": "Alianza Socialpatriota de España",
-    "voto_pct": 0.2,
-    "procuradores": 0
-   },
-   {
-    "puesto": 260,
-    "partido": "Frente Obrero Avanza",
-    "voto_pct": 0.2,
-    "procuradores": 0
-   },
-   {
-    "puesto": 261,
-    "partido": "Alcazarén vivo",
-    "voto_pct": 0.2,
-    "procuradores": 0
-   },
-   {
-    "puesto": 262,
-    "partido": "Avanza",
-    "voto_pct": 0.2,
-    "procuradores": 0
-   },
-   {
-    "puesto": 263,
-    "partido": "Por la Montaña Leonesa",
-    "voto_pct": 0.2,
-    "procuradores": 0
-   },
-   {
-    "puesto": 264,
-    "partido": "Nueva España Plural",
-    "voto_pct": 0.2,
-    "procuradores": 0
-   },
-   {
-    "puesto": 265,
-    "partido": "Independientes Agrupados",
-    "voto_pct": 0.2,
-    "procuradores": 0
-   },
-   {
-    "puesto": 266,
-    "partido": "Partido Daniel Aguado",
-    "voto_pct": 0.2,
-    "procuradores": 0
-   },
-   {
-    "puesto": 267,
-    "partido": "frente reducido",
-    "voto_pct": 0.2,
-    "procuradores": 0
-   },
-   {
-    "puesto": 268,
-    "partido": "Partido Los Pacos",
-    "voto_pct": 0.2,
-    "procuradores": 0
-   },
-   {
-    "puesto": 269,
-    "partido": "Rox",
-    "voto_pct": 0.2,
-    "procuradores": 0
-   },
-   {
-    "puesto": 270,
-    "partido": "Renacimiento",
-    "voto_pct": 0.2,
-    "procuradores": 0
-   },
-   {
-    "puesto": 271,
-    "partido": "Partido Anarquista Avulense",
-    "voto_pct": 0.2,
-    "procuradores": 0
-   },
-   {
-    "puesto": 272,
-    "partido": "Valderas Independiente",
-    "voto_pct": 0.2,
-    "procuradores": 0
-   },
-   {
-    "puesto": 273,
-    "partido": "Centro anarkiko",
-    "voto_pct": 0.2,
-    "procuradores": 0
-   },
-   {
-    "puesto": 274,
-    "partido": "FLG",
-    "voto_pct": 0.2,
-    "procuradores": 0
-   },
-   {
-    "puesto": 275,
-    "partido": "Gran Union de España",
-    "voto_pct": 0.2,
-    "procuradores": 0
-   },
-   {
-    "puesto": 276,
-    "partido": "Partido kebab barruelano",
-    "voto_pct": 0.2,
-    "procuradores": 0
-   },
-   {
-    "puesto": 277,
-    "partido": "Partido Independiente Sajambre",
-    "voto_pct": 0.2,
-    "procuradores": 0
-   },
-   {
-    "puesto": 278,
-    "partido": "Por el pueblo español",
-    "voto_pct": 0.2,
-    "procuradores": 0
-   },
-   {
-    "puesto": 279,
-    "partido": "Viva calzada de valdunciel",
-    "voto_pct": 0.2,
-    "procuradores": 0
-   },
-   {
-    "puesto": 280,
-    "partido": "Candidatura vecinal",
-    "voto_pct": 0.2,
-    "procuradores": 0
-   },
-   {
-    "puesto": 281,
-    "partido": "Partido Barruelano Español",
-    "voto_pct": 0.2,
-    "procuradores": 0
-   },
-   {
-    "puesto": 282,
-    "partido": "Plataforma España Vaciada",
-    "voto_pct": 0.2,
-    "procuradores": 0
-   },
-   {
-    "puesto": 283,
-    "partido": "Todo Por Villena",
-    "voto_pct": 0.2,
-    "procuradores": 0
-   },
-   {
-    "puesto": 284,
-    "partido": "Por España Juntos",
-    "voto_pct": 0.2,
-    "procuradores": 0
-   },
-   {
-    "puesto": 285,
-    "partido": "Ultra paloma",
-    "voto_pct": 0.2,
-    "procuradores": 0
-   },
-   {
-    "puesto": 286,
-    "partido": "Fruitis",
-    "voto_pct": 0.2,
-    "procuradores": 0
-   },
-   {
-    "puesto": 287,
-    "partido": "La Horra Independiente",
-    "voto_pct": 0.2,
-    "procuradores": 0
-   },
-   {
-    "puesto": 288,
-    "partido": "Partido ExDemocrático Feudalista",
-    "voto_pct": 0.2,
-    "procuradores": 0
-   },
-   {
-    "puesto": 289,
-    "partido": "Junta Democrática",
-    "voto_pct": 0.2,
-    "procuradores": 0
-   },
-   {
-    "puesto": 290,
-    "partido": "ARRIBA ESPAÑA",
-    "voto_pct": 0.2,
-    "procuradores": 0
-   },
-   {
-    "puesto": 291,
-    "partido": "Vota Pisoe",
-    "voto_pct": 0.2,
-    "procuradores": 0
-   },
-   {
-    "puesto": 292,
-    "partido": "Punto de partida",
-    "voto_pct": 0.1,
-    "procuradores": 0
-   },
-   {
-    "puesto": 293,
-    "partido": "Absolute Cinema Después de zisto",
-    "voto_pct": 0.1,
-    "procuradores": 0
-   },
-   {
-    "puesto": 294,
-    "partido": "España Unida",
-    "voto_pct": 0.1,
-    "procuradores": 0
-   },
-   {
-    "puesto": 295,
-    "partido": "Más vida, menos dinero.",
-    "voto_pct": 0.1,
-    "procuradores": 0
-   },
-   {
-    "puesto": 296,
-    "partido": "Adelante España",
-    "voto_pct": 0.1,
-    "procuradores": 0
-   },
-   {
-    "puesto": 297,
-    "partido": "Box",
-    "voto_pct": 0.1,
-    "procuradores": 0
-   },
-   {
-    "puesto": 298,
-    "partido": "Conceyu País Llïonés",
-    "voto_pct": 0.1,
-    "procuradores": 0
-   },
-   {
-    "puesto": 299,
-    "partido": "Democracia Libre de Capullos.",
-    "voto_pct": 0.1,
-    "procuradores": 0
-   },
-   {
-    "puesto": 300,
-    "partido": "Partido Pratiotista Español",
-    "voto_pct": 0.1,
-    "procuradores": 0
-   },
-   {
-    "puesto": 301,
-    "partido": "Todo porque SÍ",
-    "voto_pct": 0.1,
-    "procuradores": 0
-   },
-   {
-    "puesto": 302,
-    "partido": "Horizonte Verde",
-    "voto_pct": 0.1,
-    "procuradores": 0
-   },
-   {
-    "puesto": 303,
-    "partido": "Alianza Rural y Tradicional",
-    "voto_pct": 0.1,
-    "procuradores": 0
-   },
-   {
-    "puesto": 304,
-    "partido": "Amigos",
-    "voto_pct": 0.1,
-    "procuradores": 0
-   },
-   {
-    "puesto": 305,
-    "partido": "Renovación Municipal",
-    "voto_pct": 0.1,
-    "procuradores": 0
-   },
-   {
-    "puesto": 306,
-    "partido": "Meseta Viva",
-    "voto_pct": 0.0,
-    "procuradores": 0
-   }
-  ]
- },
- "historial": [
-  {
-   "fecha": "2026-12-14",
-   "ranking": null,
-   "afiliados": 1,
-   "alcaldias": 0,
-   "oposicion": 0
-  },
-  {
-   "fecha": "2026-12-20",
-   "ranking": 2266,
-   "afiliados": 5,
-   "alcaldias": 2,
-   "oposicion": 2
-  },
-  {
-   "fecha": "2026-12-21",
-   "ranking": 85,
-   "afiliados": 6,
-   "alcaldias": 3,
-   "oposicion": 2
-  },
-  {
-   "fecha": "2026-12-22",
-   "ranking": 85,
-   "afiliados": 11,
-   "alcaldias": 6,
-   "oposicion": 5
-  },
-  {
-   "fecha": "2026-12-23",
-   "ranking": 85,
-   "afiliados": 13,
-   "alcaldias": 7,
-   "oposicion": 6
-  },
-  {
-   "fecha": "2026-12-24",
-   "ranking": 85,
-   "afiliados": 13,
-   "alcaldias": 7,
-   "oposicion": 6
-  }
- ]
 }

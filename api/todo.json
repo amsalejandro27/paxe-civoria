@@ -18,9 +18,9 @@
       "lon": -4.96447,
       "cifras": {
         "satisfaccion": 85,
-        "vecinos": 947,
+        "vecinos": 949,
         "obras": 9,
-        "reputacion": 101,
+        "reputacion": 102,
         "mandatos": 1,
         "comarca": "1.º"
       }
@@ -91,10 +91,10 @@
       "lat": 40.3684174,
       "lon": -5.0549407,
       "cifras": {
-        "satisfaccion": 75,
-        "vecinos": 236,
-        "obras": 4,
-        "reputacion": 34,
+        "satisfaccion": 74,
+        "vecinos": 237,
+        "obras": 5,
+        "reputacion": 35,
         "mandatos": 0,
         "comarca": "1.º"
       }
@@ -145,12 +145,12 @@
       "lat": 42.7405467,
       "lon": -3.7151121,
       "cifras": {
-        "satisfaccion": 65,
-        "vecinos": 408,
-        "obras": 2,
-        "reputacion": 17,
+        "satisfaccion": 69,
+        "vecinos": 410,
+        "obras": 3,
+        "reputacion": 25,
         "mandatos": 0,
-        "comarca": "2.º"
+        "comarca": "1.º"
       }
     },
     {
@@ -454,17 +454,17 @@
   ],
   "sondeos": {
     "Fontiveros": {
-      "fecha": "23-12-2026",
+      "fecha": "24-12-2026",
       "pleno": 7,
       "oficial": true,
       "fuente": "Encuesta de Civoria enviada por amsalejandro27",
       "remitente": "amsalejandro27",
-      "nota": "Encuesta oficial de Civoria (intención de voto por grupos) enviada por amsalejandro27 el 23-12-2026 y validada automáticamente.",
+      "nota": "Encuesta oficial de Civoria (intención de voto por grupos) enviada por amsalejandro27 el 24-12-2026 y validada automáticamente.",
       "partidos": [
         {
           "nombre": "PAXE",
           "color": "#7fb800",
-          "voto": 58,
+          "voto": 57,
           "concejales": 5,
           "real": true,
           "horquilla": 0
@@ -472,7 +472,7 @@
         {
           "nombre": "VF",
           "color": "#5b8dd9",
-          "voto": 18,
+          "voto": 17,
           "concejales": 1,
           "real": true,
           "horquilla": 0
@@ -480,7 +480,7 @@
         {
           "nombre": "IF",
           "color": "#c0392b",
-          "voto": 15,
+          "voto": 14,
           "concejales": 1,
           "real": true,
           "horquilla": 0
@@ -488,7 +488,7 @@
         {
           "nombre": "RF",
           "color": "#9333ea",
-          "voto": 6,
+          "voto": 7,
           "concejales": 0,
           "real": true,
           "horquilla": 0
@@ -496,7 +496,7 @@
         {
           "nombre": "VDF",
           "color": "#65a30d",
-          "voto": 8,
+          "voto": 6,
           "concejales": 0,
           "real": true,
           "horquilla": 0
@@ -504,39 +504,39 @@
       ],
       "grupos": {
         "Jóvenes": {
-          "PAXE": 55,
-          "VF": 17,
-          "IF": 10,
-          "RF": 5,
-          "VDF": 14
+          "PAXE": 60,
+          "VF": 15,
+          "IF": 9,
+          "RF": 6,
+          "VDF": 11
         },
         "Familias": {
           "PAXE": 59,
-          "VF": 20,
-          "IF": 12,
-          "RF": 4,
-          "VDF": 5
+          "VF": 19,
+          "IF": 10,
+          "RF": 6,
+          "VDF": 7
         },
         "Mayores": {
-          "PAXE": 57,
+          "PAXE": 56,
           "VF": 19,
           "IF": 15,
           "RF": 7,
-          "VDF": 3
-        },
-        "Comercio": {
-          "PAXE": 52,
-          "VF": 13,
-          "IF": 24,
-          "RF": 10,
           "VDF": 2
         },
+        "Comercio": {
+          "PAXE": 53,
+          "VF": 12,
+          "IF": 23,
+          "RF": 8,
+          "VDF": 3
+        },
         "Total": {
-          "PAXE": 58,
-          "VF": 18,
-          "IF": 15,
-          "RF": 6,
-          "VDF": 8
+          "PAXE": 57,
+          "VF": 17,
+          "IF": 14,
+          "RF": 7,
+          "VDF": 6
         }
       }
     },
@@ -1181,6 +1181,90 @@
             "IF": 15,
             "RF": 6,
             "VDF": 8
+          }
+        }
+      },
+      {
+        "fecha": "24-12-2026",
+        "remitente": "amsalejandro27",
+        "pleno": 7,
+        "partidos": [
+          {
+            "nombre": "PAXE",
+            "color": "#7fb800",
+            "voto": 57,
+            "concejales": 5,
+            "real": true,
+            "horquilla": 0
+          },
+          {
+            "nombre": "VF",
+            "color": "#5b8dd9",
+            "voto": 17,
+            "concejales": 1,
+            "real": true,
+            "horquilla": 0
+          },
+          {
+            "nombre": "IF",
+            "color": "#c0392b",
+            "voto": 14,
+            "concejales": 1,
+            "real": true,
+            "horquilla": 0
+          },
+          {
+            "nombre": "RF",
+            "color": "#9333ea",
+            "voto": 7,
+            "concejales": 0,
+            "real": true,
+            "horquilla": 0
+          },
+          {
+            "nombre": "VDF",
+            "color": "#65a30d",
+            "voto": 6,
+            "concejales": 0,
+            "real": true,
+            "horquilla": 0
+          }
+        ],
+        "grupos": {
+          "Jóvenes": {
+            "PAXE": 60,
+            "VF": 15,
+            "IF": 9,
+            "RF": 6,
+            "VDF": 11
+          },
+          "Familias": {
+            "PAXE": 59,
+            "VF": 19,
+            "IF": 10,
+            "RF": 6,
+            "VDF": 7
+          },
+          "Mayores": {
+            "PAXE": 56,
+            "VF": 19,
+            "IF": 15,
+            "RF": 7,
+            "VDF": 2
+          },
+          "Comercio": {
+            "PAXE": 53,
+            "VF": 12,
+            "IF": 23,
+            "RF": 8,
+            "VDF": 3
+          },
+          "Total": {
+            "PAXE": 57,
+            "VF": 17,
+            "IF": 14,
+            "RF": 7,
+            "VDF": 6
           }
         }
       }
