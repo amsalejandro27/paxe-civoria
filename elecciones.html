@@ -675,7 +675,8 @@ window.PAXE_I18N_EXTRA = {
 
   // ---- Hemiciclo autonómico: 81 escaños, cada uno identificable ----
   function hemiciclo(d){
-    const auto = d.autonomicas_cyl_20261223;
+    const clavesAuto = Object.keys(d).filter(k => k.startsWith('autonomicas_')).sort();
+    const auto = clavesAuto.length ? d[clavesAuto[clavesAuto.length - 1]] : null;
     const caja = document.getElementById('hemiciclo');
     if (!auto || !(auto.resultados || []).length) {
       caja.innerHTML = '<p class="hemi-ayuda">Sin resultados para esa búsqueda.</p>';

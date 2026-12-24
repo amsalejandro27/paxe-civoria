@@ -1,0 +1,106 @@
+name: Buzón de resultados
+
+# Al abrirse un issue «Resultado: <cámara>» (desde el buzón de la web) o
+# con la etiqueta resultados: valida el código del afiliado, lee el
+# reparto incrustado, y si cuadra lo publica en data.json
+# (autonomicas_<slug>_<fecha>) y cierra el issue. Civoria no publica estos
+# resultados en su web, así que entran por aquí. A mano (workflow_dispatch)
+# prueba el parser con el ejemplo del repo sin publicar nada.
+
+on:
+  issues:
+    types: [opened, labeled]
+  workflow_dispatch:
+    inputs:
+      fichero:
+        description: "HTML de resultados de prueba en el repo"
+        default: "pruebas/resultados-autonomicas-ejemplo.htm"
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: buzon-resultados
+  cancel-in-progress: false
+
+jobs:
+  procesar:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      contains(github.event.issue.labels.*.name, 'resultados') ||
+      startsWith(github.event.issue.title, 'Resultado:')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Evitar duplicados
+        id: dedupe
+        if: github.event_name == 'issues'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/${{ github.repository }}/issues/${{ github.event.issue.number }}/comments" \
+            --paginate > /tmp/comentarios.json
+          if grep -q 'validado y publicado en la web' /tmp/comentarios.json; then
+            echo "Ya publicado: no se repite."
+            echo "seguir=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "seguir=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Validar código y leer el resultado
+        id: procesar
+        if: steps.dedupe.outputs.seguir != 'false'
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+        run: |
+          set +e
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            python3 scripts/procesar_resultados.py --prueba \
+              --fichero "${{ inputs.fichero }}"
+          else
+            python3 scripts/procesar_resultados.py --publicar
+          fi
+          echo "codigo=$?" >> "$GITHUB_OUTPUT"
+      - name: Publicar el resultado si validó
+        if: steps.procesar.outputs.codigo == '0'
+        run: |
+          if git diff --quiet -- data.json codigos.json; then
+            echo "Prueba sin publicación: no hay cambios."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data.json codigos.json
+            git commit -m "Resultado electoral recibido en el buzón y validado automáticamente"
+            git pull --rebase origin main
+            git push
+          fi
+      - name: Comentar el issue y cerrarlo si validó
+        if: >-
+          github.event_name == 'issues' &&
+          steps.dedupe.outputs.seguir != 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/${{ github.repository }}/issues/${{ github.event.issue.number }}/comments" \
+            --paginate > /tmp/comentarios.json
+          if python3 - <<'PYEOF'
+          import json, sys
+          nuevo = open('comentario-resultados.md', encoding='utf-8').read().strip()
+          previos = [c['body'].strip() for c in json.load(open('/tmp/comentarios.json'))
+                     if c['user']['login'] == 'github-actions[bot]']
+          sys.exit(0 if nuevo in previos else 1)
+          PYEOF
+          then
+            echo "Ese comentario ya está en el issue: no se repite."
+          else
+            gh issue comment "${{ github.event.issue.number }}" \
+              --body-file comentario-resultados.md
+          fi
+          if [ "${{ steps.procesar.outputs.codigo }}" = "0" ]; then
+            gh issue close "${{ github.event.issue.number }}"
+          fi
+      - name: Fallar si la prueba manual no validó
+        if: >-
+          github.event_name == 'workflow_dispatch' &&
+          steps.procesar.outputs.codigo != '0'
+        run: exit 1

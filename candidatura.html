@@ -257,16 +257,17 @@ html.oscuro .cierre{background:#04120a}
   <div class="wrap">
     <div class="sec-head">
       <span class="kicker">Calculadora de escaños</span>
-      <h2>¿Cuánto voto necesita Ávila <em>para entrar?</em></h2>
-      <p class="lead">La circunscripción de Ávila reparte <b>7 escaños</b> en las Cortes por la ley D'Hondt,
-        con barrera del <b>3 %</b>. Mueve el voto provincial del PAXE y mira el reparto en directo.</p>
+      <h2>¿Cuánto voto necesita el PAXE <em>para entrar?</em></h2>
+      <p class="lead">La realidad del 23 de diciembre de 2026: las Cortes de Castilla y León reparten
+        <b>81 procuradores</b> entre <b>306 candidaturas</b> y se entró con un <b>0,4 %</b>.
+        Mueve el voto del PAXE sobre ese resultado real y mira el reparto en directo.</p>
     </div>
     <div class="card">
       <div class="calc-grid">
         <div>
-          <label for="votoPaxe"><b>Voto provincial del PAXE</b></label>
-          <p class="calc-voto"><span id="votoValor">12,0</span><small> %</small></p>
-          <input type="range" id="votoPaxe" min="0" max="40" step="0.1" value="12"
+          <label for="votoPaxe"><b>Voto del PAXE en Castilla y León</b></label>
+          <p class="calc-voto"><span id="votoValor">0,3</span><small> %</small></p>
+          <input type="range" id="votoPaxe" min="0" max="5" step="0.05" value="0.3"
             aria-describedby="calcNota">
           <p class="calc-resultado" id="calcResultado" aria-live="polite"></p>
           <div class="umbral">
@@ -274,11 +275,11 @@ html.oscuro .cierre{background:#04120a}
             <b id="umbralValor">…</b>
             <p id="umbralTexto" style="margin-top:.3rem"></p>
           </div>
-          <p class="nota" id="calcNota">Simulación propia, no una encuesta: el voto restante se reparte
-            entre tres fuerzas (48,5 % / 33,5 % / 18 % del resto) y se aplica D'Hondt con barrera del 3 %.
-            El umbral real dependerá del reparto final entre todas las candidaturas.</p>
+          <p class="nota" id="calcNota">Simulación sobre datos reales, no una encuesta: las demás
+            candidaturas se quedan con su voto del 23 de diciembre de 2026 y se reparte por D'Hondt
+            sin barrera, como salió de verdad. Los porcentajes vienen redondeados a una décima.</p>
         </div>
-        <div id="calcFuerzas" aria-label="Reparto de los 7 escaños de Ávila"></div>
+        <div id="calcFuerzas" aria-label="Reparto de los 81 procuradores de Castilla y León"></div>
       </div>
     </div>
   </div>
@@ -311,6 +312,7 @@ html.oscuro .cierre{background:#04120a}
 <script>
 window.PAXE_I18N_EXTRA = {
   gl: {
+    '¿Cuánto voto necesita el PAXE':'Canto voto necesita o PAXE','para entrar?':'para entrar?','Voto del PAXE en Castilla y León':'Voto do PAXE en Castela e León','procurador':'procurador','procuradores':'procuradores',
     'Candidatura · Cortes de Castilla y León · Ávila':'Candidatura · Cortes de Castela e León · Ávila',
     'Ávila merece una voz':'Ávila merece unha voz','en las Cortes.':'nas Cortes.',
     'Secretario general del PAXE':'Secretario xeral do PAXE','Alcalde de Fontiveros':'Alcalde de Fontiveros',
@@ -333,6 +335,7 @@ window.PAXE_I18N_EXTRA = {
     'Defendemos que los partidos puedan ir en confluencia para maximizar los votos, pero sin diluirnos: el PAXE mantiene su voz propia y está dispuesto a pactar de cara a una escala mayor.':'Defendemos que os partidos poidan ir en confluencia para maximizar os votos, pero sen diluírmonos: o PAXE mantén a súa voz propia e está disposto a pactar de cara a unha escala maior.'
   },
   ca: {
+    '¿Cuánto voto necesita el PAXE':'Quant vot necessita el PAXE','para entrar?':'per entrar?','Voto del PAXE en Castilla y León':'Vot del PAXE a Castella i Lleó','procurador':'procurador','procuradores':'procuradors',
     'Candidatura · Cortes de Castilla y León · Ávila':'Candidatura · Corts de Castella i Lleó · Àvila',
     'Ávila merece una voz':'Àvila mereix una veu','en las Cortes.':'a les Corts.',
     'Secretario general del PAXE':'Secretari general del PAXE','Alcalde de Fontiveros':'Alcalde de Fontiveros',
@@ -356,6 +359,7 @@ window.PAXE_I18N_EXTRA = {
     'Defendemos que los partidos puedan ir en confluencia para maximizar los votos, pero sin diluirnos: el PAXE mantiene su voz propia y está dispuesto a pactar de cara a una escala mayor.':'Defensem que els partits puguin anar en confluència per maximitzar els vots, però sense diluir-nos: el PAXE manté la seva veu pròpia i està disposat a pactar de cara a una escala més gran.'
   },
   va: {
+    '¿Cuánto voto necesita el PAXE':'Quant vot necessita el PAXE','para entrar?':'per a entrar?','Voto del PAXE en Castilla y León':'Vot del PAXE en Castella i Lleó','procurador':'procurador','procuradores':'procuradors',
     'Candidatura · Cortes de Castilla y León · Ávila':'Candidatura · Corts de Castella i Lleó · Àvila',
     'Ávila merece una voz':'Àvila mereix una veu','en las Cortes.':'en les Corts.',
     'Secretario general del PAXE':'Secretari general del PAXE','Alcalde de Fontiveros':'Alcalde de Fontiveros',
@@ -377,6 +381,7 @@ window.PAXE_I18N_EXTRA = {
     "81 procuradores en Castilla y León":"81 procuradors en Castella i Lleó",
   },
   eu: {
+    '¿Cuánto voto necesita el PAXE':'Zenbat boto behar du PAXEk','para entrar?':'sartzeko?','Voto del PAXE en Castilla y León':'PAXEren botoa Gaztela eta Leonen','procurador':'prokuradore','procuradores':'prokuradore',
     'Candidatura · Cortes de Castilla y León · Ávila':'Hautagaitza · Gaztela eta Leongo Gorteak · Ávila',
     'Ávila merece una voz':'Ávilak ahots bat merezi du','en las Cortes.':'Gorteetan.',
     'Secretario general del PAXE':'PAXEko idazkari nagusia','Alcalde de Fontiveros':'Fontiverosko alkatea',
@@ -403,30 +408,36 @@ window.PAXE_I18N_EXTRA = {
 <script src="assets/comun.js"></script>
 <script>
 (function () {
-  var ESCANOS = 7, BARRERA = 3;
-  // Reparto supuesto del voto restante entre tres fuerzas (simulación propia).
-  var RESTO = [
-    { nombre: 'Fuerza A', parte: 0.485 },
-    { nombre: 'Fuerza B', parte: 0.335 },
-    { nombre: 'Fuerza C', parte: 0.18 }
-  ];
-  var fmt = function (n) { return n.toFixed(1).replace('.', ','); };
+  var AUTO = null;
+  var fmt = function (n) { return Number(n).toFixed(2).replace(/0$/, '').replace('.', ','); };
 
-  function reparto(votoPaxe) {
-    var resto = 100 - votoPaxe;
-    var partidos = [{ nombre: 'PAXE', voto: votoPaxe }].concat(
-      RESTO.map(function (f) { return { nombre: f.nombre, voto: resto * f.parte }; }));
-    return { partidos: partidos, escanos: window.PAXE.dhondt(partidos, ESCANOS, BARRERA) };
+  // D'Hondt por índice: hay candidaturas con el mismo nombre.
+  function dhondtIndices(votos, pleno) {
+    var cocientes = [];
+    votos.forEach(function (v, idx) {
+      for (var i = 1; i <= pleno; i++) cocientes.push({idx: idx, q: v / i});
+    });
+    cocientes.sort(function (a, b) { return b.q - a.q; });
+    var reparto = votos.map(function () { return 0; });
+    cocientes.slice(0, pleno).forEach(function (c) { reparto[c.idx]++; });
+    return reparto;
   }
-
-  // Umbral del primer escaño: barrido en vivo con la misma D'Hondt de la calculadora.
+  function otros() {
+    return AUTO.resultados.filter(function (r) {
+      return r.partido.indexOf('Abulense') === -1;
+    });
+  }
+  function repartoCon(voto) {
+    return dhondtIndices([voto].concat(otros().map(function (r) {
+      return r.voto_pct;
+    })), AUTO.escanos_total);
+  }
   function umbralPrimerEscano() {
-    for (var v = 0; v <= 4000; v++) {
-      if (reparto(v / 100).escanos.PAXE >= 1) return v / 100;
+    for (var v = 0; v <= 500; v++) {
+      if (repartoCon(v / 100)[0] >= 1) return v / 100;
     }
     return null;
   }
-  var umbral = umbralPrimerEscano();
 
   var slider = document.getElementById('votoPaxe');
   var votoValor = document.getElementById('votoValor');
@@ -437,31 +448,43 @@ window.PAXE_I18N_EXTRA = {
 
   function pintar() {
     var voto = parseFloat(slider.value);
-    var r = reparto(voto);
-    var escPaxe = r.escanos.PAXE || 0;
     votoValor.textContent = fmt(voto);
+    if (!AUTO) {
+      resultado.textContent = 'Cargando el resultado real del 23 de diciembre de 2026…';
+      return;
+    }
+    var reparto = repartoCon(voto);
+    var escPaxe = reparto[0];
+    var umbral = umbralPrimerEscano();
     resultado.innerHTML = escPaxe === 0
-      ? 'Con el ' + fmt(voto) + ' % el PAXE <em>se queda fuera</em> de las Cortes por Ávila.'
+      ? 'Con el ' + fmt(voto) + ' % el PAXE <em>se queda fuera</em> de las Cortes.'
       : 'Con el ' + fmt(voto) + ' % el PAXE entra en las Cortes con <em>' + escPaxe +
-        (escPaxe === 1 ? ' escaño' : ' escaños') + '</em> por Ávila.';
-    fuerzasEl.innerHTML = r.partidos.map(function (p) {
-      var esc = r.escanos[p.nombre] || 0;
-      return '<div class="fuerza' + (p.nombre === 'PAXE' ? ' paxe' : '') + '">' +
+        (escPaxe === 1 ? ' procurador' : ' procuradores') + '</em>.';
+    var filas = [{nombre: 'PAXE', voto: voto, esc: escPaxe, propio: true}]
+      .concat(otros().slice(0, 5).map(function (r, i) {
+        return {nombre: r.partido, voto: r.voto_pct, esc: reparto[i + 1]};
+      }));
+    fuerzasEl.innerHTML = filas.map(function (p) {
+      return '<div class="fuerza' + (p.propio ? ' paxe' : '') + '">' +
         '<div class="fuerza-top"><span>' + window.PAXE.esc(p.nombre) + ' · ' + fmt(p.voto) + ' %</span>' +
-        '<span class="esc">' + esc + ' <small>' + (esc === 1 ? 'escaño' : 'escaños') + '</small></span></div>' +
-        '<div class="barra"><i style="width:' + Math.max(0, Math.min(100, p.voto)) + '%"></i></div></div>';
+        '<span class="esc">' + p.esc + ' <small>' + (p.esc === 1 ? 'procurador' : 'procuradores') + '</small></span></div>' +
+        '<div class="barra"><i style="width:' + Math.min(100, p.voto * 20) + '%"></i></div></div>';
     }).join('');
     if (umbral !== null) {
-      umbralValor.textContent = '≈ ' + fmt(umbral) + ' % del voto provincial';
+      umbralValor.textContent = '≈ ' + fmt(umbral) + ' % del voto';
       umbralTexto.textContent = voto >= umbral
-        ? 'Estás ' + fmt(voto - umbral) + ' puntos por encima del umbral: el escaño entra en el reparto.'
-        : (umbral - voto < 0.1
-          ? 'Estás a las puertas del primer escaño: un empujón más y entra en el reparto.'
-          : 'Faltan ' + fmt(umbral - voto) + ' puntos para alcanzar el primer escaño con este reparto del resto.');
+        ? 'Estás ' + fmt(voto - umbral) + ' puntos por encima del umbral: el procurador entra en el reparto.'
+        : 'Faltan ' + fmt(umbral - voto) + ' puntos para el primer procurador con el reparto real del 23 de diciembre.';
     }
   }
   slider.addEventListener('input', pintar);
   pintar();
+  window.PAXE.datos().then(function (d) {
+    var claves = Object.keys(d).filter(function (k) {
+      return k.indexOf('autonomicas_') === 0;
+    }).sort();
+    if (claves.length) { AUTO = d[claves[claves.length - 1]]; pintar(); }
+  });
 
   // Cuenta atrás a las autonómicas: miércoles 21:00 peninsular.
   var cita = window.PAXE.proximaCita(3, 21);

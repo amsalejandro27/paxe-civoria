@@ -54,3 +54,20 @@ manda por correo a escipion@muse.ai. Para eso hacen falta los secretos
 `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER` y `SMTP_PASS` en el repo; sin ellos
 no se genera ningún código (para no perderlo) y el log avisa.
 `scripts/generar_codigos.py --solo-nuevos` hace lo mismo a mano.
+
+## Buzón de resultados electorales
+
+Civoria no publica los resultados autonómicos en su web (se pidió API
+oficial, sin respuesta de momento), así que entran por el buzón: en
+Herramientas → Buzón, tipo «Resultado autonómico», el afiliado elige el
+fichero HTML guardado de la pantalla de resultados y la web lo lee en su
+navegador, comprueba que los escaños sumen el total de la cámara y lo
+incrusta en el issue. El workflow `.github/workflows/resultados.yml`
+valida el código de un solo uso, revalida el reparto con
+`scripts/procesar_resultados.py` y publica en `data.json` como
+`autonomicas_<slug>_<AAAAMMDD>`; Elecciones pinta siempre el último.
+Ejemplo de formato en `pruebas/resultados-autonomicas-ejemplo.htm`.
+
+Pendiente: los bots de Telegram y Discord solo aceptan encuestas; para
+resultados haría falta aceptar el documento HTML y disparar el mismo
+procesador con `--verificado`. De momento, resultados solo por la web.
