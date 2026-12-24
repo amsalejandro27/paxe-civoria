@@ -57,6 +57,23 @@
   .escrutinio-card .chip.oposicion{background:var(--cream)}
   .escrutinio-card .chip.coalicion{background:#f3d27a}
   .escrutinio-sec .nota{color:#b9c8ab}
+  /* Reparto autonómico */
+  .reparto{margin-top:2.6rem}
+  .reparto h3{font-family:var(--serif);font-size:clamp(1.7rem,3.5vw,2.4rem);font-weight:900;line-height:1.1;margin-bottom:.6rem}
+  .reparto-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:20px;background:#fffdf6;margin-top:1.4rem}
+  .reparto-tabla{border-collapse:collapse;width:100%;min-width:560px}
+  .reparto-tabla th{font-size:.72rem;font-weight:900;letter-spacing:.14em;text-transform:uppercase;text-align:left;color:var(--muted);padding:1rem 1.2rem;border-bottom:2px solid var(--ink)}
+  .reparto-tabla td{padding:.62rem 1.2rem;border-bottom:1px solid var(--line);vertical-align:middle}
+  .reparto-tabla tbody tr:hover{background:rgba(184,230,46,.12)}
+  .rep-partido{font-weight:700}
+  .rep-voto{font-family:var(--serif);font-weight:900;white-space:nowrap}
+  .rep-escanos{white-space:nowrap}
+  .rep-escanos b{font-family:var(--serif);font-size:1.2rem;font-weight:900;margin-left:.7rem}
+  .rep-barra{display:inline-block;width:150px;height:12px;border-radius:999px;background:rgba(10,36,24,.1);overflow:hidden;vertical-align:middle}
+  .rep-barra i{display:block;height:100%;background:#7fb800;border-radius:999px}
+  .reparto-tabla tr.rep-paxe{background:rgba(184,230,46,.22)}
+  .reparto-tabla tr.rep-paxe .rep-partido{font-weight:900}
+  @media (max-width:640px){.rep-barra{width:80px}}
   /* Resultados */
   .resultado-card{transition:transform .25s,box-shadow .25s}
   .resultado-card:hover{transform:translateY(-4px);box-shadow:0 18px 36px rgba(10,36,24,.14)}
@@ -174,8 +191,92 @@
         </article>
       </div>
       <p class="lead">Defendemos que los partidos puedan ir en confluencia para maximizar los votos, pero sin diluirnos: el PAXE mantiene su voz propia y está dispuesto a pactar de cara a una escala mayor.</p>
-      <p class="nota">Resultado tras la noche electoral del 23 de diciembre de 2026. Sin desglose
-      público por provincia: no se inventa ningún reparto.</p>
+      <div class="reparto" id="reparto-cyl">
+        <h3>Reparto en las Cortes de Castilla y León</h3>
+        <p class="lead">81 procuradores · mayoría absoluta: 41 · gobierna NOX</p>
+        <p>NOX fue la fuerza más votada con un 3,0 % y 6 procuradores, seguida del Partido de Centro Democratico con un 1,6 % y 3. Fuerza Nueva, Nuestra Tierra - Municipalistas y Núcleo conservador leonés obtuvieron 2 cada una, y otras 66 candidaturas lograron 1 procurador. En total, 71 candidaturas consiguieron representación de las 306 que constan en el recuento.</p>
+        <p>El Partido Abulense por España quedó en el puesto 115 con un 0,3 % y 0 procuradores. Civoria repitió el recuento con los mismos votos porque el primero repartió mal los escaños; este es el resultado que vale.</p>
+        <div class="reparto-scroll">
+          <table class="reparto-tabla">
+            <thead><tr><th scope="col">Partido</th><th scope="col">Voto</th><th scope="col">Procuradores</th></tr></thead>
+            <tbody>
+            <tr><td class="rep-partido">NOX</td><td class="rep-voto">3,0 %</td><td class="rep-escanos"><span class="rep-barra" aria-hidden="true"><i style="width:100%"></i></span><b>6</b></td></tr>
+            <tr><td class="rep-partido">Partido de Centro Democratico</td><td class="rep-voto">1,6 %</td><td class="rep-escanos"><span class="rep-barra" aria-hidden="true"><i style="width:50%"></i></span><b>3</b></td></tr>
+            <tr><td class="rep-partido">Fuerza Nueva</td><td class="rep-voto">1,1 %</td><td class="rep-escanos"><span class="rep-barra" aria-hidden="true"><i style="width:33%"></i></span><b>2</b></td></tr>
+            <tr><td class="rep-partido">Nuestra Tierra - Municipalistas</td><td class="rep-voto">1,0 %</td><td class="rep-escanos"><span class="rep-barra" aria-hidden="true"><i style="width:33%"></i></span><b>2</b></td></tr>
+            <tr><td class="rep-partido">Núcleo conservador leonés</td><td class="rep-voto">0,9 %</td><td class="rep-escanos"><span class="rep-barra" aria-hidden="true"><i style="width:33%"></i></span><b>2</b></td></tr>
+            <tr><td class="rep-partido">Salamanca Toma la Plaza</td><td class="rep-voto">0,8 %</td><td class="rep-escanos"><span class="rep-barra" aria-hidden="true"><i style="width:17%"></i></span><b>1</b></td></tr>
+            <tr><td class="rep-partido">España Rural y Autónoma</td><td class="rep-voto">0,8 %</td><td class="rep-escanos"><span class="rep-barra" aria-hidden="true"><i style="width:17%"></i></span><b>1</b></td></tr>
+            <tr><td class="rep-partido">Gente</td><td class="rep-voto">0,7 %</td><td class="rep-escanos"><span class="rep-barra" aria-hidden="true"><i style="width:17%"></i></span><b>1</b></td></tr>
+            <tr><td class="rep-partido">Partido de Unión y Centro</td><td class="rep-voto">0,7 %</td><td class="rep-escanos"><span class="rep-barra" aria-hidden="true"><i style="width:17%"></i></span><b>1</b></td></tr>
+            <tr><td class="rep-partido">Cives</td><td class="rep-voto">0,7 %</td><td class="rep-escanos"><span class="rep-barra" aria-hidden="true"><i style="width:17%"></i></span><b>1</b></td></tr>
+            <tr><td class="rep-partido">Partido del liberalismo</td><td class="rep-voto">0,7 %</td><td class="rep-escanos"><span class="rep-barra" aria-hidden="true"><i style="width:17%"></i></span><b>1</b></td></tr>
+            <tr><td class="rep-partido">Partido Social Demócrata</td><td class="rep-voto">0,7 %</td><td class="rep-escanos"><span class="rep-barra" aria-hidden="true"><i style="width:17%"></i></span><b>1</b></td></tr>
+            <tr><td class="rep-partido">Real Valladolid C.F.</td><td class="rep-voto">0,6 %</td><td class="rep-escanos"><span class="rep-barra" aria-hidden="true"><i style="width:17%"></i></span><b>1</b></td></tr>
+            <tr><td class="rep-partido">FRENTE ANTIFA</td><td class="rep-voto">0,6 %</td><td class="rep-escanos"><span class="rep-barra" aria-hidden="true"><i style="width:17%"></i></span><b>1</b></td></tr>
+            <tr><td class="rep-partido">Partido Demócrata Reformista</td><td class="rep-voto">0,6 %</td><td class="rep-escanos"><span class="rep-barra" aria-hidden="true"><i style="width:17%"></i></span><b>1</b></td></tr>
+            <tr><td class="rep-partido">Candidatura vecinal</td><td class="rep-voto">0,6 %</td><td class="rep-escanos"><span class="rep-barra" aria-hidden="true"><i style="width:17%"></i></span><b>1</b></td></tr>
+            <tr><td class="rep-partido">Centro Democrático</td><td class="rep-voto">0,6 %</td><td class="rep-escanos"><span class="rep-barra" aria-hidden="true"><i style="width:17%"></i></span><b>1</b></td></tr>
+            <tr><td class="rep-partido">Partido piedralaveño</td><td class="rep-voto">0,6 %</td><td class="rep-escanos"><span class="rep-barra" aria-hidden="true"><i style="width:17%"></i></span><b>1</b></td></tr>
+            <tr><td class="rep-partido">POR Y PARA EL PUEBLO</td><td class="rep-voto">0,6 %</td><td class="rep-escanos"><span class="rep-barra" aria-hidden="true"><i style="width:17%"></i></span><b>1</b></td></tr>
+            <tr><td class="rep-partido">Nueva Unión Ciudadana</td><td class="rep-voto">0,6 %</td><td class="rep-escanos"><span class="rep-barra" aria-hidden="true"><i style="width:17%"></i></span><b>1</b></td></tr>
+            <tr><td class="rep-partido">Juntas Castellanas de Actuación</td><td class="rep-voto">0,5 %</td><td class="rep-escanos"><span class="rep-barra" aria-hidden="true"><i style="width:17%"></i></span><b>1</b></td></tr>
+            <tr><td class="rep-partido">Partido Socialdemócrata Leonés</td><td class="rep-voto">0,5 %</td><td class="rep-escanos"><span class="rep-barra" aria-hidden="true"><i style="width:17%"></i></span><b>1</b></td></tr>
+            <tr><td class="rep-partido">Vanguardia Nacional</td><td class="rep-voto">0,5 %</td><td class="rep-escanos"><span class="rep-barra" aria-hidden="true"><i style="width:17%"></i></span><b>1</b></td></tr>
+            <tr><td class="rep-partido">Adelante el pueblo</td><td class="rep-voto">0,5 %</td><td class="rep-escanos"><span class="rep-barra" aria-hidden="true"><i style="width:17%"></i></span><b>1</b></td></tr>
+            <tr><td class="rep-partido">Buen trabajo</td><td class="rep-voto">0,5 %</td><td class="rep-escanos"><span class="rep-barra" aria-hidden="true"><i style="width:17%"></i></span><b>1</b></td></tr>
+            <tr><td class="rep-partido">Política Lógica</td><td class="rep-voto">0,5 %</td><td class="rep-escanos"><span class="rep-barra" aria-hidden="true"><i style="width:17%"></i></span><b>1</b></td></tr>
+            <tr><td class="rep-partido">Frente Social de Unidad</td><td class="rep-voto">0,5 %</td><td class="rep-escanos"><span class="rep-barra" aria-hidden="true"><i style="width:17%"></i></span><b>1</b></td></tr>
+            <tr><td class="rep-partido">Imperio</td><td class="rep-voto">0,5 %</td><td class="rep-escanos"><span class="rep-barra" aria-hidden="true"><i style="width:17%"></i></span><b>1</b></td></tr>
+            <tr><td class="rep-partido">Movimiento 1901</td><td class="rep-voto">0,5 %</td><td class="rep-escanos"><span class="rep-barra" aria-hidden="true"><i style="width:17%"></i></span><b>1</b></td></tr>
+            <tr><td class="rep-partido">Por el futuro</td><td class="rep-voto">0,5 %</td><td class="rep-escanos"><span class="rep-barra" aria-hidden="true"><i style="width:17%"></i></span><b>1</b></td></tr>
+            <tr><td class="rep-partido">Futuro Popular</td><td class="rep-voto">0,5 %</td><td class="rep-escanos"><span class="rep-barra" aria-hidden="true"><i style="width:17%"></i></span><b>1</b></td></tr>
+            <tr><td class="rep-partido">Patria Viva</td><td class="rep-voto">0,5 %</td><td class="rep-escanos"><span class="rep-barra" aria-hidden="true"><i style="width:17%"></i></span><b>1</b></td></tr>
+            <tr><td class="rep-partido">Fuerza Unida</td><td class="rep-voto">0,5 %</td><td class="rep-escanos"><span class="rep-barra" aria-hidden="true"><i style="width:17%"></i></span><b>1</b></td></tr>
+            <tr><td class="rep-partido">Unión Por el Progreso</td><td class="rep-voto">0,5 %</td><td class="rep-escanos"><span class="rep-barra" aria-hidden="true"><i style="width:17%"></i></span><b>1</b></td></tr>
+            <tr><td class="rep-partido">Partido Peculiar</td><td class="rep-voto">0,5 %</td><td class="rep-escanos"><span class="rep-barra" aria-hidden="true"><i style="width:17%"></i></span><b>1</b></td></tr>
+            <tr><td class="rep-partido">Zamora sí</td><td class="rep-voto">0,5 %</td><td class="rep-escanos"><span class="rep-barra" aria-hidden="true"><i style="width:17%"></i></span><b>1</b></td></tr>
+            <tr><td class="rep-partido">Unión balmorista</td><td class="rep-voto">0,5 %</td><td class="rep-escanos"><span class="rep-barra" aria-hidden="true"><i style="width:17%"></i></span><b>1</b></td></tr>
+            <tr><td class="rep-partido">Unión Democratica Española</td><td class="rep-voto">0,5 %</td><td class="rep-escanos"><span class="rep-barra" aria-hidden="true"><i style="width:17%"></i></span><b>1</b></td></tr>
+            <tr><td class="rep-partido">Alianza del Orden</td><td class="rep-voto">0,5 %</td><td class="rep-escanos"><span class="rep-barra" aria-hidden="true"><i style="width:17%"></i></span><b>1</b></td></tr>
+            <tr><td class="rep-partido">Public Master</td><td class="rep-voto">0,5 %</td><td class="rep-escanos"><span class="rep-barra" aria-hidden="true"><i style="width:17%"></i></span><b>1</b></td></tr>
+            <tr><td class="rep-partido">Alternativa Para España</td><td class="rep-voto">0,5 %</td><td class="rep-escanos"><span class="rep-barra" aria-hidden="true"><i style="width:17%"></i></span><b>1</b></td></tr>
+            <tr><td class="rep-partido">Alianza Liberal</td><td class="rep-voto">0,5 %</td><td class="rep-escanos"><span class="rep-barra" aria-hidden="true"><i style="width:17%"></i></span><b>1</b></td></tr>
+            <tr><td class="rep-partido">Vente España</td><td class="rep-voto">0,5 %</td><td class="rep-escanos"><span class="rep-barra" aria-hidden="true"><i style="width:17%"></i></span><b>1</b></td></tr>
+            <tr><td class="rep-partido">Marca de Buen gobierno Centrista</td><td class="rep-voto">0,5 %</td><td class="rep-escanos"><span class="rep-barra" aria-hidden="true"><i style="width:17%"></i></span><b>1</b></td></tr>
+            <tr><td class="rep-partido">Bienestar, Economía y Unidad</td><td class="rep-voto">0,5 %</td><td class="rep-escanos"><span class="rep-barra" aria-hidden="true"><i style="width:17%"></i></span><b>1</b></td></tr>
+            <tr><td class="rep-partido">Partido Regionalista Leonés</td><td class="rep-voto">0,5 %</td><td class="rep-escanos"><span class="rep-barra" aria-hidden="true"><i style="width:17%"></i></span><b>1</b></td></tr>
+            <tr><td class="rep-partido">Frente Republicano Español</td><td class="rep-voto">0,5 %</td><td class="rep-escanos"><span class="rep-barra" aria-hidden="true"><i style="width:17%"></i></span><b>1</b></td></tr>
+            <tr><td class="rep-partido">Medina común y social</td><td class="rep-voto">0,5 %</td><td class="rep-escanos"><span class="rep-barra" aria-hidden="true"><i style="width:17%"></i></span><b>1</b></td></tr>
+            <tr><td class="rep-partido">Partido Laborista Español</td><td class="rep-voto">0,5 %</td><td class="rep-escanos"><span class="rep-barra" aria-hidden="true"><i style="width:17%"></i></span><b>1</b></td></tr>
+            <tr><td class="rep-partido">España avanza</td><td class="rep-voto">0,5 %</td><td class="rep-escanos"><span class="rep-barra" aria-hidden="true"><i style="width:17%"></i></span><b>1</b></td></tr>
+            <tr><td class="rep-partido">Unión por España</td><td class="rep-voto">0,5 %</td><td class="rep-escanos"><span class="rep-barra" aria-hidden="true"><i style="width:17%"></i></span><b>1</b></td></tr>
+            <tr><td class="rep-partido">Nexo 21</td><td class="rep-voto">0,5 %</td><td class="rep-escanos"><span class="rep-barra" aria-hidden="true"><i style="width:17%"></i></span><b>1</b></td></tr>
+            <tr><td class="rep-partido">Partido Independiente nacional</td><td class="rep-voto">0,5 %</td><td class="rep-escanos"><span class="rep-barra" aria-hidden="true"><i style="width:17%"></i></span><b>1</b></td></tr>
+            <tr><td class="rep-partido">Frente Judaico Popular</td><td class="rep-voto">0,5 %</td><td class="rep-escanos"><span class="rep-barra" aria-hidden="true"><i style="width:17%"></i></span><b>1</b></td></tr>
+            <tr><td class="rep-partido">Fuerza Nacional Conservadora</td><td class="rep-voto">0,5 %</td><td class="rep-escanos"><span class="rep-barra" aria-hidden="true"><i style="width:17%"></i></span><b>1</b></td></tr>
+            <tr><td class="rep-partido">Todo por Pucela</td><td class="rep-voto">0,5 %</td><td class="rep-escanos"><span class="rep-barra" aria-hidden="true"><i style="width:17%"></i></span><b>1</b></td></tr>
+            <tr><td class="rep-partido">Defensa Autónoma Municipal</td><td class="rep-voto">0,5 %</td><td class="rep-escanos"><span class="rep-barra" aria-hidden="true"><i style="width:17%"></i></span><b>1</b></td></tr>
+            <tr><td class="rep-partido">Izquierda Republicana</td><td class="rep-voto">0,5 %</td><td class="rep-escanos"><span class="rep-barra" aria-hidden="true"><i style="width:17%"></i></span><b>1</b></td></tr>
+            <tr><td class="rep-partido">Partido por la Libertad</td><td class="rep-voto">0,5 %</td><td class="rep-escanos"><span class="rep-barra" aria-hidden="true"><i style="width:17%"></i></span><b>1</b></td></tr>
+            <tr><td class="rep-partido">FRENTE ANARQUISTA</td><td class="rep-voto">0,4 %</td><td class="rep-escanos"><span class="rep-barra" aria-hidden="true"><i style="width:17%"></i></span><b>1</b></td></tr>
+            <tr><td class="rep-partido">Partido Moderado</td><td class="rep-voto">0,4 %</td><td class="rep-escanos"><span class="rep-barra" aria-hidden="true"><i style="width:17%"></i></span><b>1</b></td></tr>
+            <tr><td class="rep-partido">Futuro cotidiano</td><td class="rep-voto">0,4 %</td><td class="rep-escanos"><span class="rep-barra" aria-hidden="true"><i style="width:17%"></i></span><b>1</b></td></tr>
+            <tr><td class="rep-partido">En común</td><td class="rep-voto">0,4 %</td><td class="rep-escanos"><span class="rep-barra" aria-hidden="true"><i style="width:17%"></i></span><b>1</b></td></tr>
+            <tr><td class="rep-partido">Partido Obrero Social</td><td class="rep-voto">0,4 %</td><td class="rep-escanos"><span class="rep-barra" aria-hidden="true"><i style="width:17%"></i></span><b>1</b></td></tr>
+            <tr><td class="rep-partido">Esperanza Española</td><td class="rep-voto">0,4 %</td><td class="rep-escanos"><span class="rep-barra" aria-hidden="true"><i style="width:17%"></i></span><b>1</b></td></tr>
+            <tr><td class="rep-partido">Partido Español por la Tradición</td><td class="rep-voto">0,4 %</td><td class="rep-escanos"><span class="rep-barra" aria-hidden="true"><i style="width:17%"></i></span><b>1</b></td></tr>
+            <tr><td class="rep-partido">POR ESPAÑA</td><td class="rep-voto">0,4 %</td><td class="rep-escanos"><span class="rep-barra" aria-hidden="true"><i style="width:17%"></i></span><b>1</b></td></tr>
+            <tr><td class="rep-partido">Judes ALE</td><td class="rep-voto">0,4 %</td><td class="rep-escanos"><span class="rep-barra" aria-hidden="true"><i style="width:17%"></i></span><b>1</b></td></tr>
+            <tr><td class="rep-partido">Partido Verde Nacional</td><td class="rep-voto">0,4 %</td><td class="rep-escanos"><span class="rep-barra" aria-hidden="true"><i style="width:17%"></i></span><b>1</b></td></tr>
+            <tr><td class="rep-partido">Banda del Peugox</td><td class="rep-voto">0,4 %</td><td class="rep-escanos"><span class="rep-barra" aria-hidden="true"><i style="width:17%"></i></span><b>1</b></td></tr>
+            <tr><td class="rep-partido">Carrión independiente</td><td class="rep-voto">0,4 %</td><td class="rep-escanos"><span class="rep-barra" aria-hidden="true"><i style="width:17%"></i></span><b>1</b></td></tr>
+            <tr class="rep-paxe"><td class="rep-partido">Partido Abulense por España</td><td class="rep-voto">0,3 %</td><td class="rep-escanos"><span class="rep-barra" aria-hidden="true"><i style="width:0%"></i></span><b>0</b></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="nota">Fuente: resultados de las autonómicas del 23 de diciembre de 2026 facilitados por Alejandro. El fichero recoge el reparto de Castilla y León; no incluye el de Galicia, así que Ourense queda sin desglose.</p>
+      </div>
     </div>
   </section>
 
@@ -271,6 +372,14 @@ window.PAXE_I18N_EXTRA = {
     'Sin representación en esta primera cita. Seguimos pueblo a pueblo: las alcaldías se ganan en los pueblos y desde ahí se crece.':'Sen representación nesta primeira cita. Seguimos pobo a pobo: as alcaldías gáñanse nos pobos e desde aí medrase.',
     'Resultado tras la noche electoral del 23 de diciembre de 2026. Sin desglose público por provincia: no se inventa ningún reparto.':'Resultado tras a noite electoral do 23 de decembro de 2026. Sen desglose público por provincia: non se inventa ningún reparto.',
     'Defendemos que los partidos puedan ir en confluencia para maximizar los votos, pero sin diluirnos: el PAXE mantiene su voz propia y está dispuesto a pactar de cara a una escala mayor.':'Defendemos que os partidos poidan ir en confluencia para maximizar os votos, pero sen diluírmonos: o PAXE mantén a súa voz propia e está disposto a pactar de cara a unha escala maior.'},
+    "Reparto en las Cortes de Castilla y León":"Reparto nas Cortes de Castela e León",
+    "81 procuradores · mayoría absoluta: 41 · gobierna NOX":"81 procuradores · maioría absoluta: 41 · goberna NOX",
+    "NOX fue la fuerza más votada con un 3,0 % y 6 procuradores, seguida del Partido de Centro Democratico con un 1,6 % y 3. Fuerza Nueva, Nuestra Tierra - Municipalistas y Núcleo conservador leonés obtuvieron 2 cada una, y otras 66 candidaturas lograron 1 procurador. En total, 71 candidaturas consiguieron representación de las 306 que constan en el recuento.":"NOX foi a forza máis votada cun 3,0 % e 6 procuradores, seguida do Partido de Centro Democratico cun 1,6 % e 3. Fuerza Nueva, Nuestra Tierra - Municipalistas e Núcleo conservador leonés obtiveron 2 cada unha, e outras 66 candidaturas lograron 1 procurador. En total, 71 candidaturas conseguiron representación das 306 que constan no reconto.",
+    "El Partido Abulense por España quedó en el puesto 115 con un 0,3 % y 0 procuradores. Civoria repitió el recuento con los mismos votos porque el primero repartió mal los escaños; este es el resultado que vale.":"O Partido Abulense por España quedou no posto 115 cun 0,3 % e 0 procuradores. Civoria repetiu o reconto cos mesmos votos porque o primeiro repartiu mal os escanos; este é o resultado que vale.",
+    "Partido":"Partido",
+    "Voto":"Voto",
+    "Procuradores":"Procuradores",
+    "Fuente: resultados de las autonómicas del 23 de diciembre de 2026 facilitados por Alejandro. El fichero recoge el reparto de Castilla y León; no incluye el de Galicia, así que Ourense queda sin desglose.":"Fonte: resultados das autonómicas do 23 de decembro de 2026 facilitados por Alejandro. O ficheiro recolle o reparto de Castela e León; non inclúe o de Galicia, así que Ourense queda sen desglose.",
   ca:{'Domingos y miércoles, 21:00':'Diumenges i dimecres, 21:00','Próximas citas':'Pròximes cites',
     'Cuenta':'Compte','atrás':'enrere','Municipales':'Municipals','Autonómicas':'Autonòmiques',
     'Domingo · 21:00':'Diumenge · 21:00','Miércoles · 21:00':'Dimecres · 21:00',
@@ -293,6 +402,14 @@ window.PAXE_I18N_EXTRA = {
     'Sin representación en esta primera cita. Seguimos pueblo a pueblo: las alcaldías se ganan en los pueblos y desde ahí se crece.':'Sense representació en aquesta primera cita. Seguim poble a poble: les alcaldies es guanyen als pobles i des d’allà es creix.',
     'Resultado tras la noche electoral del 23 de diciembre de 2026. Sin desglose público por provincia: no se inventa ningún reparto.':'Resultat després de la nit electoral del 23 de desembre de 2026. Sense desglossament públic per província: no s’inventa cap repartiment.',
     'Defendemos que los partidos puedan ir en confluencia para maximizar los votos, pero sin diluirnos: el PAXE mantiene su voz propia y está dispuesto a pactar de cara a una escala mayor.':'Defensem que els partits puguin anar en confluència per maximitzar els vots, però sense diluir-nos: el PAXE manté la seva veu pròpia i està disposat a pactar de cara a una escala més gran.'},
+    "Reparto en las Cortes de Castilla y León":"Repartiment a les Corts de Castella i Lleó",
+    "81 procuradores · mayoría absoluta: 41 · gobierna NOX":"81 procuradors · majoria absoluta: 41 · governa NOX",
+    "NOX fue la fuerza más votada con un 3,0 % y 6 procuradores, seguida del Partido de Centro Democratico con un 1,6 % y 3. Fuerza Nueva, Nuestra Tierra - Municipalistas y Núcleo conservador leonés obtuvieron 2 cada una, y otras 66 candidaturas lograron 1 procurador. En total, 71 candidaturas consiguieron representación de las 306 que constan en el recuento.":"NOX va ser la força més votada amb un 3,0 % i 6 procuradors, seguida del Partido de Centro Democratico amb un 1,6 % i 3. Fuerza Nueva, Nuestra Tierra - Municipalistas i Núcleo conservador leonés van obtenir 2 cadascuna, i altres 66 candidatures van aconseguir 1 procurador. En total, 71 candidatures van aconseguir representació de les 306 que consten al recompte.",
+    "El Partido Abulense por España quedó en el puesto 115 con un 0,3 % y 0 procuradores. Civoria repitió el recuento con los mismos votos porque el primero repartió mal los escaños; este es el resultado que vale.":"El Partido Abulense por España va quedar en el lloc 115 amb un 0,3 % i 0 procuradors. Civoria va repetir el recompte amb els mateixos vots perquè el primer va repartir malament els escons; aquest és el resultat que val.",
+    "Partido":"Partit",
+    "Voto":"Vot",
+    "Procuradores":"Procuradors",
+    "Fuente: resultados de las autonómicas del 23 de diciembre de 2026 facilitados por Alejandro. El fichero recoge el reparto de Castilla y León; no incluye el de Galicia, así que Ourense queda sin desglose.":"Font: resultats de les autonòmiques del 23 de desembre de 2026 facilitats per Alejandro. El fitxer recull el repartiment de Castella i Lleó; no inclou el de Galícia, així que Ourense queda sense desglossament.",
   va:{'Domingos y miércoles, 21:00':'Diumenges i dimecres, 21:00','Próximas citas':'Pròximes cites',
     'Cuenta':'Compte','atrás':'arrere','Municipales':'Municipals','Autonómicas':'Autonòmiques',
     'Domingo · 21:00':'Diumenge · 21:00','Miércoles · 21:00':'Dimecres · 21:00',
@@ -315,6 +432,14 @@ window.PAXE_I18N_EXTRA = {
     'Sin representación en esta primera cita. Seguimos pueblo a pueblo: las alcaldías se ganan en los pueblos y desde ahí se crece.':'Sense representació en esta primera cita. Seguim poble a poble: les alcaldies es guanyen en els pobles i des d’allí es creix.',
     'Resultado tras la noche electoral del 23 de diciembre de 2026. Sin desglose público por provincia: no se inventa ningún reparto.':'Resultat després de la nit electoral del 23 de desembre de 2026. Sense desglossament públic per província: no s’inventa cap repartiment.',
     'Defendemos que los partidos puedan ir en confluencia para maximizar los votos, pero sin diluirnos: el PAXE mantiene su voz propia y está dispuesto a pactar de cara a una escala mayor.':'Defensem que els partits puguen anar en confluència per a maximitzar els vots, però sense diluir-nos: el PAXE manté la seua veu pròpia i està disposat a pactar de cara a una escala major.'},
+    "Reparto en las Cortes de Castilla y León":"Repartiment en les Corts de Castella i Lleó",
+    "81 procuradores · mayoría absoluta: 41 · gobierna NOX":"81 procuradors · majoria absoluta: 41 · governa NOX",
+    "NOX fue la fuerza más votada con un 3,0 % y 6 procuradores, seguida del Partido de Centro Democratico con un 1,6 % y 3. Fuerza Nueva, Nuestra Tierra - Municipalistas y Núcleo conservador leonés obtuvieron 2 cada una, y otras 66 candidaturas lograron 1 procurador. En total, 71 candidaturas consiguieron representación de las 306 que constan en el recuento.":"NOX va ser la força més votada amb un 3,0 % i 6 procuradors, seguida del Partido de Centro Democratico amb un 1,6 % i 3. Fuerza Nueva, Nuestra Tierra - Municipalistas i Núcleo conservador leonés van obtindre 2 cadascuna, i altres 66 candidatures van aconseguir 1 procurador. En total, 71 candidatures van aconseguir representació de les 306 que consten en el recompte.",
+    "El Partido Abulense por España quedó en el puesto 115 con un 0,3 % y 0 procuradores. Civoria repitió el recuento con los mismos votos porque el primero repartió mal los escaños; este es el resultado que vale.":"El Partido Abulense por España va quedar en el lloc 115 amb un 0,3 % i 0 procuradors. Civoria va repetir el recompte amb els mateixos vots perquè el primer va repartir malament els escalons; este és el resultat que val.",
+    "Partido":"Partit",
+    "Voto":"Vot",
+    "Procuradores":"Procuradors",
+    "Fuente: resultados de las autonómicas del 23 de diciembre de 2026 facilitados por Alejandro. El fichero recoge el reparto de Castilla y León; no incluye el de Galicia, así que Ourense queda sin desglose.":"Font: resultats de les autonòmiques del 23 de desembre de 2026 facilitats per Alejandro. El fitxer recull el repartiment de Castella i Lleó; no inclou el de Galícia, així que Ourense queda sense desglossament.",
   eu:{'Domingos y miércoles, 21:00':'Igande eta asteazkenetan, 21:00','Próximas citas':'Hurrengo hitzorduak',
     'Cuenta':'Atzera','atrás':'kontaketa','Municipales':'Udal hauteskundeak','Autonómicas':'Autonomikoak',
     'Domingo · 21:00':'Igandea · 21:00','Miércoles · 21:00':'Asteazkena · 21:00',
@@ -336,7 +461,15 @@ window.PAXE_I18N_EXTRA = {
     'Boloncho, en la lista por Ourense en Galicia.':'Boloncho, Ourenseko zerrendan Galizian.',
     'Sin representación en esta primera cita. Seguimos pueblo a pueblo: las alcaldías se ganan en los pueblos y desde ahí se crece.':'Ordezkaritzarik gabe lehen hitzordu honetan. Herriz herri jarraitzen dugu: alkatetzak herrietan irabazten dira eta hortik hazten da.',
     'Resultado tras la noche electoral del 23 de diciembre de 2026. Sin desglose público por provincia: no se inventa ningún reparto.':'2026ko abenduaren 23ko hauteskunde-gauaren ondoko emaitza. Probintziakako banaketa publikorik gabe: ez da inolako banaketarik asmatzen.',
-    'Defendemos que los partidos puedan ir en confluencia para maximizar los votos, pero sin diluirnos: el PAXE mantiene su voz propia y está dispuesto a pactar de cara a una escala mayor.':'Alderdiak bat-egitean joan ahal izatea defendatzen dugu botoak maximizatzeko, baina diluitu gabe: PAXEk bere ahots propioari eusten dio eta prest dago eskala handiago batera begira ituntzeko.'}
+    'Defendemos que los partidos puedan ir en confluencia para maximizar los votos, pero sin diluirnos: el PAXE mantiene su voz propia y está dispuesto a pactar de cara a una escala mayor.':'Alderdiak bat-egitean joan ahal izatea defendatzen dugu botoak maximizatzeko, baina diluitu gabe: PAXEk bere ahots propioari eusten dio eta prest dago eskala handiago batera begira ituntzeko.'},
+    "Reparto en las Cortes de Castilla y León":"Gaztela eta Leongo Gorteetako banaketa",
+    "81 procuradores · mayoría absoluta: 41 · gobierna NOX":"81 prokuradore · gehiengo absolutua: 41 · NOXek gobernatzen du",
+    "NOX fue la fuerza más votada con un 3,0 % y 6 procuradores, seguida del Partido de Centro Democratico con un 1,6 % y 3. Fuerza Nueva, Nuestra Tierra - Municipalistas y Núcleo conservador leonés obtuvieron 2 cada una, y otras 66 candidaturas lograron 1 procurador. En total, 71 candidaturas consiguieron representación de las 306 que constan en el recuento.":"NOX izan zen indar bozkatuena, % 3,0 eta 6 prokuradorerekin, eta ondoren Partido de Centro Democratico, % 1,6 eta 3rekin. Fuerza Nueva, Nuestra Tierra - Municipalistas eta Núcleo conservador leonés-ek 2 lortu zituzten bakoitzak, eta beste 66 hautagaitzak prokuradore 1. Guztira, 71 hautagaitzak lortu zuten ordezkaritza zenbaketan agertzen diren 306etatik.",
+    "El Partido Abulense por España quedó en el puesto 115 con un 0,3 % y 0 procuradores. Civoria repitió el recuento con los mismos votos porque el primero repartió mal los escaños; este es el resultado que vale.":"Partido Abulense por España 115. postuan geratu zen, % 0,3 eta 0 prokuradorerekin. Civoriak zenbaketa errepikatu zuen boto berdinekin, lehenak aulkiak gaizki banatu zituelako; hau da balio duen emaitza.",
+    "Partido":"Alderdia",
+    "Voto":"Botoa",
+    "Procuradores":"Prokuradoreak",
+    "Fuente: resultados de las autonómicas del 23 de diciembre de 2026 facilitados por Alejandro. El fichero recoge el reparto de Castilla y León; no incluye el de Galicia, así que Ourense queda sin desglose.":"Iturria: 2026ko abenduaren 23ko autonomia-hauteskundeen emaitzak, Alejandrok emanak. Fitxategiak Gaztela eta Leongo banaketa jasotzen du; ez du Galiziakoa jasotzen, beraz Ourense banaketarik gabe geratzen da."
 };
 </script>
 <script src="assets/comun.js"></script>
