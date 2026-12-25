@@ -321,6 +321,24 @@
     .panel{scroll-margin-top:190px}
     .arco-caja{padding:1rem .6rem .4rem}
   }
+
+  /* Mapa ideológico */
+  .mapa-ideo{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(260px,.85fr);gap:1.4rem;align-items:start}
+  .mapa-ideo-caja{background:linear-gradient(160deg,#0f3320,#0a2418);border-radius:22px;padding:1rem;color:var(--cream)}
+  .mapa-ideo-caja svg{width:100%;height:auto;display:block}
+  .mapa-punto{cursor:pointer;outline:none}
+  .mapa-punto circle{stroke:#fff;stroke-width:2;transition:opacity .15s}
+  .mapa-punto text{fill:#fff;font-family:var(--sans);font-weight:800;pointer-events:none}
+  .mapa-punto:hover circle,.mapa-punto:focus circle,.mapa-punto.sel circle{stroke:var(--lime);stroke-width:3.5}
+  .mapa-punto.atenuado{opacity:.18}
+  .mapa-ficha{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:1.2rem}
+  .mapa-ficha h4{font-family:var(--serif);font-size:1.5rem;font-weight:900;line-height:1.1}
+  .mapa-ficha .pos{font-weight:800;color:#4d7c0f;margin:.4rem 0}
+  .mapa-chips{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:1rem}
+  .mapa-chips button{font:inherit;font-weight:700;font-size:.85rem;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:.35rem .75rem;cursor:pointer;min-height:36px}
+  .mapa-chips button.sel{background:var(--lime-soft);border-color:#4d7c0f}
+  .mapa-busca{width:100%;min-height:48px}
+  @media (max-width:860px){.mapa-ideo{grid-template-columns:1fr}}
   @media (prefers-reduced-motion:reduce){
     .subhero-accesos a,.comp-foto img,.resultado-lugar,.pista .voto,.cifra-fila .barra i,
     .grupos-cerrar,.grupo-barra i{transition:none}
@@ -343,6 +361,7 @@
       <a href="#escanos" data-ir="escanos">Calculadora de escaños</a>
       <a href="#calendario" data-ir="calendario">Calendario</a>
       <a href="#comparador" data-ir="comparador">Comparador de pueblos</a>
+      <a href="#mapa-ideologico" data-ir="mapa-ideologico">Mapa ideológico</a>
       <a href="#tu-pueblo" data-ir="tu-pueblo">Tu pueblo</a>
       <a href="#buzon" data-ir="buzon">Buzón de encuestas</a>
     </nav>
@@ -364,6 +383,7 @@
       <button class="tab" role="tab" id="tab-escanos" aria-controls="escanos" aria-selected="false" data-panel="escanos" aria-label="Calculadora de escaños"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M9 7h6M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01"/></svg><span>Escaños</span></button>
       <button class="tab" role="tab" id="tab-calendario" aria-controls="calendario" aria-selected="false" data-panel="calendario"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 15h.01M12 15h.01M16 15h.01"/></svg><span>Calendario</span></button>
       <button class="tab" role="tab" id="tab-comparador" aria-controls="comparador" aria-selected="false" data-panel="comparador" aria-label="Comparador de pueblos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M6 20h12"/><path d="M12 6H5m7 0h7"/><path d="M5 6l-2.5 6a3.6 3.6 0 0 0 5 0L5 6ZM19 6l-2.5 6a3.6 3.6 0 0 0 5 0L19 6Z"/></svg><span>Comparador</span></button>
+      <button class="tab" role="tab" id="tab-mapa-ideologico" aria-controls="mapa-ideologico" aria-selected="false" data-panel="mapa-ideologico" aria-label="Mapa ideológico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v18M3 12h18"/><circle cx="7" cy="7" r="2"/><circle cx="16" cy="15" r="2.6"/><circle cx="17" cy="6" r="1.6"/></svg><span>Mapa</span></button>
       <button class="tab" role="tab" id="tab-tu-pueblo" aria-controls="tu-pueblo" aria-selected="false" data-panel="tu-pueblo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg><span>Tu pueblo</span></button>
       <button class="tab" role="tab" id="tab-buzon" aria-controls="buzon" aria-selected="false" data-panel="buzon" aria-label="Buzón de encuestas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v9m0 0 3.5-3.5M12 12 8.5 8.5"/><path d="M4 13v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5h-5.5l-1.6 2.4a1.6 1.6 0 0 1-2.7 0L9.5 13H4Z"/></svg><span>Buzón</span></button>
     </div>
@@ -564,6 +584,28 @@
       <p class="nota" id="comparadorNota"></p>
     </div>
 
+
+    <!-- Mapa ideológico -->
+    <div class="panel" role="tabpanel" id="mapa-ideologico" aria-labelledby="tab-mapa-ideologico" hidden>
+      <div class="panel-cab">
+        <div>
+          <h3>Mapa ideológico</h3>
+          <p class="sub">¿Dónde está cada partido? Dos preguntas: en economía, de izquierda a derecha; en sociedad, de conservador a progresista. El tamaño del círculo crece con su voto en las autonómicas de Castilla y León.</p>
+        </div>
+        <span class="sello-estimacion">Posiciones: estimación propia</span>
+      </div>
+      <div class="mapa-ideo">
+        <div class="mapa-ideo-caja"><div id="mapaIdeoSvg" role="group" aria-label="Mapa ideológico de partidos de Civoria"></div></div>
+        <div>
+          <label class="campo" for="mapaBusca">Busca un partido</label>
+          <input class="mapa-busca" type="search" id="mapaBusca" placeholder="Ej.: PAXE, PFES, Alianza…" autocomplete="off">
+          <div class="mapa-ficha" id="mapaFicha" aria-live="polite" style="margin-top:1rem"></div>
+          <div class="mapa-chips" id="mapaChips"></div>
+        </div>
+      </div>
+      <p class="nota">El PAXE, en lima: centro conservador y municipalista, un poco a la derecha en economía y conservador en sociedad, porque defendemos los pueblos, la vivienda y las tradiciones sin renunciar a pactar. Las posiciones del resto son estimación propia a partir de su nombre e ideología conocida; no son datos oficiales de Civoria.</p>
+    </div>
+
     <!-- 7 · Tu pueblo -->
     <div class="panel" role="tabpanel" id="tu-pueblo" aria-labelledby="tab-tu-pueblo" hidden>
       <div class="panel-cab">
@@ -712,6 +754,7 @@
 <script>
 window.PAXE_I18N_EXTRA = {
   gl: {
+    'Mapa ideolóxico':'Mapa ideolóxico','Mapa':'Mapa','Busca un partido':'Busca un partido','Posiciones: estimación propia':'Posicións: estimación propia','Economía':'Economía','Sociedad':'Sociedade','Izquierda':'Esquerda','Derecha':'Dereita','Conservador':'Conservador','Progresista':'Progresista',
     'Sobre el resultado real de las autonómicas del 23 de diciembre de 2026 en las Cortes de Castilla y León: 81 procuradores, 306 candidaturas y escaño con un 0,4 %. Mueve el voto del PAXE y mira cuántos procuradores saldrían con las demás fuerzas tal cual quedaron.':'Sobre o resultado real das autonómicas do 23 de decembro de 2026 nas Cortes de Castela e León: 81 procuradores, 306 candidaturas e escano cun 0,4 %. Move o voto do PAXE e mira cantos procuradores sairían coas demais forzas tal cal quedaron.',
     'Simulación sobre datos reales':'Simulación sobre datos reais','Voto del PAXE en Castilla y León':'Voto do PAXE en Castela e León','Primer procurador':'Primeiro procurador','hacía falta el 23 de diciembre':'facía falta o 23 de decembro','procuradores':'procuradores',
     'Las demás candidaturas se quedan con su voto real del 23 de diciembre y se reparte por D\'Hondt sin barrera: así salió el reparto de verdad. Los porcentajes de Civoria vienen redondeados a una décima, así que el umbral es aproximado.':'As demais candidaturas quedan co seu voto real do 23 de decembro e repártese por D\'Hondt sen barreira: así saíu o reparto de verdade. As porcentaxes de Civoria veñen redondeadas a unha décima, así que o limiar é aproximado.',
@@ -735,6 +778,7 @@ window.PAXE_I18N_EXTRA = {
     "Por Telegram":"Por Telegram","Recomendado":"Recomendado","Abre el bot del buzón en Telegram.":"Abre o bot da caixa en Telegram.","El enlace está en el tablón interno del partido.":"A ligazón está no taboleiro interno do partido.","La primera vez te presentas eligiendo quién eres de la lista de afiliados y el presidente te aprueba con un toque. Solo esa vez.":"A primeira vez preséntaste elixindo quen es da lista de afiliados e o presidente apróbate cun toque. Só esa vez.","Después ya publicas con tu nombre, sin códigos: mandas las capturas de la tabla «Intención de voto por grupos» (varias si no cabe entera), pulsas «Enviar encuesta» y el bot te responde si se publicó o qué falló.":"Despois xa publicas co teu nome, sen códigos: mandas as capturas da táboa «Intención de voto por grupos» (varias se non cabe enteira), premes «Enviar enquisa» e o bot respóndeche se se publicou ou que fallou.","Sin cuenta de GitHub y sin claves que guardar: tu chat queda atado a tu nombre y tu pueblo.":"Sen conta de GitHub e sen claves que gardar: o teu chat queda atado ao teu nome e ao teu pobo.","Por Discord":"Por Discord","En el servidor de Discord del partido, usa el comando /presentarme eligiendo quién eres de la lista de afiliados y el presidente te aprueba con un botón en Telegram. Solo esa vez.":"No servidor de Discord do partido, usa o comando /presentarme elixindo quen es da lista de afiliados e o presidente apróbate cun botón en Telegram. Só esa vez.","Después ya publicas con tu nombre, sin códigos: usa el comando /encuesta adjuntando las capturas de la tabla «Intención de voto por grupos» (hasta seis si no cabe entera) y el bot te responde por mensaje directo si se publicó o qué falló.":"Despois xa publicas co teu nome, sen códigos: usa o comando /encuesta achegando as capturas da táboa «Intención de voto por grupos» (ata seis se non cabe enteira) e o bot respóndeche por mensaxe directa se se publicou ou que fallou.","Sin cuenta de GitHub y sin claves que guardar: tu cuenta de Discord queda atada a tu nombre y tu pueblo.":"Sen conta de GitHub e sen claves que gardar: a túa conta de Discord queda atada ao teu nome e ao teu pobo.","¿Tienes la encuesta de tu pueblo en Civoria? Mándala por Telegram, por Discord o con tu código de afiliado y la web la publica sola en el Sondeo semanal. Y si tienes el resultado de unas municipales, autonómicas o generales, que Civoria no publica en su web, súbelo aquí con tu código: se valida y sale en Elecciones.":"Tes a enquisa do teu pobo en Civoria? Mándaa por Telegram, por Discord ou co teu código de afiliado e a web publícaa soa na Sondaxe semanal, sen esperar a ninguén.","Con tu código de afiliado":"Co teu código de afiliado","Evolución de las encuestas":"Evolución das enquisas","encuesta guardada":"enquisa gardada","encuestas guardadas":"enquisas gardadas","Variación del PAXE":"Variación do PAXE","Fecha":"Data","Remitente":"Remitente","De momento hay una sola encuesta guardada: con la próxima se verá la tendencia de cada fuerza.":"De momento hai unha soa enquisa gardada: coa próxima verase a tendencia de cada forza.","Entre paréntesis, los concejales que daría cada encuesta según el pleno del pueblo.":"Entre parénteses, os concelleiros que daría cada enquisa segundo o pleno do pobo."
   },
   ca: {
+    'Mapa ideológico':'Mapa ideològic','Mapa':'Mapa','Busca un partido':'Cerca un partit','Posiciones: estimación propia':'Posicions: estimació pròpia','Economía':'Economia','Sociedad':'Societat','Izquierda':'Esquerra','Derecha':'Dreta','Conservador':'Conservador','Progresista':'Progressista',
     'Sobre el resultado real de las autonómicas del 23 de diciembre de 2026 en las Cortes de Castilla y León: 81 procuradores, 306 candidaturas y escaño con un 0,4 %. Mueve el voto del PAXE y mira cuántos procuradores saldrían con las demás fuerzas tal cual quedaron.':'Sobre el resultat real de les autonòmiques del 23 de desembre de 2026 a les Corts de Castella i Lleó: 81 procuradors, 306 candidatures i escó amb un 0,4 %. Mou el vot del PAXE i mira quants procuradors sortirien amb les altres forces tal com van quedar.',
     'Simulación sobre datos reales':'Simulació sobre dades reals','Voto del PAXE en Castilla y León':'Vot del PAXE a Castella i Lleó','Primer procurador':'Primer procurador','hacía falta el 23 de diciembre':'feia falta el 23 de desembre','procuradores':'procuradors',
     'Las demás candidaturas se quedan con su voto real del 23 de diciembre y se reparte por D\'Hondt sin barrera: así salió el reparto de verdad. Los porcentajes de Civoria vienen redondeados a una décima, así que el umbral es aproximado.':'Les altres candidatures es queden amb el seu vot real del 23 de desembre i es reparteix per D\'Hondt sense barrera: així va sortir el repartiment de veritat. Els percentatges de Civoria vénen arrodonits a una dècima, així que el llindar és aproximat.',
@@ -758,6 +802,7 @@ window.PAXE_I18N_EXTRA = {
     "Por Telegram":"Per Telegram","Recomendado":"Recomanat","Abre el bot del buzón en Telegram.":"Obre el bot de la bústia a Telegram.","El enlace está en el tablón interno del partido.":"L’enllaç és al tauler intern del partit.","La primera vez te presentas eligiendo quién eres de la lista de afiliados y el presidente te aprueba con un toque. Solo esa vez.":"La primera vegada et presentes triant qui eres de la llista d’afiliats i el president t’aprova amb un toc. Només eixa vegada.","Después ya publicas con tu nombre, sin códigos: mandas las capturas de la tabla «Intención de voto por grupos» (varias si no cabe entera), pulsas «Enviar encuesta» y el bot te responde si se publicó o qué falló.":"Després ja publiques amb el teu nom, sense codis: envies les captures de la taula «Intenció de vot per grups» (diverses si no hi cap sencera), prems «Enviar enquesta» i el bot et respon si es va publicar o què va fallar.","Sin cuenta de GitHub y sin claves que guardar: tu chat queda atado a tu nombre y tu pueblo.":"Sense compte de GitHub i sense claus per guardar: el teu xat queda lligat al teu nom i al teu poble.","Por Discord":"Per Discord","En el servidor de Discord del partido, usa el comando /presentarme eligiendo quién eres de la lista de afiliados y el presidente te aprueba con un botón en Telegram. Solo esa vez.":"Al servidor de Discord del partit, fes servir l’ordre /presentarme triant qui eres de la llista d’afiliats i el president t’aprova amb un botó a Telegram. Només eixa vegada.","Después ya publicas con tu nombre, sin códigos: usa el comando /encuesta adjuntando las capturas de la tabla «Intención de voto por grupos» (hasta seis si no cabe entera) y el bot te responde por mensaje directo si se publicó o qué falló.":"Després ja publiques amb el teu nom, sense codis: fes servir l’ordre /encuesta adjuntant les captures de la taula «Intenció de vot per grups» (fins a sis si no hi cap sencera) i el bot et respon per missatge directe si es va publicar o què va fallar.","Sin cuenta de GitHub y sin claves que guardar: tu cuenta de Discord queda atada a tu nombre y tu pueblo.":"Sense compte de GitHub i sense claus per guardar: el teu compte de Discord queda lligat al teu nom i al teu poble.","¿Tienes la encuesta de tu pueblo en Civoria? Mándala por Telegram, por Discord o con tu código de afiliado y la web la publica sola en el Sondeo semanal. Y si tienes el resultado de unas municipales, autonómicas o generales, que Civoria no publica en su web, súbelo aquí con tu código: se valida y sale en Elecciones.":"Tens l’enquesta del teu poble a Civoria? Envia-la per Telegram, per Discord o amb el teu codi d’afiliat i la web la publica sola al Sondeig setmanal, sense esperar ningú.","Con tu código de afiliado":"Amb el teu codi d’afiliat","Evolución de las encuestas":"Evolució de les enquestes","encuesta guardada":"enquesta guardada","encuestas guardadas":"enquestes guardades","Variación del PAXE":"Variació del PAXE","Fecha":"Data","Remitente":"Remitent","De momento hay una sola encuesta guardada: con la próxima se verá la tendencia de cada fuerza.":"De moment hi ha una sola enquesta guardada: amb la propera es veurà la tendència de cada força.","Entre paréntesis, los concejales que daría cada encuesta según el pleno del pueblo.":"Entre parèntesis, els regidors que donaria cada enquesta segons el ple del poble."
   },
   va: {
+    'Mapa ideológico':'Mapa ideològic','Mapa':'Mapa','Busca un partido':'Busca un partit','Posiciones: estimación propia':'Posicions: estimació pròpia','Economía':'Economia','Sociedad':'Societat','Izquierda':'Esquerra','Derecha':'Dreta','Conservador':'Conservador','Progresista':'Progressista',
     'Sobre el resultado real de las autonómicas del 23 de diciembre de 2026 en las Cortes de Castilla y León: 81 procuradores, 306 candidaturas y escaño con un 0,4 %. Mueve el voto del PAXE y mira cuántos procuradores saldrían con las demás fuerzas tal cual quedaron.':'Sobre el resultat real de les autonòmiques del 23 de desembre de 2026 a les Corts de Castella i Lleó: 81 procuradors, 306 candidatures i escó amb un 0,4 %. Mou el vot del PAXE i mira quants procuradors eixirien amb les atres forces tal com van quedar.',
     'Simulación sobre datos reales':'Simulació sobre dades reals','Voto del PAXE en Castilla y León':'Vot del PAXE en Castella i Lleó','Primer procurador':'Primer procurador','hacía falta el 23 de diciembre':'feia falta el 23 de desembre','procuradores':'procuradors',
     'Las demás candidaturas se quedan con su voto real del 23 de diciembre y se reparte por D\'Hondt sin barrera: así salió el reparto de verdad. Los porcentajes de Civoria vienen redondeados a una décima, así que el umbral es aproximado.':'Les atres candidatures es queden amb el seu vot real del 23 de desembre i es repartix per D\'Hondt sense barrera: així va eixir el repartiment de veritat. Els percentatges de Civoria venen arredonits a una dècima, així que el llindar és aproximat.',
@@ -782,6 +827,7 @@ window.PAXE_I18N_EXTRA = {
     "Por Telegram":"Per Telegram","Recomendado":"Recomanat","Abre el bot del buzón en Telegram.":"Obri el bot de la bústia en Telegram.","El enlace está en el tablón interno del partido.":"L’enllaç està en el tauler intern del partit.","La primera vez te presentas eligiendo quién eres de la lista de afiliados y el presidente te aprueba con un toque. Solo esa vez.":"La primera volta et presentes triant qui eres de la llista d’afiliats i el president t’aprova amb un toc. Només eixa volta.","Después ya publicas con tu nombre, sin códigos: mandas las capturas de la tabla «Intención de voto por grupos» (varias si no cabe entera), pulsas «Enviar encuesta» y el bot te responde si se publicó o qué falló.":"Després ja publiques amb el teu nom, sense codis: envies les captures de la taula «Intenció de vot per grups» (diverses si no hi cap sencera), prems «Enviar enquesta» i el bot et respon si es va publicar o què va fallar.","Sin cuenta de GitHub y sin claves que guardar: tu chat queda atado a tu nombre y tu pueblo.":"Sense compte de GitHub i sense claus per a guardar: el teu xat queda lligat al teu nom i al teu poble.","Por Discord":"Per Discord","En el servidor de Discord del partido, usa el comando /presentarme eligiendo quién eres de la lista de afiliados y el presidente te aprueba con un botón en Telegram. Solo esa vez.":"En el servidor de Discord del partit, usa l’orde /presentarme triant qui eres de la llista d’afiliats i el president t’aprova amb un botó en Telegram. Només eixa volta.","Después ya publicas con tu nombre, sin códigos: usa el comando /encuesta adjuntando las capturas de la tabla «Intención de voto por grupos» (hasta seis si no cabe entera) y el bot te responde por mensaje directo si se publicó o qué falló.":"Després ja publiques amb el teu nom, sense codis: usa l’orde /encuesta adjuntant les captures de la taula «Intenció de vot per grups» (fins a sis si no hi cap sencera) i el bot et respon per missatge directe si es va publicar o què va fallar.","Sin cuenta de GitHub y sin claves que guardar: tu cuenta de Discord queda atada a tu nombre y tu pueblo.":"Sense compte de GitHub i sense claus per a guardar: el teu compte de Discord queda lligat al teu nom i al teu poble.","¿Tienes la encuesta de tu pueblo en Civoria? Mándala por Telegram, por Discord o con tu código de afiliado y la web la publica sola en el Sondeo semanal. Y si tienes el resultado de unas municipales, autonómicas o generales, que Civoria no publica en su web, súbelo aquí con tu código: se valida y sale en Elecciones.":"Tens l’enquesta del teu poble en Civoria? Envia-la per Telegram, per Discord o amb el teu codi d’afiliat i la web la publica sola en el Sondeig setmanal, sense esperar ningú.","Con tu código de afiliado":"Amb el teu codi d’afiliat","Evolución de las encuestas":"Evolució de les enquestes","encuesta guardada":"enquesta guardada","encuestas guardadas":"enquestes guardades","Variación del PAXE":"Variació del PAXE","Fecha":"Data","Remitente":"Remitent","De momento hay una sola encuesta guardada: con la próxima se verá la tendencia de cada fuerza.":"De moment hi ha una sola enquesta guardada: amb la pròxima es vorà la tendència de cada força.","Entre paréntesis, los concejales que daría cada encuesta según el pleno del pueblo.":"Entre parèntesis, els regidors que donaria cada enquesta segons el ple del poble."
   },
   eu: {
+    'Mapa ideológico':'Mapa ideologikoa','Mapa':'Mapa','Busca un partido':'Bilatu alderdi bat','Posiciones: estimación propia':'Kokapenak: estimazio propioa','Economía':'Ekonomia','Sociedad':'Gizartea','Izquierda':'Ezkerra','Derecha':'Eskuina','Conservador':'Kontserbadorea','Progresista':'Aurrerakoia',
     'Sobre el resultado real de las autonómicas del 23 de diciembre de 2026 en las Cortes de Castilla y León: 81 procuradores, 306 candidaturas y escaño con un 0,4 %. Mueve el voto del PAXE y mira cuántos procuradores saldrían con las demás fuerzas tal cual quedaron.':'2026ko abenduaren 23ko autonomikoen benetako emaitzaren gainean, Gaztela eta Leongo Gorteetan: 81 prokuradore, 306 hautagaitza eta eserlekua % 0,4rekin. Mugitu PAXEren botoa eta ikusi zenbat prokuradore aterako liratekeen gainerako indarrak zeuden bezala utzita.',
     'Simulación sobre datos reales':'Benetako datuen gaineko simulazioa','Voto del PAXE en Castilla y León':'PAXEren botoa Gaztela eta Leonen','Primer procurador':'Lehen prokuradorea','hacía falta el 23 de diciembre':'behar zen abenduaren 23an','procuradores':'prokuradore',
     'Las demás candidaturas se quedan con su voto real del 23 de diciembre y se reparte por D\'Hondt sin barrera: así salió el reparto de verdad. Los porcentajes de Civoria vienen redondeados a una décima, así que el umbral es aproximado.':'Gainerako hautagaitzek abenduaren 23ko benetako botoa mantentzen dute eta D\'Hondt bidez banatzen da hesirik gabe: horrela atera zen benetako banaketa. Civoriaren ehunekoak hamarren batera biribilduta datoz, beraz atalasea gutxi gorabeherakoa da.',
@@ -2210,7 +2256,107 @@ window.PAXE_I18N_EXTRA = {
     }
   });
 
+
+  /* ---------- Mapa ideológico ---------- */
+  // Ejes como la referencia: economía izquierda-derecha (x) y sociedad
+  // conservador-progresista (y, conservador arriba). Posiciones -10..10,
+  // estimación propia desde nombre e ideología conocida.
+  const PARTIDOS_MAPA = [
+    {siglas:'PAXE',nombre:'Partido Abulense por España',x:1.6,y:3.4,color:'#7fb800',ideo:'Centro conservador, municipalista',pilares:'Vivienda · Transporte · Mundo rural',propio:true},
+    {siglas:'ACD',nombre:'Alianza Centro Derecha',x:3.6,y:2.0,color:'#2563eb',ideo:'Centroderecha, estatal',pilares:'Sanidad · Empleo · Vivienda'},
+    {siglas:'PFES',nombre:'Partido Federal Español',x:-5.6,y:-1.8,color:'#c0392b',ideo:'Izquierda progresista, autonomista',pilares:'Vivienda · Educación · Sanidad'},
+    {siglas:'NTI',nombre:'Nuestra Tierra - Municipalistas',x:-1.2,y:-0.8,color:'#0e7c86',ideo:'Municipalista',pilares:'Pueblos · Comarcas'},
+    {siglas:'ADO',nombre:'Alianza del Orden',x:5.2,y:6.0,color:'#8a6d1f',ideo:'Orden y tradición (estimación)',pilares:''},
+    {siglas:'FN',nombre:'Fuerza Nueva',x:7.0,y:7.0,color:'#5b3a8c',ideo:'Derecha nacional (estimación)',pilares:''},
+    {siglas:'NCL',nombre:'Núcleo conservador leonés',x:4.0,y:5.6,color:'#7a4a21',ideo:'Conservador, leonesista (estimación)',pilares:''},
+    {siglas:'ERA',nombre:'España Rural y Autónoma',x:0.4,y:2.0,color:'#65a30d',ideo:'Rural y autonomista (estimación)',pilares:''},
+    {siglas:'ANTIFA',nombre:'FRENTE ANTIFA',x:-7.2,y:-6.0,color:'#111111',ideo:'Izquierda antifascista (estimación)',pilares:''},
+    {siglas:'AL',nombre:'Alianza Liberal',x:4.2,y:-2.4,color:'#e0a800',ideo:'Liberal (estimación)',pilares:''},
+    {siglas:'LIB',nombre:'Partido del liberalismo',x:5.4,y:-4.2,color:'#f59e0b',ideo:'Liberal (estimación)',pilares:''},
+    {siglas:'PSDL',nombre:'Partido Socialdemócrata Leonés',x:-3.4,y:-2.2,color:'#e11d48',ideo:'Socialdemócrata (estimación)',pilares:''},
+    {siglas:'PLE',nombre:'Partido Laborista Español',x:-4.4,y:-2.6,color:'#b91c1c',ideo:'Laborista (estimación)',pilares:''},
+    {siglas:'IR',nombre:'Izquierda Republicana',x:-6.2,y:-5.2,color:'#9333ea',ideo:'Izquierda republicana (estimación)',pilares:''},
+    {siglas:'ANARQ',nombre:'FRENTE ANARQUISTA',x:-8.2,y:-8.0,color:'#374151',ideo:'Anarquista (estimación)',pilares:''},
+    {siglas:'VERDE',nombre:'Partido Verde Nacional',x:-3.2,y:-6.2,color:'#16a34a',ideo:'Verde (estimación)',pilares:''},
+    {siglas:'DAM',nombre:'Defensa Autónoma Municipal',x:-0.8,y:0.9,color:'#14b8a6',ideo:'Municipalista (estimación)',pilares:''},
+    {siglas:'CV',nombre:'Candidatura vecinal',x:-1.6,y:-1.6,color:'#5b8dd9',ideo:'Vecinal (estimación)',pilares:''},
+    {siglas:'CD',nombre:'Centro Democrático',x:1.4,y:0.6,color:'#f97316',ideo:'Centro (estimación)',pilares:''},
+    {siglas:'PCD',nombre:'Partido de Centro Democratico',x:0.2,y:1.4,color:'#fb923c',ideo:'Centro (estimación)',pilares:''},
+    {siglas:'STP',nombre:'Salamanca Toma la Plaza',x:-4.6,y:-4.6,color:'#db2777',ideo:'Izquierda municipalista (estimación)',pilares:''},
+    {siglas:'FNC',nombre:'Fuerza Nacional Conservadora',x:6.6,y:7.4,color:'#6d28d9',ideo:'Nacional conservadora (estimación)',pilares:''},
+    {siglas:'PET',nombre:'Partido Español por la Tradición',x:6.0,y:8.2,color:'#92400e',ideo:'Tradicionalista (estimación)',pilares:''},
+    {siglas:'EC',nombre:'En común',x:-4.8,y:-5.6,color:'#7c3aed',ideo:'Izquierda (estimación)',pilares:''}
+  ];
+  let mapaSel = 'PAXE';
+  function pintarMapaIdeo(){
+    const caja = $('mapaIdeoSvg'); if (!caja) return;
+    const W=800,H=620,pad=64;
+    const X = v => pad + (v+10)/20*(W-2*pad);
+    const Y = v => H-pad - (v+10)/20*(H-2*pad);
+    const votos = {};
+    const auto = Object.values(DATOS||{}).find(v=>v&&v.resultados);
+    (auto?.resultados||[]).forEach(r=>votos[r.partido]=r);
+    const radio = p => {
+      const r = votos[p.nombre];
+      return p.propio ? 30 : 15 + Math.min(17,(r?.voto_pct||0.4)*9);
+    };
+    let h = '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Mapa ideológico">';
+    h += '<rect x="'+pad+'" y="'+pad+'" width="'+(W-2*pad)+'" height="'+(H-2*pad)+'" rx="18" fill="rgba(244,239,226,.07)"/>';
+    h += '<rect x="'+X(0)+'" y="'+pad+'" width="'+(W-pad-X(0))+'" height="'+(Y(0)-pad)+'" fill="rgba(184,230,46,.10)"/>';
+    h += '<rect x="'+pad+'" y="'+Y(0)+'" width="'+(X(0)-pad)+'" height="'+(H-pad-Y(0))+'" fill="rgba(192,57,43,.14)"/>';
+    for(let i=-10;i<=10;i+=5){
+      h += '<line x1="'+X(i)+'" y1="'+pad+'" x2="'+X(i)+'" y2="'+(H-pad)+'" stroke="rgba(244,239,226,.14)"/>';
+      h += '<line x1="'+pad+'" y1="'+Y(i)+'" x2="'+(W-pad)+'" y2="'+Y(i)+'" stroke="rgba(244,239,226,.14)"/>';
+    }
+    h += '<line x1="'+X(0)+'" y1="'+pad+'" x2="'+X(0)+'" y2="'+(H-pad)+'" stroke="rgba(244,239,226,.55)" stroke-width="2"/>';
+    h += '<line x1="'+pad+'" y1="'+Y(0)+'" x2="'+(W-pad)+'" y2="'+Y(0)+'" stroke="rgba(244,239,226,.55)" stroke-width="2"/>';
+    const et = (x,y,t,anchor)=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" fill="#f4efe2" font-weight="800" font-size="19">'+t+'</text>';
+    h += et(pad,34,'Conservador','start') + et(W-pad,34,'Economía','end');
+    h += et(pad,H-18,'Izquierda','start') + et(W-pad,H-18,'Derecha','end');
+    h += et(W/2,H-18,'Sociedad','middle');
+    h += '<text x="'+(W/2)+'" y="'+(H-42)+'" text-anchor="middle" fill="#b8e62e" font-weight="800" font-size="17">Progresista</text>';
+    PARTIDOS_MAPA.forEach(p=>{
+      const r=radio(p), sel=p.siglas===mapaSel;
+      h += '<g class="mapa-punto'+(sel?' sel':'')+'" data-siglas="'+p.siglas+'" tabindex="0" role="button" aria-label="'+esc(p.nombre)+'">'
+        + '<circle cx="'+X(p.x)+'" cy="'+Y(p.y)+'" r="'+r+'" fill="'+p.color+'" fill-opacity="'+(p.propio?'.95':'.82')+'"/>'
+        + '<text x="'+X(p.x)+'" y="'+(Y(p.y)+5)+'" text-anchor="middle" font-size="'+(p.siglas.length>5?11:13)+'">'+esc(p.siglas)+'</text></g>';
+    });
+    h += '</svg>';
+    caja.innerHTML=h;
+    caja.querySelectorAll('.mapa-punto').forEach(g=>{
+      const elegir=()=>{mapaSel=g.dataset.siglas;pintarMapaIdeo();};
+      g.addEventListener('click',elegir);
+      g.addEventListener('mouseenter',elegir);
+      g.addEventListener('focus',elegir);
+      g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();elegir();}});
+    });
+    const p = PARTIDOS_MAPA.find(x=>x.siglas===mapaSel) || PARTIDOS_MAPA[0];
+    const r = votos[p.nombre];
+    const cuadrante = (p.y>=0?'conservador':'progresista') + ' y ' + (p.x<-2?'de izquierda':p.x>2?'de derecha':'de centro');
+    $('mapaFicha').innerHTML = '<h4>'+esc(p.nombre)+'</h4><p class="pos">'+esc(p.ideo)+'</p>'
+      + (p.pilares?'<p>'+esc(p.pilares)+'</p>':'')
+      + '<p class="nota">Cuadrante '+cuadrante+' · economía '+fmt(p.x)+' · sociedad '+fmt(p.y)
+      + (r?' · autonómicas CyL: '+fmt(r.voto_pct)+' % y '+r.procuradores+' procuradores':'')
+      + (p.propio?' · 7 alcaldías y 13 afiliados':'') + '</p>';
+    $('mapaChips').innerHTML = PARTIDOS_MAPA.map(x=>
+      '<button type="button" data-siglas="'+x.siglas+'" class="'+(x.siglas===mapaSel?'sel':'')+'">'+esc(x.siglas)+'</button>').join('');
+    $('mapaChips').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
+      mapaSel=b.dataset.siglas;pintarMapaIdeo();
+    }));
+  }
+  $('mapaBusca')?.addEventListener('input',e=>{
+    const q=e.target.value.trim().toLowerCase();
+    document.querySelectorAll('.mapa-punto').forEach(g=>{
+      const p=PARTIDOS_MAPA.find(x=>x.siglas===g.dataset.siglas);
+      const ok=!q||p.nombre.toLowerCase().includes(q)||p.siglas.toLowerCase().includes(q);
+      g.classList.toggle('atenuado',!ok);
+    });
+    if(q){const p=PARTIDOS_MAPA.find(x=>x.nombre.toLowerCase().includes(q)||x.siglas.toLowerCase()===q);
+      if(p&&p.siglas!==mapaSel){mapaSel=p.siglas;pintarMapaIdeo();}}
+  });
+
   /* ---------- Arranque ---------- */
+  pintarMapaIdeo();
   pintarCalendario();
   pintarSimulador();
   pintarEscanos();
@@ -2239,6 +2385,7 @@ window.PAXE_I18N_EXTRA = {
       '');
     pintarComparador();
     pintarEscanos();
+    pintarMapaIdeo();
   }).catch(() => {
     const aviso = '<div class="error-caja">No se han podido cargar los datos del partido (data.json). Recarga la página en un momento; el simulador, la calculadora y el calendario siguen funcionando.</div>';
     $('pactoDeslizadores').innerHTML = aviso;
