@@ -65,10 +65,10 @@
     "lat": 40.7515462,
     "lon": -4.5818637,
     "cifras": {
-      "satisfaccion": 77,
-      "vecinos": 95,
+      "satisfaccion": 82,
+      "vecinos": 96,
       "obras": 5,
-      "reputacion": 35,
+      "reputacion": 38,
       "mandatos": 0,
       "comarca": "1.º"
     }
@@ -137,7 +137,7 @@
     "lat": 42.7405467,
     "lon": -3.7151121,
     "cifras": {
-      "satisfaccion": 69,
+      "satisfaccion": 70,
       "vecinos": 410,
       "obras": 3,
       "reputacion": 25,
