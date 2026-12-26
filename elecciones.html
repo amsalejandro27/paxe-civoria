@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Elecciones · PAXE — Partido Abulense por España</title>
-<meta name="description" content="Escrutinio y resultados del PAXE en Civoria: municipales los domingos, autonómicas los miércoles y generales los jueves, a las 21:00. Ávila, en el mapa.">
+<meta name="description" content="Escrutinio y resultados del PAXE en Civoria: municipales cada domingo, autonómicas cada dos miércoles y generales cada cuatro jueves, a las 21:00. Ávila, en el mapa.">
 <link rel="icon" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -171,8 +171,8 @@
     <div class="wrap">
       <span class="kicker">Domingos, miércoles y jueves, 21:00</span>
       <h1><em>Elecciones</em></h1>
-      <p class="lead">En Civoria se vota cada semana: municipales los domingos, autonómicas los
-      miércoles y generales los jueves, siempre a las 21:00. Aquí están la cuenta atrás, el escrutinio de la última noche
+      <p class="lead">En Civoria se vota con tres ritmos: municipales cada domingo, autonómicas
+      cada dos miércoles y generales cada cuatro jueves, siempre a las 21:00. Aquí están la cuenta atrás, el escrutinio de la última noche
       electoral y el archivo completo del PAXE.</p>
     </div>
   </header>
@@ -194,18 +194,18 @@
           del Pimpollar y Santa María del Tiétar, y peleamos cada concejal en Ávila y Allariz.</p>
         </article>
         <article class="card cita-card">
-          <p class="meta">Miércoles · 21:00</p>
+          <p class="meta">Cada 2 miércoles · 21:00</p>
           <h3>Autonómicas</h3>
           <p class="cita-fecha" id="fechaAutonomicas"></p>
           <div class="cuenta-atras" id="cuentaAutonomicas" aria-label="Cuenta atrás para las autonómicas"></div>
           <p>El siguiente escalón: llevar la voz de los pueblos a las Cortes de Castilla y León.</p>
         </article>
         <article class="card cita-card">
-          <p class="meta">Jueves · 21:00</p>
+          <p class="meta">Cada 4 jueves · 21:00</p>
           <h3>Generales</h3>
           <p class="cita-fecha" id="fechaGenerales"></p>
           <div class="cuenta-atras" id="cuentaGenerales" aria-label="Cuenta atrás para las generales"></div>
-          <p>La primera cita con el Congreso: el jueves 31 de diciembre de 2026, y desde ahí cada jueves.</p>
+          <p>La primera cita con el Congreso: el jueves 31 de diciembre de 2026, y desde ahí cada cuatro jueves.</p>
         </article>
       </div>
     </div>
@@ -275,7 +275,7 @@
         <span class="kicker">Generales · jueves 31 de diciembre de 2026</span>
         <h2 id="generales-titulo">Rumbo al <em>Congreso</em></h2>
         <p class="lead">El jueves 31 de diciembre de 2026 a las 21:00 son las primeras generales
-        del PAXE, y desde ahí cada jueves. Sin diluirnos: voz propia y dispuestos a pactar
+        del PAXE, y desde ahí cada cuatro jueves. Sin diluirnos: voz propia y dispuestos a pactar
         de cara a una escala mayor.</p>
       </div>
       <div id="generalesCaja"><p class="nota">Aún no hay resultado de generales: cuando lo haya,
@@ -517,7 +517,7 @@ window.PAXE_I18N_EXTRA = {
 <script src="assets/comun.js"></script>
 <script>
 (function(){
-  const {esc, slug, datos, proximaCita, cuentaAtras} = window.PAXE;
+  const {esc, slug, datos, proximaCita, proximaAutonomica, proximaGeneral, cuentaAtras} = window.PAXE;
   const num = n => Number(n).toLocaleString('es-ES');
   const pct = v => Number(v).toLocaleString('es-ES',{maximumFractionDigits:1}) + ' %';
   const fechaLarga = iso => new Date(iso + 'T12:00:00')
@@ -528,8 +528,9 @@ window.PAXE_I18N_EXTRA = {
   const aISO = f => /^\d{4}-\d{2}-\d{2}$/.test(f || '') ? f
     : (f || '').split('-').reverse().join('-');
 
-  // ---- Cuenta atrás: municipales domingo 21:00, autonómicas miércoles 21:00 ----
-  const municipales = proximaCita(0, 21), autonomicas = proximaCita(3, 21), generales = (() => { const g = proximaCita(4, 21); const primera = new Date(2026, 11, 31, 21); return g < primera ? primera : g; })();
+  // ---- Cuenta atrás: municipales cada domingo, autonómicas cada 14 días
+  // desde el 23-12-2026 y generales cada 28 días desde el 31-12-2026 ----
+  const municipales = proximaCita(0, 21), autonomicas = proximaAutonomica(), generales = proximaGeneral();
   const isoLocal = f => f.getFullYear() + '-' + String(f.getMonth() + 1).padStart(2,'0') +
     '-' + String(f.getDate()).padStart(2,'0');
   document.getElementById('fechaMunicipales').textContent =
@@ -913,10 +914,10 @@ window.PAXE_I18N_EXTRA = {
 </script>
 <script>
 (function(){var N={
-gl:{'Domingos, miércoles y jueves, 21:00':'Domingos, mércores e xoves, 21:00','Jueves · 21:00':'Xoves · 21:00','Generales':'Xerais','La primera cita con el Congreso: el jueves 31 de diciembre de 2026, y desde ahí cada jueves.':'A primeira cita co Congreso: o xoves 31 de decembro de 2026, e desde aí cada xoves.','Generales · jueves 31 de diciembre de 2026':'Xerais · xoves 31 de decembro de 2026','Rumbo al':'Rumbo ao','Congreso':'Congreso','El jueves 31 de diciembre de 2026 a las 21:00 son las primeras generales del PAXE, y desde ahí cada jueves. Sin diluirnos: voz propia y dispuestos a pactar de cara a una escala mayor.':'O xoves 31 de decembro de 2026 ás 21:00 son as primeiras xerais do PAXE, e desde aí cada xoves. Sen diluírmonos: voz propia e dispostos a pactar de cara a unha escala maior.','Calculadora de escaños':'Calculadora de escanos','Buzón de resultados':'Caixa de resultados'},
-ca:{'Domingos, miércoles y jueves, 21:00':'Diumenges, dimecres i dijous, 21:00','Jueves · 21:00':'Dijous · 21:00','Generales':'Generals','La primera cita con el Congreso: el jueves 31 de diciembre de 2026, y desde ahí cada jueves.':'La primera cita amb el Congrés: el dijous 31 de desembre de 2026, i des d’aleshores cada dijous.','Generales · jueves 31 de diciembre de 2026':'Generals · dijous 31 de desembre de 2026','Rumbo al':'Rumb al','Congreso':'Congrés','El jueves 31 de diciembre de 2026 a las 21:00 son las primeras generales del PAXE, y desde ahí cada jueves. Sin diluirnos: voz propia y dispuestos a pactar de cara a una escala mayor.':'El dijous 31 de desembre de 2026 a les 21:00 són les primeres generals del PAXE, i des d’aleshores cada dijous. Sense diluir-nos: veu pròpia i disposats a pactar de cara a una escala més gran.','Calculadora de escaños':'Calculadora d’escons','Buzón de resultados':'Bústia de resultats'},
-va:{'Domingos, miércoles y jueves, 21:00':'Diumenges, dimecres i dijous, 21:00','Jueves · 21:00':'Dijous · 21:00','Generales':'Generals','La primera cita con el Congreso: el jueves 31 de diciembre de 2026, y desde ahí cada jueves.':'La primera cita amb el Congrés: el dijous 31 de desembre de 2026, i des d’aleshores cada dijous.','Generales · jueves 31 de diciembre de 2026':'Generals · dijous 31 de desembre de 2026','Rumbo al':'Rumb al','Congreso':'Congrés','El jueves 31 de diciembre de 2026 a las 21:00 son las primeras generales del PAXE, y desde ahí cada jueves. Sin diluirnos: voz propia y dispuestos a pactar de cara a una escala mayor.':'El dijous 31 de desembre de 2026 a les 21:00 són les primeres generals del PAXE, i des d’aleshores cada dijous. Sense diluir-nos: veu pròpia i disposats a pactar de cara a una escala major.','Calculadora de escaños':'Calculadora d’escalons','Buzón de resultados':'Bústia de resultats'},
-eu:{'Domingos, miércoles y jueves, 21:00':'Igande, asteazken eta ostegunetan, 21:00','Jueves · 21:00':'Osteguna · 21:00','Generales':'Orokorrak','La primera cita con el Congreso: el jueves 31 de diciembre de 2026, y desde ahí cada jueves.':'Kongresuarekiko lehen hitzordua: 2026ko abenduaren 31n, osteguna, eta handik aurrera ostegunero.','Generales · jueves 31 de diciembre de 2026':'Orokorrak · 2026ko abenduaren 31a, osteguna','Rumbo al':'Bidean:','Congreso':'Kongresua','El jueves 31 de diciembre de 2026 a las 21:00 son las primeras generales del PAXE, y desde ahí cada jueves. Sin diluirnos: voz propia y dispuestos a pactar de cara a una escala mayor.':'2026ko abenduaren 31n, osteguna, 21:00etan dira PAXEren lehen hauteskunde orokorrak, eta handik aurrera ostegunero. Diluitu gabe: ahots propioa eta eskala handiago batera begira ituntzeko prest.','Calculadora de escaños':'Aulkien kalkulagailua','Buzón de resultados':'Emaitzen postontzia'}};
+gl:{'Domingos, miércoles y jueves, 21:00':'Domingos, mércores e xoves, 21:00','Jueves · 21:00':'Xoves · 21:00','Generales':'Xerais','La primera cita con el Congreso: el jueves 31 de diciembre de 2026, y desde ahí cada cuatro jueves.':'A primeira cita co Congreso: o xoves 31 de decembro de 2026, e desde aí cada catro xoves.','Generales · jueves 31 de diciembre de 2026':'Xerais · xoves 31 de decembro de 2026','Rumbo al':'Rumbo ao','Congreso':'Congreso','El jueves 31 de diciembre de 2026 a las 21:00 son las primeras generales del PAXE, y desde ahí cada cuatro jueves. Sin diluirnos: voz propia y dispuestos a pactar de cara a una escala mayor.':'O xoves 31 de decembro de 2026 ás 21:00 son as primeiras xerais do PAXE, e desde aí cada catro xoves. Sen diluírmonos: voz propia e dispostos a pactar de cara a unha escala maior.','Calculadora de escaños':'Calculadora de escanos','Buzón de resultados':'Caixa de resultados'},
+ca:{'Domingos, miércoles y jueves, 21:00':'Diumenges, dimecres i dijous, 21:00','Jueves · 21:00':'Dijous · 21:00','Generales':'Generals','La primera cita con el Congreso: el jueves 31 de diciembre de 2026, y desde ahí cada cuatro jueves.':'La primera cita amb el Congrés: el dijous 31 de desembre de 2026, i des d’aleshores cada quatre dijous.','Generales · jueves 31 de diciembre de 2026':'Generals · dijous 31 de desembre de 2026','Rumbo al':'Rumb al','Congreso':'Congrés','El jueves 31 de diciembre de 2026 a las 21:00 son las primeras generales del PAXE, y desde ahí cada cuatro jueves. Sin diluirnos: voz propia y dispuestos a pactar de cara a una escala mayor.':'El dijous 31 de desembre de 2026 a les 21:00 són les primeres generals del PAXE, i des d’aleshores cada quatre dijous. Sense diluir-nos: veu pròpia i disposats a pactar de cara a una escala més gran.','Calculadora de escaños':'Calculadora d’escons','Buzón de resultados':'Bústia de resultats'},
+va:{'Domingos, miércoles y jueves, 21:00':'Diumenges, dimecres i dijous, 21:00','Jueves · 21:00':'Dijous · 21:00','Generales':'Generals','La primera cita con el Congreso: el jueves 31 de diciembre de 2026, y desde ahí cada cuatro jueves.':'La primera cita amb el Congrés: el dijous 31 de desembre de 2026, i des d’aleshores cada quatre dijous.','Generales · jueves 31 de diciembre de 2026':'Generals · dijous 31 de desembre de 2026','Rumbo al':'Rumb al','Congreso':'Congrés','El jueves 31 de diciembre de 2026 a las 21:00 son las primeras generales del PAXE, y desde ahí cada cuatro jueves. Sin diluirnos: voz propia y dispuestos a pactar de cara a una escala mayor.':'El dijous 31 de desembre de 2026 a les 21:00 són les primeres generals del PAXE, i des d’aleshores cada quatre dijous. Sense diluir-nos: veu pròpia i disposats a pactar de cara a una escala major.','Calculadora de escaños':'Calculadora d’escalons','Buzón de resultados':'Bústia de resultats'},
+eu:{'Domingos, miércoles y jueves, 21:00':'Igande, asteazken eta ostegunetan, 21:00','Jueves · 21:00':'Osteguna · 21:00','Generales':'Orokorrak','La primera cita con el Congreso: el jueves 31 de diciembre de 2026, y desde ahí cada cuatro jueves.':'Kongresuarekiko lehen hitzordua: 2026ko abenduaren 31n, osteguna, eta handik aurrera lau ostegunean behin.','Generales · jueves 31 de diciembre de 2026':'Orokorrak · 2026ko abenduaren 31a, osteguna','Rumbo al':'Bidean:','Congreso':'Kongresua','El jueves 31 de diciembre de 2026 a las 21:00 son las primeras generales del PAXE, y desde ahí cada cuatro jueves. Sin diluirnos: voz propia y dispuestos a pactar de cara a una escala mayor.':'2026ko abenduaren 31n, osteguna, 21:00etan dira PAXEren lehen hauteskunde orokorrak, eta handik aurrera lau ostegunean behin. Diluitu gabe: ahots propioa eta eskala handiago batera begira ituntzeko prest.','Calculadora de escaños':'Aulkien kalkulagailua','Buzón de resultados':'Emaitzen postontzia'}};
 window.PAXE_I18N_EXTRA=window.PAXE_I18N_EXTRA||{};
 for(var k in N){window.PAXE_I18N_EXTRA[k]=Object.assign(window.PAXE_I18N_EXTRA[k]||{},N[k]);}})();
 </script>

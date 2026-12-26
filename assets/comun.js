@@ -196,6 +196,22 @@
       objetivo.setDate(objetivo.getDate() + dias);
       return objetivo;
     },
+    // Cita periódica anclada a una fecha real (hora peninsular):
+    // autonómicas cada 14 días desde el 23-12-2026, generales cada
+    // 28 días desde el 31-12-2026 (antes de esa fecha no hay generales).
+    proximaPeriodica(ancla, diasPeriodo, desdeAncla = false){
+      const ahora = new Date(new Date().toLocaleString('en-US', {timeZone:'Europe/Madrid'}));
+      if (desdeAncla && ahora < ancla) return new Date(ancla);
+      const periodo = diasPeriodo * 864e5;
+      const k = Math.floor((ahora - ancla) / periodo) + 1;
+      return new Date(ancla.getTime() + k * periodo);
+    },
+    proximaAutonomica(){
+      return window.PAXE.proximaPeriodica(new Date(2026, 11, 23, 21, 0, 0), 14);
+    },
+    proximaGeneral(){
+      return window.PAXE.proximaPeriodica(new Date(2026, 11, 31, 21, 0, 0), 28, true);
+    },
     cuentaAtras(el, objetivo){
       if (!el) return;
       const pintar = () => {
