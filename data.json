@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-26",
+  "actualizado": "2026-12-27",
   "fuente": "https://civoria.es/partido/p_UYa1BA7Cit88",
   "ranking": 85,
   "alcaldias": 7,
@@ -91,10 +91,10 @@
       "lat": 40.3684174,
       "lon": -5.0549407,
       "cifras": {
-        "satisfaccion": 77,
-        "vecinos": 247,
+        "satisfaccion": 79,
+        "vecinos": 251,
         "obras": 6,
-        "reputacion": 38,
+        "reputacion": 39,
         "mandatos": 0,
         "comarca": "1.º"
       }
@@ -109,8 +109,8 @@
       "lat": 40.3042531,
       "lon": -4.5541531,
       "cifras": {
-        "satisfaccion": 99,
-        "vecinos": 630,
+        "satisfaccion": 97,
+        "vecinos": 633,
         "obras": 7,
         "reputacion": 62,
         "mandatos": 0,
@@ -127,10 +127,10 @@
       "lat": 40.5916186,
       "lon": -4.7817538,
       "cifras": {
-        "satisfaccion": 93,
-        "vecinos": 163,
+        "satisfaccion": 88,
+        "vecinos": 166,
         "obras": 4,
-        "reputacion": 47,
+        "reputacion": 48,
         "mandatos": 0,
         "comarca": "1.º"
       }
@@ -145,10 +145,10 @@
       "lat": 42.7405467,
       "lon": -3.7151121,
       "cifras": {
-        "satisfaccion": 84,
-        "vecinos": 422,
-        "obras": 4,
-        "reputacion": 45,
+        "satisfaccion": 88,
+        "vecinos": 428,
+        "obras": 5,
+        "reputacion": 50,
         "mandatos": 0,
         "comarca": "1.º"
       }
@@ -390,7 +390,7 @@
       "propio": false,
       "color": "#42499f",
       "color_claro": "#7881f5",
-      "fecha": "26-12-2026",
+      "fecha": "27-12-2026",
       "afiliados": 55,
       "alcaldias": 18,
       "oposicion": 36
@@ -404,7 +404,7 @@
       "propio": false,
       "color": "#7c249e",
       "color_claro": "#c650f4",
-      "fecha": "26-12-2026",
+      "fecha": "27-12-2026",
       "afiliados": 10,
       "alcaldias": 8,
       "oposicion": 2
@@ -418,7 +418,7 @@
       "propio": false,
       "color": "#93763d",
       "color_claro": "#e5bf71",
-      "fecha": "26-12-2026",
+      "fecha": "27-12-2026",
       "afiliados": 9,
       "alcaldias": 8,
       "oposicion": 1
@@ -432,7 +432,7 @@
       "propio": true,
       "color": "#51813b",
       "color_claro": "#8cce6f",
-      "fecha": "26-12-2026",
+      "fecha": "27-12-2026",
       "afiliados": 13,
       "alcaldias": 7,
       "oposicion": 6
@@ -446,7 +446,7 @@
       "propio": false,
       "color": "#93763d",
       "color_claro": "#e5bf71",
-      "fecha": "26-12-2026",
+      "fecha": "27-12-2026",
       "afiliados": 15,
       "alcaldias": 10,
       "oposicion": 5
@@ -460,9 +460,9 @@
       "propio": false,
       "color": "#1f7a4c",
       "color_claro": "#1f7a4c",
-      "fecha": "26-12-2026",
-      "afiliados": 38,
-      "alcaldias": 23,
+      "fecha": "27-12-2026",
+      "afiliados": 39,
+      "alcaldias": 24,
       "oposicion": 15
     },
     {
@@ -474,7 +474,7 @@
       "propio": false,
       "color": "#336592",
       "color_claro": "#64a7e4",
-      "fecha": "26-12-2026",
+      "fecha": "27-12-2026",
       "afiliados": 5,
       "alcaldias": 5,
       "oposicion": 0
@@ -3943,6 +3943,13 @@
     },
     {
       "fecha": "2026-12-26",
+      "ranking": 85,
+      "afiliados": 13,
+      "alcaldias": 7,
+      "oposicion": 6
+    },
+    {
+      "fecha": "2026-12-27",
       "ranking": 85,
       "afiliados": 13,
       "alcaldias": 7,
