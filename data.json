@@ -464,7 +464,7 @@
     {
      "nombre": "PAXE",
      "color": "#7fb800",
-     "voto": 58,
+     "voto": 61,
      "concejales": 5,
      "real": true,
      "horquilla": 0
@@ -472,7 +472,7 @@
     {
      "nombre": "VF",
      "color": "#5b8dd9",
-     "voto": 16,
+     "voto": 15,
      "concejales": 1,
      "real": true,
      "horquilla": 0
@@ -480,23 +480,23 @@
     {
      "nombre": "IF",
      "color": "#c0392b",
-     "voto": 13,
+     "voto": 14,
      "concejales": 1,
-     "real": true,
-     "horquilla": 0
-    },
-    {
-     "nombre": "RF",
-     "color": "#9333ea",
-     "voto": 7,
-     "concejales": 0,
      "real": true,
      "horquilla": 0
     },
     {
      "nombre": "VDF",
      "color": "#65a30d",
-     "voto": 6,
+     "voto": 8,
+     "concejales": 0,
+     "real": true,
+     "horquilla": 0
+    },
+    {
+     "nombre": "RF",
+     "color": "#9333ea",
+     "voto": 4,
      "concejales": 0,
      "real": true,
      "horquilla": 0
@@ -504,39 +504,39 @@
    ],
    "grupos": {
     "Jóvenes": {
-     "PAXE": 58,
-     "VF": 14,
-     "IF": 8,
-     "RF": 7,
-     "VDF": 12
+     "PAXE": 63,
+     "VF": 15,
+     "IF": 7,
+     "VDF": 11,
+     "RF": 3
     },
     "Familias": {
-     "PAXE": 63,
-     "VF": 18,
-     "IF": 10,
-     "RF": 3,
-     "VDF": 6
+     "PAXE": 64,
+     "VF": 17,
+     "IF": 11,
+     "VDF": 5,
+     "RF": 2
     },
     "Mayores": {
-     "PAXE": 58,
+     "PAXE": 59,
      "VF": 17,
-     "IF": 13,
-     "RF": 9,
-     "VDF": 3
+     "IF": 15,
+     "VDF": 3,
+     "RF": 6
     },
     "Comercio": {
-     "PAXE": 51,
-     "VF": 12,
-     "IF": 26,
-     "RF": 8,
-     "VDF": 3
+     "PAXE": 55,
+     "VF": 10,
+     "IF": 25,
+     "VDF": 4,
+     "RF": 1
     },
     "Total": {
-     "PAXE": 58,
-     "VF": 16,
-     "IF": 13,
-     "RF": 7,
-     "VDF": 6
+     "PAXE": 61,
+     "VF": 15,
+     "IF": 14,
+     "VDF": 8,
+     "RF": 4
     }
    }
   },
@@ -1349,6 +1349,90 @@
       "IF": 13,
       "RF": 7,
       "VDF": 6
+     }
+    }
+   },
+   {
+    "fecha": "26-12-2026",
+    "remitente": "amsalejandro27",
+    "pleno": 7,
+    "partidos": [
+     {
+      "nombre": "PAXE",
+      "color": "#7fb800",
+      "voto": 61,
+      "concejales": 5,
+      "real": true,
+      "horquilla": 0
+     },
+     {
+      "nombre": "VF",
+      "color": "#5b8dd9",
+      "voto": 15,
+      "concejales": 1,
+      "real": true,
+      "horquilla": 0
+     },
+     {
+      "nombre": "IF",
+      "color": "#c0392b",
+      "voto": 14,
+      "concejales": 1,
+      "real": true,
+      "horquilla": 0
+     },
+     {
+      "nombre": "VDF",
+      "color": "#65a30d",
+      "voto": 8,
+      "concejales": 0,
+      "real": true,
+      "horquilla": 0
+     },
+     {
+      "nombre": "RF",
+      "color": "#9333ea",
+      "voto": 4,
+      "concejales": 0,
+      "real": true,
+      "horquilla": 0
+     }
+    ],
+    "grupos": {
+     "Jóvenes": {
+      "PAXE": 63,
+      "VF": 15,
+      "IF": 7,
+      "VDF": 11,
+      "RF": 3
+     },
+     "Familias": {
+      "PAXE": 64,
+      "VF": 17,
+      "IF": 11,
+      "VDF": 5,
+      "RF": 2
+     },
+     "Mayores": {
+      "PAXE": 59,
+      "VF": 17,
+      "IF": 15,
+      "VDF": 3,
+      "RF": 6
+     },
+     "Comercio": {
+      "PAXE": 55,
+      "VF": 10,
+      "IF": 25,
+      "VDF": 4,
+      "RF": 1
+     },
+     "Total": {
+      "PAXE": 61,
+      "VF": 15,
+      "IF": 14,
+      "VDF": 8,
+      "RF": 4
      }
     }
    }
