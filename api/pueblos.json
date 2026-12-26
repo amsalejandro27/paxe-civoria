@@ -9,7 +9,7 @@
     "lat": 40.9305,
     "lon": -4.96447,
     "cifras": {
-      "satisfaccion": 86,
+      "satisfaccion": 90,
       "vecinos": 961,
       "obras": 10,
       "reputacion": 109,
@@ -137,10 +137,10 @@
     "lat": 42.7405467,
     "lon": -3.7151121,
     "cifras": {
-      "satisfaccion": 82,
-      "vecinos": 420,
+      "satisfaccion": 84,
+      "vecinos": 422,
       "obras": 4,
-      "reputacion": 43,
+      "reputacion": 45,
       "mandatos": 0,
       "comarca": "1.º"
     }
