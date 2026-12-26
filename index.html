@@ -463,7 +463,9 @@ details p{color:var(--muted);line-height:1.6;margin-top:.6rem}
 .rk-puntos{font-family:var(--serif);font-weight:900;font-size:1.1rem;white-space:nowrap}
 .rk-barra{display:block;height:7px;border-radius:99px;background:rgba(10,36,24,.12);margin-top:.35rem;min-width:90px}
 .rk-barra i{display:block;height:100%;border-radius:99px;background:#7fb800}
+.rk-tabla td:first-child{box-shadow:inset 5px 0 0 var(--rk-color,rgba(10,36,24,.18))}
 .rk-tabla tr.rk-propio td{background:var(--ink);color:#e8f3da;border-bottom-color:var(--ink)}
+.rk-tabla tr.rk-propio td:first-child{box-shadow:inset 5px 0 0 var(--lime)}
 .rk-tabla tr.rk-propio .rk-puesto,.rk-tabla tr.rk-propio .rk-puntos{color:var(--lime)}
 .rk-tabla tr.rk-propio .rk-siglas{background:var(--lime);color:var(--ink);border-color:var(--lime)}
 .rk-tabla tr.rk-propio .rk-barra{background:rgba(184,230,46,.25)}
@@ -1197,6 +1199,7 @@ details p{color:var(--muted);line-height:1.6;margin-top:.6rem}
         cifras de gestión son ficticios; los pueblos y sus calles, reales.</p>
       <p>Datos oficiales del partido según su ficha en Civoria, actualizados cada media hora. Fotografías de la
         muralla de Ávila y de Fontiveros con fines ilustrativos.</p>
+      <p>Código abierto con atribución: © Alejandro Muñoz Serrano (amsalejandro27), código MIT y contenido CC BY 4.0. <a href="legal.html#licencia">Licencia</a> · <a href="https://github.com/amsalejandro27/paxe-civoria" target="_blank" rel="noopener">Repositorio original</a></p>
     </div>
   </div>
 </footer>
@@ -2564,11 +2567,20 @@ function initRankingContexto(d){
         const partes = String(v.nombre || '').split(' — ');
         const siglas = v.siglas || partes[0] || '';
         const nombre = partes.slice(1).join(' — ') || v.nombre || '';
-        const etiqueta = `<span class="rk-siglas">${esc(siglas)}</span><span class="rk-nombre">${esc(nombre)}${v.propio ? ' ★' : ''}</span>`;
-        return `<tr${v.propio ? ' class="rk-propio"' : ''}>
+        // Color oficial del emblema en Civoria (actualizador); PAXE, lima.
+        const hex = c => /^#[0-9a-f]{6}$/i.test(c || '') ? c : null;
+        const color = v.propio ? '#b8e62e' : hex(v.color);
+        const claro = v.propio ? '#b8e62e' : (hex(v.color_claro) || color);
+        const lum = c => { const n = parseInt(c.slice(1), 16);
+          const f = x => { x /= 255; return x <= .03928 ? x / 12.92 : Math.pow((x + .055) / 1.055, 2.4); };
+          return .2126 * f(n >> 16) + .7152 * f(n >> 8 & 255) + .0722 * f(n & 255); };
+        const estiloSiglas = color
+          ? ` style="background:linear-gradient(135deg,${claro},${color});border-color:${color};color:${lum(claro) > .32 ? '#0a2418' : '#fff'}"` : '';
+        const etiqueta = `<span class="rk-siglas"${estiloSiglas}>${esc(siglas)}</span><span class="rk-nombre">${esc(nombre)}${v.propio ? ' ★' : ''}</span>`;
+        return `<tr${v.propio ? ' class="rk-propio"' : ''}${color ? ` style="--rk-color:${color}"` : ''}>
         <td class="rk-puesto">${v.puesto}.º</td>
         <td>${v.url ? `<a href="${esc(v.url)}" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">${etiqueta}</a>` : etiqueta}</td>
-        <td><span class="rk-puntos">${v.puntos ?? '—'}</span><span class="rk-barra"><i style="width:${Math.round((v.puntos || 0) / maxPuntos * 100)}%"></i></span></td>
+        <td><span class="rk-puntos">${v.puntos ?? '—'}</span><span class="rk-barra"><i style="width:${Math.round((v.puntos || 0) / maxPuntos * 100)}%${color && !v.propio ? `;background:${color}` : ''}"></i></span></td>
         <td class="rk-num">${v.alcaldias ?? '—'}</td><td class="rk-num">${v.oposicion ?? '—'}</td><td class="rk-num">${v.afiliados ?? '—'}</td></tr>`;
       }).join('')}
     </table></div>

@@ -44,6 +44,7 @@
           Civly @paxe_es</a>
         <a href="https://civoria.es/u/5qydanc" target="_blank" rel="noopener"><b>Afíliate al PAXE</b></a>
       </nav>
+      <p class="nota">Código abierto con atribución: © Alejandro Muñoz Serrano (amsalejandro27), código MIT y contenido CC BY 4.0. <a href="legal.html#licencia">Licencia</a> · <a href="https://github.com/amsalejandro27/paxe-civoria" target="_blank" rel="noopener">Repositorio original</a></p>
       <p class="nota">Partido ficticio dentro de Civoria, juego de simulación política.
       Instituciones reales; partidos, candidatos y resultados ficticios.</p></div></footer>`;
     initIdiomas();

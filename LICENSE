@@ -1,0 +1,76 @@
+Licencias de este repositorio
+==============================
+
+Copyright (c) 2026 Alejandro Muñoz Serrano (amsalejandro27)
+Repositorio original: https://github.com/amsalejandro27/paxe-civoria
+Web original: https://amsalejandro27.github.io/paxe-civoria/
+
+Este proyecto usa una licencia dual, según el tipo de material:
+
+1. CÓDIGO — Licencia MIT
+   El código fuente (HTML, CSS, JavaScript, Python, scripts, bots y
+   flujos de trabajo) se publica bajo la licencia MIT reproducida abajo.
+
+2. CONTENIDO — Creative Commons Atribución 4.0 Internacional (CC BY 4.0)
+   Los textos y demás contenido editorial propio de la web se publican
+   bajo CC BY 4.0: https://creativecommons.org/licenses/by/4.0/deed.es
+   Texto legal completo: https://creativecommons.org/licenses/by/4.0/legalcode.es
+
+ATRIBUCIÓN OBLIGATORIA
+----------------------
+Tanto con MIT como con CC BY 4.0, quien reutilice este material debe
+mantener el aviso de copyright y dar crédito visible a su autor, por
+ejemplo:
+
+    Basado en la web del PAXE de Alejandro Muñoz Serrano (amsalejandro27):
+    https://github.com/amsalejandro27/paxe-civoria
+    Código bajo licencia MIT; contenido bajo CC BY 4.0.
+
+Si se hacen cambios, debe indicarse que el material ha sido modificado.
+
+LO QUE NO QUEDA LIBRE
+---------------------
+Estas licencias NO conceden ningún derecho sobre la marca ni la identidad
+del PAXE: el nombre «Partido Abulense por España», las siglas PAXE, el
+logotipo y demás elementos de identidad visual quedan reservados y no
+pueden usarse para suplantar al partido, hacerse pasar por su web oficial
+ni dar a entender un respaldo que no existe. Quien reutilice el código
+para otro partido o proyecto debe cambiar nombre, siglas, logotipo y
+datos por los suyos.
+
+Tampoco quedan libres los datos del partido (afiliados, cargos, pueblos,
+cifras, encuestas y resultados en data.json, codigos.json, redes.json y
+ficheros similares): se publican para que la web funcione y se puedan
+consultar, no para republicarlos como propios ni para suplantar al PAXE.
+Los códigos de afiliado (incluso sus resúmenes) no deben reutilizarse.
+
+El material de terceros conserva su propia licencia: fotos de Wikimedia
+Commons (con autor y licencia junto a cada foto), cartografía del
+Instituto Geográfico Nacional (CC BY 4.0) y tipografías Fraunces y
+Archivo (SIL Open Font License), entre otros citados en legal.html.
+
+----------------------------------------------------------------------
+Licencia MIT (para el código)
+----------------------------------------------------------------------
+
+MIT License
+
+Copyright (c) 2026 Alejandro Muñoz Serrano (amsalejandro27)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
