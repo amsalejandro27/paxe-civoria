@@ -42,6 +42,13 @@
   .fuerza-paxe{background:var(--ink);border-color:var(--ink)}
   .fuerza-paxe .fuerza-siglas{color:var(--lime)}
   .fuerza-paxe .fuerza-nombre{color:#cfdcc4}
+  .fuerza-logo{width:84px;height:84px;object-fit:contain;border-radius:16px;background:#fff;border:1px solid var(--line);padding:4px}
+  .fuerza-paxe .fuerza-logo{background:transparent;border-color:rgba(255,255,255,.25)}
+  .fuerza-enlaces{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:auto;padding-top:.7rem}
+  .fuerza-enlaces a{font-weight:800;font-size:.86rem;color:var(--art-navy);background:color-mix(in srgb,var(--fc) 14%,#fff);border:1.5px solid var(--fc);border-radius:999px;padding:.32rem .75rem;text-decoration:none}
+  .fuerza-enlaces a:hover{background:var(--fc);color:#fff}
+  .fuerza-paxe .fuerza-enlaces a{color:var(--lime);background:transparent}
+  .fuerza-paxe .fuerza-enlaces a:hover{background:var(--lime);color:var(--ink)}
   .ideales{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:1.2rem;margin-top:2.4rem}
   .ideal{border-top:8px solid var(--art-azul)}
   .ideal:nth-child(1){border-top-color:var(--art-morado)}
@@ -126,55 +133,75 @@
         <p class="lead">Cada fuerza mantiene su nombre, sus siglas y su territorio. La alianza suma; no fusiona.</p>
       </div>
       <div class="fuerzas">
-        <article class="fuerza" style="--fc:#5b1a7a">
+        <article class="fuerza" style="--fc:#1f3f8f">
+          <img class="fuerza-logo" src="assets/art-fuerzas/tga.jpg" alt="Logotipo de Terra Galega" loading="lazy">
           <span class="fuerza-siglas">TGA</span>
           <span class="fuerza-nombre">Terra Galega</span>
           
+          <div class="fuerza-enlaces"><a href="https://civoria.es/partido/p_d2ebd67f-4a34-4d7d-936d-67a35cb6edc8" target="_blank" rel="noopener">Ficha en Civoria</a><a href="https://www.instagram.com/terra_galega_tga/" target="_blank" rel="noopener">@terra_galega_tga</a></div>
         </article>
-        <article class="fuerza" style="--fc:#c8102e">
+        <article class="fuerza" style="--fc:#4f9be0">
+          <img class="fuerza-logo" src="assets/art-fuerzas/xpg.jpg" alt="Logotipo de Xuntos por Galiza" loading="lazy">
           <span class="fuerza-siglas">XPG</span>
           <span class="fuerza-nombre">Xuntos por Galiza</span>
           
+          <div class="fuerza-enlaces"><a href="https://civoria.es/partido/p_e7bcd625-0604-44d7-8359-62c228caa215" target="_blank" rel="noopener">Ficha en Civoria</a><a href="https://www.instagram.com/xuntosporgaliza/" target="_blank" rel="noopener">@xuntosporgaliza</a></div>
         </article>
         <article class="fuerza fuerza-paxe" style="--fc:#b8e62e">
+          <img class="fuerza-logo" src="assets/art-fuerzas/paxe.png" alt="Logotipo de Partido Abulense por España" loading="lazy">
           <span class="fuerza-siglas">PAXE</span>
           <span class="fuerza-nombre">Partido Abulense por España</span>
           <span class="chip">Nuestra fuerza</span>
+          <div class="fuerza-enlaces"><a href="https://civoria.es/partido/p_UYa1BA7Cit88" target="_blank" rel="noopener">Ficha en Civoria</a><a href="https://www.instagram.com/paxe_es/" target="_blank" rel="noopener">@paxe_es</a></div>
         </article>
-        <article class="fuerza" style="--fc:#1473b8">
-          <span class="fuerza-siglas">Castilla y Llión Avanza</span>
+        <article class="fuerza" style="--fc:#be38f3">
+          <img class="fuerza-logo" src="assets/art-fuerzas/caav.jpg" alt="Logotipo de Castilla y Llión Avanza" loading="lazy">
+          <span class="fuerza-siglas">CAAV</span>
+          <span class="fuerza-nombre">Castilla y Llión Avanza</span>
           
-          
+          <div class="fuerza-enlaces"><a href="https://civoria.es/partido/p_09joTjuK0JMI" target="_blank" rel="noopener">Ficha en Civoria</a><a href="https://www.instagram.com/castillayllionavanza/" target="_blank" rel="noopener">@castillayllionavanza</a></div>
         </article>
-        <article class="fuerza" style="--fc:#5aa023">
+        <article class="fuerza" style="--fc:#4f9be0">
+          <img class="fuerza-logo" src="assets/art-fuerzas/aast.jpg" alt="Logotipo de Agora Asturies" loading="lazy">
           <span class="fuerza-siglas">AAST</span>
           <span class="fuerza-nombre">Agora Asturies</span>
           
+          <div class="fuerza-enlaces"><a href="https://civoria.es/partido/p_IGVsNtDfxr58" target="_blank" rel="noopener">Ficha en Civoria</a><a href="https://www.instagram.com/agora.asturies/" target="_blank" rel="noopener">@agora.asturies</a></div>
         </article>
-        <article class="fuerza" style="--fc:#5b1a7a">
+        <article class="fuerza" style="--fc:#c0392b">
+          <img class="fuerza-logo" src="assets/art-fuerzas/upse.jpg" alt="Logotipo de Unión Popular y Social de España" loading="lazy">
           <span class="fuerza-siglas">UPSE</span>
+          <span class="fuerza-nombre">Unión Popular y Social de España</span>
           
-          
+          <div class="fuerza-enlaces"><a href="https://civoria.es/partido/p_67374c29-26d0-4e8a-992d-1ba068382ac6" target="_blank" rel="noopener">Ficha en Civoria</a><a href="https://www.instagram.com/upse.civoria/" target="_blank" rel="noopener">@upse.civoria</a></div>
         </article>
-        <article class="fuerza" style="--fc:#c8102e">
+        <article class="fuerza" style="--fc:#00a98f">
+          <img class="fuerza-logo" src="assets/art-fuerzas/vdf.jpg" alt="Logotipo de Visión de Futuro" loading="lazy">
           <span class="fuerza-siglas">VdF</span>
           <span class="fuerza-nombre">Visión de Futuro</span>
           
+          <div class="fuerza-enlaces"><a href="https://www.instagram.com/visionfuturo_vf/" target="_blank" rel="noopener">@visionfuturo_vf</a></div>
         </article>
-        <article class="fuerza" style="--fc:#1473b8">
+        <article class="fuerza" style="--fc:#e0703a">
+          <img class="fuerza-logo" src="assets/art-fuerzas/eaa.jpg" alt="Logotipo de Euskal Alderdi Abertzalea" loading="lazy">
           <span class="fuerza-siglas">EAA</span>
           <span class="fuerza-nombre">Euskal Alderdi Abertzalea</span>
           
+          <div class="fuerza-enlaces"><a href="https://civoria.es/partido/p_CNH98uRANajO" target="_blank" rel="noopener">Ficha en Civoria</a><a href="https://www.instagram.com/eaacivoria/" target="_blank" rel="noopener">@eaacivoria</a></div>
         </article>
-        <article class="fuerza" style="--fc:#5aa023">
+        <article class="fuerza" style="--fc:#0f4c4c">
+          <img class="fuerza-logo" src="assets/art-fuerzas/env.jpg" alt="Logotipo de Esquerra Nacionalista Valenciana" loading="lazy">
           <span class="fuerza-siglas">ENV</span>
           <span class="fuerza-nombre">Esquerra Nacionalista Valenciana</span>
           
+          <div class="fuerza-enlaces"><a href="https://www.instagram.com/esquerra_valenciana/" target="_blank" rel="noopener">@esquerra_valenciana</a></div>
         </article>
-        <article class="fuerza" style="--fc:#062a4a">
+        <article class="fuerza" style="--fc:#8b1113">
+          <img class="fuerza-logo" src="assets/art-fuerzas/nupa.jpg" alt="Logotipo de Ni Un Paso Atrás" loading="lazy">
           <span class="fuerza-siglas">NUPA</span>
           <span class="fuerza-nombre">Ni Un Paso Atrás</span>
           
+          <div class="fuerza-enlaces"><a href="https://www.instagram.com/niunpasoatras2026/" target="_blank" rel="noopener">@niunpasoatras2026</a></div>
         </article>
       </div>
     </div>
@@ -284,6 +311,7 @@ window.PAXE_I18N_EXTRA = {
   "Quiénes formamos ART": "Quen formamos ART",
   "Cada fuerza mantiene su nombre, sus siglas y su territorio. La alianza suma; no fusiona.": "Cada forza mantén o seu nome, as súas siglas e o seu territorio. A alianza suma; non fusiona.",
   "Nuestra fuerza": "A nosa forza",
+  "Ficha en Civoria": "Ficha en Civoria",
   "El papel del PAXE": "O papel do PAXE",
   "Entramos enteros, con voz propia": "Entramos enteiros, con voz propia",
   "ART es una coalición, no un partido: el PAXE no se disuelve ni se diluye. Participamos con nuestro nombre y nuestras siglas, defendiendo Ávila dentro de una voz común más grande.": "ART é unha coalición, non un partido: o PAXE non se disolve nin se dilúe. Participamos co noso nome e as nosas siglas, defendendo Ávila dentro dunha voz común máis grande.",
@@ -336,6 +364,7 @@ window.PAXE_I18N_EXTRA = {
   "Quiénes formamos ART": "Qui formem ART",
   "Cada fuerza mantiene su nombre, sus siglas y su territorio. La alianza suma; no fusiona.": "Cada força manté el seu nom, les seves sigles i el seu territori. L’aliança suma; no fusiona.",
   "Nuestra fuerza": "La nostra força",
+  "Ficha en Civoria": "Fitxa a Civoria",
   "El papel del PAXE": "El paper del PAXE",
   "Entramos enteros, con voz propia": "Entrem sencers, amb veu pròpia",
   "ART es una coalición, no un partido: el PAXE no se disuelve ni se diluye. Participamos con nuestro nombre y nuestras siglas, defendiendo Ávila dentro de una voz común más grande.": "ART és una coalició, no un partit: el PAXE no es dissol ni es dilueix. Participem amb el nostre nom i les nostres sigles, defensant Àvila dins d’una veu comuna més gran.",
@@ -388,6 +417,7 @@ window.PAXE_I18N_EXTRA = {
   "Quiénes formamos ART": "Qui formem ART",
   "Cada fuerza mantiene su nombre, sus siglas y su territorio. La alianza suma; no fusiona.": "Cada força manté el seu nom, les seues sigles i el seu territori. L’aliança suma; no fusiona.",
   "Nuestra fuerza": "La nostra força",
+  "Ficha en Civoria": "Fitxa en Civoria",
   "El papel del PAXE": "El paper del PAXE",
   "Entramos enteros, con voz propia": "Entrem sencers, amb veu pròpia",
   "ART es una coalición, no un partido: el PAXE no se disuelve ni se diluye. Participamos con nuestro nombre y nuestras siglas, defendiendo Ávila dentro de una voz común más grande.": "ART és una coalició, no un partit: el PAXE no es dissol ni es diluïx. Participem amb el nostre nom i les nostres sigles, defenent Àvila dins d’una veu comuna més gran.",
@@ -440,6 +470,7 @@ window.PAXE_I18N_EXTRA = {
   "Quiénes formamos ART": "Nortzuk osatzen dugu ART",
   "Cada fuerza mantiene su nombre, sus siglas y su territorio. La alianza suma; no fusiona.": "Indar bakoitzak bere izena, siglak eta lurraldea mantentzen ditu. Aliantzak batzen du; ez du fusionatzen.",
   "Nuestra fuerza": "Gure indarra",
+  "Ficha en Civoria": "Fitxa Civorian",
   "El papel del PAXE": "PAXEren eginkizuna",
   "Entramos enteros, con voz propia": "Osorik sartzen gara, ahots propioarekin",
   "ART es una coalición, no un partido: el PAXE no se disuelve ni se diluye. Participamos con nuestro nombre y nuestras siglas, defendiendo Ávila dentro de una voz común más grande.": "ART koalizio bat da, ez alderdi bat: PAXE ez da desegiten ez diluitzen. Gure izenarekin eta siglekin parte hartzen dugu, Ávila ahots komun handiago baten barruan defendatuz.",
