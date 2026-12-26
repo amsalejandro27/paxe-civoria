@@ -163,9 +163,10 @@ La identidad visual vive en `assets/comun.css` (variables CSS al
 principio: verde oscuro, lima, crema, dorado) y en los estilos de cada
 página. Cambia las variables y revisa página a página: hay colores
 también en gráficos (mapa, hemiciclo, barras de ranking). Las
-tipografías son Fraunces (titulares) y Archivo (texto), cargadas desde
-Google Fonts, con licencia SIL Open Font License: puedes quedártelas o
-cambiarlas.
+tipografías son Fraunces (titulares) y Archivo (texto), autoalojadas en
+`assets/fuentes/` (woff2 variables, `@font-face` en `assets/fuentes.css`,
+sin peticiones a Google), con licencia SIL Open Font License
+(`assets/fuentes/OFL-*.txt`): puedes quedártelas o cambiarlas.
 
 ### Textos que debes reescribir sí o sí
 
@@ -174,7 +175,7 @@ cambiarlas.
 - La Almena (`tablon.html`): nombre del periódico, entradilla y
   artículos. **Borra los artículos del PAXE** y empieza los tuyos.
 - `legal.html`: aviso legal, privacidad, cookies y créditos según tu
-  código real (si quitas Google Fonts, bots o votaciones, dilo).
+  código real (si cambias las fuentes autoalojadas, bots o votaciones, dilo).
 - `redes.json`: vacíalo o pon tus publicaciones (ver §12).
 
 ---
