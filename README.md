@@ -153,6 +153,15 @@ permite votar por ese afiliado hasta regenerarlo.
 3. Códigos de afiliado: se reparten en privado, uno a cada afiliado.
    En este repositorio **no hay ningún código en claro**, solo hashes.
 
+## ¿Quieres esta web para tu partido?
+
+Guía exhaustiva paso a paso en [`GUIA.md`](GUIA.md): fork y GitHub
+Pages, cambiar nombre/siglas/logo/datos, ficha de Civoria y
+actualizador, `data.json`, pueblos y fotos con créditos, buzón y
+códigos de afiliado (solo hashes, nunca en claro), bots de Telegram y
+Discord, votaciones con Worker y KV, i18n, mapa, licencia con
+atribución obligatoria, checklist de publicación y errores típicos.
+
 ## Licencia y créditos
 
 © 2026 **Alejandro Muñoz Serrano (amsalejandro27)** — autor de esta web.
