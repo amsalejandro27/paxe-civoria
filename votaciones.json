@@ -1,0 +1,20 @@
+{
+  "api": "",
+  "votaciones": [
+    {
+      "apertura": "2026-12-26T00:00:00+01:00",
+      "cierre": "2027-01-31T21:00:00+01:00",
+      "descripcion": "Votación de ejemplo para comprobar el sistema. No decide nada: sirve para probar el código de afiliado, el pase anónimo y el recuento.",
+      "id": "prueba-2026-12",
+      "max_opciones": 1,
+      "opciones": [
+        "Sí, funciona",
+        "No funciona",
+        "Abstención"
+      ],
+      "prueba": true,
+      "resultados": "directo",
+      "titulo": "Votación de prueba: ¿funciona la urna?"
+    }
+  ]
+}

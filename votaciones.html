@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Votaciones de afiliados · PAXE — Partido Abulense por España</title>
+<meta name="description" content="Urna interna del PAXE: los afiliados votan con su código, un voto por afiliado, y el voto se guarda sin unirlo a quién lo emitió. Ávila, en el mapa.">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,600;1,9..144,900&family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/comun.css">
+<style>
+  .subhero{isolation:isolate}
+  .subhero-foto{position:absolute;inset:0;z-index:-1}
+  .subhero-foto img{width:100%;height:100%;object-fit:cover;object-position:center 58%}
+  .subhero-foto::after{content:"";position:absolute;inset:0;
+    background:linear-gradient(100deg,rgba(6,26,16,.94) 0%,rgba(6,26,16,.78) 52%,rgba(6,26,16,.34) 100%),
+               linear-gradient(to top,rgba(6,26,16,.92),transparent 55%)}
+  .subhero .kicker{color:var(--lime)}
+  .aviso-demo{display:flex;gap:.9rem;align-items:flex-start;background:#fff3c4;
+    border:2px solid var(--gold);border-radius:18px;padding:1.1rem 1.3rem;margin-bottom:2rem;
+    font-weight:600;color:#4a3a10}
+  .aviso-demo[hidden]{display:none}
+  .aviso-demo b{font-family:var(--serif);font-size:1.15rem}
+  .votacion-card{border-top:8px solid var(--lime);margin-bottom:1.6rem}
+  .votacion-card.cerrada{border-top-color:var(--stone)}
+  .votacion-top{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin-bottom:.8rem}
+  .chip-estado{background:var(--ink);color:var(--lime)}
+  .chip-estado.cerrada{background:var(--stone);color:var(--ink)}
+  .chip-prueba{background:#fff3c4;border:1.5px solid var(--gold);color:#6b4e12}
+  .votacion-card h3{font-size:1.9rem}
+  .votacion-meta{display:flex;gap:2rem;flex-wrap:wrap;margin:1.1rem 0;padding:1rem 0;
+    border-block:1px solid var(--line)}
+  .votacion-meta div b{font-family:var(--serif);font-size:1.35rem;font-weight:900;display:block;line-height:1.15}
+  .votacion-meta div span{font-size:.72rem;font-weight:800;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--muted)}
+  .opciones{display:grid;gap:.7rem;margin:1.2rem 0}
+  .opcion{display:flex;gap:.8rem;align-items:center;border:2px solid var(--line);
+    border-radius:16px;padding:.95rem 1.1rem;background:var(--paper);cursor:pointer;
+    font-weight:700;transition:border-color .15s,background .15s}
+  .opcion:hover{border-color:var(--ink)}
+  .opcion:has(input:checked){border-color:var(--ink);background:rgba(184,230,46,.28)}
+  .opcion input{width:1.25rem;height:1.25rem;accent-color:#4d7c0f;flex:none;cursor:pointer}
+  .votar-fila{display:flex;gap:1rem;flex-wrap:wrap;align-items:end;margin-top:1.2rem}
+  .votar-fila .campo-codigo{flex:1 1 260px}
+  .votar-fila input[type=text]{width:100%;letter-spacing:.06em;text-transform:uppercase}
+  .votar-fila .btn{cursor:pointer;font:inherit}
+  .votar-fila .btn[disabled]{opacity:.55;cursor:wait;transform:none;box-shadow:none}
+  .voto-estado{font-weight:800;margin-top:1rem;min-height:1.5em}
+  .voto-estado.error{color:#b3541e}
+  .voto-estado.ok{color:#4d7c0f}
+  .resultados{margin-top:1.4rem;border-top:1px solid var(--line);padding-top:1.2rem}
+  .resultados h4{font-family:var(--serif);font-size:1.3rem;font-weight:900;margin-bottom:.8rem}
+  .resultado-fila{margin-bottom:.9rem}
+  .resultado-top{display:flex;justify-content:space-between;gap:1rem;align-items:baseline;font-weight:800}
+  .resultado-top .cifra{font-family:var(--serif);font-size:1.2rem;font-weight:900;white-space:nowrap}
+  .resultado-top .cifra small{font-family:var(--sans);font-size:.85rem;color:var(--muted);font-weight:700}
+  .pasos-urna{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin-top:2rem}
+  .paso-urna{background:var(--ink);color:var(--cream);border-radius:20px;padding:1.8rem}
+  .paso-urna .n{font-family:var(--serif);font-size:2.6rem;font-weight:900;color:var(--lime);line-height:1}
+  .paso-urna h3{font-family:var(--serif);font-size:1.4rem;font-weight:900;margin:.7rem 0 .5rem;color:#fff}
+  .paso-urna p{color:#cfdcc4}
+  .limites{margin-top:2rem}
+  .sin-votaciones{border:2px dashed rgba(10,36,24,.35);border-radius:20px;padding:2.2rem;
+    text-align:center;font-weight:700;color:var(--muted);background:#fff}
+  @media (max-width:900px){.pasos-urna{grid-template-columns:1fr}}
+  @media (max-width:640px){
+    .votacion-card h3{font-size:1.55rem}
+    .votacion-meta{gap:1.2rem}
+    .votar-fila .btn{width:100%;justify-content:center}
+  }
+</style>
+</head>
+<body>
+<div id="navComun"></div>
+<main>
+  <header class="subhero">
+    <div class="subhero-foto" aria-hidden="true"><img src="assets/fontiveros-real.jpg" alt=""></div>
+    <div class="wrap">
+      <span class="kicker">Urna interna</span>
+      <h1>Votaciones <em>de afiliados</em></h1>
+      <p class="lead">Aquí acordamos las cosas entre todos: votas con tu código de afiliado,
+      un voto por afiliado en cada votación, y tu voto se guarda sin unirlo a quién eres.</p>
+    </div>
+  </header>
+
+  <section aria-labelledby="urna-titulo">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">En la urna</span>
+        <h2 id="urna-titulo">Votaciones <em>abiertas y cerradas</em></h2>
+      </div>
+      <div class="aviso-demo" id="avisoDemo" hidden>
+        <div><b>Modo de prueba.</b>
+        <span>La urna todavía no está conectada: puedes probar el flujo con tu código,
+        pero el voto solo se guarda en este navegador y no cuenta en ningún recuento.</span></div>
+      </div>
+      <div id="listaVotaciones" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="como-titulo" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Anonimato</span>
+        <h2 id="como-titulo">Cómo funciona <em>la urna</em></h2>
+        <p class="lead">El código comprueba que eres afiliado y que no has votado ya.
+        Después, tu voto viaja solo, con un pase de un solo uso que no lleva tu nombre.</p>
+      </div>
+      <div class="pasos-urna">
+        <article class="paso-urna">
+          <div class="n">1</div>
+          <h3>Tu código, sin salir de tu navegador</h3>
+          <p>Escribes tu código de afiliado, el mismo del buzón de encuestas. De él se deriva
+          una clave de un solo uso en tu propio navegador: el código en claro nunca se envía.</p>
+        </article>
+        <article class="paso-urna">
+          <div class="n">2</div>
+          <h3>Un pase anónimo</h3>
+          <p>La urna comprueba que eres afiliado y que no tienes ya un pase en esta votación,
+          y registra solo el pase. No guarda ninguna relación entre tu código y ese pase.</p>
+        </article>
+        <article class="paso-urna">
+          <div class="n">3</div>
+          <h3>El voto, solo</h3>
+          <p>Tu elección se deposita únicamente con el pase, que se quema al usarlo.
+          La papeleta queda guardada con un identificador aleatorio, sin identidad.</p>
+        </article>
+      </div>
+      <p class="nota limites">Lo que la urna no puede prometer: quien administre el servidor
+      podría, en teoría, correlacionar la hora a la que se pidió un pase con la hora a la que
+      entró un voto. Por eso la web espera unos segundos entre el pase y el depósito, y por eso
+      el recuento solo enseña totales, nunca votos sueltos con su hora. Con un censo pequeño,
+      un resultado muy ajustado también puede dar pistas: es el límite de cualquier votación
+      entre pocas personas, y conviene tenerlo presente al convocarlas.</p>
+    </div>
+  </section>
+</main>
+<div id="pieComun"></div>
+<script>
+window.PAXE_I18N_EXTRA = {
+ gl:{'Votaciones':'Votacións','Votaciones de afiliados':'Votacións de afiliados',
+  'Urna interna':'Urna interna','En la urna':'Na urna',
+  'Votaciones abiertas y cerradas':'Votacións abertas e pechadas',
+  'Modo de prueba.':'Modo de proba.','Anonimato':'Anonimato',
+  'Cómo funciona la urna':'Como funciona a urna','Abierta':'Aberta','Cerrada':'Pechada',
+  'Aún no abierta':'Aínda non aberta','Prueba':'Proba','Cierra':'Pecha','Abre':'Abre',
+  'Participación':'Participación','Resultados':'Resultados','Tu código de afiliado':'O teu código de afiliado',
+  'Votar':'Votar','votos':'votos','Resultados al cerrar':'Resultados ao pechar',
+  'Sin votaciones por ahora. Cuando la ejecutiva convoque una, aparecerá aquí.':'Sen votacións polo de agora. Cando a executiva convoque unha, aparecerá aquí.',
+  'Elige una opción antes de votar.':'Escolle unha opción antes de votar.',
+  'Escribe tu código de afiliado.':'Escribe o teu código de afiliado.',
+  'Comprobando tu código…':'Comprobando o teu código…',
+  'Ese código no se reconoce. Revísalo o pide uno nuevo.':'Ese código non se recoñece. Revísao ou pide un novo.',
+  'Pase válido. Depositando tu voto sin tu identidad…':'Pase válido. Depositando o teu voto sen a túa identidade…',
+  'Voto depositado. Gracias por participar.':'Voto depositado. Grazas por participar.',
+  'Ya has votado en esta votación.':'Xa votaches nesta votación.',
+  'La votación no está abierta.':'A votación non está aberta.',
+  'No se ha podido votar ahora mismo. Inténtalo otra vez en un momento.':'Non se puido votar agora mesmo. Inténtao outra vez nun momento.',
+  'Voto de prueba guardado solo en este navegador: no cuenta en ningún recuento.':'Voto de proba gardado só neste navegador: non conta en ningún reconto.',
+  'Ya has hecho tu voto de prueba en este navegador.':'Xa fixeches o teu voto de proba neste navegador.',
+  'Resultados de prueba (solo tu voto en este navegador)':'Resultados de proba (só o teu voto neste navegador)'},
+ ca:{'Votaciones':'Votacions','Votaciones de afiliados':'Votacions d’afiliats',
+  'Urna interna':'Urna interna','En la urna':'A l’urna',
+  'Votaciones abiertas y cerradas':'Votacions obertes i tancades',
+  'Modo de prueba.':'Mode de prova.','Anonimato':'Anonimat',
+  'Cómo funciona la urna':'Com funciona l’urna','Abierta':'Oberta','Cerrada':'Tancada',
+  'Aún no abierta':'Encara no oberta','Prueba':'Prova','Cierra':'Tanca','Abre':'Obre',
+  'Participación':'Participació','Resultados':'Resultats','Tu código de afiliado':'El teu codi d’afiliat',
+  'Votar':'Votar','votos':'vots','Resultados al cerrar':'Resultats en tancar',
+  'Sin votaciones por ahora. Cuando la ejecutiva convoque una, aparecerá aquí.':'Sense votacions per ara. Quan l’executiva en convoqui una, apareixerà aquí.',
+  'Elige una opción antes de votar.':'Tria una opció abans de votar.',
+  'Escribe tu código de afiliado.':'Escriu el teu codi d’afiliat.',
+  'Comprobando tu código…':'Comprovant el teu codi…',
+  'Ese código no se reconoce. Revísalo o pide uno nuevo.':'Aquest codi no es reconeix. Revisa’l o demana’n un de nou.',
+  'Pase válido. Depositando tu voto sin tu identidad…':'Passi vàlid. Dipositant el teu vot sense la teva identitat…',
+  'Voto depositado. Gracias por participar.':'Vot dipositat. Gràcies per participar.',
+  'Ya has votado en esta votación.':'Ja has votat en aquesta votació.',
+  'La votación no está abierta.':'La votació no està oberta.',
+  'No se ha podido votar ahora mismo. Inténtalo otra vez en un momento.':'No s’ha pogut votar ara mateix. Torna-ho a provar d’aquí a un moment.',
+  'Voto de prueba guardado solo en este navegador: no cuenta en ningún recuento.':'Vot de prova desat només en aquest navegador: no compta en cap recompte.',
+  'Ya has hecho tu voto de prueba en este navegador.':'Ja has fet el teu vot de prova en aquest navegador.',
+  'Resultados de prueba (solo tu voto en este navegador)':'Resultats de prova (només el teu vot en aquest navegador)'},
+ va:{'Votaciones':'Votacions','Votaciones de afiliados':'Votacions d’afiliats',
+  'Urna interna':'Urna interna','En la urna':'En l’urna',
+  'Votaciones abiertas y cerradas':'Votacions obertes i tancades',
+  'Modo de prueba.':'Mode de prova.','Anonimato':'Anonimat',
+  'Cómo funciona la urna':'Com funciona l’urna','Abierta':'Oberta','Cerrada':'Tancada',
+  'Aún no abierta':'Encara no oberta','Prueba':'Prova','Cierra':'Tanca','Abre':'Obri',
+  'Participación':'Participació','Resultados':'Resultats','Tu código de afiliado':'El teu codi d’afiliat',
+  'Votar':'Votar','votos':'vots','Resultados al cerrar':'Resultats en tancar',
+  'Sin votaciones por ahora. Cuando la ejecutiva convoque una, aparecerá aquí.':'Sense votacions per ara. Quan l’executiva en convoque una, apareixerà ací.',
+  'Elige una opción antes de votar.':'Tria una opció abans de votar.',
+  'Escribe tu código de afiliado.':'Escriu el teu codi d’afiliat.',
+  'Comprobando tu código…':'Comprovant el teu codi…',
+  'Ese código no se reconoce. Revísalo o pide uno nuevo.':'Eixe codi no es reconeix. Revisa’l o demana’n un de nou.',
+  'Pase válido. Depositando tu voto sin tu identidad…':'Passi vàlid. Dipositant el teu vot sense la teua identitat…',
+  'Voto depositado. Gracias por participar.':'Vot dipositat. Gràcies per participar.',
+  'Ya has votado en esta votación.':'Ja has votat en esta votació.',
+  'La votación no está abierta.':'La votació no està oberta.',
+  'No se ha podido votar ahora mismo. Inténtalo otra vez en un momento.':'No s’ha pogut votar ara mateix. Torna-ho a provar d’ací a un moment.',
+  'Voto de prueba guardado solo en este navegador: no cuenta en ningún recuento.':'Vot de prova desat només en este navegador: no compta en cap recompte.',
+  'Ya has hecho tu voto de prueba en este navegador.':'Ja has fet el teu vot de prova en este navegador.',
+  'Resultados de prueba (solo tu voto en este navegador)':'Resultats de prova (només el teu vot en este navegador)'},
+ eu:{'Votaciones':'Bozketak','Votaciones de afiliados':'Afiliatuen bozketak',
+  'Urna interna':'Barne-urna','En la urna':'Urnan',
+  'Votaciones abiertas y cerradas':'Bozketa irekiak eta itxiak',
+  'Modo de prueba.':'Proba-modua.','Anonimato':'Anonimotasuna',
+  'Cómo funciona la urna':'Nola dabil urna','Abierta':'Irekita','Cerrada':'Itxita',
+  'Aún no abierta':'Oraindik ez dago irekita','Prueba':'Proba','Cierra':'Itxi','Abre':'Ireki',
+  'Participación':'Parte-hartzea','Resultados':'Emaitzak','Tu código de afiliado':'Zure afiliatu-kodea',
+  'Votar':'Bozkatu','votos':'boto','Resultados al cerrar':'Emaitzak ixtean',
+  'Sin votaciones por ahora. Cuando la ejecutiva convoque una, aparecerá aquí.':'Oraingoz ez dago bozketarik. Exekutiboak bat deitzen duenean, hemen agertuko da.',
+  'Elige una opción antes de votar.':'Aukeratu aukera bat bozkatu aurretik.',
+  'Escribe tu código de afiliado.':'Idatzi zure afiliatu-kodea.',
+  'Comprobando tu código…':'Zure kodea egiaztatzen…',
+  'Ese código no se reconoce. Revísalo o pide uno nuevo.':'Kode hori ez da ezagutzen. Berrikusi edo eskatu berri bat.',
+  'Pase válido. Depositando tu voto sin tu identidad…':'Pasea baliozkoa da. Zure botoa zure nortasunik gabe sartzen…',
+  'Voto depositado. Gracias por participar.':'Botoa sartuta. Eskerrik asko parte hartzeagatik.',
+  'Ya has votado en esta votación.':'Bozketa honetan bozkatu duzu jada.',
+  'La votación no está abierta.':'Bozketa ez dago irekita.',
+  'No se ha podido votar ahora mismo. Inténtalo otra vez en un momento.':'Ezin izan da orain bozkatu. Saiatu berriro une batean.',
+  'Voto de prueba guardado solo en este navegador: no cuenta en ningún recuento.':'Proba-botoa nabigatzaile honetan bakarrik gordeta: ez du inongo zenbaketan balio.',
+  'Ya has hecho tu voto de prueba en este navegador.':'Zure proba-botoa egin duzu jada nabigatzaile honetan.',
+  'Resultados de prueba (solo tu voto en este navegador)':'Proba-emaitzak (zure botoa bakarrik nabigatzaile honetan)'}
+};
+</script>
+<script>
+(function(){var N={
+gl:{'de afiliados':'de afiliados','abiertas y cerradas':'abertas e pechadas','la urna':'a urna',
+'Aquí acordamos las cosas entre todos: votas con tu código de afiliado, un voto por afiliado en cada votación, y tu voto se guarda sin unirlo a quién eres.':'Aquí acordamos as cousas entre todos: votas co teu código de afiliado, un voto por afiliado en cada votación, e o teu voto gárdase sen unilo a quen es.',
+'La urna todavía no está conectada: puedes probar el flujo con tu código, pero el voto solo se guarda en este navegador y no cuenta en ningún recuento.':'A urna aínda non está conectada: podes probar o fluxo co teu código, pero o voto só se garda neste navegador e non conta en ningún reconto.',
+'El código comprueba que eres afiliado y que no has votado ya. Después, tu voto viaja solo, con un pase de un solo uso que no lleva tu nombre.':'O código comproba que es afiliado e que non votaches xa. Despois, o teu voto viaxa só, cun pase dun só uso que non leva o teu nome.',
+'Tu código, sin salir de tu navegador':'O teu código, sen saír do teu navegador',
+'Escribes tu código de afiliado, el mismo del buzón de encuestas. De él se deriva una clave de un solo uso en tu propio navegador: el código en claro nunca se envía.':'Escribes o teu código de afiliado, o mesmo da caixa de enquisas. Del derívase unha clave dun só uso no teu propio navegador: o código en claro nunca se envía.',
+'Un pase anónimo':'Un pase anónimo',
+'La urna comprueba que eres afiliado y que no tienes ya un pase en esta votación, y registra solo el pase. No guarda ninguna relación entre tu código y ese pase.':'A urna comproba que es afiliado e que non tes xa un pase nesta votación, e rexistra só o pase. Non garda ningunha relación entre o teu código e ese pase.',
+'El voto, solo':'O voto, só',
+'Tu elección se deposita únicamente con el pase, que se quema al usarlo. La papeleta queda guardada con un identificador aleatorio, sin identidad.':'A túa elección deposítase unicamente co pase, que se queima ao usalo. A papeleta queda gardada cun identificador aleatorio, sen identidade.',
+'Lo que la urna no puede prometer: quien administre el servidor podría, en teoría, correlacionar la hora a la que se pidió un pase con la hora a la que entró un voto. Por eso la web espera unos segundos entre el pase y el depósito, y por eso el recuento solo enseña totales, nunca votos sueltos con su hora. Con un censo pequeño, un resultado muy ajustado también puede dar pistas: es el límite de cualquier votación entre pocas personas, y conviene tenerlo presente al convocarlas.':'O que a urna non pode prometer: quen administre o servidor podería, en teoría, correlacionar a hora á que se pediu un pase coa hora á que entrou un voto. Por iso a web espera uns segundos entre o pase e o depósito, e por iso o reconto só ensina totais, nunca votos soltos coa súa hora. Cun censo pequeno, un resultado moi axustado tamén pode dar pistas: é o límite de calquera votación entre poucas persoas, e convén telo presente ao convocalas.'},
+ca:{'de afiliados':'d’afiliats','abiertas y cerradas':'obertes i tancades','la urna':'l’urna',
+'Aquí acordamos las cosas entre todos: votas con tu código de afiliado, un voto por afiliado en cada votación, y tu voto se guarda sin unirlo a quién eres.':'Aquí acordem les coses entre tots: votes amb el teu codi d’afiliat, un vot per afiliat en cada votació, i el teu vot es desa sense unir-lo a qui ets.',
+'La urna todavía no está conectada: puedes probar el flujo con tu código, pero el voto solo se guarda en este navegador y no cuenta en ningún recuento.':'L’urna encara no està connectada: pots provar el flux amb el teu codi, però el vot només es desa en aquest navegador i no compta en cap recompte.',
+'El código comprueba que eres afiliado y que no has votado ya. Después, tu voto viaja solo, con un pase de un solo uso que no lleva tu nombre.':'El codi comprova que ets afiliat i que no has votat ja. Després, el teu vot viatja sol, amb un passi d’un sol ús que no porta el teu nom.',
+'Tu código, sin salir de tu navegador':'El teu codi, sense sortir del teu navegador',
+'Escribes tu código de afiliado, el mismo del buzón de encuestas. De él se deriva una clave de un solo uso en tu propio navegador: el código en claro nunca se envía.':'Escrius el teu codi d’afiliat, el mateix de la bústia d’enquestes. Se’n deriva una clau d’un sol ús en el teu propi navegador: el codi en clar mai no s’envia.',
+'Un pase anónimo':'Un passi anònim',
+'La urna comprueba que eres afiliado y que no tienes ya un pase en esta votación, y registra solo el pase. No guarda ninguna relación entre tu código y ese pase.':'L’urna comprova que ets afiliat i que no tens ja un passi en aquesta votació, i registra només el passi. No desa cap relació entre el teu codi i aquest passi.',
+'El voto, solo':'El vot, sol',
+'Tu elección se deposita únicamente con el pase, que se quema al usarlo. La papeleta queda guardada con un identificador aleatorio, sin identidad.':'La teva elecció es diposita únicament amb el passi, que es crema en usar-lo. La papereta queda desada amb un identificador aleatori, sense identitat.',
+'Lo que la urna no puede prometer: quien administre el servidor podría, en teoría, correlacionar la hora a la que se pidió un pase con la hora a la que entró un voto. Por eso la web espera unos segundos entre el pase y el depósito, y por eso el recuento solo enseña totales, nunca votos sueltos con su hora. Con un censo pequeño, un resultado muy ajustado también puede dar pistas: es el límite de cualquier votación entre pocas personas, y conviene tenerlo presente al convocarlas.':'El que l’urna no pot prometre: qui administri el servidor podria, en teoria, correlacionar l’hora a què es va demanar un passi amb l’hora a què va entrar un vot. Per això la web espera uns segons entre el passi i el dipòsit, i per això el recompte només ensenya totals, mai vots solts amb la seva hora. Amb un cens petit, un resultat molt ajustat també pot donar pistes: és el límit de qualsevol votació entre poques persones, i convé tenir-ho present en convocar-les.'},
+va:{'de afiliados':'d’afiliats','abiertas y cerradas':'obertes i tancades','la urna':'l’urna',
+'Aquí acordamos las cosas entre todos: votas con tu código de afiliado, un voto por afiliado en cada votación, y tu voto se guarda sin unirlo a quién eres.':'Ací acordem les coses entre tots: votes amb el teu codi d’afiliat, un vot per afiliat en cada votació, i el teu vot es desa sense unir-lo a qui eres.',
+'La urna todavía no está conectada: puedes probar el flujo con tu código, pero el voto solo se guarda en este navegador y no cuenta en ningún recuento.':'L’urna encara no està connectada: pots provar el flux amb el teu codi, però el vot només es desa en este navegador i no compta en cap recompte.',
+'El código comprueba que eres afiliado y que no has votado ya. Después, tu voto viaja solo, con un pase de un solo uso que no lleva tu nombre.':'El codi comprova que eres afiliat i que no has votat ja. Després, el teu vot viatja sol, amb un passi d’un sol ús que no porta el teu nom.',
+'Tu código, sin salir de tu navegador':'El teu codi, sense eixir del teu navegador',
+'Escribes tu código de afiliado, el mismo del buzón de encuestas. De él se deriva una clave de un solo uso en tu propio navegador: el código en claro nunca se envía.':'Escrius el teu codi d’afiliat, el mateix de la bústia d’enquestes. Se’n deriva una clau d’un sol ús en el teu propi navegador: el codi en clar mai no s’envia.',
+'Un pase anónimo':'Un passi anònim',
+'La urna comprueba que eres afiliado y que no tienes ya un pase en esta votación, y registra solo el pase. No guarda ninguna relación entre tu código y ese pase.':'L’urna comprova que eres afiliat i que no tens ja un passi en esta votació, i registra només el passi. No desa cap relació entre el teu codi i eixe passi.',
+'El voto, solo':'El vot, sol',
+'Tu elección se deposita únicamente con el pase, que se quema al usarlo. La papeleta queda guardada con un identificador aleatorio, sin identidad.':'La teua elecció es diposita únicament amb el passi, que es crema en usar-lo. La papereta queda desada amb un identificador aleatori, sense identitat.',
+'Lo que la urna no puede prometer: quien administre el servidor podría, en teoría, correlacionar la hora a la que se pidió un pase con la hora a la que entró un voto. Por eso la web espera unos segundos entre el pase y el depósito, y por eso el recuento solo enseña totales, nunca votos sueltos con su hora. Con un censo pequeño, un resultado muy ajustado también puede dar pistas: es el límite de cualquier votación entre pocas personas, y conviene tenerlo presente al convocarlas.':'El que l’urna no pot prometre: qui administre el servidor podria, en teoria, correlacionar l’hora a què es va demanar un passi amb l’hora a què va entrar un vot. Per això la web espera uns segons entre el passi i el dipòsit, i per això el recompte només ensenya totals, mai vots solts amb la seua hora. Amb un cens menut, un resultat molt ajustat també pot donar pistes: és el límit de qualsevol votació entre poques persones, i convé tindre-ho present en convocar-les.'},
+eu:{'de afiliados':'afiliatuenak','abiertas y cerradas':'irekiak eta itxiak','la urna':'urna',
+'Aquí acordamos las cosas entre todos: votas con tu código de afiliado, un voto por afiliado en cada votación, y tu voto se guarda sin unirlo a quién eres.':'Hemen denon artean adosten ditugu gauzak: zure afiliatu-kodearekin bozkatzen duzu, boto bat afiliatu bakoitzeko bozketa bakoitzean, eta zure botoa zu nor zarenarekin lotu gabe gordetzen da.',
+'La urna todavía no está conectada: puedes probar el flujo con tu código, pero el voto solo se guarda en este navegador y no cuenta en ningún recuento.':'Urna oraindik ez dago konektatuta: fluxua zure kodearekin proba dezakezu, baina botoa nabigatzaile honetan bakarrik gordetzen da eta ez du inongo zenbaketan balio.',
+'El código comprueba que eres afiliado y que no has votado ya. Después, tu voto viaja solo, con un pase de un solo uso que no lleva tu nombre.':'Kodeak egiaztatzen du afiliatua zarela eta ez duzula bozkatu jada. Gero, zure botoak bakarrik bidaiatzen du, zure izena ez daraman erabilera bakarreko pase batekin.',
+'Tu código, sin salir de tu navegador':'Zure kodea, zure nabigatzailetik atera gabe',
+'Escribes tu código de afiliado, el mismo del buzón de encuestas. De él se deriva una clave de un solo uso en tu propio navegador: el código en claro nunca se envía.':'Zure afiliatu-kodea idazten duzu, inkesten postontziko bera. Hortik erabilera bakarreko gako bat eratortzen da zure nabigatzailean bertan: kodea argian ez da inoiz bidaltzen.',
+'Un pase anónimo':'Pase anonimo bat',
+'La urna comprueba que eres afiliado y que no tienes ya un pase en esta votación, y registra solo el pase. No guarda ninguna relación entre tu código y ese pase.':'Urnak egiaztatzen du afiliatua zarela eta bozketa honetan ez duzula paserik jada, eta pasea bakarrik erregistratzen du. Ez du zure kodearen eta pase horren arteko inolako harremanik gordetzen.',
+'El voto, solo':'Botoa, bakarrik',
+'Tu elección se deposita únicamente con el pase, que se quema al usarlo. La papeleta queda guardada con un identificador aleatorio, sin identidad.':'Zure aukera pasearekin bakarrik sartzen da, erabiltzean erretzen dena. Txartela ausazko identifikatzaile batekin gordeta geratzen da, nortasunik gabe.',
+'Lo que la urna no puede prometer: quien administre el servidor podría, en teoría, correlacionar la hora a la que se pidió un pase con la hora a la que entró un voto. Por eso la web espera unos segundos entre el pase y el depósito, y por eso el recuento solo enseña totales, nunca votos sueltos con su hora. Con un censo pequeño, un resultado muy ajustado también puede dar pistas: es el límite de cualquier votación entre pocas personas, y conviene tenerlo presente al convocarlas.':'Urnak hitzeman ezin duena: zerbitzaria administratzen duenak, teorian, pase bat eskatu zen ordua boto bat sartu zen orduarekin korrelazionatu lezake. Horregatik itxaroten du webak segundo batzuk pasearen eta sartzearen artean, eta horregatik zenbaketak guztiak bakarrik erakusten ditu, inoiz ez boto solteak beren orduarekin. Errolda txiki batekin, emaitza oso estu batek ere pistak eman ditzake: pertsona gutxiren arteko edozein bozketaren muga da, eta komeni da kontuan izatea deitzean.'}};
+window.PAXE_I18N_EXTRA=window.PAXE_I18N_EXTRA||{};
+for(var k in N){window.PAXE_I18N_EXTRA[k]=Object.assign(window.PAXE_I18N_EXTRA[k]||{},N[k]);}})();
+</script>
+<script>
+(function(){
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g,
+    (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  let API = '';
+
+  async function sha256Hex(txt){
+    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(txt));
+    return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2,'0')).join('');
+  }
+  // Mismo eslabón Lamport que el buzón: del código se deriva la clave de
+  // este uso en el navegador; el código en claro nunca sale de aquí.
+  async function tokenDeCodigo(codigo){
+    const r = await fetch('codigos.json', {cache:'no-store'});
+    const {codigos} = await r.json();
+    const maxUsos = Math.max(...codigos.map(c => c.restantes || 0));
+    const cadena = [codigo];
+    for (let i = 1; i <= maxUsos; i++) cadena.push(await sha256Hex(cadena[i-1]));
+    for (const c of codigos)
+      if (c.restantes > 0 && await sha256Hex(cadena[c.restantes-1]) === c.hash)
+        return cadena[c.restantes-1];
+    return null;
+  }
+  function fase(v, ahora = Date.now()){
+    if (v.apertura && ahora < Date.parse(v.apertura)) return 'no-abierta';
+    if (v.cierre && ahora >= Date.parse(v.cierre)) return 'cerrada';
+    return 'abierta';
+  }
+  function fecha(iso){
+    if (!iso) return '—';
+    const locale = window.PAXE_LOCALE ? window.PAXE_LOCALE() : 'es-ES';
+    return new Intl.DateTimeFormat(locale,
+      {day:'numeric', month:'long', year:'numeric', hour:'2-digit', minute:'2-digit',
+       timeZone:'Europe/Madrid'})
+      .format(new Date(iso));
+  }
+  function resultadosHtml(v, conteo, titulo){
+    const total = Object.values(conteo).reduce((a,b) => a+b, 0);
+    const filas = (v.opciones || []).map(o => {
+      const n = conteo[o] || 0;
+      const pct = total ? Math.round(n * 100 / total) : 0;
+      return `<div class="resultado-fila">
+        <div class="resultado-top"><span>${esc(o)}</span>
+        <span class="cifra">${pct} % <small>· ${n} <span>votos</span></small></span></div>
+        <div class="barra"><i style="width:${pct}%"></i></div></div>`;
+    }).join('');
+    return `<div class="resultados"><h4>${esc(titulo)}</h4>${filas}</div>`;
+  }
+
+  function pintar(v, estado){
+    const f = fase(v);
+    const chipFase = f === 'abierta' ? '<span class="chip chip-estado">Abierta</span>'
+      : f === 'cerrada' ? '<span class="chip chip-estado cerrada">Cerrada</span>'
+      : '<span class="chip chip-estado cerrada">Aún no abierta</span>';
+    const max = Math.max(1, v.max_opciones || 1);
+    const tipo = max > 1 ? 'checkbox' : 'radio';
+    const opciones = (v.opciones || []).map((o,i) =>
+      `<label class="opcion"><input type="${tipo}" name="op-${esc(v.id)}" value="${esc(o)}">
+       <span>${esc(o)}</span></label>`).join('');
+    const participacion = estado
+      ? `${estado.participacion} / ${estado.censo}` : '—';
+    let resultados = '';
+    if (!API) {
+      const demo = localStorage.getItem('paxe-demo-voto-' + v.id);
+      if (demo) {
+        const conteo = Object.fromEntries((v.opciones||[]).map(o => [o,0]));
+        for (const o of JSON.parse(demo)) if (o in conteo) conteo[o]++;
+        resultados = resultadosHtml(v, conteo,
+          'Resultados de prueba (solo tu voto en este navegador)');
+      }
+    } else if (estado && estado.resultados) {
+      resultados = resultadosHtml(v, estado.resultados, 'Resultados');
+    } else if (f === 'abierta') {
+      resultados = '<p class="nota">Resultados al cerrar</p>';
+    }
+    const yaDemo = !API && localStorage.getItem('paxe-demo-voto-' + v.id);
+    return `<article class="card votacion-card ${f === 'cerrada' ? 'cerrada' : ''}" id="vot-${esc(v.id)}">
+      <div class="votacion-top">${chipFase}${v.prueba ? '<span class="chip chip-prueba">Prueba</span>' : ''}</div>
+      <h3>${esc(v.titulo)}</h3>
+      ${v.descripcion ? `<p>${esc(v.descripcion)}</p>` : ''}
+      <div class="votacion-meta">
+        <div><span>${f === 'no-abierta' ? 'Abre' : 'Cierra'}</span>
+          <b>${esc(fecha(f === 'no-abierta' ? v.apertura : v.cierre))}</b></div>
+        <div><span>Participación</span><b>${participacion}</b></div>
+      </div>
+      ${f === 'abierta' ? `<div class="opciones" role="group">${opciones}</div>
+      <div class="votar-fila">
+        <div class="campo-codigo">
+          <label class="campo" for="codigo-${esc(v.id)}">Tu código de afiliado</label>
+          <input type="text" id="codigo-${esc(v.id)}" placeholder="PAXE-XXXX-XXXX-XXXX"
+            autocomplete="off" spellcheck="false">
+        </div>
+        <button class="btn" type="button" data-votar="${esc(v.id)}">Votar</button>
+      </div>
+      <p class="voto-estado" id="estado-${esc(v.id)}" role="status">${
+        yaDemo ? 'Ya has hecho tu voto de prueba en este navegador.' : ''}</p>` : ''}
+      <div id="resultados-${esc(v.id)}">${resultados}</div>
+    </article>`;
+  }
+
+  let VOTACIONES = [];
+  async function cargar(){
+    const r = await fetch('votaciones.json', {cache:'no-store'});
+    const datos = await r.json();
+    API = (datos.api || '').replace(/\/$/, '');
+    VOTACIONES = datos.votaciones || [];
+    $('avisoDemo').hidden = !!API;
+    if (!VOTACIONES.length) {
+      $('listaVotaciones').innerHTML =
+        '<div class="sin-votaciones">Sin votaciones por ahora. Cuando la ejecutiva convoque una, aparecerá aquí.</div>';
+      return;
+    }
+    const estados = {};
+    if (API) {
+      await Promise.all(VOTACIONES.map(async v => {
+        try {
+          const e = await fetch(API + '/estado?votacion=' + encodeURIComponent(v.id));
+          if (e.ok) estados[v.id] = await e.json();
+        } catch(_){}
+      }));
+    }
+    // Abiertas primero, luego por cierre más próximo.
+    const orden = [...VOTACIONES].sort((a,b) =>
+      (fase(a) === 'abierta' ? 0 : 1) - (fase(b) === 'abierta' ? 0 : 1) ||
+      Date.parse(a.cierre || 0) - Date.parse(b.cierre || 0));
+    $('listaVotaciones').innerHTML = orden.map(v => pintar(v, estados[v.id])).join('');
+    document.querySelectorAll('[data-votar]').forEach(b =>
+      b.addEventListener('click', () => votar(b.dataset.votar, b)));
+  }
+
+  function decir(id, texto, clase){
+    const el = $('estado-' + id);
+    if (el) { el.textContent = texto; el.className = 'voto-estado ' + (clase || ''); }
+  }
+
+  async function votar(id, boton){
+    const v = VOTACIONES.find(x => x.id === id);
+    const elegidas = Array.from(
+      document.querySelectorAll(`input[name="op-${CSS.escape(id)}"]:checked`))
+      .map(i => i.value);
+    if (!elegidas.length) return decir(id, 'Elige una opción antes de votar.', 'error');
+    const codigo = $('codigo-' + id).value.replace(/[\s-]/g,'').toUpperCase();
+    if (!codigo) return decir(id, 'Escribe tu código de afiliado.', 'error');
+    boton.disabled = true;
+    decir(id, 'Comprobando tu código…');
+    try {
+      const token = await tokenDeCodigo(codigo);
+      if (!token) {
+        boton.disabled = false;
+        return decir(id, 'Ese código no se reconoce. Revísalo o pide uno nuevo.', 'error');
+      }
+      if (!API) {
+        if (localStorage.getItem('paxe-demo-voto-' + id)) {
+          boton.disabled = false;
+          return decir(id, 'Ya has hecho tu voto de prueba en este navegador.', 'error');
+        }
+        localStorage.setItem('paxe-demo-voto-' + id, JSON.stringify(elegidas));
+        decir(id, 'Voto de prueba guardado solo en este navegador: no cuenta en ningún recuento.', 'ok');
+        await cargar();
+        decir(id, 'Voto de prueba guardado solo en este navegador: no cuenta en ningún recuento.', 'ok');
+        return;
+      }
+      // Paso 1: pase anónimo. Paso 2, tras una espera aleatoria: el voto
+      // solo, sin token ni identidad, para que las horas no se unan.
+      const pase = Array.from(crypto.getRandomValues(new Uint8Array(32)))
+        .map(b => b.toString(16).padStart(2,'0')).join('');
+      const rp = await fetch(API + '/pase', {method:'POST',
+        headers:{'content-type':'application/json'},
+        body: JSON.stringify({votacion:id, token, pase_hash: await sha256Hex(pase)})});
+      const dp = await rp.json().catch(() => ({}));
+      if (!rp.ok) {
+        boton.disabled = false;
+        return decir(id, dp.error || 'No se ha podido votar ahora mismo. Inténtalo otra vez en un momento.', 'error');
+      }
+      decir(id, 'Pase válido. Depositando tu voto sin tu identidad…');
+      await new Promise(res => setTimeout(res, 4000 + Math.random() * 5000));
+      const rv = await fetch(API + '/votar', {method:'POST',
+        headers:{'content-type':'application/json'},
+        body: JSON.stringify({votacion:id, pase, opciones:elegidas})});
+      const dv = await rv.json().catch(() => ({}));
+      if (!rv.ok) {
+        boton.disabled = false;
+        return decir(id, dv.error || 'No se ha podido votar ahora mismo. Inténtalo otra vez en un momento.', 'error');
+      }
+      $('codigo-' + id).value = '';
+      await cargar();
+      decir(id, 'Voto depositado. Gracias por participar.', 'ok');
+    } catch(e) {
+      boton.disabled = false;
+      decir(id, 'No se ha podido votar ahora mismo. Inténtalo otra vez en un momento.', 'error');
+    }
+  }
+
+  cargar().catch(() => {
+    $('listaVotaciones').innerHTML =
+      '<div class="sin-votaciones">Sin votaciones por ahora. Cuando la ejecutiva convoque una, aparecerá aquí.</div>';
+  });
+})();
+</script>
+<script src="assets/comun.js"></script>
+<script src="assets/i18n-datos.js"></script>
+<script src="assets/i18n.js"></script>
+</body>
+</html>

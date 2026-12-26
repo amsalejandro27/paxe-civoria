@@ -492,6 +492,14 @@ details p{color:var(--muted);line-height:1.6;margin-top:.6rem}
 #btnGallego:hover{border-color:var(--lime);color:var(--lime)}
 #btnGallego[aria-pressed="true"]{background:var(--lime);color:var(--ink);border-color:var(--lime)}
 .nav-links{align-items:center;gap:1.1rem}
+.nav-links a{white-space:nowrap}
+.nav .btn{white-space:nowrap}
+.brand small{white-space:nowrap}
+@media (max-width:1520px){
+  .nav-links{gap:.8rem}
+  .nav-links a{font-size:.86rem}
+  .nav-in{gap:1.2rem}
+}
 
 /* ---- Marquesina de novedades + selector de idioma ---- */
 .marquee-novedades{background:var(--lime);color:var(--ink);overflow:hidden;font-weight:800;font-size:.88rem;padding:.42rem 0;position:fixed;top:0;left:0;right:0;z-index:70}

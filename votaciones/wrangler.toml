@@ -1,0 +1,12 @@
+# Urna de votaciones de afiliados del PAXE.
+# Despliegue: ver votaciones/README.md (guía paso a paso).
+name = "paxe-votaciones"
+main = "worker.js"
+compatibility_date = "2026-12-26"
+workers_dev = true
+
+# Urna (participación, pases y papeletas, sin unir identidad y voto).
+# El id lo rellena `wrangler kv namespace create VOTACIONES` al crear el espacio.
+[[kv_namespaces]]
+binding = "VOTACIONES"
+id = "RELLENAR_CON_EL_ID_QUE_DA_WRANGLER"
