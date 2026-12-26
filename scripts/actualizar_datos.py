@@ -163,6 +163,27 @@ def contadores_ficha(url):
     }
 
 
+def color_emblema(cuerpo):
+    """Color oficial del partido según su emblema en Civoria.
+
+    El emblema generado lleva degradado (stop-color claro → oscuro); los
+    emblemas propios llevan un fill de color. Sin color fiable: None y la
+    web lo pinta neutro, nunca se inventa.
+    """
+    stops = [c.lower() for c in
+             re.findall(r'stop-color="(#[0-9a-fA-F]{6})"', cuerpo)]
+    if len(stops) >= 2:
+        return {"color": stops[1], "color_claro": stops[0]}
+    if stops:
+        return {"color": stops[0], "color_claro": stops[0]}
+    fills = [c.lower() for c in
+             re.findall(r'fill="(#[0-9a-fA-F]{6})"', cuerpo)
+             if c.lower() not in ("#ffffff", "#14171c", "#000000")]
+    if fills:
+        return {"color": fills[0], "color_claro": fills[0]}
+    return {"color": None, "color_claro": None}
+
+
 def ranking_cyl(anteriores):
     """Vecinos del PAXE (±3) en el ranking público de Castilla y León.
 
@@ -186,7 +207,8 @@ def ranking_cyl(anteriores):
                           "nombre": f"{m.group(2)} — {m.group(3).replace(' ★', '').strip()}",
                           "puntos": int(m.group(4).replace(".", "")),
                           "url": "https://civoria.es" + href,
-                          "propio": href.rstrip("/").endswith("p_UYa1BA7Cit88")})
+                          "propio": href.rstrip("/").endswith("p_UYa1BA7Cit88"),
+                          **color_emblema(cuerpo)})
     propio = next((i for i, f in enumerate(filas) if f["propio"]), None)
     if propio is None or len(filas) < 7:
         print("aviso: el PAXE no aparece en el ranking CyL parseado; "
