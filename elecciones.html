@@ -18,13 +18,34 @@
     background:linear-gradient(100deg,rgba(6,26,16,.94) 0%,rgba(6,26,16,.78) 52%,rgba(6,26,16,.34) 100%),
                linear-gradient(to top,rgba(6,26,16,.92),transparent 55%)}
   .subhero .kicker{color:var(--lime)}
-  .citas-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
-  .cita-card{border-top:8px solid var(--lime)}
+  /* Orden por proximidad, como en Herramientas: la más próxima sola
+     en su fila y destacada, las otras 2 en otra fila */
+  .citas-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.4rem;align-items:stretch}
+  .cita-card{border-top:8px solid var(--lime);display:flex;flex-direction:column}
   .cita-card h3{font-size:1.9rem}
   .cita-fecha{font-weight:800;color:#4d7c0f}
   html.oscuro .cita-fecha{color:var(--lime)}
-  .cita-card .cuenta-atras div{min-width:82px;padding:.85rem 1rem}
+  .cita-card .chip{align-self:flex-start;white-space:nowrap}
+  .cita-card .chip-proxima{background:var(--lime);color:var(--ink);margin-left:.4rem}
+  .cita-card .chip-proxima[hidden]{display:none}
+  .cita-card .cuenta-atras{flex-wrap:nowrap}
+  .cita-card .cuenta-atras div{flex:1 1 0;min-width:0;padding:.85rem .35rem}
   .cita-card .cuenta-atras b{font-size:1.8rem}
+  .cita-card.proxima{grid-column:1/-1;border:1.5px solid rgba(184,230,46,.6);
+    border-top:8px solid var(--lime);box-shadow:0 18px 40px rgba(10,36,24,.22)}
+  .cita-card.proxima h3{font-size:2.15rem}
+  .cita-card.proxima .cuenta-atras div{padding:1.15rem .6rem}
+  .cita-card.proxima .cuenta-atras b{font-size:2.5rem}
+  .cita-card.proxima .cuenta-atras span{font-size:.72rem;letter-spacing:.16em}
+  @media (max-width:760px){
+    .citas-grid{grid-template-columns:1fr}
+    .cita-card.proxima{grid-column:auto}
+    .cita-card.proxima h3{font-size:1.8rem}
+    .cita-card .cuenta-atras{gap:.55rem}
+    .cita-card .cuenta-atras div{padding:.75rem .15rem}
+    .cita-card .cuenta-atras b,.cita-card.proxima .cuenta-atras b{font-size:1.55rem}
+    .cita-card .cuenta-atras span,.cita-card.proxima .cuenta-atras span{font-size:.58rem;letter-spacing:.07em}
+  }
   /* Escrutinio */
   .escrutinio-sec{background:var(--ink);color:var(--cream)}
   .escrutinio-sec .sec-head .kicker{color:var(--lime)}
@@ -184,24 +205,24 @@
         <h2 id="citas-titulo">Cuenta <em>atrás</em></h2>
         <p class="lead">Hora peninsular. Cuando el reloj llega a cero, se abren las urnas.</p>
       </div>
-      <div class="citas-grid">
-        <article class="card cita-card">
-          <p class="meta">Domingo · 21:00</p>
+      <div class="citas-grid" id="citasGrid">
+        <article class="card cita-card" data-cita="municipal">
+          <div><span class="chip">Domingo · 21:00</span><span class="chip chip-proxima" hidden>La más próxima</span></div>
           <h3>Municipales</h3>
           <p class="cita-fecha" id="fechaMunicipales"></p>
           <div class="cuenta-atras" id="cuentaMunicipales" aria-label="Cuenta atrás para las municipales"></div>
           <p data-paxe="defendemos">Defendemos Fontiveros, Mironcillo, Gemuño, Tolbaños, San Martín
           del Pimpollar y Santa María del Tiétar, y peleamos cada concejal en Ávila y Allariz.</p>
         </article>
-        <article class="card cita-card">
-          <p class="meta">Cada 2 miércoles · 21:00</p>
+        <article class="card cita-card" data-cita="autonomica">
+          <div><span class="chip">Cada 2 miércoles · 21:00</span><span class="chip chip-proxima" hidden>La más próxima</span></div>
           <h3>Autonómicas</h3>
           <p class="cita-fecha" id="fechaAutonomicas"></p>
           <div class="cuenta-atras" id="cuentaAutonomicas" aria-label="Cuenta atrás para las autonómicas"></div>
           <p>El siguiente escalón: llevar la voz de los pueblos a las Cortes de Castilla y León.</p>
         </article>
-        <article class="card cita-card">
-          <p class="meta">Cada 4 jueves · 21:00</p>
+        <article class="card cita-card" data-cita="general">
+          <div><span class="chip">Cada 4 jueves · 21:00</span><span class="chip chip-proxima" hidden>La más próxima</span></div>
           <h3>Generales</h3>
           <p class="cita-fecha" id="fechaGenerales"></p>
           <div class="cuenta-atras" id="cuentaGenerales" aria-label="Cuenta atrás para las generales"></div>
@@ -360,7 +381,7 @@
 
 <script>
 window.PAXE_I18N_EXTRA = {
-  gl:{'Domingos y miércoles, 21:00':'Domingos e mércores, 21:00','Próximas citas':'Próximas citas',
+  gl:{'La más próxima':'A máis próxima','Domingos y miércoles, 21:00':'Domingos e mércores, 21:00','Próximas citas':'Próximas citas',
     'Cuenta':'Conta','atrás':'atrás','Municipales':'Municipais','Autonómicas':'Autonómicas',
     'Domingo · 21:00':'Domingo · 21:00','Miércoles · 21:00':'Mércores · 21:00',
     'Últimas municipales':'Últimas municipais','Escrutinio ·':'Escrutinio ·','100 % escrutado':'100 % escrutado',
@@ -398,7 +419,7 @@ window.PAXE_I18N_EXTRA = {
     "Cargando el hemiciclo…":"Cargando o hemiciclo…",
     "Sin resultados para esa búsqueda.":"Sen resultados para esa busca.",
     "Fuente: resultados de las autonómicas del 23 de diciembre de 2026 facilitados por Alejandro. El fichero recoge el reparto de Castilla y León; no incluye el de Galicia, así que Ourense queda sin desglose.":"Fonte: resultados das autonómicas do 23 de decembro de 2026 facilitados por Alejandro. O ficheiro recolle o reparto de Castela e León; non inclúe o de Galicia, así que Ourense queda sen desglose."},
-  ca:{'Domingos y miércoles, 21:00':'Diumenges i dimecres, 21:00','Próximas citas':'Pròximes cites',
+  ca:{'La más próxima':'La més propera','Domingos y miércoles, 21:00':'Diumenges i dimecres, 21:00','Próximas citas':'Pròximes cites',
     'Cuenta':'Compte','atrás':'enrere','Municipales':'Municipals','Autonómicas':'Autonòmiques',
     'Domingo · 21:00':'Diumenge · 21:00','Miércoles · 21:00':'Dimecres · 21:00',
     'Últimas municipales':'Últimes municipals','Escrutinio ·':'Escrutini ·','100 % escrutado':'100 % escrutat',
@@ -436,7 +457,7 @@ window.PAXE_I18N_EXTRA = {
     "Cargando el hemiciclo…":"Carregant l'hemicicle…",
     "Sin resultados para esa búsqueda.":"Sense resultats per a aquesta cerca.",
     "Fuente: resultados de las autonómicas del 23 de diciembre de 2026 facilitados por Alejandro. El fichero recoge el reparto de Castilla y León; no incluye el de Galicia, así que Ourense queda sin desglose.":"Font: resultats de les autonòmiques del 23 de desembre de 2026 facilitats per Alejandro. El fitxer recull el repartiment de Castella i Lleó; no inclou el de Galícia, així que Ourense queda sense desglossament."},
-  va:{'Domingos y miércoles, 21:00':'Diumenges i dimecres, 21:00','Próximas citas':'Pròximes cites',
+  va:{'La más próxima':'La més pròxima','Domingos y miércoles, 21:00':'Diumenges i dimecres, 21:00','Próximas citas':'Pròximes cites',
     'Cuenta':'Compte','atrás':'arrere','Municipales':'Municipals','Autonómicas':'Autonòmiques',
     'Domingo · 21:00':'Diumenge · 21:00','Miércoles · 21:00':'Dimecres · 21:00',
     'Últimas municipales':'Últimes municipals','Escrutinio ·':'Escrutini ·','100 % escrutado':'100 % escrutat',
@@ -474,7 +495,7 @@ window.PAXE_I18N_EXTRA = {
     "Cargando el hemiciclo…":"Carregant l'hemicicle…",
     "Sin resultados para esa búsqueda.":"Sense resultats per a esta busca.",
     "Fuente: resultados de las autonómicas del 23 de diciembre de 2026 facilitados por Alejandro. El fichero recoge el reparto de Castilla y León; no incluye el de Galicia, así que Ourense queda sin desglose.":"Font: resultats de les autonòmiques del 23 de desembre de 2026 facilitats per Alejandro. El fitxer recull el repartiment de Castella i Lleó; no inclou el de Galícia, així que Ourense queda sense desglossament."},
-  eu:{'Domingos y miércoles, 21:00':'Igande eta asteazkenetan, 21:00','Próximas citas':'Hurrengo hitzorduak',
+  eu:{'La más próxima':'Hurbilena','Domingos y miércoles, 21:00':'Igande eta asteazkenetan, 21:00','Próximas citas':'Hurrengo hitzorduak',
     'Cuenta':'Atzera','atrás':'kontaketa','Municipales':'Udal hauteskundeak','Autonómicas':'Autonomikoak',
     'Domingo · 21:00':'Igandea · 21:00','Miércoles · 21:00':'Asteazkena · 21:00',
     'Últimas municipales':'Azken udal hauteskundeak','Escrutinio ·':'Zenbaketa ·','100 % escrutado':'% 100 zenbatuta',
@@ -539,6 +560,16 @@ window.PAXE_I18N_EXTRA = {
     fechaLarga(isoLocal(autonomicas)) + ' · 21:00';
   document.getElementById('fechaGenerales').textContent =
     fechaLarga(isoLocal(generales)) + ' · 21:00';
+  // Orden por proximidad: la más próxima sola en su fila y destacada,
+  // las otras 2 en otra fila. Mover los nodos no corta las cuentas atrás.
+  [['municipal', municipales], ['autonomica', autonomicas], ['general', generales]]
+    .sort((a, b) => a[1] - b[1])
+    .forEach(([clave], i) => {
+      const tarjeta = document.querySelector('[data-cita="' + clave + '"]');
+      tarjeta.classList.toggle('proxima', i === 0);
+      tarjeta.querySelector('.chip-proxima').hidden = i !== 0;
+      document.getElementById('citasGrid').appendChild(tarjeta);
+    });
   cuentaAtras(document.getElementById('cuentaMunicipales'), municipales);
   cuentaAtras(document.getElementById('cuentaAutonomicas'), autonomicas);
   cuentaAtras(document.getElementById('cuentaGenerales'), generales);
