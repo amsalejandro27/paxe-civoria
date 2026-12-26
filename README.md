@@ -34,6 +34,10 @@ transporte y mundo rural. Fundado el 14-12-2026 por amsalejandro27.
 - `elecciones.html` — cuenta atrás, escrutinios municipales, autonómicos
   y generales, hemiciclo y reparto completo.
 - `votaciones.html` — votaciones internas de afiliados (ver abajo).
+- `art.html` — ART, Alianza de Regiones y Territorios: las diez fuerzas,
+  cifras de la alianza (foto del 25-12-2026), el papel del PAXE
+  (coalición, no partido; entra entero con voz propia), sus cinco
+  ideales y la consulta a la militancia preparada.
 - `candidatura.html` — candidatura a las Cortes de Castilla y León.
 - `redes.html` — publicaciones de Civly e Instagram, desde `redes.json`.
 - `tablon.html` — **La Almena**, el periódico: noticias de los pueblos.
@@ -130,8 +134,12 @@ secretos) separado del bot de Telegram, porque GitHub Pages es estático
 y el flujo del buzón publicaría identidad y voto juntos en una
 incidencia pública. Guía de despliegue en `votaciones/README.md`.
 
-**Estado: modo de prueba etiquetado.** Solo hay una votación de ejemplo
-marcada «Prueba»; ninguna real. Hasta desplegar la urna, la página
+**Estado: modo de prueba etiquetado.** Hay una votación de ejemplo
+marcada «Prueba» y la consulta a la militancia sobre la participación
+en ART preparada como `pendiente` en `votaciones.json` (seguir, seguir
+con condiciones o salir): se activará al desplegar la urna, fijando
+entonces apertura y cierre y quitando `pendiente`. Aún no se ha votado
+y no hay resultados. Hasta desplegar la urna, la página
 valida el código en el navegador y guarda el voto solo en ese navegador,
 sin contar en ningún recuento.
 

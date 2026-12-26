@@ -93,6 +93,7 @@ function buscarVotacion(votaciones, id) {
 
 // abierta | no-abierta (aún) | cerrada, según apertura/cierre ISO.
 function fase(v, ahora = Date.now()) {
+  if (v.pendiente) return "pendiente";
   if (v.apertura && ahora < Date.parse(v.apertura)) return "no-abierta";
   if (v.cierre && ahora >= Date.parse(v.cierre)) return "cerrada";
   return "abierta";

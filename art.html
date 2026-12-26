@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ART · Alianza de Regiones y Territorios · PAXE</title>
+<meta name="description" content="El PAXE en ART, Alianza de Regiones y Territorios: coalición de diez fuerzas territoriales. Entramos enteros, con nombre, siglas y voz propia. Diferentes pueblos, una voz en común.">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preload" href="assets/fuentes/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fuentes/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fuentes.css">
+<link rel="stylesheet" href="assets/comun.css">
+<style>
+  :root{--art-navy:#062a4a;--art-morado:#5b1a7a;--art-rojo:#c8102e;--art-verde:#5aa023;--art-azul:#1473b8}
+  .franja-art{height:9px;background:linear-gradient(to right,var(--art-morado) 0 25%,var(--art-rojo) 25% 50%,var(--art-verde) 50% 75%,var(--art-azul) 75% 100%)}
+  .art-hero{background:linear-gradient(115deg,#041c33 0%,var(--art-navy) 55%,#0a3a63 100%);color:#fff;padding:9.5rem 0 4.5rem;position:relative;overflow:hidden}
+  .art-hero::after{content:"";position:absolute;right:-140px;top:-60px;width:520px;height:720px;transform:rotate(24deg);
+    background:linear-gradient(to right,rgba(91,26,122,.55) 0 25%,rgba(200,16,46,.45) 25% 50%,rgba(90,160,35,.45) 50% 75%,rgba(20,115,184,.55) 75% 100%);pointer-events:none}
+  .art-hero-in{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(240px,.8fr);gap:3rem;align-items:center}
+  .art-hero .kicker{color:#9fd0f5}
+  .art-hero .kicker::before{background:linear-gradient(to right,var(--art-morado),var(--art-rojo),var(--art-verde),var(--art-azul))}
+  .art-hero h1{font-family:var(--serif);font-weight:900;font-size:clamp(3.2rem,8vw,6.2rem);line-height:.98;margin:.8rem 0 1rem}
+  .art-hero h1 em{display:block;font-style:italic;font-size:.52em;color:#9fd0f5;margin-top:.35rem}
+  .art-hero .lead{color:#d7e7f5}
+  .art-lema{font-family:var(--serif);font-style:italic;font-weight:600;font-size:clamp(1.35rem,2.6vw,1.9rem);color:#fff;margin:1.6rem 0 .4rem}
+  .art-eslogan{color:#bcd7ee;font-weight:700}
+  .art-eslogan-lenguas{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.8rem}
+  .art-eslogan-lenguas span{border:1.5px solid rgba(255,255,255,.45);border-radius:999px;padding:.28rem .8rem;font-weight:800;font-size:.88rem}
+  .art-cta{display:flex;gap:1rem;flex-wrap:wrap;margin-top:2rem}
+  .art-cta .btn{border-color:#041c33}
+  .art-logo-card{background:#fff;border-radius:24px;padding:1.4rem;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+  .art-logo-card img{width:100%;height:auto;border-radius:14px}
+  .art-banner{width:100%;height:auto;border-radius:20px;box-shadow:0 16px 40px rgba(6,42,74,.22)}
+  .stats-art{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;margin-top:2.4rem}
+  .stat-art{background:var(--art-navy);color:#fff;border-radius:20px;padding:1.5rem;border-top:8px solid var(--fc)}
+  .stat-art b{font-family:var(--serif);font-weight:900;font-size:3rem;line-height:1;display:block}
+  .stat-art span{font-size:.78rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#bcd7ee}
+  .fuerzas{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:1.1rem;margin-top:2.4rem}
+  .fuerza{background:#fff;border:1px solid var(--line);border-top:8px solid var(--fc);border-radius:18px;padding:1.3rem;display:flex;flex-direction:column;gap:.35rem;align-items:flex-start;box-shadow:0 10px 28px rgba(6,42,74,.07)}
+  .fuerza-siglas{font-family:var(--serif);font-weight:900;font-size:1.7rem;line-height:1.05;color:var(--art-navy)}
+  .fuerza-nombre{font-weight:700;color:var(--muted)}
+  .fuerza-paxe{background:var(--ink);border-color:var(--ink)}
+  .fuerza-paxe .fuerza-siglas{color:var(--lime)}
+  .fuerza-paxe .fuerza-nombre{color:#cfdcc4}
+  .ideales{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:1.2rem;margin-top:2.4rem}
+  .ideal{border-top:8px solid var(--art-azul)}
+  .ideal:nth-child(1){border-top-color:var(--art-morado)}
+  .ideal:nth-child(2){border-top-color:var(--art-rojo)}
+  .ideal:nth-child(3){border-top-color:var(--art-verde)}
+  .ideal:nth-child(4){border-top-color:var(--art-azul)}
+  .ideal:nth-child(5){border-top-color:var(--lime)}
+  .ideal-n{font-family:var(--serif);font-weight:900;font-size:2.4rem;line-height:1;color:var(--art-navy)}
+  .consulta-art{background:linear-gradient(115deg,#041c33,var(--art-navy));color:#fff;border-radius:24px;padding:2.4rem;position:relative;overflow:hidden}
+  .consulta-art::before{content:"";position:absolute;inset:0 0 auto 0;height:9px;
+    background:linear-gradient(to right,var(--art-morado) 0 25%,var(--art-rojo) 25% 50%,var(--art-verde) 50% 75%,var(--art-azul) 75% 100%)}
+  .consulta-art .kicker{color:#9fd0f5}
+  .consulta-art h2{font-family:var(--serif);font-weight:900;font-size:clamp(1.9rem,4vw,2.8rem);line-height:1.05;margin:.7rem 0 .8rem}
+  .consulta-art p{color:#d7e7f5;max-width:70ch}
+  .consulta-opciones{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.4rem 0}
+  .consulta-opciones span{background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.4);border-radius:999px;padding:.5rem 1rem;font-weight:800}
+  .consulta-fila{display:flex;gap:1rem;flex-wrap:wrap;align-items:center}
+  .chip-pendiente{background:#fff3c4;border:1.5px solid var(--gold);color:#6b4e12}
+  @media (max-width:900px){
+    .art-hero::after{opacity:.32;right:-320px}
+    .art-hero-in{grid-template-columns:1fr;gap:2rem}
+    .art-logo-card{max-width:340px}
+    .stats-art{grid-template-columns:repeat(2,1fr)}
+  }
+  @media (max-width:560px){
+    .stats-art{grid-template-columns:1fr 1fr;gap:.8rem}
+    .stat-art{padding:1.1rem}
+    .stat-art b{font-size:2.3rem}
+    .consulta-art{padding:1.6rem}
+    .art-cta .btn{width:100%;justify-content:center}
+  }
+</style>
+</head>
+<body>
+<div id="navComun"></div>
+<main>
+  <header class="art-hero">
+    <div class="wrap art-hero-in">
+      <div>
+        <span class="kicker">Coalición de fuerzas territoriales</span>
+        <h1>ART <em>Alianza de Regiones y Territorios</em></h1>
+        <p class="lead">Diez fuerzas de distintos territorios sumamos en una misma coalición para defender los pueblos, las comarcas y las regiones desde dentro, sin que ninguna pierda su nombre ni su voz.</p>
+        <p class="art-lema">Diferentes pueblos, una voz en común</p>
+        <p class="art-eslogan">La Voz en común, en las lenguas de la alianza</p>
+        <div class="art-eslogan-lenguas" aria-hidden="true">
+          <span>Ahots komuna</span><span>La Veu en comú</span><span>A Voz en común</span><span>La Voz de común</span><span>La Voz en común</span>
+        </div>
+        <div class="art-cta">
+          <a class="btn" href="https://civly.es/u/art_civoria" target="_blank" rel="noopener">ART en Civly</a>
+          <a class="btn ghost" href="votaciones.html">Consulta a la militancia</a>
+        </div>
+      </div>
+      <div class="art-logo-card">
+        <img src="assets/art-logo.jpg" alt="Logotipo de ART, Alianza de Regiones y Territorios">
+      </div>
+    </div>
+  </header>
+  <div class="franja-art" aria-hidden="true"></div>
+
+  <section aria-labelledby="cifras-titulo">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">La alianza en cifras</span>
+        <h2 id="cifras-titulo">Sumar territorios suma fuerza</h2>
+      </div>
+      <img class="art-banner" src="assets/art-banner.jpg" alt="Banner de ART con el eslogan La Voz en común en las lenguas cooficiales">
+      <div class="stats-art">
+        <div class="stat-art" style="--fc:var(--art-morado)"><b>53</b><span>Afiliados</span></div>
+        <div class="stat-art" style="--fc:var(--art-rojo)"><b>29</b><span>Alcaldías</span></div>
+        <div class="stat-art" style="--fc:var(--art-verde)"><b>24</b><span>En la oposición</span></div>
+        <div class="stat-art" style="--fc:var(--art-azul)"><b>5</b><span>Escaños autonómicos</span></div>
+      </div>
+      <p class="nota">Cifras de la imagen de distribución de ART del 25 de diciembre de 2026: 4 escaños en la Xunta de Galiza y 1 en el Parlament de Catalunya. No es una foto en directo; se actualizará cuando la alianza publique datos nuevos.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="fuerzas-titulo" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Las diez fuerzas</span>
+        <h2 id="fuerzas-titulo">Quiénes formamos ART</h2>
+        <p class="lead">Cada fuerza mantiene su nombre, sus siglas y su territorio. La alianza suma; no fusiona.</p>
+      </div>
+      <div class="fuerzas">
+        <article class="fuerza" style="--fc:#5b1a7a">
+          <span class="fuerza-siglas">TGA</span>
+          <span class="fuerza-nombre">Terra Galega</span>
+          
+        </article>
+        <article class="fuerza" style="--fc:#c8102e">
+          <span class="fuerza-siglas">XPG</span>
+          <span class="fuerza-nombre">Xuntos por Galiza</span>
+          
+        </article>
+        <article class="fuerza fuerza-paxe" style="--fc:#b8e62e">
+          <span class="fuerza-siglas">PAXE</span>
+          <span class="fuerza-nombre">Partido Abulense por España</span>
+          <span class="chip">Nuestra fuerza</span>
+        </article>
+        <article class="fuerza" style="--fc:#1473b8">
+          <span class="fuerza-siglas">Castilla y Llión Avanza</span>
+          
+          
+        </article>
+        <article class="fuerza" style="--fc:#5aa023">
+          <span class="fuerza-siglas">AAST</span>
+          <span class="fuerza-nombre">Agora Asturies</span>
+          
+        </article>
+        <article class="fuerza" style="--fc:#5b1a7a">
+          <span class="fuerza-siglas">UPSE</span>
+          
+          
+        </article>
+        <article class="fuerza" style="--fc:#c8102e">
+          <span class="fuerza-siglas">VdF</span>
+          <span class="fuerza-nombre">Visión de Futuro</span>
+          
+        </article>
+        <article class="fuerza" style="--fc:#1473b8">
+          <span class="fuerza-siglas">EAA</span>
+          <span class="fuerza-nombre">Euskal Alderdi Abertzalea</span>
+          
+        </article>
+        <article class="fuerza" style="--fc:#5aa023">
+          <span class="fuerza-siglas">ENV</span>
+          <span class="fuerza-nombre">Esquerra Nacionalista Valenciana</span>
+          
+        </article>
+        <article class="fuerza" style="--fc:#062a4a">
+          <span class="fuerza-siglas">NUPA</span>
+          <span class="fuerza-nombre">Ni Un Paso Atrás</span>
+          
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="papel-titulo" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">El papel del PAXE</span>
+        <h2 id="papel-titulo">Entramos enteros, con voz propia</h2>
+        <p class="lead">ART es una coalición, no un partido: el PAXE no se disuelve ni se diluye. Participamos con nuestro nombre y nuestras siglas, defendiendo Ávila dentro de una voz común más grande.</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <h3>Coalición, no partido</h3>
+          <p>Nadie tiene que renunciar a su partido para sumar. Cada fuerza decide en su territorio y la alianza coordina lo común.</p>
+        </article>
+        <article class="card">
+          <h3>Nombre y siglas intactos</h3>
+          <p>Entramos enteros, con nuestras alcaldías, nuestra oposición y nuestra militancia. Ávila se sigue llamando Ávila dentro de ART.</p>
+        </article>
+        <article class="card">
+          <h3>Voz propia, sin diluirse</h3>
+          <p>Defendemos ir en confluencia para maximizar votos y pactar a una escala mayor, sin perder la voz abulense ni el municipalismo que nos define.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="ideales-titulo" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Lo que aportamos</span>
+        <h2 id="ideales-titulo">Los cinco ideales del PAXE en ART</h2>
+        <p class="lead">ART está cerrando sus puntos comunes. Estos son los cinco que el PAXE pone sobre la mesa.</p>
+      </div>
+      <div class="ideales">
+        <article class="card ideal">
+          <span class="ideal-n">1</span>
+          <h3>Municipalismo real</h3>
+          <p>Amamos España, y precisamente por eso creemos que un país se construye desde abajo: desde sus municipios pequeños, desde cada pueblo que resiste.</p>
+        </article>
+        <article class="card ideal">
+          <span class="ideal-n">2</span>
+          <h3>Vivienda accesible para quedarse</h3>
+          <p>Que ningún joven tenga que marcharse de su pueblo porque no puede pagar una casa en él.</p>
+        </article>
+        <article class="card ideal">
+          <span class="ideal-n">3</span>
+          <h3>Transporte que conecte el mundo rural</h3>
+          <p>Carreteras, autobuses y trenes que lleguen también a los pueblos pequeños, no solo a las capitales.</p>
+        </article>
+        <article class="card ideal">
+          <span class="ideal-n">4</span>
+          <h3>Mundo rural vivo</h3>
+          <p>Servicios, sanidad, educación y trabajo cerca, para poder vivir en el pueblo sin emigrar.</p>
+        </article>
+        <article class="card ideal">
+          <span class="ideal-n">5</span>
+          <h3>Ávila en el mapa, voz propia</h3>
+          <p>Que Ávila y sus pueblos cuenten en las decisiones grandes, con voz propia y sin diluirse en nadie.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="consulta-titulo" style="padding-top:0">
+    <div class="wrap">
+      <div class="consulta-art">
+        <span class="kicker">Democracia interna</span>
+        <h2 id="consulta-titulo">La militancia decidirá sobre ART</h2>
+        <p>Cuando la urna de votaciones esté desplegada, consultaremos a la militancia sobre nuestra participación en la alianza. La consulta ya está preparada; todavía no hay resultados porque aún no se ha votado.</p>
+        <div class="consulta-opciones">
+          <span>Seguir en ART</span>
+          <span>Seguir en ART con condiciones</span>
+          <span>Salir de ART</span>
+        </div>
+        <div class="consulta-fila">
+          <span class="chip chip-pendiente">Pendiente de activar</span>
+          <a class="btn" href="votaciones.html">Ir a Votaciones</a>
+          <a class="btn ghost" href="https://civly.es/u/art_civoria" target="_blank" rel="noopener">ART en Civly</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<div id="pieComun"></div>
+<script>
+window.PAXE_I18N_EXTRA = {
+ "gl": {
+  "ART · Alianza de Regiones y Territorios · PAXE": "ART · Alianza de Rexións e Territorios · PAXE",
+  "Coalición de fuerzas territoriales": "Coalición de forzas territoriais",
+  "Alianza de Regiones y Territorios": "Alianza de Rexións e Territorios",
+  "Diez fuerzas de distintos territorios sumamos en una misma coalición para defender los pueblos, las comarcas y las regiones desde dentro, sin que ninguna pierda su nombre ni su voz.": "Dez forzas de distintos territorios sumamos nunha mesma coalición para defender os pobos, as comarcas e as rexións desde dentro, sen que ningunha perda o seu nome nin a súa voz.",
+  "Diferentes pueblos, una voz en común": "Diferentes pobos, unha voz en común",
+  "La Voz en común, en las lenguas de la alianza": "A Voz en común, nas linguas da alianza",
+  "Consulta a la militancia": "Consulta á militancia",
+  "Logotipo de ART, Alianza de Regiones y Territorios": "Logotipo de ART, Alianza de Rexións e Territorios",
+  "La alianza en cifras": "A alianza en cifras",
+  "Sumar territorios suma fuerza": "Sumar territorios suma forza",
+  "Afiliados": "Afiliados",
+  "Alcaldías": "Alcaldías",
+  "En la oposición": "Na oposición",
+  "Escaños autonómicos": "Escanos autonómicos",
+  "Cifras de la imagen de distribución de ART del 25 de diciembre de 2026: 4 escaños en la Xunta de Galiza y 1 en el Parlament de Catalunya. No es una foto en directo; se actualizará cuando la alianza publique datos nuevos.": "Cifras da imaxe de distribución de ART do 25 de decembro de 2026: 4 escanos na Xunta de Galiza e 1 no Parlament de Catalunya. Non é unha foto en directo; actualizarase cando a alianza publique datos novos.",
+  "Las diez fuerzas": "As dez forzas",
+  "Quiénes formamos ART": "Quen formamos ART",
+  "Cada fuerza mantiene su nombre, sus siglas y su territorio. La alianza suma; no fusiona.": "Cada forza mantén o seu nome, as súas siglas e o seu territorio. A alianza suma; non fusiona.",
+  "Nuestra fuerza": "A nosa forza",
+  "El papel del PAXE": "O papel do PAXE",
+  "Entramos enteros, con voz propia": "Entramos enteiros, con voz propia",
+  "ART es una coalición, no un partido: el PAXE no se disuelve ni se diluye. Participamos con nuestro nombre y nuestras siglas, defendiendo Ávila dentro de una voz común más grande.": "ART é unha coalición, non un partido: o PAXE non se disolve nin se dilúe. Participamos co noso nome e as nosas siglas, defendendo Ávila dentro dunha voz común máis grande.",
+  "Coalición, no partido": "Coalición, non partido",
+  "Nadie tiene que renunciar a su partido para sumar. Cada fuerza decide en su territorio y la alianza coordina lo común.": "Ninguén ten que renunciar ao seu partido para sumar. Cada forza decide no seu territorio e a alianza coordina o común.",
+  "Nombre y siglas intactos": "Nome e siglas intactos",
+  "Entramos enteros, con nuestras alcaldías, nuestra oposición y nuestra militancia. Ávila se sigue llamando Ávila dentro de ART.": "Entramos enteiros, coas nosas alcaldías, a nosa oposición e a nosa militancia. Ávila séguese chamando Ávila dentro de ART.",
+  "Voz propia, sin diluirse": "Voz propia, sen diluírse",
+  "Defendemos ir en confluencia para maximizar votos y pactar a una escala mayor, sin perder la voz abulense ni el municipalismo que nos define.": "Defendemos ir en confluencia para maximizar votos e pactar a unha escala maior, sen perder a voz abulense nin o municipalismo que nos define.",
+  "Lo que aportamos": "O que achegamos",
+  "Los cinco ideales del PAXE en ART": "Os cinco ideais do PAXE en ART",
+  "ART está cerrando sus puntos comunes. Estos son los cinco que el PAXE pone sobre la mesa.": "ART está pechando os seus puntos comúns. Estes son os cinco que o PAXE pon sobre a mesa.",
+  "Municipalismo real": "Municipalismo real",
+  "Amamos España, y precisamente por eso creemos que un país se construye desde abajo: desde sus municipios pequeños, desde cada pueblo que resiste.": "Amamos España, e precisamente por iso cremos que un país se constrúe desde abaixo: desde os seus municipios pequenos, desde cada pobo que resiste.",
+  "Vivienda accesible para quedarse": "Vivenda accesible para quedar",
+  "Que ningún joven tenga que marcharse de su pueblo porque no puede pagar una casa en él.": "Que ningún mozo teña que marchar do seu pobo porque non pode pagar unha casa nel.",
+  "Transporte que conecte el mundo rural": "Transporte que conecte o mundo rural",
+  "Carreteras, autobuses y trenes que lleguen también a los pueblos pequeños, no solo a las capitales.": "Estradas, autobuses e trens que cheguen tamén aos pobos pequenos, non só ás capitais.",
+  "Mundo rural vivo": "Mundo rural vivo",
+  "Servicios, sanidad, educación y trabajo cerca, para poder vivir en el pueblo sin emigrar.": "Servizos, sanidade, educación e traballo preto, para poder vivir no pobo sen emigrar.",
+  "Ávila en el mapa, voz propia": "Ávila no mapa, voz propia",
+  "Que Ávila y sus pueblos cuenten en las decisiones grandes, con voz propia y sin diluirse en nadie.": "Que Ávila e os seus pobos conten nas decisións grandes, con voz propia e sen diluírse en ninguén.",
+  "Democracia interna": "Democracia interna",
+  "La militancia decidirá sobre ART": "A militancia decidirá sobre ART",
+  "Cuando la urna de votaciones esté desplegada, consultaremos a la militancia sobre nuestra participación en la alianza. La consulta ya está preparada; todavía no hay resultados porque aún no se ha votado.": "Cando a urna de votacións estea despregada, consultaremos á militancia sobre a nosa participación na alianza. A consulta xa está preparada; aínda non hai resultados porque aínda non se votou.",
+  "Seguir en ART": "Seguir en ART",
+  "Seguir en ART con condiciones": "Seguir en ART con condicións",
+  "Salir de ART": "Saír de ART",
+  "Pendiente de activar": "Pendente de activar",
+  "Ir a Votaciones": "Ir a Votacións",
+  "Banner de ART con el eslogan La Voz en común en las lenguas cooficiales": "Banner de ART co eslogan A Voz en común nas linguas cooficiais"
+ },
+ "ca": {
+  "ART · Alianza de Regiones y Territorios · PAXE": "ART · Aliança de Regions i Territoris · PAXE",
+  "Coalición de fuerzas territoriales": "Coalició de forces territorials",
+  "Alianza de Regiones y Territorios": "Aliança de Regions i Territoris",
+  "Diez fuerzas de distintos territorios sumamos en una misma coalición para defender los pueblos, las comarcas y las regiones desde dentro, sin que ninguna pierda su nombre ni su voz.": "Deu forces de diferents territoris sumem en una mateixa coalició per defensar els pobles, les comarques i les regions des de dins, sense que cap perdi el seu nom ni la seva veu.",
+  "Diferentes pueblos, una voz en común": "Diferents pobles, una veu en comú",
+  "La Voz en común, en las lenguas de la alianza": "La Veu en comú, en les llengües de l’aliança",
+  "Consulta a la militancia": "Consulta a la militància",
+  "Logotipo de ART, Alianza de Regiones y Territorios": "Logotip d’ART, Aliança de Regions i Territoris",
+  "La alianza en cifras": "L’aliança en xifres",
+  "Sumar territorios suma fuerza": "Sumar territoris suma força",
+  "Afiliados": "Afiliats",
+  "Alcaldías": "Alcaldies",
+  "En la oposición": "A l’oposició",
+  "Escaños autonómicos": "Escons autonòmics",
+  "Cifras de la imagen de distribución de ART del 25 de diciembre de 2026: 4 escaños en la Xunta de Galiza y 1 en el Parlament de Catalunya. No es una foto en directo; se actualizará cuando la alianza publique datos nuevos.": "Xifres de la imatge de distribució d’ART del 25 de desembre de 2026: 4 escons a la Xunta de Galiza i 1 al Parlament de Catalunya. No és una foto en directe; s’actualitzarà quan l’aliança publiqui dades noves.",
+  "Las diez fuerzas": "Les deu forces",
+  "Quiénes formamos ART": "Qui formem ART",
+  "Cada fuerza mantiene su nombre, sus siglas y su territorio. La alianza suma; no fusiona.": "Cada força manté el seu nom, les seves sigles i el seu territori. L’aliança suma; no fusiona.",
+  "Nuestra fuerza": "La nostra força",
+  "El papel del PAXE": "El paper del PAXE",
+  "Entramos enteros, con voz propia": "Entrem sencers, amb veu pròpia",
+  "ART es una coalición, no un partido: el PAXE no se disuelve ni se diluye. Participamos con nuestro nombre y nuestras siglas, defendiendo Ávila dentro de una voz común más grande.": "ART és una coalició, no un partit: el PAXE no es dissol ni es dilueix. Participem amb el nostre nom i les nostres sigles, defensant Àvila dins d’una veu comuna més gran.",
+  "Coalición, no partido": "Coalició, no partit",
+  "Nadie tiene que renunciar a su partido para sumar. Cada fuerza decide en su territorio y la alianza coordina lo común.": "Ningú ha de renunciar al seu partit per sumar. Cada força decideix al seu territori i l’aliança coordina el que és comú.",
+  "Nombre y siglas intactos": "Nom i sigles intactes",
+  "Entramos enteros, con nuestras alcaldías, nuestra oposición y nuestra militancia. Ávila se sigue llamando Ávila dentro de ART.": "Entrem sencers, amb les nostres alcaldies, la nostra oposició i la nostra militància. Àvila es continua dient Àvila dins d’ART.",
+  "Voz propia, sin diluirse": "Veu pròpia, sense diluir-se",
+  "Defendemos ir en confluencia para maximizar votos y pactar a una escala mayor, sin perder la voz abulense ni el municipalismo que nos define.": "Defensem anar en confluència per maximitzar vots i pactar a una escala més gran, sense perdre la veu abulense ni el municipalisme que ens defineix.",
+  "Lo que aportamos": "El que aportem",
+  "Los cinco ideales del PAXE en ART": "Els cinc ideals del PAXE a ART",
+  "ART está cerrando sus puntos comunes. Estos son los cinco que el PAXE pone sobre la mesa.": "ART està tancant els seus punts comuns. Aquests són els cinc que el PAXE posa sobre la taula.",
+  "Municipalismo real": "Municipalisme real",
+  "Amamos España, y precisamente por eso creemos que un país se construye desde abajo: desde sus municipios pequeños, desde cada pueblo que resiste.": "Estimem Espanya, i precisament per això creiem que un país es construeix des de baix: des dels seus municipis petits, des de cada poble que resisteix.",
+  "Vivienda accesible para quedarse": "Habitatge assequible per quedar-se",
+  "Que ningún joven tenga que marcharse de su pueblo porque no puede pagar una casa en él.": "Que cap jove hagi de marxar del seu poble perquè no pot pagar una casa.",
+  "Transporte que conecte el mundo rural": "Transport que connecti el món rural",
+  "Carreteras, autobuses y trenes que lleguen también a los pueblos pequeños, no solo a las capitales.": "Carreteres, autobusos i trens que arribin també als pobles petits, no només a les capitals.",
+  "Mundo rural vivo": "Món rural viu",
+  "Servicios, sanidad, educación y trabajo cerca, para poder vivir en el pueblo sin emigrar.": "Serveis, sanitat, educació i feina a prop, per poder viure al poble sense emigrar.",
+  "Ávila en el mapa, voz propia": "Àvila al mapa, veu pròpia",
+  "Que Ávila y sus pueblos cuenten en las decisiones grandes, con voz propia y sin diluirse en nadie.": "Que Àvila i els seus pobles comptin en les decisions grans, amb veu pròpia i sense diluir-se en ningú.",
+  "Democracia interna": "Democràcia interna",
+  "La militancia decidirá sobre ART": "La militància decidirà sobre ART",
+  "Cuando la urna de votaciones esté desplegada, consultaremos a la militancia sobre nuestra participación en la alianza. La consulta ya está preparada; todavía no hay resultados porque aún no se ha votado.": "Quan l’urna de votacions estigui desplegada, consultarem la militància sobre la nostra participació a l’aliança. La consulta ja està preparada; encara no hi ha resultats perquè encara no s’ha votat.",
+  "Seguir en ART": "Seguir a ART",
+  "Seguir en ART con condiciones": "Seguir a ART amb condicions",
+  "Salir de ART": "Sortir d’ART",
+  "Pendiente de activar": "Pendent d’activar",
+  "Ir a Votaciones": "Anar a Votacions",
+  "Banner de ART con el eslogan La Voz en común en las lenguas cooficiales": "Banner d’ART amb l’eslògan La Veu en comú en les llengües cooficials"
+ },
+ "va": {
+  "ART · Alianza de Regiones y Territorios · PAXE": "ART · Aliança de Regions i Territoris · PAXE",
+  "Coalición de fuerzas territoriales": "Coalició de forces territorials",
+  "Alianza de Regiones y Territorios": "Aliança de Regions i Territoris",
+  "Diez fuerzas de distintos territorios sumamos en una misma coalición para defender los pueblos, las comarcas y las regiones desde dentro, sin que ninguna pierda su nombre ni su voz.": "Deu forces de diferents territoris sumem en una mateixa coalició per a defendre els pobles, les comarques i les regions des de dins, sense que cap perda el seu nom ni la seua veu.",
+  "Diferentes pueblos, una voz en común": "Diferents pobles, una veu en comú",
+  "La Voz en común, en las lenguas de la alianza": "La Veu en comú, en les llengües de l’aliança",
+  "Consulta a la militancia": "Consulta a la militància",
+  "Logotipo de ART, Alianza de Regiones y Territorios": "Logotip d’ART, Aliança de Regions i Territoris",
+  "La alianza en cifras": "L’aliança en xifres",
+  "Sumar territorios suma fuerza": "Sumar territoris suma força",
+  "Afiliados": "Afiliats",
+  "Alcaldías": "Alcaldies",
+  "En la oposición": "En l’oposició",
+  "Escaños autonómicos": "Escons autonòmics",
+  "Cifras de la imagen de distribución de ART del 25 de diciembre de 2026: 4 escaños en la Xunta de Galiza y 1 en el Parlament de Catalunya. No es una foto en directo; se actualizará cuando la alianza publique datos nuevos.": "Xifres de la imatge de distribució d’ART del 25 de desembre de 2026: 4 escons a la Xunta de Galiza i 1 al Parlament de Catalunya. No és una foto en directe; s’actualitzarà quan l’aliança publique dades noves.",
+  "Las diez fuerzas": "Les deu forces",
+  "Quiénes formamos ART": "Qui formem ART",
+  "Cada fuerza mantiene su nombre, sus siglas y su territorio. La alianza suma; no fusiona.": "Cada força manté el seu nom, les seues sigles i el seu territori. L’aliança suma; no fusiona.",
+  "Nuestra fuerza": "La nostra força",
+  "El papel del PAXE": "El paper del PAXE",
+  "Entramos enteros, con voz propia": "Entrem sencers, amb veu pròpia",
+  "ART es una coalición, no un partido: el PAXE no se disuelve ni se diluye. Participamos con nuestro nombre y nuestras siglas, defendiendo Ávila dentro de una voz común más grande.": "ART és una coalició, no un partit: el PAXE no es dissol ni es diluïx. Participem amb el nostre nom i les nostres sigles, defenent Àvila dins d’una veu comuna més gran.",
+  "Coalición, no partido": "Coalició, no partit",
+  "Nadie tiene que renunciar a su partido para sumar. Cada fuerza decide en su territorio y la alianza coordina lo común.": "Ningú ha de renunciar al seu partit per a sumar. Cada força decidix en el seu territori i l’aliança coordina el que és comú.",
+  "Nombre y siglas intactos": "Nom i sigles intactes",
+  "Entramos enteros, con nuestras alcaldías, nuestra oposición y nuestra militancia. Ávila se sigue llamando Ávila dentro de ART.": "Entrem sencers, amb les nostres alcaldies, la nostra oposició i la nostra militància. Àvila es continua dient Àvila dins d’ART.",
+  "Voz propia, sin diluirse": "Veu pròpia, sense diluir-se",
+  "Defendemos ir en confluencia para maximizar votos y pactar a una escala mayor, sin perder la voz abulense ni el municipalismo que nos define.": "Defenem anar en confluència per a maximitzar vots i pactar a una escala més gran, sense perdre la veu abulense ni el municipalisme que ens definix.",
+  "Lo que aportamos": "El que aportem",
+  "Los cinco ideales del PAXE en ART": "Els cinc ideals del PAXE en ART",
+  "ART está cerrando sus puntos comunes. Estos son los cinco que el PAXE pone sobre la mesa.": "ART està tancant els seus punts comuns. Estos són els cinc que el PAXE posa sobre la taula.",
+  "Municipalismo real": "Municipalisme real",
+  "Amamos España, y precisamente por eso creemos que un país se construye desde abajo: desde sus municipios pequeños, desde cada pueblo que resiste.": "Estimem Espanya, i precisament per això creiem que un país es construïx des de baix: des dels seus municipis menuts, des de cada poble que resistix.",
+  "Vivienda accesible para quedarse": "Vivenda assequible per a quedar-se",
+  "Que ningún joven tenga que marcharse de su pueblo porque no puede pagar una casa en él.": "Que cap jove haja de marxar del seu poble perquè no pot pagar una casa.",
+  "Transporte que conecte el mundo rural": "Transport que connecte el món rural",
+  "Carreteras, autobuses y trenes que lleguen también a los pueblos pequeños, no solo a las capitales.": "Carreteres, autobusos i trens que arriben també als pobles menuts, no només a les capitals.",
+  "Mundo rural vivo": "Món rural viu",
+  "Servicios, sanidad, educación y trabajo cerca, para poder vivir en el pueblo sin emigrar.": "Servicis, sanitat, educació i treball a prop, per a poder viure en el poble sense emigrar.",
+  "Ávila en el mapa, voz propia": "Àvila en el mapa, veu pròpia",
+  "Que Ávila y sus pueblos cuenten en las decisiones grandes, con voz propia y sin diluirse en nadie.": "Que Àvila i els seus pobles compten en les decisions grans, amb veu pròpia i sense diluir-se en ningú.",
+  "Democracia interna": "Democràcia interna",
+  "La militancia decidirá sobre ART": "La militància decidirà sobre ART",
+  "Cuando la urna de votaciones esté desplegada, consultaremos a la militancia sobre nuestra participación en la alianza. La consulta ya está preparada; todavía no hay resultados porque aún no se ha votado.": "Quan l’urna de votacions estiga desplegada, consultarem la militància sobre la nostra participació en l’aliança. La consulta ja està preparada; encara no hi ha resultats perquè encara no s’ha votat.",
+  "Seguir en ART": "Seguir en ART",
+  "Seguir en ART con condiciones": "Seguir en ART amb condicions",
+  "Salir de ART": "Eixir d’ART",
+  "Pendiente de activar": "Pendent d’activar",
+  "Ir a Votaciones": "Anar a Votacions",
+  "Banner de ART con el eslogan La Voz en común en las lenguas cooficiales": "Banner d’ART amb l’eslògan La Veu en comú en les llengües cooficials"
+ },
+ "eu": {
+  "ART · Alianza de Regiones y Territorios · PAXE": "ART · Eskualde eta Lurraldeen Aliantza · PAXE",
+  "Coalición de fuerzas territoriales": "Lurralde-indarren koalizioa",
+  "Alianza de Regiones y Territorios": "Eskualde eta Lurraldeen Aliantza",
+  "Diez fuerzas de distintos territorios sumamos en una misma coalición para defender los pueblos, las comarcas y las regiones desde dentro, sin que ninguna pierda su nombre ni su voz.": "Lurralde desberdinetako hamar indarrek koalizio berean bat egiten dugu herriak, eskualdeak eta lurraldeak barrutik defendatzeko, inork bere izena eta ahotsa galdu gabe.",
+  "Diferentes pueblos, una voz en común": "Herri desberdinak, ahots komun bat",
+  "La Voz en común, en las lenguas de la alianza": "Ahots komuna, aliantzaren hizkuntzetan",
+  "Consulta a la militancia": "Militantziari kontsulta",
+  "Logotipo de ART, Alianza de Regiones y Territorios": "ARTren logotipoa, Eskualde eta Lurraldeen Aliantza",
+  "La alianza en cifras": "Aliantza zenbakitan",
+  "Sumar territorios suma fuerza": "Lurraldeak batzeak indarra gehitzen du",
+  "Afiliados": "Afiliatuak",
+  "Alcaldías": "Alkatetzak",
+  "En la oposición": "Oposizioan",
+  "Escaños autonómicos": "Eserleku autonomikoak",
+  "Cifras de la imagen de distribución de ART del 25 de diciembre de 2026: 4 escaños en la Xunta de Galiza y 1 en el Parlament de Catalunya. No es una foto en directo; se actualizará cuando la alianza publique datos nuevos.": "ARTren banaketa-irudiaren zenbakiak, 2026ko abenduaren 25ekoak: 4 eserleku Galiziako Xuntan eta 1 Kataluniako Parlamentuan. Ez da zuzeneko argazki bat; aliantzak datu berriak argitaratzen dituenean eguneratuko da.",
+  "Las diez fuerzas": "Hamar indarrak",
+  "Quiénes formamos ART": "Nortzuk osatzen dugu ART",
+  "Cada fuerza mantiene su nombre, sus siglas y su territorio. La alianza suma; no fusiona.": "Indar bakoitzak bere izena, siglak eta lurraldea mantentzen ditu. Aliantzak batzen du; ez du fusionatzen.",
+  "Nuestra fuerza": "Gure indarra",
+  "El papel del PAXE": "PAXEren eginkizuna",
+  "Entramos enteros, con voz propia": "Osorik sartzen gara, ahots propioarekin",
+  "ART es una coalición, no un partido: el PAXE no se disuelve ni se diluye. Participamos con nuestro nombre y nuestras siglas, defendiendo Ávila dentro de una voz común más grande.": "ART koalizio bat da, ez alderdi bat: PAXE ez da desegiten ez diluitzen. Gure izenarekin eta siglekin parte hartzen dugu, Ávila ahots komun handiago baten barruan defendatuz.",
+  "Coalición, no partido": "Koalizioa, ez alderdia",
+  "Nadie tiene que renunciar a su partido para sumar. Cada fuerza decide en su territorio y la alianza coordina lo común.": "Inork ez dio bere alderdiari uko egin behar bat egiteko. Indar bakoitzak bere lurraldean erabakitzen du eta aliantzak komuna dena koordinatzen du.",
+  "Nombre y siglas intactos": "Izena eta siglak ukitu gabe",
+  "Entramos enteros, con nuestras alcaldías, nuestra oposición y nuestra militancia. Ávila se sigue llamando Ávila dentro de ART.": "Osorik sartzen gara, gure alkatetzekin, gure oposizioarekin eta gure militantziarekin. Ávilak Ávila izaten jarraitzen du ARTren barruan.",
+  "Voz propia, sin diluirse": "Ahots propioa, diluitu gabe",
+  "Defendemos ir en confluencia para maximizar votos y pactar a una escala mayor, sin perder la voz abulense ni el municipalismo que nos define.": "Botoak maximizatzeko eta eskala handiagoan ituntzeko konfluentzian joatea defendatzen dugu, ahots abulensea eta definitzen gaituen udalzaletasuna galdu gabe.",
+  "Lo que aportamos": "Guk ekartzen duguna",
+  "Los cinco ideales del PAXE en ART": "PAXEk ARTn dituen bost idealak",
+  "ART está cerrando sus puntos comunes. Estos son los cinco que el PAXE pone sobre la mesa.": "ART bere puntu komunak ixten ari da. Hauek dira PAXEk mahai gainean jartzen dituen bostak.",
+  "Municipalismo real": "Benetako udalzaletasuna",
+  "Amamos España, y precisamente por eso creemos que un país se construye desde abajo: desde sus municipios pequeños, desde cada pueblo que resiste.": "Espainia maite dugu, eta horregatik sinesten dugu herrialde bat behetik eraikitzen dela: bere udalerri txikietatik, eusten duen herri bakoitzetik.",
+  "Vivienda accesible para quedarse": "Geratzeko etxebizitza eskuragarria",
+  "Que ningún joven tenga que marcharse de su pueblo porque no puede pagar una casa en él.": "Gazte batek ere ez dezala bere herria utzi behar etxe bat ordaindu ezin duelako.",
+  "Transporte que conecte el mundo rural": "Landa-mundua lotzen duen garraioa",
+  "Carreteras, autobuses y trenes que lleguen también a los pueblos pequeños, no solo a las capitales.": "Errepideak, autobusak eta trenak herri txikietara ere iristea, ez hiriburuetara bakarrik.",
+  "Mundo rural vivo": "Landa-mundu bizia",
+  "Servicios, sanidad, educación y trabajo cerca, para poder vivir en el pueblo sin emigrar.": "Zerbitzuak, osasuna, hezkuntza eta lana gertu, herrian emigratu gabe bizi ahal izateko.",
+  "Ávila en el mapa, voz propia": "Ávila mapan, ahots propioa",
+  "Que Ávila y sus pueblos cuenten en las decisiones grandes, con voz propia y sin diluirse en nadie.": "Ávilak eta bere herriek erabaki handietan kontatzea, ahots propioarekin eta inorengan diluitu gabe.",
+  "Democracia interna": "Barne-demokrazia",
+  "La militancia decidirá sobre ART": "Militantziak erabakiko du ARTz",
+  "Cuando la urna de votaciones esté desplegada, consultaremos a la militancia sobre nuestra participación en la alianza. La consulta ya está preparada; todavía no hay resultados porque aún no se ha votado.": "Bozketen urna zabalduta dagoenean, militantziari aliantzako gure parte-hartzeari buruz kontsultatuko diogu. Kontsulta prest dago jada; oraindik ez dago emaitzarik, oraindik ez delako bozkatu.",
+  "Seguir en ART": "ARTn jarraitzea",
+  "Seguir en ART con condiciones": "ARTn baldintzekin jarraitzea",
+  "Salir de ART": "ARTtik irtetea",
+  "Pendiente de activar": "Aktibatzeko zain",
+  "Ir a Votaciones": "Bozketetara joan",
+  "Banner de ART con el eslogan La Voz en común en las lenguas cooficiales": "ARTren bannerra, Ahots komuna eslogana hizkuntza koofizialetan duena"
+ }
+};
+</script>
+<script src="assets/comun.js"></script>
+<script src="assets/i18n-datos.js"></script>
+<script src="assets/i18n.js"></script>
+</body>
+</html>

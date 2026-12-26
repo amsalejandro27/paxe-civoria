@@ -29,6 +29,8 @@
   .chip-estado{background:var(--ink);color:var(--lime)}
   .chip-estado.cerrada{background:var(--stone);color:var(--ink)}
   .chip-prueba{background:#fff3c4;border:1.5px solid var(--gold);color:#6b4e12}
+  .chip-pendiente{background:#fff3c4;border:1.5px solid var(--gold);color:#6b4e12}
+  .opcion-lectura{cursor:default}
   .votacion-card h3{font-size:1.9rem}
   .votacion-meta{display:flex;gap:2rem;flex-wrap:wrap;margin:1.1rem 0;padding:1rem 0;
     border-block:1px solid var(--line)}
@@ -145,7 +147,7 @@ window.PAXE_I18N_EXTRA = {
   'Votaciones abiertas y cerradas':'Votacións abertas e pechadas',
   'Modo de prueba.':'Modo de proba.','Anonimato':'Anonimato',
   'Cómo funciona la urna':'Como funciona a urna','Abierta':'Aberta','Cerrada':'Pechada',
-  'Aún no abierta':'Aínda non aberta','Prueba':'Proba','Cierra':'Pecha','Abre':'Abre',
+  'Aún no abierta':'Aínda non aberta','Prueba':'Proba','Pendiente de activar':'Pendente de activar','Activación':'Activación','Al desplegar la urna':'Ao despregar a urna','Cierra':'Pecha','Abre':'Abre',
   'Participación':'Participación','Resultados':'Resultados','Tu código de afiliado':'O teu código de afiliado',
   'Votar':'Votar','votos':'votos','Resultados al cerrar':'Resultados ao pechar',
   'Sin votaciones por ahora. Cuando la ejecutiva convoque una, aparecerá aquí.':'Sen votacións polo de agora. Cando a executiva convoque unha, aparecerá aquí.',
@@ -166,7 +168,7 @@ window.PAXE_I18N_EXTRA = {
   'Votaciones abiertas y cerradas':'Votacions obertes i tancades',
   'Modo de prueba.':'Mode de prova.','Anonimato':'Anonimat',
   'Cómo funciona la urna':'Com funciona l’urna','Abierta':'Oberta','Cerrada':'Tancada',
-  'Aún no abierta':'Encara no oberta','Prueba':'Prova','Cierra':'Tanca','Abre':'Obre',
+  'Aún no abierta':'Encara no oberta','Prueba':'Prova','Pendiente de activar':'Pendent d’activar','Activación':'Activació','Al desplegar la urna':'En desplegar l’urna','Cierra':'Tanca','Abre':'Obre',
   'Participación':'Participació','Resultados':'Resultats','Tu código de afiliado':'El teu codi d’afiliat',
   'Votar':'Votar','votos':'vots','Resultados al cerrar':'Resultats en tancar',
   'Sin votaciones por ahora. Cuando la ejecutiva convoque una, aparecerá aquí.':'Sense votacions per ara. Quan l’executiva en convoqui una, apareixerà aquí.',
@@ -187,7 +189,7 @@ window.PAXE_I18N_EXTRA = {
   'Votaciones abiertas y cerradas':'Votacions obertes i tancades',
   'Modo de prueba.':'Mode de prova.','Anonimato':'Anonimat',
   'Cómo funciona la urna':'Com funciona l’urna','Abierta':'Oberta','Cerrada':'Tancada',
-  'Aún no abierta':'Encara no oberta','Prueba':'Prova','Cierra':'Tanca','Abre':'Obri',
+  'Aún no abierta':'Encara no oberta','Prueba':'Prova','Pendiente de activar':'Pendent d’activar','Activación':'Activació','Al desplegar la urna':'En desplegar l’urna','Cierra':'Tanca','Abre':'Obri',
   'Participación':'Participació','Resultados':'Resultats','Tu código de afiliado':'El teu codi d’afiliat',
   'Votar':'Votar','votos':'vots','Resultados al cerrar':'Resultats en tancar',
   'Sin votaciones por ahora. Cuando la ejecutiva convoque una, aparecerá aquí.':'Sense votacions per ara. Quan l’executiva en convoque una, apareixerà ací.',
@@ -208,7 +210,7 @@ window.PAXE_I18N_EXTRA = {
   'Votaciones abiertas y cerradas':'Bozketa irekiak eta itxiak',
   'Modo de prueba.':'Proba-modua.','Anonimato':'Anonimotasuna',
   'Cómo funciona la urna':'Nola dabil urna','Abierta':'Irekita','Cerrada':'Itxita',
-  'Aún no abierta':'Oraindik ez dago irekita','Prueba':'Proba','Cierra':'Itxi','Abre':'Ireki',
+  'Aún no abierta':'Oraindik ez dago irekita','Prueba':'Proba','Pendiente de activar':'Aktibatzeko zain','Activación':'Aktibazioa','Al desplegar la urna':'Urna zabaltzean','Cierra':'Itxi','Abre':'Ireki',
   'Participación':'Parte-hartzea','Resultados':'Emaitzak','Tu código de afiliado':'Zure afiliatu-kodea',
   'Votar':'Bozkatu','votos':'boto','Resultados al cerrar':'Emaitzak ixtean',
   'Sin votaciones por ahora. Cuando la ejecutiva convoque una, aparecerá aquí.':'Oraingoz ez dago bozketarik. Exekutiboak bat deitzen duenean, hemen agertuko da.',
@@ -300,6 +302,7 @@ for(var k in N){window.PAXE_I18N_EXTRA[k]=Object.assign(window.PAXE_I18N_EXTRA[k
     return null;
   }
   function fase(v, ahora = Date.now()){
+    if (v.pendiente) return 'pendiente';
     if (v.apertura && ahora < Date.parse(v.apertura)) return 'no-abierta';
     if (v.cierre && ahora >= Date.parse(v.cierre)) return 'cerrada';
     return 'abierta';
@@ -329,6 +332,7 @@ for(var k in N){window.PAXE_I18N_EXTRA[k]=Object.assign(window.PAXE_I18N_EXTRA[k
     const f = fase(v);
     const chipFase = f === 'abierta' ? '<span class="chip chip-estado">Abierta</span>'
       : f === 'cerrada' ? '<span class="chip chip-estado cerrada">Cerrada</span>'
+      : f === 'pendiente' ? '<span class="chip chip-pendiente">Pendiente de activar</span>'
       : '<span class="chip chip-estado cerrada">Aún no abierta</span>';
     const max = Math.max(1, v.max_opciones || 1);
     const tipo = max > 1 ? 'checkbox' : 'radio';
@@ -357,10 +361,14 @@ for(var k in N){window.PAXE_I18N_EXTRA[k]=Object.assign(window.PAXE_I18N_EXTRA[k
       <h3>${esc(v.titulo)}</h3>
       ${v.descripcion ? `<p>${esc(v.descripcion)}</p>` : ''}
       <div class="votacion-meta">
-        <div><span>${f === 'no-abierta' ? 'Abre' : 'Cierra'}</span>
-          <b>${esc(fecha(f === 'no-abierta' ? v.apertura : v.cierre))}</b></div>
+        ${f === 'pendiente'
+          ? '<div><span>Activación</span><b>Al desplegar la urna</b></div>'
+          : `<div><span>${f === 'no-abierta' ? 'Abre' : 'Cierra'}</span>
+          <b>${esc(fecha(f === 'no-abierta' ? v.apertura : v.cierre))}</b></div>`}
         <div><span>Participación</span><b>${participacion}</b></div>
       </div>
+      ${f === 'pendiente' ? `<div class="opciones">${(v.opciones || []).map(o =>
+        `<div class="opcion opcion-lectura"><span>${esc(o)}</span></div>`).join('')}</div>` : ''}
       ${f === 'abierta' ? `<div class="opciones" role="group">${opciones}</div>
       <div class="votar-fila">
         <div class="campo-codigo">

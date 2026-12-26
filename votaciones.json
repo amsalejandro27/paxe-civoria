@@ -15,6 +15,19 @@
       "prueba": true,
       "resultados": "directo",
       "titulo": "Votación de prueba: ¿funciona la urna?"
+    },
+    {
+      "descripcion": "Consulta sobre nuestra participación en ART, Alianza de Regiones y Territorios. Pendiente de activar: se abrirá cuando la urna esté desplegada, fijando entonces apertura y cierre. Todavía no se ha votado y no hay resultados.",
+      "id": "consulta-art-2026",
+      "max_opciones": 1,
+      "opciones": [
+        "Seguir en ART",
+        "Seguir en ART con condiciones",
+        "Salir de ART"
+      ],
+      "pendiente": true,
+      "resultados": "al-cerrar",
+      "titulo": "Consulta a la militancia: participación del PAXE en ART"
     }
   ]
 }
