@@ -17,10 +17,10 @@
       "lat": 40.9305,
       "lon": -4.96447,
       "cifras": {
-        "satisfaccion": 82,
-        "vecinos": 959,
-        "obras": 9,
-        "reputacion": 107,
+        "satisfaccion": 86,
+        "vecinos": 961,
+        "obras": 10,
+        "reputacion": 109,
         "mandatos": 1,
         "comarca": "1.º"
       }
@@ -91,7 +91,7 @@
       "lat": 40.3684174,
       "lon": -5.0549407,
       "cifras": {
-        "satisfaccion": 71,
+        "satisfaccion": 73,
         "vecinos": 244,
         "obras": 6,
         "reputacion": 38,
@@ -109,10 +109,10 @@
       "lat": 40.3042531,
       "lon": -4.5541531,
       "cifras": {
-        "satisfaccion": 97,
-        "vecinos": 624,
-        "obras": 6,
-        "reputacion": 61,
+        "satisfaccion": 100,
+        "vecinos": 630,
+        "obras": 7,
+        "reputacion": 62,
         "mandatos": 0,
         "comarca": "1.º"
       }
@@ -145,10 +145,10 @@
       "lat": 42.7405467,
       "lon": -3.7151121,
       "cifras": {
-        "satisfaccion": 80,
+        "satisfaccion": 82,
         "vecinos": 420,
         "obras": 4,
-        "reputacion": 40,
+        "reputacion": 43,
         "mandatos": 0,
         "comarca": "1.º"
       }
@@ -382,89 +382,103 @@
   ],
   "ranking_vecinos": [
     {
-      "puesto": 7,
-      "nombre": "PRCE — P.Republicano Comunista Español",
-      "puntos": 80,
-      "alcaldias": 8,
-      "oposicion": 1,
-      "afiliados": 9,
+      "puesto": 6,
+      "siglas": "FNVA",
+      "nombre": "FNVA — Fuerza Nueva",
+      "puntos": 87,
+      "url": "https://civoria.es/partido/p_KRFkYOJz4qZq",
       "propio": false,
-      "fecha": "22-12-2026"
+      "fecha": "26-12-2026",
+      "afiliados": 55,
+      "alcaldias": 18,
+      "oposicion": 36
+    },
+    {
+      "puesto": 7,
+      "siglas": "CAAV",
+      "nombre": "CAAV — CASTILLA Y LLÏON AVANZA",
+      "puntos": 82,
+      "url": "https://civoria.es/partido/p_09joTjuK0JMI",
+      "propio": false,
+      "fecha": "26-12-2026",
+      "afiliados": 10,
+      "alcaldias": 8,
+      "oposicion": 2
     },
     {
       "puesto": 8,
-      "nombre": "FNVA — Fuerza Nueva",
-      "puntos": 73,
-      "alcaldias": 16,
-      "oposicion": 33,
-      "afiliados": 50,
+      "siglas": "PRCE",
+      "nombre": "PRCE — P.Republicano Comunista Español",
+      "puntos": 80,
+      "url": "https://civoria.es/partido/p_4DA71teLVJGD",
       "propio": false,
-      "fecha": "22-12-2026"
+      "fecha": "26-12-2026",
+      "afiliados": 9,
+      "alcaldias": 8,
+      "oposicion": 1
     },
     {
       "puesto": 9,
-      "nombre": "FA — FRENTE ANTIFA",
-      "puntos": 72,
-      "alcaldias": 78,
-      "oposicion": 39,
-      "afiliados": 125,
-      "propio": false,
-      "fecha": "22-12-2026"
+      "siglas": "PAXE",
+      "nombre": "PAXE — Partido Abulense por España",
+      "puntos": 75,
+      "url": "https://civoria.es/partido/p_UYa1BA7Cit88",
+      "propio": true,
+      "fecha": "26-12-2026",
+      "afiliados": 13,
+      "alcaldias": 7,
+      "oposicion": 6
     },
     {
       "puesto": 10,
-      "nombre": "PAXE — Partido Abulense por España",
-      "puntos": 61,
-      "alcaldias": 6,
-      "oposicion": 2,
-      "afiliados": 8,
-      "propio": true,
-      "fecha": "22-12-2026"
+      "siglas": "FDLN",
+      "nombre": "FDLN — Futuro del Norte",
+      "puntos": 74,
+      "url": "https://civoria.es/partido/p_6db98672-3798-4a2f-932a-666407b0e4d1",
+      "propio": false,
+      "fecha": "26-12-2026",
+      "afiliados": 15,
+      "alcaldias": 10,
+      "oposicion": 5
     },
     {
       "puesto": 11,
-      "nombre": "PSDM — Partido Socialdemócrata",
-      "puntos": 45,
-      "alcaldias": 42,
-      "oposicion": 47,
-      "afiliados": 92,
+      "siglas": "NTI",
+      "nombre": "NTI — Nuestra Tierra - Municipalistas",
+      "puntos": 50,
+      "url": "https://civoria.es/partido/p_0b1b0b4b-ea2c-4c33-b7cc-bd38da1f0f4d",
       "propio": false,
-      "fecha": "22-12-2026"
+      "fecha": "26-12-2026",
+      "afiliados": 37,
+      "alcaldias": 22,
+      "oposicion": 15
     },
     {
       "puesto": 12,
-      "nombre": "STLP — Salamanca Toma la Plaza",
-      "puntos": 44,
-      "alcaldias": 4,
-      "oposicion": 4,
-      "afiliados": 8,
+      "siglas": "PEDU",
+      "nombre": "PEDU — Partido Español De Unidad",
+      "puntos": 50,
+      "url": "https://civoria.es/partido/p_8fedd7f2-7bfd-46b1-b9ff-c38c36460da8",
       "propio": false,
-      "fecha": "22-12-2026"
-    },
-    {
-      "puesto": 13,
-      "nombre": "FST — Frente Socialista Trabajador",
-      "puntos": 42,
-      "alcaldias": 10,
-      "oposicion": 9,
-      "afiliados": 20,
-      "propio": false,
-      "fecha": "22-12-2026"
+      "fecha": "26-12-2026",
+      "afiliados": 5,
+      "alcaldias": 5,
+      "oposicion": 0
     }
   ],
   "sondeos": {
     "Fontiveros": {
-      "fecha": "24-12-2026",
+      "fecha": "26-12-2026",
       "pleno": 7,
       "oficial": true,
       "fuente": "Encuesta de Civoria enviada por amsalejandro27",
       "remitente": "amsalejandro27",
-      "nota": "Encuesta oficial de Civoria (intención de voto por grupos) enviada por amsalejandro27 el 24-12-2026 y validada automáticamente.",
+      "nota": "Encuesta oficial de Civoria (intención de voto por grupos) enviada por amsalejandro27 el 26-12-2026 y validada automáticamente.",
       "partidos": [
         {
           "nombre": "PAXE",
           "color": "#7fb800",
-          "voto": 57,
+          "voto": 61,
           "concejales": 5,
           "real": true,
           "horquilla": 0
@@ -472,7 +486,7 @@
         {
           "nombre": "VF",
           "color": "#5b8dd9",
-          "voto": 17,
+          "voto": 15,
           "concejales": 1,
           "real": true,
           "horquilla": 0
@@ -486,17 +500,17 @@
           "horquilla": 0
         },
         {
-          "nombre": "RF",
-          "color": "#9333ea",
-          "voto": 7,
+          "nombre": "VDF",
+          "color": "#65a30d",
+          "voto": 8,
           "concejales": 0,
           "real": true,
           "horquilla": 0
         },
         {
-          "nombre": "VDF",
-          "color": "#65a30d",
-          "voto": 6,
+          "nombre": "RF",
+          "color": "#9333ea",
+          "voto": 4,
           "concejales": 0,
           "real": true,
           "horquilla": 0
@@ -504,39 +518,39 @@
       ],
       "grupos": {
         "Jóvenes": {
-          "PAXE": 60,
+          "PAXE": 63,
           "VF": 15,
-          "IF": 9,
-          "RF": 6,
-          "VDF": 11
+          "IF": 7,
+          "VDF": 11,
+          "RF": 3
         },
         "Familias": {
-          "PAXE": 59,
-          "VF": 19,
-          "IF": 10,
-          "RF": 6,
-          "VDF": 7
+          "PAXE": 64,
+          "VF": 17,
+          "IF": 11,
+          "VDF": 5,
+          "RF": 2
         },
         "Mayores": {
-          "PAXE": 56,
-          "VF": 19,
+          "PAXE": 59,
+          "VF": 17,
           "IF": 15,
-          "RF": 7,
-          "VDF": 2
+          "VDF": 3,
+          "RF": 6
         },
         "Comercio": {
-          "PAXE": 53,
-          "VF": 12,
-          "IF": 23,
-          "RF": 8,
-          "VDF": 3
+          "PAXE": 55,
+          "VF": 10,
+          "IF": 25,
+          "VDF": 4,
+          "RF": 1
         },
         "Total": {
-          "PAXE": 57,
-          "VF": 17,
+          "PAXE": 61,
+          "VF": 15,
           "IF": 14,
-          "RF": 7,
-          "VDF": 6
+          "VDF": 8,
+          "RF": 4
         }
       }
     },
@@ -1265,6 +1279,174 @@
             "IF": 14,
             "RF": 7,
             "VDF": 6
+          }
+        }
+      },
+      {
+        "fecha": "26-12-2026",
+        "remitente": "amsalejandro27",
+        "pleno": 7,
+        "partidos": [
+          {
+            "nombre": "PAXE",
+            "color": "#7fb800",
+            "voto": 58,
+            "concejales": 5,
+            "real": true,
+            "horquilla": 0
+          },
+          {
+            "nombre": "VF",
+            "color": "#5b8dd9",
+            "voto": 16,
+            "concejales": 1,
+            "real": true,
+            "horquilla": 0
+          },
+          {
+            "nombre": "IF",
+            "color": "#c0392b",
+            "voto": 13,
+            "concejales": 1,
+            "real": true,
+            "horquilla": 0
+          },
+          {
+            "nombre": "RF",
+            "color": "#9333ea",
+            "voto": 7,
+            "concejales": 0,
+            "real": true,
+            "horquilla": 0
+          },
+          {
+            "nombre": "VDF",
+            "color": "#65a30d",
+            "voto": 6,
+            "concejales": 0,
+            "real": true,
+            "horquilla": 0
+          }
+        ],
+        "grupos": {
+          "Jóvenes": {
+            "PAXE": 58,
+            "VF": 14,
+            "IF": 8,
+            "RF": 7,
+            "VDF": 12
+          },
+          "Familias": {
+            "PAXE": 63,
+            "VF": 18,
+            "IF": 10,
+            "RF": 3,
+            "VDF": 6
+          },
+          "Mayores": {
+            "PAXE": 58,
+            "VF": 17,
+            "IF": 13,
+            "RF": 9,
+            "VDF": 3
+          },
+          "Comercio": {
+            "PAXE": 51,
+            "VF": 12,
+            "IF": 26,
+            "RF": 8,
+            "VDF": 3
+          },
+          "Total": {
+            "PAXE": 58,
+            "VF": 16,
+            "IF": 13,
+            "RF": 7,
+            "VDF": 6
+          }
+        }
+      },
+      {
+        "fecha": "26-12-2026",
+        "remitente": "amsalejandro27",
+        "pleno": 7,
+        "partidos": [
+          {
+            "nombre": "PAXE",
+            "color": "#7fb800",
+            "voto": 61,
+            "concejales": 5,
+            "real": true,
+            "horquilla": 0
+          },
+          {
+            "nombre": "VF",
+            "color": "#5b8dd9",
+            "voto": 15,
+            "concejales": 1,
+            "real": true,
+            "horquilla": 0
+          },
+          {
+            "nombre": "IF",
+            "color": "#c0392b",
+            "voto": 14,
+            "concejales": 1,
+            "real": true,
+            "horquilla": 0
+          },
+          {
+            "nombre": "VDF",
+            "color": "#65a30d",
+            "voto": 8,
+            "concejales": 0,
+            "real": true,
+            "horquilla": 0
+          },
+          {
+            "nombre": "RF",
+            "color": "#9333ea",
+            "voto": 4,
+            "concejales": 0,
+            "real": true,
+            "horquilla": 0
+          }
+        ],
+        "grupos": {
+          "Jóvenes": {
+            "PAXE": 63,
+            "VF": 15,
+            "IF": 7,
+            "VDF": 11,
+            "RF": 3
+          },
+          "Familias": {
+            "PAXE": 64,
+            "VF": 17,
+            "IF": 11,
+            "VDF": 5,
+            "RF": 2
+          },
+          "Mayores": {
+            "PAXE": 59,
+            "VF": 17,
+            "IF": 15,
+            "VDF": 3,
+            "RF": 6
+          },
+          "Comercio": {
+            "PAXE": 55,
+            "VF": 10,
+            "IF": 25,
+            "VDF": 4,
+            "RF": 1
+          },
+          "Total": {
+            "PAXE": 61,
+            "VF": 15,
+            "IF": 14,
+            "VDF": 8,
+            "RF": 4
           }
         }
       }

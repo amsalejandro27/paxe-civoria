@@ -281,6 +281,25 @@ window.PAXE_I18N_PATRONES.push(
    va:'El rànquing públic de Civoria només mostra els 100 primers, així que els veïns nacionals no són visibles.',eu:'Civoriako sailkapen publikoak lehen 100ak baino ez ditu erakusten, beraz nazioko bizilagunak ez dira ikusten.'}]
 );
 
+window.PAXE_I18N_PATRONES.push(
+ [/^Actualizado cada media hora · ([\d-]+)$/,
+  {gl:'Actualizado cada media hora · $1',ca:'Actualitzat cada mitja hora · $1',va:'Actualitzat cada mitja hora · $1',eu:'Ordu erdiro eguneratua · $1'}],
+ [/^Quién va justo por encima y por debajo de nosotros en Castilla y León, según el$/,
+  {gl:'Quen vai xusto por riba e por baixo de nós en Castela e León, segundo a',ca:'Qui va just per sobre i per sota de nosaltres a Castella i Lleó, segons el',va:'Qui va just per damunt i per davall de nosaltres en Castella i Lleó, segons el',eu:'Nor dagoen gure gainetik eta azpitik Gaztela eta Leonen,'}],
+ [/^ranking público de Civoria$/,
+  {gl:'clasificación pública de Civoria',ca:'rànquing públic de Civoria',va:'rànquing públic de Civoria',eu:'Civoriako sailkapen publikoaren arabera'}],
+ [/^\. En el ranking nacional de la ficha somos el (\d+)\.º\.$/,
+  {gl:'. Na clasificación nacional da ficha somos o $1.º.',ca:'. Al rànquing nacional de la fitxa som el $1r.',va:'. En el rànquing nacional de la fitxa som el $1r.',eu:'. Fitxako sailkapen nazionalean $1.ak gara.'}],
+ [/^puesto en Castilla y León$/,
+  {gl:'posto en Castela e León',ca:'lloc a Castella i Lleó',va:'lloc en Castella i Lleó',eu:'postua Gaztela eta Leonen'}],
+ [/^puntos de poder$/,
+  {gl:'puntos de poder',ca:'punts de poder',va:'punts de poder',eu:'botere-puntu'}],
+ [/^puntos para alcanzar al (\d+)\.º \((.+)\)$/,
+  {gl:'puntos para acadar o $1.º ($2)',ca:'punts per assolir el $1r ($2)',va:'punts per a assolir el $1r ($2)',eu:'puntu $1.ari ($2) harrapatzeko'}],
+ [/^de ventaja sobre el (\d+)\.º \((.+)\)$/,
+  {gl:'de vantaxe sobre o $1.º ($2)',ca:'d\'avantatge sobre el $1r ($2)',va:'d\'avantatge sobre el $1r ($2)',eu:'abantaila $1.aren ($2) gainetik'}]
+);
+
 window.PAXE_I18N_SUeltas = {
  gl:{'concejales':'concelleiros','concejal':'concelleiro','alcaldías':'alcaldías','alcaldía':'alcaldía',
   'afiliados':'afiliados','afiliado':'afiliado','oposición':'oposición','mayoría':'maioría','pleno':'pleno',

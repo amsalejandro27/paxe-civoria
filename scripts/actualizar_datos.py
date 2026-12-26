@@ -17,6 +17,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 PARTIDO_URL = "https://civoria.es/partido/p_UYa1BA7Cit88"
+RANKING_CYL_URL = "https://civoria.es/partidos?por=comunidad&c=castilla-y-leon"
 DATA = Path(__file__).resolve().parent.parent / "data.json"
 UA = {"User-Agent": "paxe-civoria-web/1.0 (web del partido en Civoria; contacto: repo GitHub)"}
 CARGOS = ["Secretaría general", "Secretaría de organización", "Portavoz", "Comunicación"]
@@ -152,6 +153,57 @@ def parsear_miembros(lineas, anteriores):
     return miembros
 
 
+def contadores_ficha(url):
+    """Afiliados/alcaldías/oposición (totales nacionales) de la ficha de un partido."""
+    txt = "\n".join(texto(fetch(url)))
+    return {
+        "afiliados": numero(r"Afiliados\D{0,8}?(\d+)", txt),
+        "alcaldias": numero(r"Alcaldías\D{0,8}?(\d+)", txt),
+        "oposicion": numero(r"Oposición\D{0,8}?(\d+)", txt),
+    }
+
+
+def ranking_cyl(anteriores):
+    """Vecinos del PAXE (±3) en el ranking público de Castilla y León.
+
+    Fuente: /partidos?por=comunidad&c=castilla-y-leon (puesto, siglas, nombre
+    y puntos) + la ficha de cada vecino para sus totales nacionales. Si algo
+    no cuadra, devuelve la foto anterior: nunca se inventa un vecino.
+    """
+    try:
+        html = fetch(RANKING_CYL_URL)
+    except Exception as e:
+        print(f"aviso: sin ranking CyL ({e}); se conserva la foto anterior.",
+              file=sys.stderr)
+        return anteriores
+    filas = []
+    for href, cuerpo in re.findall(r'href="(/partido/[^"]+)"[^>]*>(.*?)</a>',
+                                   html, re.S):
+        t = re.sub(r"\s+", " ", unescape(re.sub(r"<[^>]+>", " ", cuerpo))).strip()
+        m = re.match(r"(\d+)\s+(\S+)\s+(.+?)\s+\2\s*·\s*líder:.*?\s([\d.]+)\s*pts\b", t)
+        if m:
+            filas.append({"puesto": int(m.group(1)), "siglas": m.group(2),
+                          "nombre": f"{m.group(2)} — {m.group(3).replace(' ★', '').strip()}",
+                          "puntos": int(m.group(4).replace(".", "")),
+                          "url": "https://civoria.es" + href,
+                          "propio": href.rstrip("/").endswith("p_UYa1BA7Cit88")})
+    propio = next((i for i, f in enumerate(filas) if f["propio"]), None)
+    if propio is None or len(filas) < 7:
+        print("aviso: el PAXE no aparece en el ranking CyL parseado; "
+              "se conserva la foto anterior.", file=sys.stderr)
+        return anteriores
+    vecinos = filas[max(0, propio - 3):propio + 4]
+    fecha = datetime.now(ZoneInfo("Europe/Madrid")).strftime("%d-%m-%Y")
+    for v in vecinos:
+        v["fecha"] = fecha
+        try:
+            v.update(contadores_ficha(v["url"]))
+        except Exception as e:
+            print(f"aviso: sin contadores de {v['siglas']} ({e}).", file=sys.stderr)
+            v.update(afiliados=None, alcaldias=None, oposicion=None)
+    return vecinos
+
+
 def main():
     anterior = json.loads(DATA.read_text(encoding="utf-8")) if DATA.exists() else {}
     anteriores = {m["nombre"].lower(): m for m in anterior.get("miembros", [])}
@@ -187,7 +239,7 @@ def main():
     datos["noticias"] = anterior.get("noticias", [])
     datos["fuerzas"] = anterior.get("fuerzas", {})
     datos["partidos_rivales"] = anterior.get("partidos_rivales", [])
-    datos["ranking_vecinos"] = anterior.get("ranking_vecinos", [])
+    datos["ranking_vecinos"] = ranking_cyl(anterior.get("ranking_vecinos", []))
     datos["sondeos"] = anterior.get("sondeos", {})
     datos["historial_encuestas"] = anterior.get("historial_encuestas", {})
     # Resultados electorales (a mano o por el buzón): no se pisan.
