@@ -7,11 +7,12 @@
 <link rel="preload" href="assets/fuentes/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fuentes/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fuentes.css">
+<link rel="stylesheet" href="assets/comun.css">
 <style>
-body{margin:0;font-family:Archivo,system-ui,sans-serif;background:#f4efe2;color:#0a2418}
-.wrap{max-width:900px;margin:0 auto;padding:2rem 1.2rem 4rem}
-header{display:flex;align-items:center;gap:1rem}
-header img{height:54px}h1{font-family:Fraunces,serif;font-size:2.6rem;margin:.6rem 0}
+body{margin:0;padding-top:6.2rem;font-family:Archivo,system-ui,sans-serif;background:#f4efe2;color:#0a2418}
+body>.wrap{max-width:900px;margin:0 auto;padding:2rem 1.2rem 4rem}
+body>.wrap>header{display:flex;align-items:center;gap:1rem}
+body>.wrap>header img{height:54px}h1{font-family:Fraunces,serif;font-size:2.6rem;margin:.6rem 0}
 h1 em{color:#4d7c0f}.lead{font-size:1.1rem;line-height:1.6}
 code{background:#0a2418;color:#b8e62e;padding:.15rem .45rem;border-radius:6px;font-size:.92em;word-break:break-all}
 pre{background:#0a2418;color:#e8f3da;padding:1.1rem;border-radius:16px;overflow:auto}
@@ -19,7 +20,7 @@ pre code{background:none;color:inherit;padding:0}
 .endpoint{background:#fff;border:1.5px solid #ddd6c2;border-radius:18px;padding:1.2rem 1.4rem;margin:1rem 0}
 .endpoint h2{font-family:Fraunces,serif;margin:.1rem 0 .5rem;font-size:1.4rem}
 a{color:#0e7c86;font-weight:700}
-</style></head><body><div class="wrap">
+</style></head><body><div id="navComun"></div><div class="wrap">
 <header><img src="assets/logo-simbolo-oscuro.png" alt=""><div>
 <p style="margin:0;font-weight:800;letter-spacing:.15em;text-transform:uppercase;font-size:.75rem">Partido Abulense por España · Civoria</p>
 <h1>API pública del <em>PAXE</em></h1></div></header>
@@ -41,6 +42,7 @@ a{color:#0e7c86;font-weight:700}
 const paxe = await r.json();
 console.log(paxe.afiliados, paxe.alcaldias, paxe.ranking_nacional);</code></pre>
 <p><a href="./">← Web oficial del PAXE</a> · Partido ficticio dentro de Civoria · <a href="legal.html">Aviso legal, privacidad y cookies</a></p>
-</div><script src="assets/i18n-datos.js"></script>
+</div><script src="assets/comun.js"></script>
+<script src="assets/i18n-datos.js"></script>
 <script src="assets/i18n.js"></script>
 </body></html>

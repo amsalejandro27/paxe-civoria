@@ -2,12 +2,114 @@
 (function(){
   try { localStorage.removeItem('paxe-oscuro'); } catch(e){}
 
-  // Navegación y pie comunes
-  const PAGINAS = [
-    ['index.html','Inicio'],['index.html#manifiesto','Manifiesto'],['index.html#equipo','Equipo'],
-    ['pueblos.html','Pueblos'],['index.html#mapa','Mapa'],['herramientas.html','Herramientas'],
-    ['elecciones.html','Elecciones'],['votaciones.html','Votaciones'],['art.html','ART'],['candidatura.html','Candidatura'],['redes.html','Redes'],['tablon.html','La Almena']
+  // Navegación y pie comunes: principales visibles + resto en «Más»
+  const PRINCIPALES = [
+    ['index.html','Inicio'],['index.html#manifiesto','Manifiesto'],
+    ['pueblos.html','Pueblos'],['herramientas.html','Herramientas'],
+    ['elecciones.html','Elecciones'],['art.html','ART'],['tablon.html','La Almena']
   ];
+  const SECUNDARIAS = [
+    ['index.html#equipo','Equipo'],['index.html#mapa','Mapa'],
+    ['votaciones.html','Votaciones'],['candidatura.html','Candidatura'],
+    ['redes.html','Redes'],['legal.html','Legal'],['api.html','API']
+  ];
+  const PAGINAS = [...PRINCIPALES, ...SECUNDARIAS];
+  const FLECHA_MAS = '<svg class="nav-mas-flecha" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg>';
+
+  // Menú móvil + desplegable «Más» (también para la cabecera fija de index.html)
+  function initNav(raiz){
+    const mb = raiz.querySelector('#menuBtn'), nl = raiz.querySelector('#navLinks');
+    const masBtn = raiz.querySelector('#masBtn'), masMenu = raiz.querySelector('#masMenu');
+    if (!nl) return;
+    const enlacesMas = masMenu ? [...masMenu.querySelectorAll('a')] : [];
+    const esMovil = () => matchMedia('(max-width:1120px)').matches;
+    const cerrarMas = () => {
+      if (!masMenu) return;
+      masMenu.classList.remove('abierto');
+      masBtn.setAttribute('aria-expanded', esMovil() ? 'true' : 'false');
+    };
+    const abrirMas = () => {
+      if (!masMenu) return;
+      masMenu.classList.add('abierto');
+      masBtn.setAttribute('aria-expanded', 'true');
+    };
+    const masAbierto = () => masMenu && masMenu.classList.contains('abierto');
+    // En móvil el grupo «Más» va siempre desplegado dentro del menú completo
+    const sincronizar = () => { if (masBtn) masBtn.setAttribute('aria-expanded',
+      String(esMovil() || masAbierto())); };
+    sincronizar();
+    addEventListener('resize', sincronizar, {passive:true});
+
+    if (mb) mb.onclick = () => {
+      const abierto = nl.classList.toggle('open');
+      nl.classList.toggle('abierto', abierto);
+      mb.setAttribute('aria-expanded', String(abierto));
+      if (!abierto) cerrarMas();
+    };
+    if (masBtn && masMenu) {
+      masBtn.addEventListener('click', () => {
+        if (esMovil()) return; // en móvil es solo el rótulo del grupo
+        masAbierto() ? cerrarMas() : abrirMas();
+      });
+      masBtn.addEventListener('keydown', ev => {
+        if (esMovil()) return;
+        if (ev.key === 'ArrowDown' || ev.key === 'ArrowUp') {
+          ev.preventDefault(); abrirMas();
+          (ev.key === 'ArrowDown' ? enlacesMas[0] : enlacesMas[enlacesMas.length - 1])?.focus();
+        } else if (ev.key === 'Escape' && masAbierto()) { cerrarMas(); }
+      });
+      masMenu.addEventListener('keydown', ev => {
+        const i = enlacesMas.indexOf(document.activeElement);
+        if (ev.key === 'Escape') { ev.preventDefault(); cerrarMas(); masBtn.focus(); }
+        else if (ev.key === 'ArrowDown') { ev.preventDefault(); enlacesMas[(i + 1) % enlacesMas.length]?.focus(); }
+        else if (ev.key === 'ArrowUp') { ev.preventDefault(); enlacesMas[(i - 1 + enlacesMas.length) % enlacesMas.length]?.focus(); }
+        else if (ev.key === 'Home') { ev.preventDefault(); enlacesMas[0]?.focus(); }
+        else if (ev.key === 'End') { ev.preventDefault(); enlacesMas[enlacesMas.length - 1]?.focus(); }
+        else if (ev.key === 'Tab') cerrarMas();
+      });
+      // Apertura al pasar el ratón (solo escritorio con hover real)
+      const zona = masBtn.closest('.nav-mas');
+      if (zona && matchMedia('(hover:hover)').matches) {
+        zona.addEventListener('mouseenter', () => { if (!esMovil()) abrirMas(); });
+        zona.addEventListener('mouseleave', () => { if (!esMovil()) cerrarMas(); });
+      }
+      document.addEventListener('click', ev => {
+        if (!esMovil() && masAbierto() && !zona.contains(ev.target)) cerrarMas();
+      });
+    }
+    nl.addEventListener('click', ev => {
+      if (ev.target.closest('a')) {
+        nl.classList.remove('open', 'abierto');
+        if (mb) mb.setAttribute('aria-expanded', 'false');
+        cerrarMas();
+      }
+    });
+    document.addEventListener('keydown', ev => {
+      if (ev.key !== 'Escape') return;
+      if (masAbierto() && !esMovil()) { cerrarMas(); masBtn?.focus(); }
+      else if (nl.classList.contains('open')) {
+        nl.classList.remove('open', 'abierto');
+        if (mb) { mb.setAttribute('aria-expanded', 'false'); mb.focus(); }
+      }
+    });
+
+    // Página actual: subrayado lima (y «Más» marcado si estás en una secundaria)
+    const fichero = (location.pathname.split('/').pop() || 'index.html');
+    nl.querySelectorAll('a[href]').forEach(a => {
+      const href = a.getAttribute('href');
+      if (!href || href.startsWith('http')) return;
+      const [destino, ancla] = href.split('#');
+      const destinoFichero = destino || 'index.html';
+      const actual = destinoFichero === fichero &&
+        (!ancla || ancla === location.hash.slice(1) ||
+         (fichero === 'index.html' && !location.hash && (ancla === 'inicio')));
+      if (actual) {
+        a.setAttribute('aria-current', 'page');
+        a.classList.add('actual');
+        if (masMenu && masMenu.contains(a) && masBtn) masBtn.classList.add('actual');
+      }
+    });
+  }
   document.addEventListener('DOMContentLoaded', () => {
     const hueco = document.getElementById('navComun');
     if (hueco) {
@@ -18,21 +120,28 @@
           <small>Ávila, en el mapa</small></span></a>
         <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks">Menú</button>
         <nav class="nav-links" id="navLinks" aria-label="Principal">
-          ${PAGINAS.map(([h,t]) => `<a href="${h}">${t}</a>`).join('')}
+          ${PRINCIPALES.map(([h,t]) => `<a href="${h}">${t}</a>`).join('')}
+          <div class="nav-mas">
+            <button type="button" class="nav-mas-btn" id="masBtn" aria-haspopup="true" aria-expanded="false" aria-controls="masMenu">Más ${FLECHA_MAS}</button>
+            <div class="nav-mas-menu" id="masMenu" role="menu" aria-label="Más">
+              ${SECUNDARIAS.map(([h,t]) => `<a role="menuitem" href="${h}">${t}</a>`).join('')}
+            </div>
+          </div>
+          <a class="nav-afiliate-movil" href="https://civoria.es/u/5qydanc" target="_blank" rel="noopener">Afíliate</a>
         </nav>
         <a class="btn small" href="https://civoria.es/u/5qydanc" target="_blank" rel="noopener">Afíliate</a>
       </div></header>`;
-      const mb = hueco.querySelector('#menuBtn'), nl = hueco.querySelector('#navLinks');
-      if (mb && nl) mb.onclick = () => {
-        const abierto = nl.classList.toggle('abierto');
-        mb.setAttribute('aria-expanded', String(abierto));
-      };
+      initNav(hueco);
+    } else {
+      // Portada: cabecera fija en el HTML, misma estructura y comportamiento
+      const cabecera = document.getElementById('nav');
+      if (cabecera) initNav(cabecera);
     }
     const pie = document.getElementById('pieComun');
     if (pie) pie.innerHTML = `<footer><div class="wrap">
       <p><b>PAXE · Partido Abulense por España</b> — Ávila, en el mapa.</p>
       <nav class="foot-links" aria-label="Pie de página">
-        ${PAGINAS.map(([h,t]) => `<a href="${h}">${t}</a>`).join(' · ')} · <a href="legal.html">Aviso legal, privacidad y cookies</a>
+        ${PAGINAS.filter(([,t]) => t !== 'Legal').map(([h,t]) => `<a href="${h}">${t}</a>`).join(' · ')} · <a href="legal.html">Aviso legal, privacidad y cookies</a>
       </nav>
 
       <nav class="redes" aria-label="Redes del PAXE" style="display:flex;gap:1.2rem;flex-wrap:wrap;margin:1rem 0">

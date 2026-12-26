@@ -588,18 +588,28 @@ details p{color:var(--muted);line-height:1.6;margin-top:.6rem}
     </a>
     <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks">Menú</button>
     <nav class="nav-links" id="navLinks" aria-label="Principal">
+      <a href="#inicio">Inicio</a>
       <a href="#manifiesto">Manifiesto</a>
-      <a href="#equipo">Equipo</a>
       <a href="pueblos.html">Pueblos</a>
-      <a href="#mapa">Mapa</a>
       <a href="herramientas.html">Herramientas</a>
       <a href="elecciones.html">Elecciones</a>
       <a href="art.html">ART</a>
-      <a href="candidatura.html">Candidatura</a>
-      <a href="redes.html">Redes</a>
       <a href="tablon.html">La Almena</a>
+      <div class="nav-mas">
+        <button type="button" class="nav-mas-btn" id="masBtn" aria-haspopup="true" aria-expanded="false" aria-controls="masMenu">Más <svg class="nav-mas-flecha" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></button>
+        <div class="nav-mas-menu" id="masMenu" role="menu" aria-label="Más">
+          <a role="menuitem" href="#equipo">Equipo</a>
+          <a role="menuitem" href="#mapa">Mapa</a>
+          <a role="menuitem" href="votaciones.html">Votaciones</a>
+          <a role="menuitem" href="candidatura.html">Candidatura</a>
+          <a role="menuitem" href="redes.html">Redes</a>
+          <a role="menuitem" href="legal.html">Legal</a>
+          <a role="menuitem" href="api.html">API</a>
+        </div>
+      </div>
+      <a class="nav-afiliate-movil" href="https://civoria.es/u/5qydanc" target="_blank" rel="noopener">Afíliate</a>
     </nav>
-    <a class="btn small" href="https://civoria.es/partido/p_UYa1BA7Cit88" target="_blank" rel="noopener">Ficha en Civoria</a>
+    <a class="btn small" href="https://civoria.es/u/5qydanc" target="_blank" rel="noopener">Afíliate</a>
   </div>
 </header>
 
@@ -3118,16 +3128,7 @@ const nav = document.getElementById('nav');
 addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 40), {passive:true});
 nav.classList.toggle('scrolled', scrollY > 40);
 
-// Menú móvil
-const menuBtn = document.getElementById('menuBtn');
-const navLinks = document.getElementById('navLinks');
-menuBtn.addEventListener('click', () => {
-  const open = navLinks.classList.toggle('open');
-  menuBtn.setAttribute('aria-expanded', open);
-});
-navLinks.addEventListener('click', e => {
-  if (e.target.tagName === 'A') { navLinks.classList.remove('open'); menuBtn.setAttribute('aria-expanded','false'); }
-});
+// Menú móvil y desplegable «Más»: lo gestiona assets/comun.js (initNav)
 
 // Marquee infinito (duplica el contenido)
 const track = document.getElementById('marqueeTrack');
@@ -3181,6 +3182,7 @@ window.PAXE_I18N_EXTRA = {
   eu:{'Primera cita autonómica del PAXE: 0,3 % del total, sin representación. Candidaturas por Ávila y Ourense.':'PAXEren lehen hitzordu autonomikoa: guztizkoaren % 0,3, ordezkaritzarik gabe. Ávila eta Ourenseko hautagaitzak.'}
 };
 </script>
+<script src="assets/comun.js"></script>
 <script src="assets/i18n-datos.js"></script>
 <script src="assets/i18n.js"></script>
 </body>
