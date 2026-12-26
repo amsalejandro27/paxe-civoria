@@ -17,3 +17,9 @@ Object.assign(window.PAXE_I18N.gl, {"Inicio": "Inicio", "Legal": "Legal", "API":
 Object.assign(window.PAXE_I18N.ca, {"Inicio": "Inici", "Legal": "Legal", "API": "API", "ART": "ART"});
 Object.assign(window.PAXE_I18N.va, {"Inicio": "Inici", "Legal": "Legal", "API": "API", "ART": "ART"});
 Object.assign(window.PAXE_I18N.eu, {"Inicio": "Hasiera", "Legal": "Legezkoa", "API": "API", "ART": "ART"});
+
+// España Soberana (menú «Más»)
+Object.assign(window.PAXE_I18N.gl, {"España Soberana": "España Soberana"});
+Object.assign(window.PAXE_I18N.ca, {"España Soberana": "Espanya Sobirana"});
+Object.assign(window.PAXE_I18N.va, {"España Soberana": "Espanya Sobirana"});
+Object.assign(window.PAXE_I18N.eu, {"España Soberana": "España Soberana"});

@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>España Soberana · Think tank · PAXE</title>
+<meta name="description" content="España Soberana, think tank: asociación libre de partidos, instituciones, organismos y empresas por un país justo, íntegro, fuerte y equilibrado. Alianza abierta, Seguridad, Armonía, Justicia.">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preload" href="assets/fuentes/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fuentes/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fuentes.css">
+<link rel="stylesheet" href="assets/comun.css">
+<style>
+  :root{--es-navy:#041a3d;--es-navy2:#0a2a5e;--es-oro:#c9a227;--es-oro-claro:#e8c96a;--es-rojo:#b30d2e}
+  .franja-es{height:9px;background:linear-gradient(to right,var(--es-rojo) 0 33%,var(--es-oro) 33% 66%,var(--es-navy2) 66% 100%)}
+  .es-hero{background:radial-gradient(900px 500px at 85% -10%,rgba(201,162,39,.28),transparent 60%),linear-gradient(115deg,#020f27 0%,var(--es-navy) 55%,var(--es-navy2) 100%);color:#fff;padding:9.5rem 0 4.5rem;position:relative;overflow:hidden}
+  .es-hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:linear-gradient(to right,var(--es-rojo),var(--es-oro),var(--es-rojo))}
+  .es-hero-in{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(240px,.75fr);gap:3rem;align-items:center}
+  .es-hero .kicker{color:var(--es-oro-claro)}
+  .es-hero .kicker::before{background:linear-gradient(to right,var(--es-rojo),var(--es-oro))}
+  .es-hero h1{font-family:var(--serif);font-weight:900;font-size:clamp(3.2rem,8vw,6.2rem);line-height:.98;margin:.8rem 0 1rem;color:#fff}
+  .es-hero h1 em{display:block;font-style:italic;font-size:.5em;color:var(--es-oro-claro);margin-top:.35rem}
+  .es-hero .lead{color:#dbe4f5}
+  .es-lema{font-family:var(--serif);font-style:italic;font-weight:600;font-size:clamp(1.35rem,2.6vw,1.9rem);color:#fff;margin:1.6rem 0 .4rem}
+  .es-pilares-chips{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.9rem}
+  .es-pilares-chips span{border:1.5px solid rgba(232,201,106,.65);color:#f3e3ae;border-radius:999px;padding:.28rem .8rem;font-weight:800;font-size:.88rem}
+  .es-cta{display:flex;gap:1rem;flex-wrap:wrap;margin-top:2rem}
+  .es-cta .btn{background:var(--es-oro);border-color:#020f27;color:#1a1402}
+  .es-logo-card{background:#020f27;border:1.5px solid rgba(201,162,39,.55);border-radius:24px;padding:.9rem;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+  .es-logo-card img{width:100%;height:auto;border-radius:16px;display:block}
+  .es-banner{width:100%;height:auto;border-radius:20px;box-shadow:0 16px 40px rgba(4,26,61,.28);display:block}
+  .es-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.2rem;margin-top:2.4rem}
+  .es-card{background:#fff;border:1px solid var(--line);border-top:8px solid var(--fc,var(--es-oro));border-radius:18px;padding:1.5rem;box-shadow:0 10px 28px rgba(4,26,61,.08)}
+  .es-card h3{font-family:var(--serif);font-weight:900;font-size:1.45rem;color:var(--es-navy);margin:.4rem 0 .5rem}
+  .es-card p{color:#3c4657}
+  .es-num{font-family:var(--serif);font-weight:900;font-size:2.2rem;line-height:1;color:var(--es-oro)}
+  .es-cita{background:linear-gradient(115deg,#020f27,var(--es-navy2));color:#fff;border-radius:24px;padding:2.4rem;position:relative;overflow:hidden}
+  .es-cita::before{content:"";position:absolute;inset:0 0 auto 0;height:9px;background:linear-gradient(to right,var(--es-rojo) 0 33%,var(--es-oro) 33% 66%,var(--es-navy2) 66% 100%)}
+  .es-cita .kicker{color:var(--es-oro-claro)}
+  .es-cita .kicker::before{background:linear-gradient(to right,var(--es-rojo),var(--es-oro))}
+  .es-cita h2{color:#fff}
+  .es-cita p{color:#dbe4f5;max-width:72ch}
+  .es-cita h3{font-family:var(--serif);font-weight:900;font-size:1.35rem;color:var(--es-oro-claro);margin-bottom:.5rem}
+  .es-cita .btn{background:var(--es-oro);border-color:#020f27;color:#1a1402;margin-top:1.4rem}
+  section .sec-head .kicker{color:#8a6d12}
+  section .sec-head .kicker::before{background:linear-gradient(to right,var(--es-rojo),var(--es-oro))}
+  @media (max-width:900px){.es-hero-in{grid-template-columns:1fr;gap:2rem}.es-logo-card{max-width:340px}}
+  @media (max-width:560px){.es-cta .btn{width:100%;justify-content:center}.es-cita{padding:1.6rem}}
+</style>
+</head>
+<body>
+<div id="navComun"></div>
+<main>
+  <header class="es-hero">
+    <div class="wrap es-hero-in">
+      <div>
+        <span class="kicker">Think tank</span>
+        <h1>España Soberana <em>Alianza abierta · Seguridad · Armonía · Justicia</em></h1>
+        <p class="lead">¿Cansado de polarización sin entendimiento? ¿Tienes iniciativa de crear consenso respetando puntos de vista y utilizando sentido común? ¿Deseas un país justo, que mire por sus habitantes y libre de influencias externas perjudiciales? Únete a España Soberana.</p>
+        <p class="es-lema">La unión hace la fuerza.</p>
+        <div class="es-pilares-chips" aria-hidden="true"><span>Alianza abierta</span><span>Seguridad</span><span>Armonía</span><span>Justicia</span></div>
+        <div class="es-cta">
+          <a class="btn" href="https://civly.es/u/ESPsoberana" target="_blank" rel="noopener">España Soberana en Civly</a>
+          <a class="btn ghost" href="#que-es">Qué es</a>
+        </div>
+      </div>
+      <div class="es-logo-card"><img src="assets/espana-soberana-logo.jpg" alt="Logotipo de España Soberana"></div>
+    </div>
+  </header>
+  <div class="franja-es" aria-hidden="true"></div>
+
+  <section id="que-es" aria-labelledby="que-es-titulo">
+    <div class="wrap">
+      <div class="sec-head"><span class="kicker">Qué es</span><h2 id="que-es-titulo">Un espacio para entenderse</h2></div>
+      <img class="es-banner" src="assets/espana-soberana-banner.jpg" alt="Banner de España Soberana: Alianza abierta, Seguridad, Armonía, Justicia">
+      <p class="lead" style="margin-top:2rem">Asociación libre (partidos, instituciones, organismos y empresas) con un objetivo común: crear un país justo, íntegro, fuerte y equilibrado. ALIANZA para todos.</p>
+      <p style="margin-top:1rem;max-width:72ch">España Soberana se plantea como un think tank: un lugar de encuentro para pensar el país en común, bajar la polarización y convertir el entendimiento en propuestas. No parte de un único punto de vista: los respeta y busca el consenso entre ellos con sentido común.</p>
+      <p style="margin-top:1rem;max-width:72ch">La meta que lo resume todo: un país justo, que mire por sus habitantes y libre de influencias externas perjudiciales; íntegro, fuerte y equilibrado.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="pilares-titulo" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head"><span class="kicker">Los pilares</span><h2 id="pilares-titulo">Cuatro palabras, un rumbo</h2></div>
+      <div class="es-grid">
+        <article class="es-card" style="--fc:var(--es-oro)"><span class="es-num">1</span><h3>Alianza abierta</h3><p>Abierta a quien quiera sumar. Asociarse no exige renunciar a la propia identidad: cada parte aporta lo suyo a un objetivo común.</p></article>
+        <article class="es-card" style="--fc:var(--es-navy2)"><span class="es-num">2</span><h3>Seguridad</h3><p>Un país fuerte y seguro de sí mismo, capaz de decidir su rumbo sin influencias externas perjudiciales.</p></article>
+        <article class="es-card" style="--fc:var(--es-rojo)"><span class="es-num">3</span><h3>Armonía</h3><p>Entendimiento en lugar de polarización: escuchar, respetar los puntos de vista y buscar lo que une antes que lo que enfrenta.</p></article>
+        <article class="es-card" style="--fc:var(--es-oro)"><span class="es-num">4</span><h3>Justicia</h3><p>Un país justo e íntegro, que mire por sus habitantes y trate a todos con equilibrio.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="metodo-titulo" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head"><span class="kicker">Cómo trabaja</span><h2 id="metodo-titulo">Consenso y sentido común</h2></div>
+      <div class="es-grid">
+        <article class="es-card"><h3>Escuchar antes de responder</h3><p>Cada punto de vista se escucha entero. Entender al otro es el primer paso para acordar con él.</p></article>
+        <article class="es-card"><h3>Buscar lo común</h3><p>El consenso no borra las diferencias: encuentra el terreno compartido desde el que avanzar juntos.</p></article>
+        <article class="es-card"><h3>Sentido común como método</h3><p>Propuestas claras y aplicables, pensadas para la gente y no para ganar el ruido del día.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="quien-titulo" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head"><span class="kicker">Quién puede asociarse</span><h2 id="quien-titulo">Una alianza para todos</h2></div>
+      <div class="es-grid">
+        <article class="es-card" style="--fc:var(--es-rojo)"><h3>Partidos</h3><p>Fuerzas políticas que quieran acordar sin renunciar a su nombre ni a su voz.</p></article>
+        <article class="es-card" style="--fc:var(--es-oro)"><h3>Instituciones</h3><p>Ayuntamientos y demás instituciones que busquen entendimiento y propuestas en común.</p></article>
+        <article class="es-card" style="--fc:var(--es-navy2)"><h3>Organismos</h3><p>Organismos y colectivos con iniciativa para crear consenso y aportar ideas.</p></article>
+        <article class="es-card" style="--fc:var(--es-rojo)"><h3>Empresas</h3><p>Empresas que quieran un país justo, fuerte y equilibrado en el que trabajar y crecer.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="unirse-titulo" style="padding-top:0">
+    <div class="wrap">
+      <div class="es-cita">
+        <span class="kicker">Cómo unirse</span>
+        <h2 id="unirse-titulo">La puerta está en Civly</h2>
+        <div class="es-grid">
+          <article><h3>Entra en su perfil</h3><p>España Soberana está en Civly como @ESPsoberana. Desde ahí se sigue su actividad y se contacta con el think tank.</p></article>
+          <article><h3>Preséntate</h3><p>Cuenta quién eres —partido, institución, organismo o empresa— y qué te gustaría aportar al consenso.</p></article>
+          <article><h3>Suma en común</h3><p>La unión hace la fuerza: cada asociado suma su punto de vista a un objetivo compartido.</p></article>
+        </div>
+        <a class="btn" href="https://civly.es/u/ESPsoberana" target="_blank" rel="noopener">Ir a @ESPsoberana en Civly</a>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="paxe-titulo" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head"><span class="kicker">Relación con el PAXE</span><h2 id="paxe-titulo">Por qué está en esta web</h2>
+      <p class="lead">El PAXE le da un apartado en su web para dar a conocer España Soberana y enlazar su Civly. Compartimos la idea de fondo: amamos España y creemos que se construye desde abajo, con entendimiento y sentido común, pueblo a pueblo.</p></div>
+      <p class="nota">Esta página es una propuesta redactada a partir del texto facilitado por España Soberana. No enumera miembros ni cifras porque no constan datos públicos que podamos citar; cuando los haya, se añadirán aquí.</p>
+    </div>
+  </section>
+</main>
+<div id="pieComun"></div>
+<script>
+window.PAXE_I18N_EXTRA = {
+ "gl": {
+  "España Soberana · Think tank · PAXE": "España Soberana · Think tank · PAXE",
+  "Think tank": "Think tank",
+  "España Soberana": "España Soberana",
+  "¿Cansado de polarización sin entendimiento? ¿Tienes iniciativa de crear consenso respetando puntos de vista y utilizando sentido común? ¿Deseas un país justo, que mire por sus habitantes y libre de influencias externas perjudiciales? Únete a España Soberana.": "Canso de polarización sen entendemento? Tes iniciativa de crear consenso respectando puntos de vista e utilizando sentido común? Desexas un país xusto, que mire polos seus habitantes e libre de influencias externas prexudiciais? Únete a España Soberana.",
+  "La unión hace la fuerza.": "A unión fai a forza.",
+  "Alianza abierta · Seguridad · Armonía · Justicia": "Alianza aberta · Seguridade · Harmonía · Xustiza",
+  "España Soberana en Civly": "España Soberana en Civly",
+  "Qué es": "Que é",
+  "Un espacio para entenderse": "Un espazo para entenderse",
+  "Asociación libre (partidos, instituciones, organismos y empresas) con un objetivo común: crear un país justo, íntegro, fuerte y equilibrado. ALIANZA para todos.": "Asociación libre (partidos, institucións, organismos e empresas) cun obxectivo común: crear un país xusto, íntegro, forte e equilibrado. ALIANZA para todos.",
+  "España Soberana se plantea como un think tank: un lugar de encuentro para pensar el país en común, bajar la polarización y convertir el entendimiento en propuestas. No parte de un único punto de vista: los respeta y busca el consenso entre ellos con sentido común.": "España Soberana plantéxase como un think tank: un lugar de encontro para pensar o país en común, baixar a polarización e converter o entendemento en propostas. Non parte dun único punto de vista: respétaos e busca o consenso entre eles con sentido común.",
+  "La meta que lo resume todo: un país justo, que mire por sus habitantes y libre de influencias externas perjudiciales; íntegro, fuerte y equilibrado.": "A meta que o resume todo: un país xusto, que mire polos seus habitantes e libre de influencias externas prexudiciais; íntegro, forte e equilibrado.",
+  "Los pilares": "Os piares",
+  "Cuatro palabras, un rumbo": "Catro palabras, un rumbo",
+  "Alianza abierta": "Alianza aberta",
+  "Abierta a quien quiera sumar. Asociarse no exige renunciar a la propia identidad: cada parte aporta lo suyo a un objetivo común.": "Aberta a quen queira sumar. Asociarse non esixe renunciar á propia identidade: cada parte achega o seu a un obxectivo común.",
+  "Seguridad": "Seguridade",
+  "Un país fuerte y seguro de sí mismo, capaz de decidir su rumbo sin influencias externas perjudiciales.": "Un país forte e seguro de si mesmo, capaz de decidir o seu rumbo sen influencias externas prexudiciais.",
+  "Armonía": "Harmonía",
+  "Entendimiento en lugar de polarización: escuchar, respetar los puntos de vista y buscar lo que une antes que lo que enfrenta.": "Entendemento en lugar de polarización: escoitar, respectar os puntos de vista e buscar o que une antes que o que enfronta.",
+  "Justicia": "Xustiza",
+  "Un país justo e íntegro, que mire por sus habitantes y trate a todos con equilibrio.": "Un país xusto e íntegro, que mire polos seus habitantes e trate a todos con equilibrio.",
+  "Cómo trabaja": "Como traballa",
+  "Consenso y sentido común": "Consenso e sentido común",
+  "Escuchar antes de responder": "Escoitar antes de responder",
+  "Cada punto de vista se escucha entero. Entender al otro es el primer paso para acordar con él.": "Cada punto de vista escóitase enteiro. Entender o outro é o primeiro paso para acordar con el.",
+  "Buscar lo común": "Buscar o común",
+  "El consenso no borra las diferencias: encuentra el terreno compartido desde el que avanzar juntos.": "O consenso non borra as diferenzas: atopa o terreo compartido desde o que avanzar xuntos.",
+  "Sentido común como método": "Sentido común como método",
+  "Propuestas claras y aplicables, pensadas para la gente y no para ganar el ruido del día.": "Propostas claras e aplicables, pensadas para a xente e non para gañar o ruído do día.",
+  "Quién puede asociarse": "Quen pode asociarse",
+  "Una alianza para todos": "Unha alianza para todos",
+  "Partidos": "Partidos",
+  "Fuerzas políticas que quieran acordar sin renunciar a su nombre ni a su voz.": "Forzas políticas que queiran acordar sen renunciar ao seu nome nin á súa voz.",
+  "Instituciones": "Institucións",
+  "Ayuntamientos y demás instituciones que busquen entendimiento y propuestas en común.": "Concellos e demais institucións que busquen entendemento e propostas en común.",
+  "Organismos": "Organismos",
+  "Organismos y colectivos con iniciativa para crear consenso y aportar ideas.": "Organismos e colectivos con iniciativa para crear consenso e achegar ideas.",
+  "Empresas": "Empresas",
+  "Empresas que quieran un país justo, fuerte y equilibrado en el que trabajar y crecer.": "Empresas que queiran un país xusto, forte e equilibrado no que traballar e crecer.",
+  "Cómo unirse": "Como unirse",
+  "La puerta está en Civly": "A porta está en Civly",
+  "Entra en su perfil": "Entra no seu perfil",
+  "España Soberana está en Civly como @ESPsoberana. Desde ahí se sigue su actividad y se contacta con el think tank.": "España Soberana está en Civly como @ESPsoberana. Desde aí séguese a súa actividade e contáctase co think tank.",
+  "Preséntate": "Preséntate",
+  "Cuenta quién eres —partido, institución, organismo o empresa— y qué te gustaría aportar al consenso.": "Conta quen es —partido, institución, organismo ou empresa— e que che gustaría achegar ao consenso.",
+  "Suma en común": "Suma en común",
+  "La unión hace la fuerza: cada asociado suma su punto de vista a un objetivo compartido.": "A unión fai a forza: cada asociado suma o seu punto de vista a un obxectivo compartido.",
+  "Ir a @ESPsoberana en Civly": "Ir a @ESPsoberana en Civly",
+  "Relación con el PAXE": "Relación co PAXE",
+  "Por qué está en esta web": "Por que está nesta web",
+  "El PAXE le da un apartado en su web para dar a conocer España Soberana y enlazar su Civly. Compartimos la idea de fondo: amamos España y creemos que se construye desde abajo, con entendimiento y sentido común, pueblo a pueblo.": "O PAXE dálle un apartado na súa web para dar a coñecer España Soberana e enlazar o seu Civly. Compartimos a idea de fondo: amamos España e cremos que se constrúe desde abaixo, con entendemento e sentido común, pobo a pobo.",
+  "Esta página es una propuesta redactada a partir del texto facilitado por España Soberana. No enumera miembros ni cifras porque no constan datos públicos que podamos citar; cuando los haya, se añadirán aquí.": "Esta páxina é unha proposta redactada a partir do texto facilitado por España Soberana. Non enumera membros nin cifras porque non constan datos públicos que poidamos citar; cando os haxa, engadiranse aquí.",
+  "Logotipo de España Soberana": "Logotipo de España Soberana",
+  "Banner de España Soberana: Alianza abierta, Seguridad, Armonía, Justicia": "Banner de España Soberana: Alianza aberta, Seguridade, Harmonía, Xustiza"
+ },
+ "ca": {
+  "España Soberana · Think tank · PAXE": "Espanya Sobirana · Think tank · PAXE",
+  "Think tank": "Think tank",
+  "España Soberana": "Espanya Sobirana",
+  "¿Cansado de polarización sin entendimiento? ¿Tienes iniciativa de crear consenso respetando puntos de vista y utilizando sentido común? ¿Deseas un país justo, que mire por sus habitantes y libre de influencias externas perjudiciales? Únete a España Soberana.": "Cansat de polarització sense enteniment? Tens iniciativa de crear consens respectant punts de vista i utilitzant sentit comú? Desitges un país just, que miri pels seus habitants i lliure d'influències externes perjudicials? Uneix-te a Espanya Sobirana.",
+  "La unión hace la fuerza.": "La unió fa la força.",
+  "Alianza abierta · Seguridad · Armonía · Justicia": "Aliança oberta · Seguretat · Harmonia · Justícia",
+  "España Soberana en Civly": "Espanya Sobirana a Civly",
+  "Qué es": "Què és",
+  "Un espacio para entenderse": "Un espai per entendre's",
+  "Asociación libre (partidos, instituciones, organismos y empresas) con un objetivo común: crear un país justo, íntegro, fuerte y equilibrado. ALIANZA para todos.": "Associació lliure (partits, institucions, organismes i empreses) amb un objectiu comú: crear un país just, íntegre, fort i equilibrat. ALIANÇA per a tothom.",
+  "España Soberana se plantea como un think tank: un lugar de encuentro para pensar el país en común, bajar la polarización y convertir el entendimiento en propuestas. No parte de un único punto de vista: los respeta y busca el consenso entre ellos con sentido común.": "Espanya Sobirana es planteja com un think tank: un lloc de trobada per pensar el país en comú, baixar la polarització i convertir l'enteniment en propostes. No parteix d'un únic punt de vista: els respecta i busca el consens entre ells amb sentit comú.",
+  "La meta que lo resume todo: un país justo, que mire por sus habitantes y libre de influencias externas perjudiciales; íntegro, fuerte y equilibrado.": "La meta que ho resumeix tot: un país just, que miri pels seus habitants i lliure d'influències externes perjudicials; íntegre, fort i equilibrat.",
+  "Los pilares": "Els pilars",
+  "Cuatro palabras, un rumbo": "Quatre paraules, un rumb",
+  "Alianza abierta": "Aliança oberta",
+  "Abierta a quien quiera sumar. Asociarse no exige renunciar a la propia identidad: cada parte aporta lo suyo a un objetivo común.": "Oberta a qui vulgui sumar. Associar-se no exigeix renunciar a la pròpia identitat: cada part aporta el seu a un objectiu comú.",
+  "Seguridad": "Seguretat",
+  "Un país fuerte y seguro de sí mismo, capaz de decidir su rumbo sin influencias externas perjudiciales.": "Un país fort i segur de si mateix, capaç de decidir el seu rumb sense influències externes perjudicials.",
+  "Armonía": "Harmonia",
+  "Entendimiento en lugar de polarización: escuchar, respetar los puntos de vista y buscar lo que une antes que lo que enfrenta.": "Enteniment en lloc de polarització: escoltar, respectar els punts de vista i buscar el que uneix abans que el que enfronta.",
+  "Justicia": "Justícia",
+  "Un país justo e íntegro, que mire por sus habitantes y trate a todos con equilibrio.": "Un país just i íntegre, que miri pels seus habitants i tracti tothom amb equilibri.",
+  "Cómo trabaja": "Com treballa",
+  "Consenso y sentido común": "Consens i sentit comú",
+  "Escuchar antes de responder": "Escoltar abans de respondre",
+  "Cada punto de vista se escucha entero. Entender al otro es el primer paso para acordar con él.": "Cada punt de vista s'escolta sencer. Entendre l'altre és el primer pas per acordar amb ell.",
+  "Buscar lo común": "Buscar el comú",
+  "El consenso no borra las diferencias: encuentra el terreno compartido desde el que avanzar juntos.": "El consens no esborra les diferències: troba el terreny compartit des del qual avançar junts.",
+  "Sentido común como método": "Sentit comú com a mètode",
+  "Propuestas claras y aplicables, pensadas para la gente y no para ganar el ruido del día.": "Propostes clares i aplicables, pensades per a la gent i no per guanyar el soroll del dia.",
+  "Quién puede asociarse": "Qui pot associar-se",
+  "Una alianza para todos": "Una aliança per a tothom",
+  "Partidos": "Partits",
+  "Fuerzas políticas que quieran acordar sin renunciar a su nombre ni a su voz.": "Forces polítiques que vulguin acordar sense renunciar al seu nom ni a la seva veu.",
+  "Instituciones": "Institucions",
+  "Ayuntamientos y demás instituciones que busquen entendimiento y propuestas en común.": "Ajuntaments i altres institucions que busquin enteniment i propostes en comú.",
+  "Organismos": "Organismes",
+  "Organismos y colectivos con iniciativa para crear consenso y aportar ideas.": "Organismes i col·lectius amb iniciativa per crear consens i aportar idees.",
+  "Empresas": "Empreses",
+  "Empresas que quieran un país justo, fuerte y equilibrado en el que trabajar y crecer.": "Empreses que vulguin un país just, fort i equilibrat on treballar i créixer.",
+  "Cómo unirse": "Com unir-se",
+  "La puerta está en Civly": "La porta és a Civly",
+  "Entra en su perfil": "Entra al seu perfil",
+  "España Soberana está en Civly como @ESPsoberana. Desde ahí se sigue su actividad y se contacta con el think tank.": "Espanya Sobirana és a Civly com a @ESPsoberana. Des d'allà se segueix la seva activitat i es contacta amb el think tank.",
+  "Preséntate": "Presenta't",
+  "Cuenta quién eres —partido, institución, organismo o empresa— y qué te gustaría aportar al consenso.": "Explica qui ets —partit, institució, organisme o empresa— i què t'agradaria aportar al consens.",
+  "Suma en común": "Suma en comú",
+  "La unión hace la fuerza: cada asociado suma su punto de vista a un objetivo compartido.": "La unió fa la força: cada associat suma el seu punt de vista a un objectiu compartit.",
+  "Ir a @ESPsoberana en Civly": "Anar a @ESPsoberana a Civly",
+  "Relación con el PAXE": "Relació amb el PAXE",
+  "Por qué está en esta web": "Per què és en aquesta web",
+  "El PAXE le da un apartado en su web para dar a conocer España Soberana y enlazar su Civly. Compartimos la idea de fondo: amamos España y creemos que se construye desde abajo, con entendimiento y sentido común, pueblo a pueblo.": "El PAXE li dona un apartat a la seva web per donar a conèixer Espanya Sobirana i enllaçar el seu Civly. Compartim la idea de fons: estimem Espanya i creiem que es construeix des de baix, amb enteniment i sentit comú, poble a poble.",
+  "Esta página es una propuesta redactada a partir del texto facilitado por España Soberana. No enumera miembros ni cifras porque no constan datos públicos que podamos citar; cuando los haya, se añadirán aquí.": "Aquesta pàgina és una proposta redactada a partir del text facilitat per Espanya Sobirana. No enumera membres ni xifres perquè no consten dades públiques que puguem citar; quan n'hi hagi, s'afegiran aquí.",
+  "Logotipo de España Soberana": "Logotip d'Espanya Sobirana",
+  "Banner de España Soberana: Alianza abierta, Seguridad, Armonía, Justicia": "Banner d'Espanya Sobirana: Aliança oberta, Seguretat, Harmonia, Justícia"
+ },
+ "va": {
+  "España Soberana · Think tank · PAXE": "Espanya Sobirana · Think tank · PAXE",
+  "Think tank": "Think tank",
+  "España Soberana": "Espanya Sobirana",
+  "¿Cansado de polarización sin entendimiento? ¿Tienes iniciativa de crear consenso respetando puntos de vista y utilizando sentido común? ¿Deseas un país justo, que mire por sus habitantes y libre de influencias externas perjudiciales? Únete a España Soberana.": "Cansat de polarisació sense enteniment? Tens iniciativa de crear consens respectant punts de vista i utilitzant sentit comú? Desitges un país just, que mire pels seus habitants i lliure d'influències externes perjudicials? Unix-te a Espanya Sobirana.",
+  "La unión hace la fuerza.": "La unió fa la força.",
+  "Alianza abierta · Seguridad · Armonía · Justicia": "Aliança oberta · Seguretat · Harmonia · Justícia",
+  "España Soberana en Civly": "Espanya Sobirana en Civly",
+  "Qué es": "Què és",
+  "Un espacio para entenderse": "Un espai per a entendre's",
+  "Asociación libre (partidos, instituciones, organismos y empresas) con un objetivo común: crear un país justo, íntegro, fuerte y equilibrado. ALIANZA para todos.": "Associació lliure (partits, institucions, organismes i empreses) amb un objectiu comú: crear un país just, íntegre, fort i equilibrat. ALIANÇA per a tots.",
+  "España Soberana se plantea como un think tank: un lugar de encuentro para pensar el país en común, bajar la polarización y convertir el entendimiento en propuestas. No parte de un único punto de vista: los respeta y busca el consenso entre ellos con sentido común.": "Espanya Sobirana es planteja com un think tank: un lloc de trobada per a pensar el país en comú, baixar la polarisació i convertir l'enteniment en propostes. No partix d'un únic punt de vista: els respecta i busca el consens entre ells amb sentit comú.",
+  "La meta que lo resume todo: un país justo, que mire por sus habitantes y libre de influencias externas perjudiciales; íntegro, fuerte y equilibrado.": "La meta que ho resumix tot: un país just, que mire pels seus habitants i lliure d'influències externes perjudicials; íntegre, fort i equilibrat.",
+  "Los pilares": "Els pilars",
+  "Cuatro palabras, un rumbo": "Quatre paraules, un rumb",
+  "Alianza abierta": "Aliança oberta",
+  "Abierta a quien quiera sumar. Asociarse no exige renunciar a la propia identidad: cada parte aporta lo suyo a un objetivo común.": "Oberta a qui vullga sumar. Associar-se no exigix renunciar a la pròpia identitat: cada part aporta el seu a un objectiu comú.",
+  "Seguridad": "Seguretat",
+  "Un país fuerte y seguro de sí mismo, capaz de decidir su rumbo sin influencias externas perjudiciales.": "Un país fort i segur de si mateix, capaç de decidir el seu rumb sense influències externes perjudicials.",
+  "Armonía": "Harmonia",
+  "Entendimiento en lugar de polarización: escuchar, respetar los puntos de vista y buscar lo que une antes que lo que enfrenta.": "Enteniment en lloc de polarisació: escoltar, respectar els punts de vista i buscar el que unix abans que el que enfronta.",
+  "Justicia": "Justícia",
+  "Un país justo e íntegro, que mire por sus habitantes y trate a todos con equilibrio.": "Un país just i íntegre, que mire pels seus habitants i tracte a tots amb equilibri.",
+  "Cómo trabaja": "Com treballa",
+  "Consenso y sentido común": "Consens i sentit comú",
+  "Escuchar antes de responder": "Escoltar abans de respondre",
+  "Cada punto de vista se escucha entero. Entender al otro es el primer paso para acordar con él.": "Cada punt de vista s'escolta sencer. Entendre l'altre és el primer pas per a acordar amb ell.",
+  "Buscar lo común": "Buscar el comú",
+  "El consenso no borra las diferencias: encuentra el terreno compartido desde el que avanzar juntos.": "El consens no esborra les diferències: troba el terreny compartit des del qual avançar junts.",
+  "Sentido común como método": "Sentit comú com a mètode",
+  "Propuestas claras y aplicables, pensadas para la gente y no para ganar el ruido del día.": "Propostes clares i aplicables, pensades per a la gent i no per a guanyar el soroll del dia.",
+  "Quién puede asociarse": "Qui pot associar-se",
+  "Una alianza para todos": "Una aliança per a tots",
+  "Partidos": "Partits",
+  "Fuerzas políticas que quieran acordar sin renunciar a su nombre ni a su voz.": "Forces polítiques que vullguen acordar sense renunciar al seu nom ni a la seua veu.",
+  "Instituciones": "Institucions",
+  "Ayuntamientos y demás instituciones que busquen entendimiento y propuestas en común.": "Ajuntaments i altres institucions que busquen enteniment i propostes en comú.",
+  "Organismos": "Organismes",
+  "Organismos y colectivos con iniciativa para crear consenso y aportar ideas.": "Organismes i col·lectius amb iniciativa per a crear consens i aportar idees.",
+  "Empresas": "Empreses",
+  "Empresas que quieran un país justo, fuerte y equilibrado en el que trabajar y crecer.": "Empreses que vullguen un país just, fort i equilibrat on treballar i créixer.",
+  "Cómo unirse": "Com unir-se",
+  "La puerta está en Civly": "La porta està en Civly",
+  "Entra en su perfil": "Entra en el seu perfil",
+  "España Soberana está en Civly como @ESPsoberana. Desde ahí se sigue su actividad y se contacta con el think tank.": "Espanya Sobirana està en Civly com a @ESPsoberana. Des d'allí es seguix la seua activitat i es contacta amb el think tank.",
+  "Preséntate": "Presenta't",
+  "Cuenta quién eres —partido, institución, organismo o empresa— y qué te gustaría aportar al consenso.": "Explica qui eres —partit, institució, organisme o empresa— i què t'agradaria aportar al consens.",
+  "Suma en común": "Suma en comú",
+  "La unión hace la fuerza: cada asociado suma su punto de vista a un objetivo compartido.": "La unió fa la força: cada associat suma el seu punt de vista a un objectiu compartit.",
+  "Ir a @ESPsoberana en Civly": "Anar a @ESPsoberana en Civly",
+  "Relación con el PAXE": "Relació amb el PAXE",
+  "Por qué está en esta web": "Per què està en esta web",
+  "El PAXE le da un apartado en su web para dar a conocer España Soberana y enlazar su Civly. Compartimos la idea de fondo: amamos España y creemos que se construye desde abajo, con entendimiento y sentido común, pueblo a pueblo.": "El PAXE li dona un apartat en la seua web per a donar a conéixer Espanya Sobirana i enllaçar el seu Civly. Compartim la idea de fons: estimem Espanya i creem que es construïx des de baix, amb enteniment i sentit comú, poble a poble.",
+  "Esta página es una propuesta redactada a partir del texto facilitado por España Soberana. No enumera miembros ni cifras porque no constan datos públicos que podamos citar; cuando los haya, se añadirán aquí.": "Esta pàgina és una proposta redactada a partir del text facilitat per Espanya Sobirana. No enumera membres ni xifres perquè no consten dades públiques que pugam citar; quan n'hi haja, s'afegiran ací.",
+  "Logotipo de España Soberana": "Logotip d'Espanya Sobirana",
+  "Banner de España Soberana: Alianza abierta, Seguridad, Armonía, Justicia": "Banner d'Espanya Sobirana: Aliança oberta, Seguretat, Harmonia, Justícia"
+ },
+ "eu": {
+  "España Soberana · Think tank · PAXE": "España Soberana · Think tank · PAXE",
+  "Think tank": "Think tank",
+  "España Soberana": "España Soberana",
+  "¿Cansado de polarización sin entendimiento? ¿Tienes iniciativa de crear consenso respetando puntos de vista y utilizando sentido común? ¿Deseas un país justo, que mire por sus habitantes y libre de influencias externas perjudiciales? Únete a España Soberana.": "Polarizazioaz eta elkar ulertzerik ezaz nekatuta? Ikuspuntuak errespetatuz eta zentzuz jokatuz adostasuna sortzeko ekimena duzu? Herrialde justua nahi duzu, biztanleei begiratzen diena eta kanpoko eragin kaltegarrietatik askea? Batu zaitez España Soberanara.",
+  "La unión hace la fuerza.": "Batasunak indarra egiten du.",
+  "Alianza abierta · Seguridad · Armonía · Justicia": "Aliantza irekia · Segurtasuna · Harmonia · Justizia",
+  "España Soberana en Civly": "España Soberana Civlyn",
+  "Qué es": "Zer da",
+  "Un espacio para entenderse": "Elkar ulertzeko espazio bat",
+  "Asociación libre (partidos, instituciones, organismos y empresas) con un objetivo común: crear un país justo, íntegro, fuerte y equilibrado. ALIANZA para todos.": "Elkarte librea (alderdiak, erakundeak, organismoak eta enpresak) helburu komun batekin: herrialde justua, osoa, sendoa eta orekatua sortzea. ALIANTZA guztiontzat.",
+  "España Soberana se plantea como un think tank: un lugar de encuentro para pensar el país en común, bajar la polarización y convertir el entendimiento en propuestas. No parte de un único punto de vista: los respeta y busca el consenso entre ellos con sentido común.": "España Soberana think tank gisa planteatzen da: herrialdea elkarrekin pentsatzeko, polarizazioa jaisteko eta elkar ulertzea proposamen bihurtzeko topagunea. Ez da ikuspuntu bakar batetik abiatzen: errespetatu egiten ditu eta haien arteko adostasuna bilatzen du zentzuz.",
+  "La meta que lo resume todo: un país justo, que mire por sus habitantes y libre de influencias externas perjudiciales; íntegro, fuerte y equilibrado.": "Dena laburtzen duen helburua: herrialde justua, biztanleei begiratzen diena eta kanpoko eragin kaltegarrietatik askea; osoa, sendoa eta orekatua.",
+  "Los pilares": "Zutabeak",
+  "Cuatro palabras, un rumbo": "Lau hitz, norabide bat",
+  "Alianza abierta": "Aliantza irekia",
+  "Abierta a quien quiera sumar. Asociarse no exige renunciar a la propia identidad: cada parte aporta lo suyo a un objetivo común.": "Batzea nahi duenari irekia. Elkartzeak ez du norberaren identitateari uko egitea eskatzen: alde bakoitzak berea ematen dio helburu komunari.",
+  "Seguridad": "Segurtasuna",
+  "Un país fuerte y seguro de sí mismo, capaz de decidir su rumbo sin influencias externas perjudiciales.": "Herrialde sendoa eta bere buruaz segurua, kanpoko eragin kaltegarri gabe bere norabidea erabakitzeko gai dena.",
+  "Armonía": "Harmonia",
+  "Entendimiento en lugar de polarización: escuchar, respetar los puntos de vista y buscar lo que une antes que lo que enfrenta.": "Polarizazioaren ordez elkar ulertzea: entzun, ikuspuntuak errespetatu eta aurka jartzen duena baino lehen batzen duena bilatu.",
+  "Justicia": "Justizia",
+  "Un país justo e íntegro, que mire por sus habitantes y trate a todos con equilibrio.": "Herrialde justua eta osoa, biztanleei begiratzen diena eta guztiak orekaz tratatzen dituena.",
+  "Cómo trabaja": "Nola lan egiten duen",
+  "Consenso y sentido común": "Adostasuna eta zentzua",
+  "Escuchar antes de responder": "Erantzun aurretik entzun",
+  "Cada punto de vista se escucha entero. Entender al otro es el primer paso para acordar con él.": "Ikuspuntu bakoitza osorik entzuten da. Bestea ulertzea da harekin adosteko lehen urratsa.",
+  "Buscar lo común": "Komuna bilatu",
+  "El consenso no borra las diferencias: encuentra el terreno compartido desde el que avanzar juntos.": "Adostasunak ez ditu desberdintasunak ezabatzen: elkarrekin aurrera egiteko lur partekatua aurkitzen du.",
+  "Sentido común como método": "Zentzua metodo gisa",
+  "Propuestas claras y aplicables, pensadas para la gente y no para ganar el ruido del día.": "Proposamen argiak eta aplikagarriak, jendearentzat pentsatuak, ez eguneko zarata irabazteko.",
+  "Quién puede asociarse": "Nor elkartu daitekeen",
+  "Una alianza para todos": "Guztiontzako aliantza",
+  "Partidos": "Alderdiak",
+  "Fuerzas políticas que quieran acordar sin renunciar a su nombre ni a su voz.": "Izenari eta ahotsari uko egin gabe adostu nahi duten indar politikoak.",
+  "Instituciones": "Erakundeak",
+  "Ayuntamientos y demás instituciones que busquen entendimiento y propuestas en común.": "Elkar ulertzea eta proposamen komunak bilatzen dituzten udalak eta gainerako erakundeak.",
+  "Organismos": "Organismoak",
+  "Organismos y colectivos con iniciativa para crear consenso y aportar ideas.": "Adostasuna sortzeko eta ideiak emateko ekimena duten organismoak eta kolektiboak.",
+  "Empresas": "Enpresak",
+  "Empresas que quieran un país justo, fuerte y equilibrado en el que trabajar y crecer.": "Lan egiteko eta hazteko herrialde justua, sendoa eta orekatua nahi duten enpresak.",
+  "Cómo unirse": "Nola batu",
+  "La puerta está en Civly": "Atea Civlyn dago",
+  "Entra en su perfil": "Sartu haren profilean",
+  "España Soberana está en Civly como @ESPsoberana. Desde ahí se sigue su actividad y se contacta con el think tank.": "España Soberana Civlyn dago @ESPsoberana gisa. Hortik haren jarduera jarraitzen da eta think tankarekin harremanetan jartzen da.",
+  "Preséntate": "Aurkeztu zaitez",
+  "Cuenta quién eres —partido, institución, organismo o empresa— y qué te gustaría aportar al consenso.": "Kontatu nor zaren —alderdia, erakundea, organismoa edo enpresa— eta zer eman nahi zeniokeen adostasunari.",
+  "Suma en común": "Batu elkarrekin",
+  "La unión hace la fuerza: cada asociado suma su punto de vista a un objetivo compartido.": "Batasunak indarra egiten du: elkartu bakoitzak bere ikuspuntua helburu partekatuari gehitzen dio.",
+  "Ir a @ESPsoberana en Civly": "Joan @ESPsoberana Civlyra",
+  "Relación con el PAXE": "PAXErekiko harremana",
+  "Por qué está en esta web": "Zergatik dagoen webgune honetan",
+  "El PAXE le da un apartado en su web para dar a conocer España Soberana y enlazar su Civly. Compartimos la idea de fondo: amamos España y creemos que se construye desde abajo, con entendimiento y sentido común, pueblo a pueblo.": "PAXEk atal bat ematen dio bere webgunean España Soberana ezagutarazteko eta haren Civly lotzeko. Atzeko ideia partekatzen dugu: Espainia maite dugu eta behetik eraikitzen dela sinesten dugu, elkar ulertuz eta zentzuz, herriz herri.",
+  "Esta página es una propuesta redactada a partir del texto facilitado por España Soberana. No enumera miembros ni cifras porque no constan datos públicos que podamos citar; cuando los haya, se añadirán aquí.": "Orrialde hau España Soberanak emandako testutik idatzitako proposamena da. Ez ditu kideak ezta zenbakiak ere aipatzen, aipa ditzakegun datu publikorik ez dagoelako; daudenean, hemen gehituko dira.",
+  "Logotipo de España Soberana": "España Soberanaren logotipoa",
+  "Banner de España Soberana: Alianza abierta, Seguridad, Armonía, Justicia": "España Soberanaren bannerra: Aliantza irekia, Segurtasuna, Harmonia, Justizia"
+ }
+};
+</script>
+<script src="assets/comun.js"></script>
+<script src="assets/i18n-datos.js"></script>
+<script src="assets/i18n.js"></script>
+</body>
+</html>

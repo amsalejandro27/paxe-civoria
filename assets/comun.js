@@ -10,7 +10,7 @@
   ];
   const SECUNDARIAS = [
     ['index.html#equipo','Equipo'],['index.html#mapa','Mapa'],
-    ['votaciones.html','Votaciones'],['candidatura.html','Candidatura'],
+    ['votaciones.html','Votaciones'],['espana-soberana.html','España Soberana'],['candidatura.html','Candidatura'],
     ['redes.html','Redes'],['legal.html','Legal'],['api.html','API']
   ];
   const PAGINAS = [...PRINCIPALES, ...SECUNDARIAS];
