@@ -20,7 +20,7 @@
         "satisfaccion": 89,
         "vecinos": 1008,
         "obras": 10,
-        "reputacion": 115,
+        "reputacion": 116,
         "mandatos": 1,
         "comarca": "1.º"
       }
@@ -91,8 +91,8 @@
       "lat": 40.3684174,
       "lon": -5.0549407,
       "cifras": {
-        "satisfaccion": 79,
-        "vecinos": 255,
+        "satisfaccion": 82,
+        "vecinos": 256,
         "obras": 6,
         "reputacion": 41,
         "mandatos": 0,
@@ -109,10 +109,10 @@
       "lat": 40.3042531,
       "lon": -4.5541531,
       "cifras": {
-        "satisfaccion": 97,
-        "vecinos": 633,
+        "satisfaccion": 98,
+        "vecinos": 642,
         "obras": 7,
-        "reputacion": 62,
+        "reputacion": 64,
         "mandatos": 0,
         "comarca": "1.º"
       }
@@ -145,8 +145,8 @@
       "lat": 42.7405467,
       "lon": -3.7151121,
       "cifras": {
-        "satisfaccion": 88,
-        "vecinos": 435,
+        "satisfaccion": 89,
+        "vecinos": 442,
         "obras": 5,
         "reputacion": 52,
         "mandatos": 0,
@@ -391,9 +391,9 @@
       "color": "#42499f",
       "color_claro": "#7881f5",
       "fecha": "27-12-2026",
-      "afiliados": 55,
-      "alcaldias": 18,
-      "oposicion": 36
+      "afiliados": 63,
+      "alcaldias": 22,
+      "oposicion": 39
     },
     {
       "puesto": 7,
@@ -475,8 +475,8 @@
       "color": "#1f7a4c",
       "color_claro": "#1f7a4c",
       "fecha": "27-12-2026",
-      "afiliados": 40,
-      "alcaldias": 25,
+      "afiliados": 42,
+      "alcaldias": 27,
       "oposicion": 15
     }
   ],
