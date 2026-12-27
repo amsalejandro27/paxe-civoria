@@ -10,10 +10,10 @@
     "lon": -4.96447,
     "cifras": {
       "satisfaccion": 89,
-      "vecinos": 1008,
+      "vecinos": 1013,
       "obras": 10,
-      "reputacion": 116,
-      "mandatos": 1,
+      "reputacion": 172,
+      "mandatos": 2,
       "comarca": "1.º"
     }
   },
@@ -27,11 +27,11 @@
     "lat": 40.55544,
     "lon": -4.82304,
     "cifras": {
-      "satisfaccion": 87,
-      "vecinos": 146,
+      "satisfaccion": 74,
+      "vecinos": 159,
       "obras": 7,
-      "reputacion": 92,
-      "mandatos": 1,
+      "reputacion": 140,
+      "mandatos": 2,
       "comarca": "1.º"
     }
   },
@@ -65,11 +65,11 @@
     "lat": 40.7515462,
     "lon": -4.5818637,
     "cifras": {
-      "satisfaccion": 77,
-      "vecinos": 105,
+      "satisfaccion": 81,
+      "vecinos": 107,
       "obras": 6,
-      "reputacion": 44,
-      "mandatos": 0,
+      "reputacion": 82,
+      "mandatos": 1,
       "comarca": "1.º"
     }
   },
@@ -84,10 +84,10 @@
     "lon": -5.0549407,
     "cifras": {
       "satisfaccion": 82,
-      "vecinos": 256,
+      "vecinos": 257,
       "obras": 6,
-      "reputacion": 41,
-      "mandatos": 0,
+      "reputacion": 82,
+      "mandatos": 1,
       "comarca": "1.º"
     }
   },
@@ -104,8 +104,8 @@
       "satisfaccion": 98,
       "vecinos": 642,
       "obras": 7,
-      "reputacion": 64,
-      "mandatos": 0,
+      "reputacion": 104,
+      "mandatos": 1,
       "comarca": "1.º"
     }
   },
@@ -120,10 +120,64 @@
     "lon": -4.7817538,
     "cifras": {
       "satisfaccion": 88,
-      "vecinos": 166,
+      "vecinos": 170,
       "obras": 4,
-      "reputacion": 48,
-      "mandatos": 0,
+      "reputacion": 87,
+      "mandatos": 1,
+      "comarca": "1.º"
+    }
+  },
+  {
+    "nombre": "Bomboclat",
+    "cargo": "Afiliado/a",
+    "pueblo": "Arévalo",
+    "estado": "alcaldia",
+    "etiqueta": "Alcalde de Arévalo",
+    "provincia": "Ávila",
+    "lat": 41.0632758,
+    "lon": -4.7198921,
+    "cifras": {
+      "satisfaccion": 60,
+      "vecinos": 11261,
+      "obras": 5,
+      "reputacion": 151,
+      "mandatos": 1,
+      "comarca": "1.º"
+    }
+  },
+  {
+    "nombre": "Mesi",
+    "cargo": "Afiliado/a",
+    "pueblo": "Candeleda",
+    "estado": "alcaldia",
+    "etiqueta": "Alcalde de Candeleda",
+    "provincia": "Ávila",
+    "lat": 40.1557248,
+    "lon": -5.2409617,
+    "cifras": {
+      "satisfaccion": 76,
+      "vecinos": 8136,
+      "obras": 10,
+      "reputacion": 167,
+      "mandatos": 1,
+      "comarca": "1.º"
+    }
+  },
+  {
+    "nombre": "Héctor",
+    "cargo": "Afiliado/a",
+    "pueblo": "Villanueva de Ávila",
+    "estado": "alcaldia",
+    "etiqueta": "Alcalde de Villanueva de Ávila",
+    "provincia": "Ávila",
+    "lat": 40.3799296,
+    "lon": -4.8211749,
+    "cifras": {
+      "satisfaccion": 42,
+      "vecinos": 286,
+      "obras": 2,
+      "reputacion": 69,
+      "mandatos": 1,
       "comarca": "1.º"
     }
   },
@@ -137,11 +191,11 @@
     "lat": 42.7405467,
     "lon": -3.7151121,
     "cifras": {
-      "satisfaccion": 89,
-      "vecinos": 442,
-      "obras": 5,
-      "reputacion": 52,
-      "mandatos": 0,
+      "satisfaccion": 90,
+      "vecinos": 449,
+      "obras": 6,
+      "reputacion": 93,
+      "mandatos": 1,
       "comarca": "1.º"
     }
   },
@@ -154,35 +208,5 @@
     "provincia": "Ávila",
     "lat": 40.8023476,
     "lon": -4.8708817
-  },
-  {
-    "nombre": "Bomboclat",
-    "cargo": "Afiliado/a",
-    "pueblo": "Arévalo",
-    "estado": "oposicion",
-    "etiqueta": "En la oposición",
-    "provincia": "Ávila",
-    "lat": 41.0632758,
-    "lon": -4.7198921
-  },
-  {
-    "nombre": "Mesi",
-    "cargo": "Afiliado/a",
-    "pueblo": "Candeleda",
-    "estado": "oposicion",
-    "etiqueta": "En la oposición",
-    "provincia": "Ávila",
-    "lat": 40.1557248,
-    "lon": -5.2409617
-  },
-  {
-    "nombre": "Héctor",
-    "cargo": "Afiliado/a",
-    "pueblo": "Villanueva de Ávila",
-    "estado": "oposicion",
-    "etiqueta": "En la oposición",
-    "provincia": "Ávila",
-    "lat": 40.3799296,
-    "lon": -4.8211749
   }
 ]

@@ -2,8 +2,8 @@
   "actualizado": "2026-12-27",
   "fuente": "https://civoria.es/partido/p_UYa1BA7Cit88",
   "ranking": 85,
-  "alcaldias": 7,
-  "oposicion": 6,
+  "alcaldias": 10,
+  "oposicion": 3,
   "parlamentos": 0,
   "congreso": 0,
   "miembros": [
@@ -18,10 +18,10 @@
       "lon": -4.96447,
       "cifras": {
         "satisfaccion": 89,
-        "vecinos": 1008,
+        "vecinos": 1013,
         "obras": 10,
-        "reputacion": 116,
-        "mandatos": 1,
+        "reputacion": 172,
+        "mandatos": 2,
         "comarca": "1.º"
       }
     },
@@ -35,11 +35,11 @@
       "lat": 40.55544,
       "lon": -4.82304,
       "cifras": {
-        "satisfaccion": 87,
-        "vecinos": 146,
+        "satisfaccion": 74,
+        "vecinos": 159,
         "obras": 7,
-        "reputacion": 92,
-        "mandatos": 1,
+        "reputacion": 140,
+        "mandatos": 2,
         "comarca": "1.º"
       }
     },
@@ -73,11 +73,11 @@
       "lat": 40.7515462,
       "lon": -4.5818637,
       "cifras": {
-        "satisfaccion": 77,
-        "vecinos": 105,
+        "satisfaccion": 81,
+        "vecinos": 107,
         "obras": 6,
-        "reputacion": 44,
-        "mandatos": 0,
+        "reputacion": 82,
+        "mandatos": 1,
         "comarca": "1.º"
       }
     },
@@ -92,10 +92,10 @@
       "lon": -5.0549407,
       "cifras": {
         "satisfaccion": 82,
-        "vecinos": 256,
+        "vecinos": 257,
         "obras": 6,
-        "reputacion": 41,
-        "mandatos": 0,
+        "reputacion": 82,
+        "mandatos": 1,
         "comarca": "1.º"
       }
     },
@@ -112,8 +112,8 @@
         "satisfaccion": 98,
         "vecinos": 642,
         "obras": 7,
-        "reputacion": 64,
-        "mandatos": 0,
+        "reputacion": 104,
+        "mandatos": 1,
         "comarca": "1.º"
       }
     },
@@ -128,10 +128,64 @@
       "lon": -4.7817538,
       "cifras": {
         "satisfaccion": 88,
-        "vecinos": 166,
+        "vecinos": 170,
         "obras": 4,
-        "reputacion": 48,
-        "mandatos": 0,
+        "reputacion": 87,
+        "mandatos": 1,
+        "comarca": "1.º"
+      }
+    },
+    {
+      "nombre": "Bomboclat",
+      "cargo": "Afiliado/a",
+      "pueblo": "Arévalo",
+      "estado": "alcaldia",
+      "etiqueta": "Alcalde de Arévalo",
+      "provincia": "Ávila",
+      "lat": 41.0632758,
+      "lon": -4.7198921,
+      "cifras": {
+        "satisfaccion": 60,
+        "vecinos": 11261,
+        "obras": 5,
+        "reputacion": 151,
+        "mandatos": 1,
+        "comarca": "1.º"
+      }
+    },
+    {
+      "nombre": "Mesi",
+      "cargo": "Afiliado/a",
+      "pueblo": "Candeleda",
+      "estado": "alcaldia",
+      "etiqueta": "Alcalde de Candeleda",
+      "provincia": "Ávila",
+      "lat": 40.1557248,
+      "lon": -5.2409617,
+      "cifras": {
+        "satisfaccion": 76,
+        "vecinos": 8136,
+        "obras": 10,
+        "reputacion": 167,
+        "mandatos": 1,
+        "comarca": "1.º"
+      }
+    },
+    {
+      "nombre": "Héctor",
+      "cargo": "Afiliado/a",
+      "pueblo": "Villanueva de Ávila",
+      "estado": "alcaldia",
+      "etiqueta": "Alcalde de Villanueva de Ávila",
+      "provincia": "Ávila",
+      "lat": 40.3799296,
+      "lon": -4.8211749,
+      "cifras": {
+        "satisfaccion": 42,
+        "vecinos": 286,
+        "obras": 2,
+        "reputacion": 69,
+        "mandatos": 1,
         "comarca": "1.º"
       }
     },
@@ -145,11 +199,11 @@
       "lat": 42.7405467,
       "lon": -3.7151121,
       "cifras": {
-        "satisfaccion": 89,
-        "vecinos": 442,
-        "obras": 5,
-        "reputacion": 52,
-        "mandatos": 0,
+        "satisfaccion": 90,
+        "vecinos": 449,
+        "obras": 6,
+        "reputacion": 93,
+        "mandatos": 1,
         "comarca": "1.º"
       }
     },
@@ -162,36 +216,6 @@
       "provincia": "Ávila",
       "lat": 40.8023476,
       "lon": -4.8708817
-    },
-    {
-      "nombre": "Bomboclat",
-      "cargo": "Afiliado/a",
-      "pueblo": "Arévalo",
-      "estado": "oposicion",
-      "etiqueta": "En la oposición",
-      "provincia": "Ávila",
-      "lat": 41.0632758,
-      "lon": -4.7198921
-    },
-    {
-      "nombre": "Mesi",
-      "cargo": "Afiliado/a",
-      "pueblo": "Candeleda",
-      "estado": "oposicion",
-      "etiqueta": "En la oposición",
-      "provincia": "Ávila",
-      "lat": 40.1557248,
-      "lon": -5.2409617
-    },
-    {
-      "nombre": "Héctor",
-      "cargo": "Afiliado/a",
-      "pueblo": "Villanueva de Ávila",
-      "estado": "oposicion",
-      "etiqueta": "En la oposición",
-      "provincia": "Ávila",
-      "lat": 40.3799296,
-      "lon": -4.8211749
     }
   ],
   "noticias": [
@@ -382,21 +406,91 @@
   ],
   "ranking_vecinos": [
     {
+      "puesto": 3,
+      "siglas": "FA",
+      "nombre": "FA — FRENTE ANTIFA",
+      "puntos": 129,
+      "url": "https://civoria.es/partido/p_a32d1fc5-ead1-4671-ad68-4e64793c1048",
+      "propio": false,
+      "color": "#fe0006",
+      "color_claro": "#fe0006",
+      "fecha": "27-12-2026",
+      "afiliados": 159,
+      "alcaldias": 96,
+      "oposicion": 53
+    },
+    {
+      "puesto": 4,
+      "siglas": "PCD",
+      "nombre": "PCD — Partido de Centro Democratico",
+      "puntos": 127,
+      "url": "https://civoria.es/partido/p_ab8035d6-4bb7-4d14-b67a-f6d62928edde",
+      "propio": false,
+      "color": "#93763d",
+      "color_claro": "#e5bf71",
+      "fecha": "27-12-2026",
+      "afiliados": 110,
+      "alcaldias": 53,
+      "oposicion": 52
+    },
+    {
+      "puesto": 5,
+      "siglas": "NCL",
+      "nombre": "NCL — Núcleo conservador Llionés",
+      "puntos": 111,
+      "url": "https://civoria.es/partido/p_9o_5UsCUOA0i",
+      "propio": false,
+      "color": "#336592",
+      "color_claro": "#64a7e4",
+      "fecha": "27-12-2026",
+      "afiliados": 16,
+      "alcaldias": 10,
+      "oposicion": 5
+    },
+    {
       "puesto": 6,
+      "siglas": "PAXE",
+      "nombre": "PAXE — Partido Abulense por España",
+      "puntos": 102,
+      "url": "https://civoria.es/partido/p_UYa1BA7Cit88",
+      "propio": true,
+      "color": "#51813b",
+      "color_claro": "#8cce6f",
+      "fecha": "27-12-2026",
+      "afiliados": 13,
+      "alcaldias": 10,
+      "oposicion": 3
+    },
+    {
+      "puesto": 7,
       "siglas": "FNVA",
       "nombre": "FNVA — Fuerza Nueva",
-      "puntos": 87,
+      "puntos": 90,
       "url": "https://civoria.es/partido/p_KRFkYOJz4qZq",
       "propio": false,
       "color": "#42499f",
       "color_claro": "#7881f5",
       "fecha": "27-12-2026",
-      "afiliados": 63,
-      "alcaldias": 22,
+      "afiliados": 66,
+      "alcaldias": 25,
       "oposicion": 39
     },
     {
-      "puesto": 7,
+      "puesto": 8,
+      "siglas": "FDLN",
+      "nombre": "FDLN — Futuro del Norte",
+      "puntos": 83,
+      "url": "https://civoria.es/partido/p_6db98672-3798-4a2f-932a-666407b0e4d1",
+      "propio": false,
+      "color": "#93763d",
+      "color_claro": "#e5bf71",
+      "fecha": "27-12-2026",
+      "afiliados": 15,
+      "alcaldias": 10,
+      "oposicion": 5
+    },
+    {
+      "puesto": 9,
       "siglas": "CAAV",
       "nombre": "CAAV — CASTILLA Y LLÏON AVANZA",
       "puntos": 82,
@@ -408,76 +502,6 @@
       "afiliados": 10,
       "alcaldias": 8,
       "oposicion": 2
-    },
-    {
-      "puesto": 8,
-      "siglas": "PRCE",
-      "nombre": "PRCE — P.Republicano Comunista Español",
-      "puntos": 80,
-      "url": "https://civoria.es/partido/p_4DA71teLVJGD",
-      "propio": false,
-      "color": "#93763d",
-      "color_claro": "#e5bf71",
-      "fecha": "27-12-2026",
-      "afiliados": 9,
-      "alcaldias": 8,
-      "oposicion": 1
-    },
-    {
-      "puesto": 9,
-      "siglas": "PAXE",
-      "nombre": "PAXE — Partido Abulense por España",
-      "puntos": 75,
-      "url": "https://civoria.es/partido/p_UYa1BA7Cit88",
-      "propio": true,
-      "color": "#51813b",
-      "color_claro": "#8cce6f",
-      "fecha": "27-12-2026",
-      "afiliados": 13,
-      "alcaldias": 7,
-      "oposicion": 6
-    },
-    {
-      "puesto": 10,
-      "siglas": "FDLN",
-      "nombre": "FDLN — Futuro del Norte",
-      "puntos": 74,
-      "url": "https://civoria.es/partido/p_6db98672-3798-4a2f-932a-666407b0e4d1",
-      "propio": false,
-      "color": "#93763d",
-      "color_claro": "#e5bf71",
-      "fecha": "27-12-2026",
-      "afiliados": 15,
-      "alcaldias": 10,
-      "oposicion": 5
-    },
-    {
-      "puesto": 11,
-      "siglas": "SDN",
-      "nombre": "SDN — SOBERANÍA DEMOCRÁTICA NACIONAL",
-      "puntos": 58,
-      "url": "https://civoria.es/partido/p_81046b8a-68f2-4717-a956-1e0860bd01ea",
-      "propio": false,
-      "color": "#931700",
-      "color_claro": "#e53e1f",
-      "fecha": "27-12-2026",
-      "afiliados": 10,
-      "alcaldias": 5,
-      "oposicion": 5
-    },
-    {
-      "puesto": 12,
-      "siglas": "NTI",
-      "nombre": "NTI — Nuestra Tierra - Municipalistas",
-      "puntos": 50,
-      "url": "https://civoria.es/partido/p_0b1b0b4b-ea2c-4c33-b7cc-bd38da1f0f4d",
-      "propio": false,
-      "color": "#1f7a4c",
-      "color_claro": "#1f7a4c",
-      "fecha": "27-12-2026",
-      "afiliados": 42,
-      "alcaldias": 27,
-      "oposicion": 15
     }
   ],
   "sondeos": {
@@ -3952,8 +3976,8 @@
       "fecha": "2026-12-27",
       "ranking": 85,
       "afiliados": 13,
-      "alcaldias": 7,
-      "oposicion": 6
+      "alcaldias": 10,
+      "oposicion": 3
     }
   ]
 }
