@@ -73,9 +73,9 @@
       "lat": 40.7515462,
       "lon": -4.5818637,
       "cifras": {
-        "satisfaccion": 75,
-        "vecinos": 103,
-        "obras": 5,
+        "satisfaccion": 73,
+        "vecinos": 104,
+        "obras": 6,
         "reputacion": 44,
         "mandatos": 0,
         "comarca": "1.º"
@@ -91,10 +91,10 @@
       "lat": 40.3684174,
       "lon": -5.0549407,
       "cifras": {
-        "satisfaccion": 79,
+        "satisfaccion": 78,
         "vecinos": 251,
         "obras": 6,
-        "reputacion": 39,
+        "reputacion": 41,
         "mandatos": 0,
         "comarca": "1.º"
       }
@@ -453,6 +453,20 @@
     },
     {
       "puesto": 11,
+      "siglas": "SDN",
+      "nombre": "SDN — SOBERANÍA DEMOCRÁTICA NACIONAL",
+      "puntos": 58,
+      "url": "https://civoria.es/partido/p_81046b8a-68f2-4717-a956-1e0860bd01ea",
+      "propio": false,
+      "color": "#931700",
+      "color_claro": "#e53e1f",
+      "fecha": "27-12-2026",
+      "afiliados": 10,
+      "alcaldias": 5,
+      "oposicion": 5
+    },
+    {
+      "puesto": 12,
       "siglas": "NTI",
       "nombre": "NTI — Nuestra Tierra - Municipalistas",
       "puntos": 50,
@@ -464,20 +478,6 @@
       "afiliados": 39,
       "alcaldias": 24,
       "oposicion": 15
-    },
-    {
-      "puesto": 12,
-      "siglas": "PEDU",
-      "nombre": "PEDU — Partido Español De Unidad",
-      "puntos": 50,
-      "url": "https://civoria.es/partido/p_8fedd7f2-7bfd-46b1-b9ff-c38c36460da8",
-      "propio": false,
-      "color": "#336592",
-      "color_claro": "#64a7e4",
-      "fecha": "27-12-2026",
-      "afiliados": 5,
-      "alcaldias": 5,
-      "oposicion": 0
     }
   ],
   "sondeos": {
