@@ -17,10 +17,10 @@
       "lat": 40.9305,
       "lon": -4.96447,
       "cifras": {
-        "satisfaccion": 93,
-        "vecinos": 980,
+        "satisfaccion": 89,
+        "vecinos": 1008,
         "obras": 10,
-        "reputacion": 112,
+        "reputacion": 115,
         "mandatos": 1,
         "comarca": "1.º"
       }
@@ -73,8 +73,8 @@
       "lat": 40.7515462,
       "lon": -4.5818637,
       "cifras": {
-        "satisfaccion": 73,
-        "vecinos": 104,
+        "satisfaccion": 77,
+        "vecinos": 105,
         "obras": 6,
         "reputacion": 44,
         "mandatos": 0,
@@ -91,8 +91,8 @@
       "lat": 40.3684174,
       "lon": -5.0549407,
       "cifras": {
-        "satisfaccion": 78,
-        "vecinos": 251,
+        "satisfaccion": 79,
+        "vecinos": 255,
         "obras": 6,
         "reputacion": 41,
         "mandatos": 0,
@@ -146,9 +146,9 @@
       "lon": -3.7151121,
       "cifras": {
         "satisfaccion": 88,
-        "vecinos": 428,
+        "vecinos": 435,
         "obras": 5,
-        "reputacion": 50,
+        "reputacion": 52,
         "mandatos": 0,
         "comarca": "1.º"
       }
@@ -475,8 +475,8 @@
       "color": "#1f7a4c",
       "color_claro": "#1f7a4c",
       "fecha": "27-12-2026",
-      "afiliados": 39,
-      "alcaldias": 24,
+      "afiliados": 40,
+      "alcaldias": 25,
       "oposicion": 15
     }
   ],
