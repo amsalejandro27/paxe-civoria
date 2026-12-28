@@ -2,8 +2,8 @@
   "actualizado": "2026-12-28",
   "fuente": "https://civoria.es/partido/p_UYa1BA7Cit88",
   "ranking": 32,
-  "alcaldias": 10,
-  "oposicion": 3,
+  "alcaldias": 9,
+  "oposicion": 5,
   "parlamentos": 0,
   "congreso": 0,
   "miembros": [
@@ -17,10 +17,10 @@
       "lat": 40.9305,
       "lon": -4.96447,
       "cifras": {
-        "satisfaccion": 91,
-        "vecinos": 1018,
+        "satisfaccion": 88,
+        "vecinos": 1028,
         "obras": 10,
-        "reputacion": 172,
+        "reputacion": 174,
         "mandatos": 2,
         "comarca": "1.º"
       }
@@ -35,10 +35,10 @@
       "lat": 40.55544,
       "lon": -4.82304,
       "cifras": {
-        "satisfaccion": 74,
-        "vecinos": 159,
-        "obras": 7,
-        "reputacion": 140,
+        "satisfaccion": 75,
+        "vecinos": 160,
+        "obras": 8,
+        "reputacion": 142,
         "mandatos": 2,
         "comarca": "1.º"
       }
@@ -91,10 +91,10 @@
       "lat": 40.3684174,
       "lon": -5.0549407,
       "cifras": {
-        "satisfaccion": 84,
-        "vecinos": 257,
-        "obras": 6,
-        "reputacion": 84,
+        "satisfaccion": 91,
+        "vecinos": 260,
+        "obras": 7,
+        "reputacion": 91,
         "mandatos": 1,
         "comarca": "1.º"
       }
@@ -109,10 +109,10 @@
       "lat": 40.3042531,
       "lon": -4.5541531,
       "cifras": {
-        "satisfaccion": 99,
-        "vecinos": 645,
+        "satisfaccion": 100,
+        "vecinos": 654,
         "obras": 7,
-        "reputacion": 104,
+        "reputacion": 108,
         "mandatos": 1,
         "comarca": "1.º"
       }
@@ -127,10 +127,10 @@
       "lat": 40.5916186,
       "lon": -4.7817538,
       "cifras": {
-        "satisfaccion": 88,
-        "vecinos": 170,
+        "satisfaccion": 94,
+        "vecinos": 172,
         "obras": 4,
-        "reputacion": 87,
+        "reputacion": 88,
         "mandatos": 1,
         "comarca": "1.º"
       }
@@ -145,28 +145,10 @@
       "lat": 41.0632758,
       "lon": -4.7198921,
       "cifras": {
-        "satisfaccion": 57,
-        "vecinos": 11261,
-        "obras": 5,
-        "reputacion": 163,
-        "mandatos": 1,
-        "comarca": "1.º"
-      }
-    },
-    {
-      "nombre": "Mesi",
-      "cargo": "Afiliado/a",
-      "pueblo": "Candeleda",
-      "estado": "alcaldia",
-      "etiqueta": "Alcalde de Candeleda",
-      "provincia": "Ávila",
-      "lat": 40.1557248,
-      "lon": -5.2409617,
-      "cifras": {
-        "satisfaccion": 79,
-        "vecinos": 8179,
-        "obras": 10,
-        "reputacion": 174,
+        "satisfaccion": 60,
+        "vecinos": 11338,
+        "obras": 6,
+        "reputacion": 169,
         "mandatos": 1,
         "comarca": "1.º"
       }
@@ -199,10 +181,10 @@
       "lat": 42.7405467,
       "lon": -3.7151121,
       "cifras": {
-        "satisfaccion": 94,
-        "vecinos": 453,
-        "obras": 6,
-        "reputacion": 97,
+        "satisfaccion": 92,
+        "vecinos": 455,
+        "obras": 7,
+        "reputacion": 99,
         "mandatos": 1,
         "comarca": "1.º"
       }
@@ -216,6 +198,26 @@
       "provincia": "Ávila",
       "lat": 40.8023476,
       "lon": -4.8708817
+    },
+    {
+      "nombre": "Mesi",
+      "cargo": "Afiliado/a",
+      "pueblo": "Adanero",
+      "estado": "oposicion",
+      "etiqueta": "En la oposición",
+      "lat": 40.9438737,
+      "lon": -4.6038249,
+      "provincia": "Ávila"
+    },
+    {
+      "nombre": "John",
+      "cargo": "Afiliado/a",
+      "pueblo": "Candeleda",
+      "estado": "oposicion",
+      "etiqueta": "En la oposición",
+      "lat": 40.1557248,
+      "lon": -5.2409617,
+      "provincia": "Ávila"
     }
   ],
   "noticias": [
@@ -407,34 +409,20 @@
   "ranking_vecinos": [
     {
       "puesto": 3,
-      "siglas": "PCD",
-      "nombre": "PCD — Partido de Centro Democratico",
-      "puntos": 128,
-      "url": "https://civoria.es/partido/p_ab8035d6-4bb7-4d14-b67a-f6d62928edde",
-      "propio": false,
-      "color": "#93763d",
-      "color_claro": "#e5bf71",
-      "fecha": "28-12-2026",
-      "afiliados": 115,
-      "alcaldias": 53,
-      "oposicion": 57
-    },
-    {
-      "puesto": 4,
       "siglas": "FA",
       "nombre": "FA — FRENTE ANTIFA",
-      "puntos": 120,
+      "puntos": 131,
       "url": "https://civoria.es/partido/p_a32d1fc5-ead1-4671-ad68-4e64793c1048",
       "propio": false,
       "color": "#fe0006",
       "color_claro": "#fe0006",
       "fecha": "28-12-2026",
-      "afiliados": 160,
-      "alcaldias": 96,
-      "oposicion": 53
+      "afiliados": 167,
+      "alcaldias": 101,
+      "oposicion": 55
     },
     {
-      "puesto": 5,
+      "puesto": 4,
       "siglas": "NCL",
       "nombre": "NCL — Núcleo conservador Llionés",
       "puntos": 111,
@@ -448,18 +436,32 @@
       "oposicion": 5
     },
     {
+      "puesto": 5,
+      "siglas": "PCD",
+      "nombre": "PCD — Partido de Centro Democratico",
+      "puntos": 108,
+      "url": "https://civoria.es/partido/p_ab8035d6-4bb7-4d14-b67a-f6d62928edde",
+      "propio": false,
+      "color": "#93763d",
+      "color_claro": "#e5bf71",
+      "fecha": "28-12-2026",
+      "afiliados": 117,
+      "alcaldias": 51,
+      "oposicion": 60
+    },
+    {
       "puesto": 6,
       "siglas": "PAXE",
       "nombre": "PAXE — Partido Abulense por España",
-      "puntos": 102,
+      "puntos": 94,
       "url": "https://civoria.es/partido/p_UYa1BA7Cit88",
       "propio": true,
       "color": "#51813b",
       "color_claro": "#8cce6f",
       "fecha": "28-12-2026",
-      "afiliados": 13,
-      "alcaldias": 10,
-      "oposicion": 3
+      "afiliados": 14,
+      "alcaldias": 9,
+      "oposicion": 5
     },
     {
       "puesto": 7,
@@ -485,9 +487,9 @@
       "color": "#42499f",
       "color_claro": "#7881f5",
       "fecha": "28-12-2026",
-      "afiliados": 67,
-      "alcaldias": 25,
-      "oposicion": 39
+      "afiliados": 69,
+      "alcaldias": 26,
+      "oposicion": 40
     },
     {
       "puesto": 9,
@@ -3982,9 +3984,9 @@
     {
       "fecha": "2026-12-28",
       "ranking": 32,
-      "afiliados": 13,
-      "alcaldias": 10,
-      "oposicion": 3
+      "afiliados": 14,
+      "alcaldias": 9,
+      "oposicion": 5
     }
   ]
 }

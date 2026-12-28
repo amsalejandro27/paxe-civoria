@@ -9,10 +9,10 @@
     "lat": 40.9305,
     "lon": -4.96447,
     "cifras": {
-      "satisfaccion": 91,
-      "vecinos": 1018,
+      "satisfaccion": 88,
+      "vecinos": 1028,
       "obras": 10,
-      "reputacion": 172,
+      "reputacion": 174,
       "mandatos": 2,
       "comarca": "1.º"
     }
@@ -27,10 +27,10 @@
     "lat": 40.55544,
     "lon": -4.82304,
     "cifras": {
-      "satisfaccion": 74,
-      "vecinos": 159,
-      "obras": 7,
-      "reputacion": 140,
+      "satisfaccion": 75,
+      "vecinos": 160,
+      "obras": 8,
+      "reputacion": 142,
       "mandatos": 2,
       "comarca": "1.º"
     }
@@ -83,10 +83,10 @@
     "lat": 40.3684174,
     "lon": -5.0549407,
     "cifras": {
-      "satisfaccion": 84,
-      "vecinos": 257,
-      "obras": 6,
-      "reputacion": 84,
+      "satisfaccion": 91,
+      "vecinos": 260,
+      "obras": 7,
+      "reputacion": 91,
       "mandatos": 1,
       "comarca": "1.º"
     }
@@ -101,10 +101,10 @@
     "lat": 40.3042531,
     "lon": -4.5541531,
     "cifras": {
-      "satisfaccion": 99,
-      "vecinos": 645,
+      "satisfaccion": 100,
+      "vecinos": 654,
       "obras": 7,
-      "reputacion": 104,
+      "reputacion": 108,
       "mandatos": 1,
       "comarca": "1.º"
     }
@@ -119,10 +119,10 @@
     "lat": 40.5916186,
     "lon": -4.7817538,
     "cifras": {
-      "satisfaccion": 88,
-      "vecinos": 170,
+      "satisfaccion": 94,
+      "vecinos": 172,
       "obras": 4,
-      "reputacion": 87,
+      "reputacion": 88,
       "mandatos": 1,
       "comarca": "1.º"
     }
@@ -137,28 +137,10 @@
     "lat": 41.0632758,
     "lon": -4.7198921,
     "cifras": {
-      "satisfaccion": 57,
-      "vecinos": 11261,
-      "obras": 5,
-      "reputacion": 163,
-      "mandatos": 1,
-      "comarca": "1.º"
-    }
-  },
-  {
-    "nombre": "Mesi",
-    "cargo": "Afiliado/a",
-    "pueblo": "Candeleda",
-    "estado": "alcaldia",
-    "etiqueta": "Alcalde de Candeleda",
-    "provincia": "Ávila",
-    "lat": 40.1557248,
-    "lon": -5.2409617,
-    "cifras": {
-      "satisfaccion": 79,
-      "vecinos": 8179,
-      "obras": 10,
-      "reputacion": 174,
+      "satisfaccion": 60,
+      "vecinos": 11338,
+      "obras": 6,
+      "reputacion": 169,
       "mandatos": 1,
       "comarca": "1.º"
     }
@@ -191,10 +173,10 @@
     "lat": 42.7405467,
     "lon": -3.7151121,
     "cifras": {
-      "satisfaccion": 94,
-      "vecinos": 453,
-      "obras": 6,
-      "reputacion": 97,
+      "satisfaccion": 92,
+      "vecinos": 455,
+      "obras": 7,
+      "reputacion": 99,
       "mandatos": 1,
       "comarca": "1.º"
     }
@@ -208,5 +190,25 @@
     "provincia": "Ávila",
     "lat": 40.8023476,
     "lon": -4.8708817
+  },
+  {
+    "nombre": "Mesi",
+    "cargo": "Afiliado/a",
+    "pueblo": "Adanero",
+    "estado": "oposicion",
+    "etiqueta": "En la oposición",
+    "lat": 40.9438737,
+    "lon": -4.6038249,
+    "provincia": "Ávila"
+  },
+  {
+    "nombre": "John",
+    "cargo": "Afiliado/a",
+    "pueblo": "Candeleda",
+    "estado": "oposicion",
+    "etiqueta": "En la oposición",
+    "lat": 40.1557248,
+    "lon": -5.2409617,
+    "provincia": "Ávila"
   }
 ]
