@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-27",
+  "actualizado": "2026-12-28",
   "fuente": "https://civoria.es/partido/p_UYa1BA7Cit88",
   "ranking": 85,
   "alcaldias": 10,
@@ -17,8 +17,8 @@
       "lat": 40.9305,
       "lon": -4.96447,
       "cifras": {
-        "satisfaccion": 89,
-        "vecinos": 1013,
+        "satisfaccion": 91,
+        "vecinos": 1018,
         "obras": 10,
         "reputacion": 172,
         "mandatos": 2,
@@ -73,10 +73,10 @@
       "lat": 40.7515462,
       "lon": -4.5818637,
       "cifras": {
-        "satisfaccion": 81,
+        "satisfaccion": 82,
         "vecinos": 107,
         "obras": 6,
-        "reputacion": 82,
+        "reputacion": 83,
         "mandatos": 1,
         "comarca": "1.º"
       }
@@ -91,10 +91,10 @@
       "lat": 40.3684174,
       "lon": -5.0549407,
       "cifras": {
-        "satisfaccion": 82,
+        "satisfaccion": 84,
         "vecinos": 257,
         "obras": 6,
-        "reputacion": 82,
+        "reputacion": 84,
         "mandatos": 1,
         "comarca": "1.º"
       }
@@ -109,8 +109,8 @@
       "lat": 40.3042531,
       "lon": -4.5541531,
       "cifras": {
-        "satisfaccion": 98,
-        "vecinos": 642,
+        "satisfaccion": 99,
+        "vecinos": 645,
         "obras": 7,
         "reputacion": 104,
         "mandatos": 1,
@@ -145,10 +145,10 @@
       "lat": 41.0632758,
       "lon": -4.7198921,
       "cifras": {
-        "satisfaccion": 60,
+        "satisfaccion": 59,
         "vecinos": 11261,
         "obras": 5,
-        "reputacion": 151,
+        "reputacion": 162,
         "mandatos": 1,
         "comarca": "1.º"
       }
@@ -166,7 +166,7 @@
         "satisfaccion": 76,
         "vecinos": 8136,
         "obras": 10,
-        "reputacion": 167,
+        "reputacion": 170,
         "mandatos": 1,
         "comarca": "1.º"
       }
@@ -199,10 +199,10 @@
       "lat": 42.7405467,
       "lon": -3.7151121,
       "cifras": {
-        "satisfaccion": 90,
+        "satisfaccion": 92,
         "vecinos": 449,
         "obras": 6,
-        "reputacion": 93,
+        "reputacion": 95,
         "mandatos": 1,
         "comarca": "1.º"
       }
@@ -414,10 +414,10 @@
       "propio": false,
       "color": "#fe0006",
       "color_claro": "#fe0006",
-      "fecha": "27-12-2026",
+      "fecha": "28-12-2026",
       "afiliados": 159,
-      "alcaldias": 96,
-      "oposicion": 53
+      "alcaldias": 97,
+      "oposicion": 51
     },
     {
       "puesto": 4,
@@ -428,10 +428,10 @@
       "propio": false,
       "color": "#93763d",
       "color_claro": "#e5bf71",
-      "fecha": "27-12-2026",
-      "afiliados": 110,
-      "alcaldias": 53,
-      "oposicion": 52
+      "fecha": "28-12-2026",
+      "afiliados": 112,
+      "alcaldias": 52,
+      "oposicion": 55
     },
     {
       "puesto": 5,
@@ -442,7 +442,7 @@
       "propio": false,
       "color": "#336592",
       "color_claro": "#64a7e4",
-      "fecha": "27-12-2026",
+      "fecha": "28-12-2026",
       "afiliados": 16,
       "alcaldias": 10,
       "oposicion": 5
@@ -456,13 +456,27 @@
       "propio": true,
       "color": "#51813b",
       "color_claro": "#8cce6f",
-      "fecha": "27-12-2026",
+      "fecha": "28-12-2026",
       "afiliados": 13,
       "alcaldias": 10,
       "oposicion": 3
     },
     {
       "puesto": 7,
+      "siglas": "FDLN",
+      "nombre": "FDLN — Futuro del Norte",
+      "puntos": 92,
+      "url": "https://civoria.es/partido/p_6db98672-3798-4a2f-932a-666407b0e4d1",
+      "propio": false,
+      "color": "#93763d",
+      "color_claro": "#e5bf71",
+      "fecha": "28-12-2026",
+      "afiliados": 15,
+      "alcaldias": 11,
+      "oposicion": 4
+    },
+    {
+      "puesto": 8,
       "siglas": "FNVA",
       "nombre": "FNVA — Fuerza Nueva",
       "puntos": 90,
@@ -470,24 +484,10 @@
       "propio": false,
       "color": "#42499f",
       "color_claro": "#7881f5",
-      "fecha": "27-12-2026",
-      "afiliados": 66,
+      "fecha": "28-12-2026",
+      "afiliados": 67,
       "alcaldias": 25,
       "oposicion": 39
-    },
-    {
-      "puesto": 8,
-      "siglas": "FDLN",
-      "nombre": "FDLN — Futuro del Norte",
-      "puntos": 83,
-      "url": "https://civoria.es/partido/p_6db98672-3798-4a2f-932a-666407b0e4d1",
-      "propio": false,
-      "color": "#93763d",
-      "color_claro": "#e5bf71",
-      "fecha": "27-12-2026",
-      "afiliados": 15,
-      "alcaldias": 10,
-      "oposicion": 5
     },
     {
       "puesto": 9,
@@ -498,7 +498,7 @@
       "propio": false,
       "color": "#7c249e",
       "color_claro": "#c650f4",
-      "fecha": "27-12-2026",
+      "fecha": "28-12-2026",
       "afiliados": 10,
       "alcaldias": 8,
       "oposicion": 2
@@ -3974,6 +3974,13 @@
     },
     {
       "fecha": "2026-12-27",
+      "ranking": 85,
+      "afiliados": 13,
+      "alcaldias": 10,
+      "oposicion": 3
+    },
+    {
+      "fecha": "2026-12-28",
       "ranking": 85,
       "afiliados": 13,
       "alcaldias": 10,
