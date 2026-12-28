@@ -1,7 +1,7 @@
 {
   "actualizado": "2026-12-28",
   "fuente": "https://civoria.es/partido/p_UYa1BA7Cit88",
-  "ranking": 85,
+  "ranking": 32,
   "alcaldias": 10,
   "oposicion": 3,
   "parlamentos": 0,
@@ -73,10 +73,10 @@
       "lat": 40.7515462,
       "lon": -4.5818637,
       "cifras": {
-        "satisfaccion": 82,
-        "vecinos": 107,
-        "obras": 6,
-        "reputacion": 83,
+        "satisfaccion": 83,
+        "vecinos": 110,
+        "obras": 7,
+        "reputacion": 85,
         "mandatos": 1,
         "comarca": "1.º"
       }
@@ -145,10 +145,10 @@
       "lat": 41.0632758,
       "lon": -4.7198921,
       "cifras": {
-        "satisfaccion": 59,
+        "satisfaccion": 57,
         "vecinos": 11261,
         "obras": 5,
-        "reputacion": 162,
+        "reputacion": 163,
         "mandatos": 1,
         "comarca": "1.º"
       }
@@ -163,10 +163,10 @@
       "lat": 40.1557248,
       "lon": -5.2409617,
       "cifras": {
-        "satisfaccion": 76,
-        "vecinos": 8136,
+        "satisfaccion": 79,
+        "vecinos": 8179,
         "obras": 10,
-        "reputacion": 170,
+        "reputacion": 174,
         "mandatos": 1,
         "comarca": "1.º"
       }
@@ -181,10 +181,10 @@
       "lat": 40.3799296,
       "lon": -4.8211749,
       "cifras": {
-        "satisfaccion": 42,
-        "vecinos": 286,
+        "satisfaccion": 46,
+        "vecinos": 285,
         "obras": 2,
-        "reputacion": 69,
+        "reputacion": 71,
         "mandatos": 1,
         "comarca": "1.º"
       }
@@ -199,10 +199,10 @@
       "lat": 42.7405467,
       "lon": -3.7151121,
       "cifras": {
-        "satisfaccion": 92,
-        "vecinos": 449,
+        "satisfaccion": 94,
+        "vecinos": 453,
         "obras": 6,
-        "reputacion": 95,
+        "reputacion": 97,
         "mandatos": 1,
         "comarca": "1.º"
       }
@@ -407,31 +407,31 @@
   "ranking_vecinos": [
     {
       "puesto": 3,
-      "siglas": "FA",
-      "nombre": "FA — FRENTE ANTIFA",
-      "puntos": 129,
-      "url": "https://civoria.es/partido/p_a32d1fc5-ead1-4671-ad68-4e64793c1048",
-      "propio": false,
-      "color": "#fe0006",
-      "color_claro": "#fe0006",
-      "fecha": "28-12-2026",
-      "afiliados": 159,
-      "alcaldias": 97,
-      "oposicion": 51
-    },
-    {
-      "puesto": 4,
       "siglas": "PCD",
       "nombre": "PCD — Partido de Centro Democratico",
-      "puntos": 127,
+      "puntos": 128,
       "url": "https://civoria.es/partido/p_ab8035d6-4bb7-4d14-b67a-f6d62928edde",
       "propio": false,
       "color": "#93763d",
       "color_claro": "#e5bf71",
       "fecha": "28-12-2026",
-      "afiliados": 112,
-      "alcaldias": 52,
-      "oposicion": 55
+      "afiliados": 115,
+      "alcaldias": 53,
+      "oposicion": 57
+    },
+    {
+      "puesto": 4,
+      "siglas": "FA",
+      "nombre": "FA — FRENTE ANTIFA",
+      "puntos": 120,
+      "url": "https://civoria.es/partido/p_a32d1fc5-ead1-4671-ad68-4e64793c1048",
+      "propio": false,
+      "color": "#fe0006",
+      "color_claro": "#fe0006",
+      "fecha": "28-12-2026",
+      "afiliados": 160,
+      "alcaldias": 96,
+      "oposicion": 53
     },
     {
       "puesto": 5,
@@ -3981,7 +3981,7 @@
     },
     {
       "fecha": "2026-12-28",
-      "ranking": 85,
+      "ranking": 32,
       "afiliados": 13,
       "alcaldias": 10,
       "oposicion": 3
