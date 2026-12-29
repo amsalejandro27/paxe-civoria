@@ -9,10 +9,10 @@
     "lat": 40.9305,
     "lon": -4.96447,
     "cifras": {
-      "satisfaccion": 88,
-      "vecinos": 1028,
-      "obras": 10,
-      "reputacion": 174,
+      "satisfaccion": 87,
+      "vecinos": 1033,
+      "obras": 11,
+      "reputacion": 175,
       "mandatos": 2,
       "comarca": "1.º"
     }
@@ -65,10 +65,10 @@
     "lat": 40.7515462,
     "lon": -4.5818637,
     "cifras": {
-      "satisfaccion": 83,
-      "vecinos": 110,
-      "obras": 7,
-      "reputacion": 85,
+      "satisfaccion": 85,
+      "vecinos": 114,
+      "obras": 8,
+      "reputacion": 86,
       "mandatos": 1,
       "comarca": "1.º"
     }
@@ -103,7 +103,7 @@
     "cifras": {
       "satisfaccion": 100,
       "vecinos": 654,
-      "obras": 7,
+      "obras": 8,
       "reputacion": 108,
       "mandatos": 1,
       "comarca": "1.º"
@@ -137,10 +137,10 @@
     "lat": 41.0632758,
     "lon": -4.7198921,
     "cifras": {
-      "satisfaccion": 60,
+      "satisfaccion": 64,
       "vecinos": 11338,
       "obras": 6,
-      "reputacion": 169,
+      "reputacion": 175,
       "mandatos": 1,
       "comarca": "1.º"
     }
@@ -155,10 +155,10 @@
     "lat": 40.3799296,
     "lon": -4.8211749,
     "cifras": {
-      "satisfaccion": 46,
-      "vecinos": 285,
-      "obras": 2,
-      "reputacion": 71,
+      "satisfaccion": 64,
+      "vecinos": 286,
+      "obras": 3,
+      "reputacion": 79,
       "mandatos": 1,
       "comarca": "1.º"
     }
@@ -173,11 +173,29 @@
     "lat": 42.7405467,
     "lon": -3.7151121,
     "cifras": {
-      "satisfaccion": 92,
-      "vecinos": 455,
+      "satisfaccion": 91,
+      "vecinos": 457,
       "obras": 7,
       "reputacion": 99,
       "mandatos": 1,
+      "comarca": "1.º"
+    }
+  },
+  {
+    "nombre": "Sr. Alcalde",
+    "cargo": "Afiliado/a",
+    "pueblo": "Sanchidrián",
+    "estado": "alcaldia",
+    "etiqueta": "Alcalde de Sanchidrián",
+    "lat": 40.8932876,
+    "lon": -4.5831845,
+    "provincia": "Ávila",
+    "cifras": {
+      "satisfaccion": 81,
+      "vecinos": 1203,
+      "obras": 13,
+      "reputacion": 234,
+      "mandatos": 3,
       "comarca": "1.º"
     }
   },
@@ -194,11 +212,11 @@
   {
     "nombre": "Mesi",
     "cargo": "Afiliado/a",
-    "pueblo": "Adanero",
+    "pueblo": "El Barco de Ávila",
     "estado": "oposicion",
     "etiqueta": "En la oposición",
-    "lat": 40.9438737,
-    "lon": -4.6038249,
+    "lat": 40.3577409,
+    "lon": -5.5231241,
     "provincia": "Ávila"
   },
   {
@@ -207,8 +225,8 @@
     "pueblo": "Candeleda",
     "estado": "oposicion",
     "etiqueta": "En la oposición",
+    "provincia": "Ávila",
     "lat": 40.1557248,
-    "lon": -5.2409617,
-    "provincia": "Ávila"
+    "lon": -5.2409617
   }
 ]
