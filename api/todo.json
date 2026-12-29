@@ -17,10 +17,10 @@
       "lat": 40.9305,
       "lon": -4.96447,
       "cifras": {
-        "satisfaccion": 87,
-        "vecinos": 1033,
+        "satisfaccion": 83,
+        "vecinos": 1038,
         "obras": 11,
-        "reputacion": 175,
+        "reputacion": 176,
         "mandatos": 2,
         "comarca": "1.º"
       }
@@ -73,10 +73,10 @@
       "lat": 40.7515462,
       "lon": -4.5818637,
       "cifras": {
-        "satisfaccion": 85,
-        "vecinos": 114,
+        "satisfaccion": 87,
+        "vecinos": 116,
         "obras": 8,
-        "reputacion": 86,
+        "reputacion": 89,
         "mandatos": 1,
         "comarca": "1.º"
       }
@@ -145,10 +145,10 @@
       "lat": 41.0632758,
       "lon": -4.7198921,
       "cifras": {
-        "satisfaccion": 64,
-        "vecinos": 11338,
+        "satisfaccion": 66,
+        "vecinos": 11410,
         "obras": 6,
-        "reputacion": 175,
+        "reputacion": 179,
         "mandatos": 1,
         "comarca": "1.º"
       }
@@ -181,10 +181,10 @@
       "lat": 42.7405467,
       "lon": -3.7151121,
       "cifras": {
-        "satisfaccion": 91,
-        "vecinos": 457,
-        "obras": 7,
-        "reputacion": 99,
+        "satisfaccion": 94,
+        "vecinos": 462,
+        "obras": 8,
+        "reputacion": 100,
         "mandatos": 1,
         "comarca": "1.º"
       }
@@ -195,14 +195,14 @@
       "pueblo": "Sanchidrián",
       "estado": "alcaldia",
       "etiqueta": "Alcalde de Sanchidrián",
+      "provincia": "Ávila",
       "lat": 40.8932876,
       "lon": -4.5831845,
-      "provincia": "Ávila",
       "cifras": {
-        "satisfaccion": 81,
-        "vecinos": 1203,
+        "satisfaccion": 82,
+        "vecinos": 1209,
         "obras": 13,
-        "reputacion": 234,
+        "reputacion": 237,
         "mandatos": 3,
         "comarca": "1.º"
       }
@@ -223,9 +223,9 @@
       "pueblo": "El Barco de Ávila",
       "estado": "oposicion",
       "etiqueta": "En la oposición",
+      "provincia": "Ávila",
       "lat": 40.3577409,
-      "lon": -5.5231241,
-      "provincia": "Ávila"
+      "lon": -5.5231241
     },
     {
       "nombre": "John",
@@ -435,9 +435,9 @@
       "color": "#5bc035",
       "color_claro": "#5bc035",
       "fecha": "29-12-2026",
-      "afiliados": 321,
-      "alcaldias": 157,
-      "oposicion": 151
+      "afiliados": 319,
+      "alcaldias": 154,
+      "oposicion": 149
     },
     {
       "puesto": 2,
@@ -449,8 +449,8 @@
       "color": "#51813b",
       "color_claro": "#8cce6f",
       "fecha": "29-12-2026",
-      "afiliados": 56,
-      "alcaldias": 36,
+      "afiliados": 55,
+      "alcaldias": 35,
       "oposicion": 19
     },
     {
@@ -505,9 +505,9 @@
       "color": "#e2b65e",
       "color_claro": "#e2b65e",
       "fecha": "29-12-2026",
-      "afiliados": 118,
-      "alcaldias": 50,
-      "oposicion": 62
+      "afiliados": 120,
+      "alcaldias": 51,
+      "oposicion": 63
     },
     {
       "puesto": 7,
