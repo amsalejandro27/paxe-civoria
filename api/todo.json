@@ -2,7 +2,7 @@
   "actualizado": "2026-12-29",
   "fuente": "https://civoria.es/partido/p_UYa1BA7Cit88",
   "ranking": 32,
-  "alcaldias": 10,
+  "alcaldias": 11,
   "oposicion": 5,
   "parlamentos": 0,
   "congreso": 0,
@@ -17,8 +17,8 @@
       "lat": 40.9305,
       "lon": -4.96447,
       "cifras": {
-        "satisfaccion": 83,
-        "vecinos": 1038,
+        "satisfaccion": 84,
+        "vecinos": 1043,
         "obras": 11,
         "reputacion": 176,
         "mandatos": 2,
@@ -35,10 +35,10 @@
       "lat": 40.55544,
       "lon": -4.82304,
       "cifras": {
-        "satisfaccion": 75,
-        "vecinos": 160,
-        "obras": 8,
-        "reputacion": 142,
+        "satisfaccion": 79,
+        "vecinos": 163,
+        "obras": 9,
+        "reputacion": 144,
         "mandatos": 2,
         "comarca": "1.º"
       }
@@ -56,12 +56,12 @@
     {
       "nombre": "DVargasss",
       "cargo": "Portavoz",
-      "pueblo": "Ávila",
+      "pueblo": "Burgohondo",
       "estado": "oposicion",
       "etiqueta": "En la oposición",
-      "provincia": "Ávila",
-      "lat": 40.657195,
-      "lon": -4.6626677
+      "lat": 40.414358,
+      "lon": -4.785769,
+      "provincia": "Ávila"
     },
     {
       "nombre": "Isabel I",
@@ -73,10 +73,10 @@
       "lat": 40.7515462,
       "lon": -4.5818637,
       "cifras": {
-        "satisfaccion": 87,
-        "vecinos": 116,
+        "satisfaccion": 85,
+        "vecinos": 117,
         "obras": 8,
-        "reputacion": 89,
+        "reputacion": 90,
         "mandatos": 1,
         "comarca": "1.º"
       }
@@ -91,10 +91,10 @@
       "lat": 40.3684174,
       "lon": -5.0549407,
       "cifras": {
-        "satisfaccion": 91,
-        "vecinos": 260,
+        "satisfaccion": 88,
+        "vecinos": 263,
         "obras": 7,
-        "reputacion": 91,
+        "reputacion": 93,
         "mandatos": 1,
         "comarca": "1.º"
       }
@@ -110,9 +110,9 @@
       "lon": -4.5541531,
       "cifras": {
         "satisfaccion": 100,
-        "vecinos": 654,
-        "obras": 8,
-        "reputacion": 108,
+        "vecinos": 675,
+        "obras": 9,
+        "reputacion": 110,
         "mandatos": 1,
         "comarca": "1.º"
       }
@@ -127,10 +127,10 @@
       "lat": 40.5916186,
       "lon": -4.7817538,
       "cifras": {
-        "satisfaccion": 94,
-        "vecinos": 172,
+        "satisfaccion": 89,
+        "vecinos": 175,
         "obras": 4,
-        "reputacion": 88,
+        "reputacion": 92,
         "mandatos": 1,
         "comarca": "1.º"
       }
@@ -145,10 +145,10 @@
       "lat": 41.0632758,
       "lon": -4.7198921,
       "cifras": {
-        "satisfaccion": 66,
-        "vecinos": 11410,
+        "satisfaccion": 68,
+        "vecinos": 11446,
         "obras": 6,
-        "reputacion": 179,
+        "reputacion": 185,
         "mandatos": 1,
         "comarca": "1.º"
       }
@@ -181,10 +181,10 @@
       "lat": 42.7405467,
       "lon": -3.7151121,
       "cifras": {
-        "satisfaccion": 94,
-        "vecinos": 462,
+        "satisfaccion": 98,
+        "vecinos": 464,
         "obras": 8,
-        "reputacion": 100,
+        "reputacion": 104,
         "mandatos": 1,
         "comarca": "1.º"
       }
@@ -200,9 +200,27 @@
       "lon": -4.5831845,
       "cifras": {
         "satisfaccion": 82,
-        "vecinos": 1209,
+        "vecinos": 1212,
         "obras": 13,
-        "reputacion": 237,
+        "reputacion": 238,
+        "mandatos": 3,
+        "comarca": "1.º"
+      }
+    },
+    {
+      "nombre": "Jaime Gumiel",
+      "cargo": "Afiliado/a",
+      "pueblo": "El Barco de Ávila",
+      "estado": "alcaldia",
+      "etiqueta": "Alcalde de El Barco de Ávila",
+      "lat": 40.3577409,
+      "lon": -5.5231241,
+      "provincia": "Ávila",
+      "cifras": {
+        "satisfaccion": 76,
+        "vecinos": 3880,
+        "obras": 12,
+        "reputacion": 220,
         "mandatos": 3,
         "comarca": "1.º"
       }
@@ -220,12 +238,12 @@
     {
       "nombre": "Mesi",
       "cargo": "Afiliado/a",
-      "pueblo": "El Barco de Ávila",
+      "pueblo": "Cebreros",
       "estado": "oposicion",
       "etiqueta": "En la oposición",
-      "provincia": "Ávila",
-      "lat": 40.3577409,
-      "lon": -5.5231241
+      "lat": 40.4551504,
+      "lon": -4.4651595,
+      "provincia": "Ávila"
     },
     {
       "nombre": "John",
@@ -429,14 +447,14 @@
       "puesto": 1,
       "siglas": "NOX",
       "nombre": "NOX — NOX",
-      "puntos": 346,
+      "puntos": 359,
       "url": "https://civoria.es/partido/p_c622802a-23cb-4252-b294-41087afd238c",
       "propio": false,
       "color": "#5bc035",
       "color_claro": "#5bc035",
       "fecha": "29-12-2026",
-      "afiliados": 319,
-      "alcaldias": 154,
+      "afiliados": 321,
+      "alcaldias": 156,
       "oposicion": 149
     },
     {
@@ -449,36 +467,36 @@
       "color": "#51813b",
       "color_claro": "#8cce6f",
       "fecha": "29-12-2026",
-      "afiliados": 55,
+      "afiliados": 57,
       "alcaldias": 35,
-      "oposicion": 19
+      "oposicion": 20
     },
     {
       "puesto": 3,
       "siglas": "FA",
       "nombre": "FA — FRENTE ANTIFA",
-      "puntos": 142,
+      "puntos": 151,
       "url": "https://civoria.es/partido/p_a32d1fc5-ead1-4671-ad68-4e64793c1048",
       "propio": false,
       "color": "#fe0006",
       "color_claro": "#fe0006",
       "fecha": "29-12-2026",
-      "afiliados": 172,
-      "alcaldias": 103,
-      "oposicion": 58
+      "afiliados": 170,
+      "alcaldias": 96,
+      "oposicion": 62
     },
     {
       "puesto": 4,
       "siglas": "PAXE",
       "nombre": "PAXE — Partido Abulense por España",
-      "puntos": 104,
+      "puntos": 114,
       "url": "https://civoria.es/partido/p_UYa1BA7Cit88",
       "propio": true,
       "color": "#51813b",
       "color_claro": "#8cce6f",
       "fecha": "29-12-2026",
-      "afiliados": 15,
-      "alcaldias": 10,
+      "afiliados": 16,
+      "alcaldias": 11,
       "oposicion": 5
     },
     {
@@ -505,9 +523,9 @@
       "color": "#e2b65e",
       "color_claro": "#e2b65e",
       "fecha": "29-12-2026",
-      "afiliados": 120,
-      "alcaldias": 51,
-      "oposicion": 63
+      "afiliados": 126,
+      "alcaldias": 55,
+      "oposicion": 64
     },
     {
       "puesto": 7,
@@ -4009,8 +4027,8 @@
     {
       "fecha": "2026-12-29",
       "ranking": 32,
-      "afiliados": 15,
-      "alcaldias": 10,
+      "afiliados": 16,
+      "alcaldias": 11,
       "oposicion": 5
     }
   ]

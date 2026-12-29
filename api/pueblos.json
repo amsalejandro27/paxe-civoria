@@ -9,8 +9,8 @@
     "lat": 40.9305,
     "lon": -4.96447,
     "cifras": {
-      "satisfaccion": 83,
-      "vecinos": 1038,
+      "satisfaccion": 84,
+      "vecinos": 1043,
       "obras": 11,
       "reputacion": 176,
       "mandatos": 2,
@@ -27,10 +27,10 @@
     "lat": 40.55544,
     "lon": -4.82304,
     "cifras": {
-      "satisfaccion": 75,
-      "vecinos": 160,
-      "obras": 8,
-      "reputacion": 142,
+      "satisfaccion": 79,
+      "vecinos": 163,
+      "obras": 9,
+      "reputacion": 144,
       "mandatos": 2,
       "comarca": "1.º"
     }
@@ -48,12 +48,12 @@
   {
     "nombre": "DVargasss",
     "cargo": "Portavoz",
-    "pueblo": "Ávila",
+    "pueblo": "Burgohondo",
     "estado": "oposicion",
     "etiqueta": "En la oposición",
-    "provincia": "Ávila",
-    "lat": 40.657195,
-    "lon": -4.6626677
+    "lat": 40.414358,
+    "lon": -4.785769,
+    "provincia": "Ávila"
   },
   {
     "nombre": "Isabel I",
@@ -65,10 +65,10 @@
     "lat": 40.7515462,
     "lon": -4.5818637,
     "cifras": {
-      "satisfaccion": 87,
-      "vecinos": 116,
+      "satisfaccion": 85,
+      "vecinos": 117,
       "obras": 8,
-      "reputacion": 89,
+      "reputacion": 90,
       "mandatos": 1,
       "comarca": "1.º"
     }
@@ -83,10 +83,10 @@
     "lat": 40.3684174,
     "lon": -5.0549407,
     "cifras": {
-      "satisfaccion": 91,
-      "vecinos": 260,
+      "satisfaccion": 88,
+      "vecinos": 263,
       "obras": 7,
-      "reputacion": 91,
+      "reputacion": 93,
       "mandatos": 1,
       "comarca": "1.º"
     }
@@ -102,9 +102,9 @@
     "lon": -4.5541531,
     "cifras": {
       "satisfaccion": 100,
-      "vecinos": 654,
-      "obras": 8,
-      "reputacion": 108,
+      "vecinos": 675,
+      "obras": 9,
+      "reputacion": 110,
       "mandatos": 1,
       "comarca": "1.º"
     }
@@ -119,10 +119,10 @@
     "lat": 40.5916186,
     "lon": -4.7817538,
     "cifras": {
-      "satisfaccion": 94,
-      "vecinos": 172,
+      "satisfaccion": 89,
+      "vecinos": 175,
       "obras": 4,
-      "reputacion": 88,
+      "reputacion": 92,
       "mandatos": 1,
       "comarca": "1.º"
     }
@@ -137,10 +137,10 @@
     "lat": 41.0632758,
     "lon": -4.7198921,
     "cifras": {
-      "satisfaccion": 66,
-      "vecinos": 11410,
+      "satisfaccion": 68,
+      "vecinos": 11446,
       "obras": 6,
-      "reputacion": 179,
+      "reputacion": 185,
       "mandatos": 1,
       "comarca": "1.º"
     }
@@ -173,10 +173,10 @@
     "lat": 42.7405467,
     "lon": -3.7151121,
     "cifras": {
-      "satisfaccion": 94,
-      "vecinos": 462,
+      "satisfaccion": 98,
+      "vecinos": 464,
       "obras": 8,
-      "reputacion": 100,
+      "reputacion": 104,
       "mandatos": 1,
       "comarca": "1.º"
     }
@@ -192,9 +192,27 @@
     "lon": -4.5831845,
     "cifras": {
       "satisfaccion": 82,
-      "vecinos": 1209,
+      "vecinos": 1212,
       "obras": 13,
-      "reputacion": 237,
+      "reputacion": 238,
+      "mandatos": 3,
+      "comarca": "1.º"
+    }
+  },
+  {
+    "nombre": "Jaime Gumiel",
+    "cargo": "Afiliado/a",
+    "pueblo": "El Barco de Ávila",
+    "estado": "alcaldia",
+    "etiqueta": "Alcalde de El Barco de Ávila",
+    "lat": 40.3577409,
+    "lon": -5.5231241,
+    "provincia": "Ávila",
+    "cifras": {
+      "satisfaccion": 76,
+      "vecinos": 3880,
+      "obras": 12,
+      "reputacion": 220,
       "mandatos": 3,
       "comarca": "1.º"
     }
@@ -212,12 +230,12 @@
   {
     "nombre": "Mesi",
     "cargo": "Afiliado/a",
-    "pueblo": "El Barco de Ávila",
+    "pueblo": "Cebreros",
     "estado": "oposicion",
     "etiqueta": "En la oposición",
-    "provincia": "Ávila",
-    "lat": 40.3577409,
-    "lon": -5.5231241
+    "lat": 40.4551504,
+    "lon": -4.4651595,
+    "provincia": "Ávila"
   },
   {
     "nombre": "John",
