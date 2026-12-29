@@ -9,10 +9,10 @@
     "lat": 40.9305,
     "lon": -4.96447,
     "cifras": {
-      "satisfaccion": 84,
-      "vecinos": 1043,
+      "satisfaccion": 86,
+      "vecinos": 1048,
       "obras": 11,
-      "reputacion": 176,
+      "reputacion": 177,
       "mandatos": 2,
       "comarca": "1.º"
     }
@@ -27,8 +27,8 @@
     "lat": 40.55544,
     "lon": -4.82304,
     "cifras": {
-      "satisfaccion": 79,
-      "vecinos": 163,
+      "satisfaccion": 77,
+      "vecinos": 164,
       "obras": 9,
       "reputacion": 144,
       "mandatos": 2,
@@ -51,9 +51,9 @@
     "pueblo": "Burgohondo",
     "estado": "oposicion",
     "etiqueta": "En la oposición",
+    "provincia": "Ávila",
     "lat": 40.414358,
-    "lon": -4.785769,
-    "provincia": "Ávila"
+    "lon": -4.785769
   },
   {
     "nombre": "Isabel I",
@@ -65,10 +65,10 @@
     "lat": 40.7515462,
     "lon": -4.5818637,
     "cifras": {
-      "satisfaccion": 85,
-      "vecinos": 117,
+      "satisfaccion": 82,
+      "vecinos": 118,
       "obras": 8,
-      "reputacion": 90,
+      "reputacion": 91,
       "mandatos": 1,
       "comarca": "1.º"
     }
@@ -83,10 +83,10 @@
     "lat": 40.3684174,
     "lon": -5.0549407,
     "cifras": {
-      "satisfaccion": 88,
-      "vecinos": 263,
+      "satisfaccion": 87,
+      "vecinos": 264,
       "obras": 7,
-      "reputacion": 93,
+      "reputacion": 94,
       "mandatos": 1,
       "comarca": "1.º"
     }
@@ -102,9 +102,9 @@
     "lon": -4.5541531,
     "cifras": {
       "satisfaccion": 100,
-      "vecinos": 675,
+      "vecinos": 678,
       "obras": 9,
-      "reputacion": 110,
+      "reputacion": 111,
       "mandatos": 1,
       "comarca": "1.º"
     }
@@ -119,8 +119,8 @@
     "lat": 40.5916186,
     "lon": -4.7817538,
     "cifras": {
-      "satisfaccion": 89,
-      "vecinos": 175,
+      "satisfaccion": 87,
+      "vecinos": 176,
       "obras": 4,
       "reputacion": 92,
       "mandatos": 1,
@@ -137,10 +137,10 @@
     "lat": 41.0632758,
     "lon": -4.7198921,
     "cifras": {
-      "satisfaccion": 68,
-      "vecinos": 11446,
-      "obras": 6,
-      "reputacion": 185,
+      "satisfaccion": 67,
+      "vecinos": 11482,
+      "obras": 7,
+      "reputacion": 186,
       "mandatos": 1,
       "comarca": "1.º"
     }
@@ -155,10 +155,10 @@
     "lat": 40.3799296,
     "lon": -4.8211749,
     "cifras": {
-      "satisfaccion": 64,
-      "vecinos": 286,
-      "obras": 3,
-      "reputacion": 79,
+      "satisfaccion": 79,
+      "vecinos": 289,
+      "obras": 5,
+      "reputacion": 95,
       "mandatos": 1,
       "comarca": "1.º"
     }
@@ -173,10 +173,10 @@
     "lat": 42.7405467,
     "lon": -3.7151121,
     "cifras": {
-      "satisfaccion": 98,
-      "vecinos": 464,
-      "obras": 8,
-      "reputacion": 104,
+      "satisfaccion": 99,
+      "vecinos": 466,
+      "obras": 9,
+      "reputacion": 106,
       "mandatos": 1,
       "comarca": "1.º"
     }
@@ -191,8 +191,8 @@
     "lat": 40.8932876,
     "lon": -4.5831845,
     "cifras": {
-      "satisfaccion": 82,
-      "vecinos": 1212,
+      "satisfaccion": 80,
+      "vecinos": 1215,
       "obras": 13,
       "reputacion": 238,
       "mandatos": 3,
@@ -205,14 +205,14 @@
     "pueblo": "El Barco de Ávila",
     "estado": "alcaldia",
     "etiqueta": "Alcalde de El Barco de Ávila",
+    "provincia": "Ávila",
     "lat": 40.3577409,
     "lon": -5.5231241,
-    "provincia": "Ávila",
     "cifras": {
-      "satisfaccion": 76,
-      "vecinos": 3880,
+      "satisfaccion": 80,
+      "vecinos": 3891,
       "obras": 12,
-      "reputacion": 220,
+      "reputacion": 226,
       "mandatos": 3,
       "comarca": "1.º"
     }
@@ -233,9 +233,9 @@
     "pueblo": "Cebreros",
     "estado": "oposicion",
     "etiqueta": "En la oposición",
+    "provincia": "Ávila",
     "lat": 40.4551504,
-    "lon": -4.4651595,
-    "provincia": "Ávila"
+    "lon": -4.4651595
   },
   {
     "nombre": "John",
