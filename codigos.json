@@ -20,7 +20,7 @@
   },
   {
    "nombre": "DVargasss",
-   "pueblo": "Ávila",
+   "pueblo": "Burgohondo",
    "hash": "3fbbce12e25ece16ef04c0d28313b548ee6cfd5d55e45a6f5c6eedda957f9c84",
    "restantes": 50
   },
@@ -68,7 +68,7 @@
   },
   {
    "nombre": "Mesi",
-   "pueblo": "El Barco de Ávila",
+   "pueblo": "Cebreros",
    "hash": "fb0859d89d00d4f5f97ddd07671c4ac5e3f989d1491ce24e36fcf02db2d894a8",
    "restantes": 50
   },
@@ -88,6 +88,12 @@
    "nombre": "Sr. Alcalde",
    "pueblo": "Sanchidrián",
    "hash": "81634bac38663356e3276d60c68c983b41eef108a3aad946db45f328f988042b",
+   "restantes": 50
+  },
+  {
+   "nombre": "Jaime Gumiel",
+   "pueblo": "El Barco de Ávila",
+   "hash": "f34b534d3f8fd8a682281e3ec18b3cb2aa84f4fcf6dcf0a0672635a7ff5ca409",
    "restantes": 50
   }
  ]
