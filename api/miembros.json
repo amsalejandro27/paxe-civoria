@@ -10,9 +10,9 @@
     "lon": -4.96447,
     "cifras": {
       "satisfaccion": 87,
-      "vecinos": 1058,
-      "obras": 11,
-      "reputacion": 178,
+      "vecinos": 1063,
+      "obras": 12,
+      "reputacion": 179,
       "mandatos": 2,
       "comarca": "1.º"
     }
@@ -27,10 +27,10 @@
     "lat": 40.55544,
     "lon": -4.82304,
     "cifras": {
-      "satisfaccion": 77,
-      "vecinos": 164,
+      "satisfaccion": 66,
+      "vecinos": 167,
       "obras": 9,
-      "reputacion": 144,
+      "reputacion": 146,
       "mandatos": 2,
       "comarca": "1.º"
     }
@@ -48,12 +48,12 @@
   {
     "nombre": "DVargasss",
     "cargo": "Portavoz",
-    "pueblo": "Burgohondo",
+    "pueblo": "Navaluenga",
     "estado": "oposicion",
     "etiqueta": "En la oposición",
-    "provincia": "Ávila",
-    "lat": 40.414358,
-    "lon": -4.785769
+    "lat": 40.4101393,
+    "lon": -4.7079974,
+    "provincia": "Ávila"
   },
   {
     "nombre": "Isabel I",
@@ -65,10 +65,10 @@
     "lat": 40.7515462,
     "lon": -4.5818637,
     "cifras": {
-      "satisfaccion": 82,
-      "vecinos": 118,
+      "satisfaccion": 81,
+      "vecinos": 121,
       "obras": 8,
-      "reputacion": 91,
+      "reputacion": 93,
       "mandatos": 1,
       "comarca": "1.º"
     }
@@ -83,10 +83,10 @@
     "lat": 40.3684174,
     "lon": -5.0549407,
     "cifras": {
-      "satisfaccion": 87,
-      "vecinos": 264,
+      "satisfaccion": 88,
+      "vecinos": 267,
       "obras": 7,
-      "reputacion": 94,
+      "reputacion": 96,
       "mandatos": 1,
       "comarca": "1.º"
     }
@@ -102,9 +102,9 @@
     "lon": -4.5541531,
     "cifras": {
       "satisfaccion": 100,
-      "vecinos": 681,
+      "vecinos": 684,
       "obras": 9,
-      "reputacion": 112,
+      "reputacion": 115,
       "mandatos": 1,
       "comarca": "1.º"
     }
@@ -137,10 +137,10 @@
     "lat": 41.0632758,
     "lon": -4.7198921,
     "cifras": {
-      "satisfaccion": 69,
-      "vecinos": 11518,
+      "satisfaccion": 71,
+      "vecinos": 11554,
       "obras": 7,
-      "reputacion": 187,
+      "reputacion": 192,
       "mandatos": 1,
       "comarca": "1.º"
     }
@@ -155,10 +155,10 @@
     "lat": 40.3799296,
     "lon": -4.8211749,
     "cifras": {
-      "satisfaccion": 79,
-      "vecinos": 289,
+      "satisfaccion": 77,
+      "vecinos": 292,
       "obras": 5,
-      "reputacion": 95,
+      "reputacion": 97,
       "mandatos": 1,
       "comarca": "1.º"
     }
@@ -173,10 +173,10 @@
     "lat": 42.7405467,
     "lon": -3.7151121,
     "cifras": {
-      "satisfaccion": 100,
-      "vecinos": 470,
+      "satisfaccion": 97,
+      "vecinos": 472,
       "obras": 9,
-      "reputacion": 108,
+      "reputacion": 109,
       "mandatos": 1,
       "comarca": "1.º"
     }
@@ -192,9 +192,9 @@
     "lon": -4.5831845,
     "cifras": {
       "satisfaccion": 80,
-      "vecinos": 1215,
+      "vecinos": 1224,
       "obras": 13,
-      "reputacion": 238,
+      "reputacion": 241,
       "mandatos": 3,
       "comarca": "1.º"
     }
