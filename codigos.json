@@ -68,7 +68,7 @@
   },
   {
    "nombre": "Mesi",
-   "pueblo": "Cebreros",
+   "pueblo": "Sotillo de la Adrada",
    "hash": "fb0859d89d00d4f5f97ddd07671c4ac5e3f989d1491ce24e36fcf02db2d894a8",
    "restantes": 50
   },
@@ -94,6 +94,12 @@
    "nombre": "Jaime Gumiel",
    "pueblo": "El Barco de Ávila",
    "hash": "f34b534d3f8fd8a682281e3ec18b3cb2aa84f4fcf6dcf0a0672635a7ff5ca409",
+   "restantes": 50
+  },
+  {
+   "nombre": "Dani",
+   "pueblo": "Cebreros",
+   "hash": "caf8836602e5f4ed671aa7267c5a41414107b67aeb52c60ba05dd907665a5743",
    "restantes": 50
   }
  ]
