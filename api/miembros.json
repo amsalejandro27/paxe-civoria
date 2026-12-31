@@ -9,10 +9,10 @@
     "lat": 40.9305,
     "lon": -4.96447,
     "cifras": {
-      "satisfaccion": 87,
-      "vecinos": 1063,
+      "satisfaccion": 94,
+      "vecinos": 1078,
       "obras": 12,
-      "reputacion": 179,
+      "reputacion": 182,
       "mandatos": 2,
       "comarca": "1.º"
     }
@@ -30,7 +30,7 @@
       "satisfaccion": 66,
       "vecinos": 167,
       "obras": 9,
-      "reputacion": 146,
+      "reputacion": 147,
       "mandatos": 2,
       "comarca": "1.º"
     }
@@ -51,9 +51,9 @@
     "pueblo": "Navaluenga",
     "estado": "oposicion",
     "etiqueta": "En la oposición",
+    "provincia": "Ávila",
     "lat": 40.4101393,
-    "lon": -4.7079974,
-    "provincia": "Ávila"
+    "lon": -4.7079974
   },
   {
     "nombre": "Isabel I",
@@ -65,10 +65,10 @@
     "lat": 40.7515462,
     "lon": -4.5818637,
     "cifras": {
-      "satisfaccion": 81,
-      "vecinos": 121,
+      "satisfaccion": 76,
+      "vecinos": 123,
       "obras": 8,
-      "reputacion": 93,
+      "reputacion": 95,
       "mandatos": 1,
       "comarca": "1.º"
     }
@@ -83,10 +83,10 @@
     "lat": 40.3684174,
     "lon": -5.0549407,
     "cifras": {
-      "satisfaccion": 88,
-      "vecinos": 267,
-      "obras": 7,
-      "reputacion": 96,
+      "satisfaccion": 93,
+      "vecinos": 269,
+      "obras": 8,
+      "reputacion": 99,
       "mandatos": 1,
       "comarca": "1.º"
     }
@@ -102,9 +102,9 @@
     "lon": -4.5541531,
     "cifras": {
       "satisfaccion": 100,
-      "vecinos": 684,
+      "vecinos": 693,
       "obras": 9,
-      "reputacion": 115,
+      "reputacion": 117,
       "mandatos": 1,
       "comarca": "1.º"
     }
@@ -137,10 +137,10 @@
     "lat": 41.0632758,
     "lon": -4.7198921,
     "cifras": {
-      "satisfaccion": 71,
-      "vecinos": 11554,
+      "satisfaccion": 73,
+      "vecinos": 11660,
       "obras": 7,
-      "reputacion": 192,
+      "reputacion": 197,
       "mandatos": 1,
       "comarca": "1.º"
     }
@@ -155,10 +155,10 @@
     "lat": 40.3799296,
     "lon": -4.8211749,
     "cifras": {
-      "satisfaccion": 77,
-      "vecinos": 292,
+      "satisfaccion": 80,
+      "vecinos": 294,
       "obras": 5,
-      "reputacion": 97,
+      "reputacion": 99,
       "mandatos": 1,
       "comarca": "1.º"
     }
@@ -173,10 +173,10 @@
     "lat": 42.7405467,
     "lon": -3.7151121,
     "cifras": {
-      "satisfaccion": 97,
-      "vecinos": 472,
+      "satisfaccion": 98,
+      "vecinos": 476,
       "obras": 9,
-      "reputacion": 109,
+      "reputacion": 111,
       "mandatos": 1,
       "comarca": "1.º"
     }
@@ -191,10 +191,10 @@
     "lat": 40.8932876,
     "lon": -4.5831845,
     "cifras": {
-      "satisfaccion": 80,
-      "vecinos": 1224,
+      "satisfaccion": 81,
+      "vecinos": 1227,
       "obras": 13,
-      "reputacion": 241,
+      "reputacion": 244,
       "mandatos": 3,
       "comarca": "1.º"
     }
@@ -209,10 +209,28 @@
     "lat": 40.3577409,
     "lon": -5.5231241,
     "cifras": {
-      "satisfaccion": 81,
-      "vecinos": 3913,
+      "satisfaccion": 78,
+      "vecinos": 3916,
       "obras": 12,
-      "reputacion": 228,
+      "reputacion": 231,
+      "mandatos": 3,
+      "comarca": "1.º"
+    }
+  },
+  {
+    "nombre": "Dani",
+    "cargo": "Afiliado/a",
+    "pueblo": "Cebreros",
+    "estado": "alcaldia",
+    "etiqueta": "Alcalde de Cebreros",
+    "lat": 40.4551504,
+    "lon": -4.4651595,
+    "provincia": "Ávila",
+    "cifras": {
+      "satisfaccion": 95,
+      "vecinos": 5641,
+      "obras": 14,
+      "reputacion": 304,
       "mandatos": 3,
       "comarca": "1.º"
     }
@@ -230,12 +248,12 @@
   {
     "nombre": "Mesi",
     "cargo": "Afiliado/a",
-    "pueblo": "Cebreros",
+    "pueblo": "Sotillo de la Adrada",
     "estado": "oposicion",
     "etiqueta": "En la oposición",
-    "provincia": "Ávila",
-    "lat": 40.4551504,
-    "lon": -4.4651595
+    "lat": 40.2920324,
+    "lon": -4.5826532,
+    "provincia": "Ávila"
   },
   {
     "nombre": "John",

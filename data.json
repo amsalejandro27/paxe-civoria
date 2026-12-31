@@ -1,8 +1,8 @@
 {
-  "actualizado": "2026-12-30",
+  "actualizado": "2026-12-31",
   "fuente": "https://civoria.es/partido/p_UYa1BA7Cit88",
   "ranking": 32,
-  "alcaldias": 11,
+  "alcaldias": 12,
   "oposicion": 5,
   "parlamentos": 0,
   "congreso": 0,
@@ -17,10 +17,10 @@
       "lat": 40.9305,
       "lon": -4.96447,
       "cifras": {
-        "satisfaccion": 87,
-        "vecinos": 1063,
+        "satisfaccion": 94,
+        "vecinos": 1078,
         "obras": 12,
-        "reputacion": 179,
+        "reputacion": 182,
         "mandatos": 2,
         "comarca": "1.º"
       }
@@ -38,7 +38,7 @@
         "satisfaccion": 66,
         "vecinos": 167,
         "obras": 9,
-        "reputacion": 146,
+        "reputacion": 147,
         "mandatos": 2,
         "comarca": "1.º"
       }
@@ -59,9 +59,9 @@
       "pueblo": "Navaluenga",
       "estado": "oposicion",
       "etiqueta": "En la oposición",
+      "provincia": "Ávila",
       "lat": 40.4101393,
-      "lon": -4.7079974,
-      "provincia": "Ávila"
+      "lon": -4.7079974
     },
     {
       "nombre": "Isabel I",
@@ -73,10 +73,10 @@
       "lat": 40.7515462,
       "lon": -4.5818637,
       "cifras": {
-        "satisfaccion": 81,
-        "vecinos": 121,
+        "satisfaccion": 76,
+        "vecinos": 123,
         "obras": 8,
-        "reputacion": 93,
+        "reputacion": 95,
         "mandatos": 1,
         "comarca": "1.º"
       }
@@ -91,10 +91,10 @@
       "lat": 40.3684174,
       "lon": -5.0549407,
       "cifras": {
-        "satisfaccion": 88,
-        "vecinos": 267,
-        "obras": 7,
-        "reputacion": 96,
+        "satisfaccion": 93,
+        "vecinos": 269,
+        "obras": 8,
+        "reputacion": 99,
         "mandatos": 1,
         "comarca": "1.º"
       }
@@ -110,9 +110,9 @@
       "lon": -4.5541531,
       "cifras": {
         "satisfaccion": 100,
-        "vecinos": 684,
+        "vecinos": 693,
         "obras": 9,
-        "reputacion": 115,
+        "reputacion": 117,
         "mandatos": 1,
         "comarca": "1.º"
       }
@@ -145,10 +145,10 @@
       "lat": 41.0632758,
       "lon": -4.7198921,
       "cifras": {
-        "satisfaccion": 71,
-        "vecinos": 11554,
+        "satisfaccion": 73,
+        "vecinos": 11660,
         "obras": 7,
-        "reputacion": 192,
+        "reputacion": 197,
         "mandatos": 1,
         "comarca": "1.º"
       }
@@ -163,10 +163,10 @@
       "lat": 40.3799296,
       "lon": -4.8211749,
       "cifras": {
-        "satisfaccion": 77,
-        "vecinos": 292,
+        "satisfaccion": 80,
+        "vecinos": 294,
         "obras": 5,
-        "reputacion": 97,
+        "reputacion": 99,
         "mandatos": 1,
         "comarca": "1.º"
       }
@@ -181,10 +181,10 @@
       "lat": 42.7405467,
       "lon": -3.7151121,
       "cifras": {
-        "satisfaccion": 97,
-        "vecinos": 472,
+        "satisfaccion": 98,
+        "vecinos": 476,
         "obras": 9,
-        "reputacion": 109,
+        "reputacion": 111,
         "mandatos": 1,
         "comarca": "1.º"
       }
@@ -199,10 +199,10 @@
       "lat": 40.8932876,
       "lon": -4.5831845,
       "cifras": {
-        "satisfaccion": 80,
-        "vecinos": 1224,
+        "satisfaccion": 81,
+        "vecinos": 1227,
         "obras": 13,
-        "reputacion": 241,
+        "reputacion": 244,
         "mandatos": 3,
         "comarca": "1.º"
       }
@@ -217,10 +217,28 @@
       "lat": 40.3577409,
       "lon": -5.5231241,
       "cifras": {
-        "satisfaccion": 81,
-        "vecinos": 3913,
+        "satisfaccion": 78,
+        "vecinos": 3916,
         "obras": 12,
-        "reputacion": 228,
+        "reputacion": 231,
+        "mandatos": 3,
+        "comarca": "1.º"
+      }
+    },
+    {
+      "nombre": "Dani",
+      "cargo": "Afiliado/a",
+      "pueblo": "Cebreros",
+      "estado": "alcaldia",
+      "etiqueta": "Alcalde de Cebreros",
+      "lat": 40.4551504,
+      "lon": -4.4651595,
+      "provincia": "Ávila",
+      "cifras": {
+        "satisfaccion": 95,
+        "vecinos": 5641,
+        "obras": 14,
+        "reputacion": 304,
         "mandatos": 3,
         "comarca": "1.º"
       }
@@ -238,12 +256,12 @@
     {
       "nombre": "Mesi",
       "cargo": "Afiliado/a",
-      "pueblo": "Cebreros",
+      "pueblo": "Sotillo de la Adrada",
       "estado": "oposicion",
       "etiqueta": "En la oposición",
-      "provincia": "Ávila",
-      "lat": 40.4551504,
-      "lon": -4.4651595
+      "lat": 40.2920324,
+      "lon": -4.5826532,
+      "provincia": "Ávila"
     },
     {
       "nombre": "John",
@@ -447,15 +465,15 @@
       "puesto": 1,
       "siglas": "NOX",
       "nombre": "NOX — NOX",
-      "puntos": 358,
+      "puntos": 348,
       "url": "https://civoria.es/partido/p_c622802a-23cb-4252-b294-41087afd238c",
       "propio": false,
       "color": "#5bc035",
       "color_claro": "#5bc035",
-      "fecha": "30-12-2026",
+      "fecha": "31-12-2026",
       "afiliados": 325,
-      "alcaldias": 160,
-      "oposicion": 144
+      "alcaldias": 159,
+      "oposicion": 140
     },
     {
       "puesto": 2,
@@ -466,7 +484,7 @@
       "propio": false,
       "color": "#51813b",
       "color_claro": "#8cce6f",
-      "fecha": "30-12-2026",
+      "fecha": "31-12-2026",
       "afiliados": 61,
       "alcaldias": 37,
       "oposicion": 23
@@ -475,28 +493,28 @@
       "puesto": 3,
       "siglas": "FA",
       "nombre": "FA — FRENTE ANTIFA",
-      "puntos": 151,
+      "puntos": 161,
       "url": "https://civoria.es/partido/p_a32d1fc5-ead1-4671-ad68-4e64793c1048",
       "propio": false,
       "color": "#fe0006",
       "color_claro": "#fe0006",
-      "fecha": "30-12-2026",
-      "afiliados": 173,
-      "alcaldias": 96,
-      "oposicion": 64
+      "fecha": "31-12-2026",
+      "afiliados": 178,
+      "alcaldias": 97,
+      "oposicion": 67
     },
     {
       "puesto": 4,
       "siglas": "PAXE",
       "nombre": "PAXE — Partido Abulense por España",
-      "puntos": 114,
+      "puntos": 124,
       "url": "https://civoria.es/partido/p_UYa1BA7Cit88",
       "propio": true,
       "color": "#51813b",
       "color_claro": "#8cce6f",
-      "fecha": "30-12-2026",
-      "afiliados": 16,
-      "alcaldias": 11,
+      "fecha": "31-12-2026",
+      "afiliados": 17,
+      "alcaldias": 12,
       "oposicion": 5
     },
     {
@@ -508,7 +526,7 @@
       "propio": false,
       "color": "#336592",
       "color_claro": "#64a7e4",
-      "fecha": "30-12-2026",
+      "fecha": "31-12-2026",
       "afiliados": 16,
       "alcaldias": 9,
       "oposicion": 6
@@ -522,10 +540,10 @@
       "propio": false,
       "color": "#e2b65e",
       "color_claro": "#e2b65e",
-      "fecha": "30-12-2026",
-      "afiliados": 129,
-      "alcaldias": 57,
-      "oposicion": 65
+      "fecha": "31-12-2026",
+      "afiliados": 133,
+      "alcaldias": 59,
+      "oposicion": 66
     },
     {
       "puesto": 7,
@@ -536,7 +554,7 @@
       "propio": false,
       "color": "#93763d",
       "color_claro": "#e5bf71",
-      "fecha": "30-12-2026",
+      "fecha": "31-12-2026",
       "afiliados": 16,
       "alcaldias": 11,
       "oposicion": 4
@@ -4036,6 +4054,13 @@
       "ranking": 32,
       "afiliados": 16,
       "alcaldias": 11,
+      "oposicion": 5
+    },
+    {
+      "fecha": "2026-12-31",
+      "ranking": 32,
+      "afiliados": 17,
+      "alcaldias": 12,
       "oposicion": 5
     }
   ]
