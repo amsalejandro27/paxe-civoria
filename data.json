@@ -35,10 +35,10 @@
       "lat": 40.55544,
       "lon": -4.82304,
       "cifras": {
-        "satisfaccion": 66,
-        "vecinos": 167,
-        "obras": 9,
-        "reputacion": 147,
+        "satisfaccion": 69,
+        "vecinos": 171,
+        "obras": 10,
+        "reputacion": 149,
         "mandatos": 2,
         "comarca": "1.º"
       }
@@ -74,7 +74,7 @@
       "lon": -4.5818637,
       "cifras": {
         "satisfaccion": 76,
-        "vecinos": 123,
+        "vecinos": 124,
         "obras": 8,
         "reputacion": 95,
         "mandatos": 1,
@@ -110,7 +110,7 @@
       "lon": -4.5541531,
       "cifras": {
         "satisfaccion": 100,
-        "vecinos": 693,
+        "vecinos": 696,
         "obras": 9,
         "reputacion": 117,
         "mandatos": 1,
@@ -127,10 +127,10 @@
       "lat": 40.5916186,
       "lon": -4.7817538,
       "cifras": {
-        "satisfaccion": 87,
-        "vecinos": 176,
+        "satisfaccion": 81,
+        "vecinos": 183,
         "obras": 4,
-        "reputacion": 92,
+        "reputacion": 97,
         "mandatos": 1,
         "comarca": "1.º"
       }
@@ -145,10 +145,10 @@
       "lat": 41.0632758,
       "lon": -4.7198921,
       "cifras": {
-        "satisfaccion": 73,
-        "vecinos": 11660,
+        "satisfaccion": 75,
+        "vecinos": 11696,
         "obras": 7,
-        "reputacion": 197,
+        "reputacion": 202,
         "mandatos": 1,
         "comarca": "1.º"
       }
@@ -181,8 +181,8 @@
       "lat": 42.7405467,
       "lon": -3.7151121,
       "cifras": {
-        "satisfaccion": 98,
-        "vecinos": 476,
+        "satisfaccion": 97,
+        "vecinos": 478,
         "obras": 9,
         "reputacion": 111,
         "mandatos": 1,
@@ -199,10 +199,10 @@
       "lat": 40.8932876,
       "lon": -4.5831845,
       "cifras": {
-        "satisfaccion": 81,
-        "vecinos": 1227,
+        "satisfaccion": 79,
+        "vecinos": 1233,
         "obras": 13,
-        "reputacion": 244,
+        "reputacion": 245,
         "mandatos": 3,
         "comarca": "1.º"
       }
@@ -217,10 +217,10 @@
       "lat": 40.3577409,
       "lon": -5.5231241,
       "cifras": {
-        "satisfaccion": 78,
+        "satisfaccion": 76,
         "vecinos": 3916,
-        "obras": 12,
-        "reputacion": 231,
+        "obras": 13,
+        "reputacion": 232,
         "mandatos": 3,
         "comarca": "1.º"
       }
@@ -231,14 +231,14 @@
       "pueblo": "Cebreros",
       "estado": "alcaldia",
       "etiqueta": "Alcalde de Cebreros",
+      "provincia": "Ávila",
       "lat": 40.4551504,
       "lon": -4.4651595,
-      "provincia": "Ávila",
       "cifras": {
-        "satisfaccion": 95,
-        "vecinos": 5641,
+        "satisfaccion": 93,
+        "vecinos": 5697,
         "obras": 14,
-        "reputacion": 304,
+        "reputacion": 305,
         "mandatos": 3,
         "comarca": "1.º"
       }
@@ -259,9 +259,9 @@
       "pueblo": "Sotillo de la Adrada",
       "estado": "oposicion",
       "etiqueta": "En la oposición",
+      "provincia": "Ávila",
       "lat": 40.2920324,
-      "lon": -4.5826532,
-      "provincia": "Ávila"
+      "lon": -4.5826532
     },
     {
       "nombre": "John",
@@ -465,13 +465,13 @@
       "puesto": 1,
       "siglas": "NOX",
       "nombre": "NOX — NOX",
-      "puntos": 348,
+      "puntos": 385,
       "url": "https://civoria.es/partido/p_c622802a-23cb-4252-b294-41087afd238c",
       "propio": false,
       "color": "#5bc035",
       "color_claro": "#5bc035",
       "fecha": "31-12-2026",
-      "afiliados": 325,
+      "afiliados": 327,
       "alcaldias": 159,
       "oposicion": 140
     },
@@ -493,15 +493,15 @@
       "puesto": 3,
       "siglas": "FA",
       "nombre": "FA — FRENTE ANTIFA",
-      "puntos": 161,
+      "puntos": 171,
       "url": "https://civoria.es/partido/p_a32d1fc5-ead1-4671-ad68-4e64793c1048",
       "propio": false,
       "color": "#fe0006",
       "color_claro": "#fe0006",
       "fecha": "31-12-2026",
-      "afiliados": 178,
+      "afiliados": 182,
       "alcaldias": 97,
-      "oposicion": 67
+      "oposicion": 71
     },
     {
       "puesto": 4,
@@ -541,7 +541,7 @@
       "color": "#e2b65e",
       "color_claro": "#e2b65e",
       "fecha": "31-12-2026",
-      "afiliados": 133,
+      "afiliados": 134,
       "alcaldias": 59,
       "oposicion": 66
     },

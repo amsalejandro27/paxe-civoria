@@ -27,10 +27,10 @@
     "lat": 40.55544,
     "lon": -4.82304,
     "cifras": {
-      "satisfaccion": 66,
-      "vecinos": 167,
-      "obras": 9,
-      "reputacion": 147,
+      "satisfaccion": 69,
+      "vecinos": 171,
+      "obras": 10,
+      "reputacion": 149,
       "mandatos": 2,
       "comarca": "1.º"
     }
@@ -66,7 +66,7 @@
     "lon": -4.5818637,
     "cifras": {
       "satisfaccion": 76,
-      "vecinos": 123,
+      "vecinos": 124,
       "obras": 8,
       "reputacion": 95,
       "mandatos": 1,
@@ -102,7 +102,7 @@
     "lon": -4.5541531,
     "cifras": {
       "satisfaccion": 100,
-      "vecinos": 693,
+      "vecinos": 696,
       "obras": 9,
       "reputacion": 117,
       "mandatos": 1,
@@ -119,10 +119,10 @@
     "lat": 40.5916186,
     "lon": -4.7817538,
     "cifras": {
-      "satisfaccion": 87,
-      "vecinos": 176,
+      "satisfaccion": 81,
+      "vecinos": 183,
       "obras": 4,
-      "reputacion": 92,
+      "reputacion": 97,
       "mandatos": 1,
       "comarca": "1.º"
     }
@@ -137,10 +137,10 @@
     "lat": 41.0632758,
     "lon": -4.7198921,
     "cifras": {
-      "satisfaccion": 73,
-      "vecinos": 11660,
+      "satisfaccion": 75,
+      "vecinos": 11696,
       "obras": 7,
-      "reputacion": 197,
+      "reputacion": 202,
       "mandatos": 1,
       "comarca": "1.º"
     }
@@ -173,8 +173,8 @@
     "lat": 42.7405467,
     "lon": -3.7151121,
     "cifras": {
-      "satisfaccion": 98,
-      "vecinos": 476,
+      "satisfaccion": 97,
+      "vecinos": 478,
       "obras": 9,
       "reputacion": 111,
       "mandatos": 1,
@@ -191,10 +191,10 @@
     "lat": 40.8932876,
     "lon": -4.5831845,
     "cifras": {
-      "satisfaccion": 81,
-      "vecinos": 1227,
+      "satisfaccion": 79,
+      "vecinos": 1233,
       "obras": 13,
-      "reputacion": 244,
+      "reputacion": 245,
       "mandatos": 3,
       "comarca": "1.º"
     }
@@ -209,10 +209,10 @@
     "lat": 40.3577409,
     "lon": -5.5231241,
     "cifras": {
-      "satisfaccion": 78,
+      "satisfaccion": 76,
       "vecinos": 3916,
-      "obras": 12,
-      "reputacion": 231,
+      "obras": 13,
+      "reputacion": 232,
       "mandatos": 3,
       "comarca": "1.º"
     }
@@ -223,14 +223,14 @@
     "pueblo": "Cebreros",
     "estado": "alcaldia",
     "etiqueta": "Alcalde de Cebreros",
+    "provincia": "Ávila",
     "lat": 40.4551504,
     "lon": -4.4651595,
-    "provincia": "Ávila",
     "cifras": {
-      "satisfaccion": 95,
-      "vecinos": 5641,
+      "satisfaccion": 93,
+      "vecinos": 5697,
       "obras": 14,
-      "reputacion": 304,
+      "reputacion": 305,
       "mandatos": 3,
       "comarca": "1.º"
     }
@@ -251,9 +251,9 @@
     "pueblo": "Sotillo de la Adrada",
     "estado": "oposicion",
     "etiqueta": "En la oposición",
+    "provincia": "Ávila",
     "lat": 40.2920324,
-    "lon": -4.5826532,
-    "provincia": "Ávila"
+    "lon": -4.5826532
   },
   {
     "nombre": "John",
