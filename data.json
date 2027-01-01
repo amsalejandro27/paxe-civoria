@@ -1,9 +1,9 @@
 {
-  "actualizado": "2027-01-01",
+  "actualizado": "2027-01-02",
   "fuente": "https://civoria.es/partido/p_UYa1BA7Cit88",
   "ranking": 32,
   "alcaldias": 12,
-  "oposicion": 5,
+  "oposicion": 4,
   "parlamentos": 0,
   "congreso": 0,
   "miembros": [
@@ -17,10 +17,10 @@
       "lat": 40.9305,
       "lon": -4.96447,
       "cifras": {
-        "satisfaccion": 99,
-        "vecinos": 1088,
+        "satisfaccion": 98,
+        "vecinos": 1098,
         "obras": 12,
-        "reputacion": 186,
+        "reputacion": 189,
         "mandatos": 2,
         "comarca": "1.º"
       }
@@ -54,16 +54,6 @@
       "lon": -7.80336
     },
     {
-      "nombre": "DVargasss",
-      "cargo": "Portavoz",
-      "pueblo": "Navaluenga",
-      "estado": "oposicion",
-      "etiqueta": "En la oposición",
-      "provincia": "Ávila",
-      "lat": 40.4101393,
-      "lon": -4.7079974
-    },
-    {
       "nombre": "Isabel I",
       "cargo": "Afiliada",
       "pueblo": "Tolbaños",
@@ -91,7 +81,7 @@
       "lat": 40.3684174,
       "lon": -5.0549407,
       "cifras": {
-        "satisfaccion": 92,
+        "satisfaccion": 94,
         "vecinos": 277,
         "obras": 8,
         "reputacion": 102,
@@ -110,9 +100,9 @@
       "lon": -4.5541531,
       "cifras": {
         "satisfaccion": 100,
-        "vecinos": 702,
+        "vecinos": 708,
         "obras": 9,
-        "reputacion": 119,
+        "reputacion": 120,
         "mandatos": 1,
         "comarca": "1.º"
       }
@@ -148,7 +138,7 @@
         "satisfaccion": 80,
         "vecinos": 11804,
         "obras": 7,
-        "reputacion": 206,
+        "reputacion": 211,
         "mandatos": 1,
         "comarca": "1.º"
       }
@@ -199,10 +189,10 @@
       "lat": 40.8932876,
       "lon": -4.5831845,
       "cifras": {
-        "satisfaccion": 88,
-        "vecinos": 1242,
+        "satisfaccion": 93,
+        "vecinos": 1245,
         "obras": 13,
-        "reputacion": 247,
+        "reputacion": 248,
         "mandatos": 3,
         "comarca": "1.º"
       }
@@ -235,8 +225,8 @@
       "lat": 40.4551504,
       "lon": -4.4651595,
       "cifras": {
-        "satisfaccion": 94,
-        "vecinos": 5784,
+        "satisfaccion": 97,
+        "vecinos": 5813,
         "obras": 14,
         "reputacion": 310,
         "mandatos": 3,
@@ -259,9 +249,9 @@
       "pueblo": "El Barraco",
       "estado": "oposicion",
       "etiqueta": "En la oposición",
+      "provincia": "Ávila",
       "lat": 40.4753014,
-      "lon": -4.6406605,
-      "provincia": "Ávila"
+      "lon": -4.6406605
     },
     {
       "nombre": "John",
@@ -465,60 +455,74 @@
       "puesto": 1,
       "siglas": "NOX",
       "nombre": "NOX — NOX",
-      "puntos": 427,
+      "puntos": 436,
       "url": "https://civoria.es/partido/p_c622802a-23cb-4252-b294-41087afd238c",
       "propio": false,
       "color": "#5bc035",
       "color_claro": "#5bc035",
-      "fecha": "01-01-2027",
-      "afiliados": 332,
-      "alcaldias": 162,
-      "oposicion": 140
+      "fecha": "02-01-2027",
+      "afiliados": 338,
+      "alcaldias": 166,
+      "oposicion": 138
     },
     {
       "puesto": 2,
       "siglas": "ERA",
       "nombre": "ERA — España Rural y Autónoma",
-      "puntos": 270,
+      "puntos": 280,
       "url": "https://civoria.es/partido/p_iSe3ArQBQPdp",
       "propio": false,
       "color": "#51813b",
       "color_claro": "#8cce6f",
-      "fecha": "01-01-2027",
-      "afiliados": 61,
-      "alcaldias": 37,
+      "fecha": "02-01-2027",
+      "afiliados": 62,
+      "alcaldias": 38,
       "oposicion": 22
     },
     {
       "puesto": 3,
       "siglas": "FA",
       "nombre": "FA — FRENTE ANTIFA",
-      "puntos": 181,
+      "puntos": 172,
       "url": "https://civoria.es/partido/p_a32d1fc5-ead1-4671-ad68-4e64793c1048",
       "propio": false,
       "color": "#fe0006",
       "color_claro": "#fe0006",
-      "fecha": "01-01-2027",
-      "afiliados": 193,
-      "alcaldias": 102,
-      "oposicion": 76
+      "fecha": "02-01-2027",
+      "afiliados": 197,
+      "alcaldias": 101,
+      "oposicion": 80
     },
     {
       "puesto": 4,
       "siglas": "PAXE",
       "nombre": "PAXE — Partido Abulense por España",
-      "puntos": 124,
+      "puntos": 123,
       "url": "https://civoria.es/partido/p_UYa1BA7Cit88",
       "propio": true,
       "color": "#51813b",
       "color_claro": "#8cce6f",
-      "fecha": "01-01-2027",
-      "afiliados": 17,
+      "fecha": "02-01-2027",
+      "afiliados": 16,
       "alcaldias": 12,
-      "oposicion": 5
+      "oposicion": 4
     },
     {
       "puesto": 5,
+      "siglas": "PSDM",
+      "nombre": "PSDM — Partido Socialdemócrata",
+      "puntos": 109,
+      "url": "https://civoria.es/partido/p_1As47JjG2rnB",
+      "propio": false,
+      "color": "#9d0c0c",
+      "color_claro": "#f32f2f",
+      "fecha": "02-01-2027",
+      "afiliados": 133,
+      "alcaldias": 60,
+      "oposicion": 62
+    },
+    {
+      "puesto": 6,
       "siglas": "NCL",
       "nombre": "NCL — Núcleo conservador Llionés",
       "puntos": 102,
@@ -526,38 +530,24 @@
       "propio": false,
       "color": "#336592",
       "color_claro": "#64a7e4",
-      "fecha": "01-01-2027",
+      "fecha": "02-01-2027",
       "afiliados": 16,
       "alcaldias": 9,
       "oposicion": 6
     },
     {
-      "puesto": 6,
-      "siglas": "PSDM",
-      "nombre": "PSDM — Partido Socialdemócrata",
-      "puntos": 99,
-      "url": "https://civoria.es/partido/p_1As47JjG2rnB",
-      "propio": false,
-      "color": "#9d0c0c",
-      "color_claro": "#f32f2f",
-      "fecha": "01-01-2027",
-      "afiliados": 129,
-      "alcaldias": 60,
-      "oposicion": 58
-    },
-    {
       "puesto": 7,
       "siglas": "PCD",
       "nombre": "PCD — Partido de Centro Democratico",
-      "puntos": 99,
+      "puntos": 97,
       "url": "https://civoria.es/partido/p_ab8035d6-4bb7-4d14-b67a-f6d62928edde",
       "propio": false,
       "color": "#e2b65e",
       "color_claro": "#e2b65e",
-      "fecha": "01-01-2027",
-      "afiliados": 139,
-      "alcaldias": 63,
-      "oposicion": 67
+      "fecha": "02-01-2027",
+      "afiliados": 140,
+      "alcaldias": 62,
+      "oposicion": 69
     }
   ],
   "sondeos": {
@@ -4069,6 +4059,13 @@
       "afiliados": 17,
       "alcaldias": 12,
       "oposicion": 5
+    },
+    {
+      "fecha": "2027-01-02",
+      "ranking": 32,
+      "afiliados": 16,
+      "alcaldias": 12,
+      "oposicion": 4
     }
   ]
 }

@@ -9,10 +9,10 @@
     "lat": 40.9305,
     "lon": -4.96447,
     "cifras": {
-      "satisfaccion": 99,
-      "vecinos": 1088,
+      "satisfaccion": 98,
+      "vecinos": 1098,
       "obras": 12,
-      "reputacion": 186,
+      "reputacion": 189,
       "mandatos": 2,
       "comarca": "1.º"
     }
@@ -46,16 +46,6 @@
     "lon": -7.80336
   },
   {
-    "nombre": "DVargasss",
-    "cargo": "Portavoz",
-    "pueblo": "Navaluenga",
-    "estado": "oposicion",
-    "etiqueta": "En la oposición",
-    "provincia": "Ávila",
-    "lat": 40.4101393,
-    "lon": -4.7079974
-  },
-  {
     "nombre": "Isabel I",
     "cargo": "Afiliada",
     "pueblo": "Tolbaños",
@@ -83,7 +73,7 @@
     "lat": 40.3684174,
     "lon": -5.0549407,
     "cifras": {
-      "satisfaccion": 92,
+      "satisfaccion": 94,
       "vecinos": 277,
       "obras": 8,
       "reputacion": 102,
@@ -102,9 +92,9 @@
     "lon": -4.5541531,
     "cifras": {
       "satisfaccion": 100,
-      "vecinos": 702,
+      "vecinos": 708,
       "obras": 9,
-      "reputacion": 119,
+      "reputacion": 120,
       "mandatos": 1,
       "comarca": "1.º"
     }
@@ -140,7 +130,7 @@
       "satisfaccion": 80,
       "vecinos": 11804,
       "obras": 7,
-      "reputacion": 206,
+      "reputacion": 211,
       "mandatos": 1,
       "comarca": "1.º"
     }
@@ -191,10 +181,10 @@
     "lat": 40.8932876,
     "lon": -4.5831845,
     "cifras": {
-      "satisfaccion": 88,
-      "vecinos": 1242,
+      "satisfaccion": 93,
+      "vecinos": 1245,
       "obras": 13,
-      "reputacion": 247,
+      "reputacion": 248,
       "mandatos": 3,
       "comarca": "1.º"
     }
@@ -227,8 +217,8 @@
     "lat": 40.4551504,
     "lon": -4.4651595,
     "cifras": {
-      "satisfaccion": 94,
-      "vecinos": 5784,
+      "satisfaccion": 97,
+      "vecinos": 5813,
       "obras": 14,
       "reputacion": 310,
       "mandatos": 3,
@@ -251,9 +241,9 @@
     "pueblo": "El Barraco",
     "estado": "oposicion",
     "etiqueta": "En la oposición",
+    "provincia": "Ávila",
     "lat": 40.4753014,
-    "lon": -4.6406605,
-    "provincia": "Ávila"
+    "lon": -4.6406605
   },
   {
     "nombre": "John",
