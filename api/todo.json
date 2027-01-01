@@ -17,10 +17,10 @@
       "lat": 40.9305,
       "lon": -4.96447,
       "cifras": {
-        "satisfaccion": 97,
-        "vecinos": 1083,
+        "satisfaccion": 99,
+        "vecinos": 1088,
         "obras": 12,
-        "reputacion": 185,
+        "reputacion": 186,
         "mandatos": 2,
         "comarca": "1.º"
       }
@@ -145,10 +145,10 @@
       "lat": 41.0632758,
       "lon": -4.7198921,
       "cifras": {
-        "satisfaccion": 75,
-        "vecinos": 11732,
+        "satisfaccion": 77,
+        "vecinos": 11768,
         "obras": 7,
-        "reputacion": 203,
+        "reputacion": 204,
         "mandatos": 1,
         "comarca": "1.º"
       }
@@ -182,9 +182,9 @@
       "lon": -3.7151121,
       "cifras": {
         "satisfaccion": 97,
-        "vecinos": 480,
+        "vecinos": 482,
         "obras": 9,
-        "reputacion": 112,
+        "reputacion": 113,
         "mandatos": 1,
         "comarca": "1.º"
       }
@@ -199,10 +199,10 @@
       "lat": 40.8932876,
       "lon": -4.5831845,
       "cifras": {
-        "satisfaccion": 81,
-        "vecinos": 1236,
+        "satisfaccion": 85,
+        "vecinos": 1239,
         "obras": 13,
-        "reputacion": 245,
+        "reputacion": 246,
         "mandatos": 3,
         "comarca": "1.º"
       }
@@ -217,10 +217,10 @@
       "lat": 40.3577409,
       "lon": -5.5231241,
       "cifras": {
-        "satisfaccion": 77,
+        "satisfaccion": 78,
         "vecinos": 3916,
         "obras": 13,
-        "reputacion": 233,
+        "reputacion": 234,
         "mandatos": 3,
         "comarca": "1.º"
       }
@@ -235,10 +235,10 @@
       "lat": 40.4551504,
       "lon": -4.4651595,
       "cifras": {
-        "satisfaccion": 93,
-        "vecinos": 5726,
+        "satisfaccion": 94,
+        "vecinos": 5755,
         "obras": 14,
-        "reputacion": 305,
+        "reputacion": 307,
         "mandatos": 3,
         "comarca": "1.º"
       }
@@ -465,14 +465,14 @@
       "puesto": 1,
       "siglas": "NOX",
       "nombre": "NOX — NOX",
-      "puntos": 395,
+      "puntos": 399,
       "url": "https://civoria.es/partido/p_c622802a-23cb-4252-b294-41087afd238c",
       "propio": false,
       "color": "#5bc035",
       "color_claro": "#5bc035",
       "fecha": "01-01-2027",
       "afiliados": 328,
-      "alcaldias": 160,
+      "alcaldias": 159,
       "oposicion": 140
     },
     {
@@ -499,9 +499,9 @@
       "color": "#fe0006",
       "color_claro": "#fe0006",
       "fecha": "01-01-2027",
-      "afiliados": 185,
+      "afiliados": 187,
       "alcaldias": 98,
-      "oposicion": 73
+      "oposicion": 75
     },
     {
       "puesto": 4,
