@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-31",
+  "actualizado": "2027-01-01",
   "fuente": "https://civoria.es/partido/p_UYa1BA7Cit88",
   "ranking": 32,
   "alcaldias": 12,
@@ -17,10 +17,10 @@
       "lat": 40.9305,
       "lon": -4.96447,
       "cifras": {
-        "satisfaccion": 94,
-        "vecinos": 1078,
+        "satisfaccion": 97,
+        "vecinos": 1083,
         "obras": 12,
-        "reputacion": 182,
+        "reputacion": 185,
         "mandatos": 2,
         "comarca": "1.º"
       }
@@ -146,9 +146,9 @@
       "lon": -4.7198921,
       "cifras": {
         "satisfaccion": 75,
-        "vecinos": 11696,
+        "vecinos": 11732,
         "obras": 7,
-        "reputacion": 202,
+        "reputacion": 203,
         "mandatos": 1,
         "comarca": "1.º"
       }
@@ -182,9 +182,9 @@
       "lon": -3.7151121,
       "cifras": {
         "satisfaccion": 97,
-        "vecinos": 478,
+        "vecinos": 480,
         "obras": 9,
-        "reputacion": 111,
+        "reputacion": 112,
         "mandatos": 1,
         "comarca": "1.º"
       }
@@ -199,8 +199,8 @@
       "lat": 40.8932876,
       "lon": -4.5831845,
       "cifras": {
-        "satisfaccion": 79,
-        "vecinos": 1233,
+        "satisfaccion": 81,
+        "vecinos": 1236,
         "obras": 13,
         "reputacion": 245,
         "mandatos": 3,
@@ -217,10 +217,10 @@
       "lat": 40.3577409,
       "lon": -5.5231241,
       "cifras": {
-        "satisfaccion": 76,
+        "satisfaccion": 77,
         "vecinos": 3916,
         "obras": 13,
-        "reputacion": 232,
+        "reputacion": 233,
         "mandatos": 3,
         "comarca": "1.º"
       }
@@ -236,7 +236,7 @@
       "lon": -4.4651595,
       "cifras": {
         "satisfaccion": 93,
-        "vecinos": 5697,
+        "vecinos": 5726,
         "obras": 14,
         "reputacion": 305,
         "mandatos": 3,
@@ -465,14 +465,14 @@
       "puesto": 1,
       "siglas": "NOX",
       "nombre": "NOX — NOX",
-      "puntos": 385,
+      "puntos": 395,
       "url": "https://civoria.es/partido/p_c622802a-23cb-4252-b294-41087afd238c",
       "propio": false,
       "color": "#5bc035",
       "color_claro": "#5bc035",
-      "fecha": "31-12-2026",
-      "afiliados": 327,
-      "alcaldias": 159,
+      "fecha": "01-01-2027",
+      "afiliados": 328,
+      "alcaldias": 160,
       "oposicion": 140
     },
     {
@@ -484,7 +484,7 @@
       "propio": false,
       "color": "#51813b",
       "color_claro": "#8cce6f",
-      "fecha": "31-12-2026",
+      "fecha": "01-01-2027",
       "afiliados": 61,
       "alcaldias": 37,
       "oposicion": 23
@@ -493,15 +493,15 @@
       "puesto": 3,
       "siglas": "FA",
       "nombre": "FA — FRENTE ANTIFA",
-      "puntos": 171,
+      "puntos": 176,
       "url": "https://civoria.es/partido/p_a32d1fc5-ead1-4671-ad68-4e64793c1048",
       "propio": false,
       "color": "#fe0006",
       "color_claro": "#fe0006",
-      "fecha": "31-12-2026",
-      "afiliados": 182,
-      "alcaldias": 97,
-      "oposicion": 71
+      "fecha": "01-01-2027",
+      "afiliados": 185,
+      "alcaldias": 98,
+      "oposicion": 73
     },
     {
       "puesto": 4,
@@ -512,7 +512,7 @@
       "propio": true,
       "color": "#51813b",
       "color_claro": "#8cce6f",
-      "fecha": "31-12-2026",
+      "fecha": "01-01-2027",
       "afiliados": 17,
       "alcaldias": 12,
       "oposicion": 5
@@ -526,7 +526,7 @@
       "propio": false,
       "color": "#336592",
       "color_claro": "#64a7e4",
-      "fecha": "31-12-2026",
+      "fecha": "01-01-2027",
       "afiliados": 16,
       "alcaldias": 9,
       "oposicion": 6
@@ -540,9 +540,9 @@
       "propio": false,
       "color": "#e2b65e",
       "color_claro": "#e2b65e",
-      "fecha": "31-12-2026",
-      "afiliados": 134,
-      "alcaldias": 59,
+      "fecha": "01-01-2027",
+      "afiliados": 135,
+      "alcaldias": 60,
       "oposicion": 66
     },
     {
@@ -554,7 +554,7 @@
       "propio": false,
       "color": "#93763d",
       "color_claro": "#e5bf71",
-      "fecha": "31-12-2026",
+      "fecha": "01-01-2027",
       "afiliados": 16,
       "alcaldias": 11,
       "oposicion": 4
@@ -4058,6 +4058,13 @@
     },
     {
       "fecha": "2026-12-31",
+      "ranking": 32,
+      "afiliados": 17,
+      "alcaldias": 12,
+      "oposicion": 5
+    },
+    {
+      "fecha": "2027-01-01",
       "ranking": 32,
       "afiliados": 17,
       "alcaldias": 12,
