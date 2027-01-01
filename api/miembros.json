@@ -65,10 +65,10 @@
     "lat": 40.7515462,
     "lon": -4.5818637,
     "cifras": {
-      "satisfaccion": 76,
-      "vecinos": 124,
-      "obras": 8,
-      "reputacion": 95,
+      "satisfaccion": 84,
+      "vecinos": 131,
+      "obras": 10,
+      "reputacion": 98,
       "mandatos": 1,
       "comarca": "1.º"
     }
@@ -83,10 +83,10 @@
     "lat": 40.3684174,
     "lon": -5.0549407,
     "cifras": {
-      "satisfaccion": 93,
-      "vecinos": 269,
+      "satisfaccion": 92,
+      "vecinos": 277,
       "obras": 8,
-      "reputacion": 99,
+      "reputacion": 102,
       "mandatos": 1,
       "comarca": "1.º"
     }
@@ -102,9 +102,9 @@
     "lon": -4.5541531,
     "cifras": {
       "satisfaccion": 100,
-      "vecinos": 696,
+      "vecinos": 702,
       "obras": 9,
-      "reputacion": 117,
+      "reputacion": 119,
       "mandatos": 1,
       "comarca": "1.º"
     }
@@ -137,10 +137,10 @@
     "lat": 41.0632758,
     "lon": -4.7198921,
     "cifras": {
-      "satisfaccion": 77,
-      "vecinos": 11768,
+      "satisfaccion": 80,
+      "vecinos": 11804,
       "obras": 7,
-      "reputacion": 204,
+      "reputacion": 206,
       "mandatos": 1,
       "comarca": "1.º"
     }
@@ -155,10 +155,10 @@
     "lat": 40.3799296,
     "lon": -4.8211749,
     "cifras": {
-      "satisfaccion": 80,
-      "vecinos": 294,
+      "satisfaccion": 79,
+      "vecinos": 298,
       "obras": 5,
-      "reputacion": 99,
+      "reputacion": 103,
       "mandatos": 1,
       "comarca": "1.º"
     }
@@ -173,10 +173,10 @@
     "lat": 42.7405467,
     "lon": -3.7151121,
     "cifras": {
-      "satisfaccion": 97,
-      "vecinos": 482,
+      "satisfaccion": 99,
+      "vecinos": 486,
       "obras": 9,
-      "reputacion": 113,
+      "reputacion": 114,
       "mandatos": 1,
       "comarca": "1.º"
     }
@@ -191,10 +191,10 @@
     "lat": 40.8932876,
     "lon": -4.5831845,
     "cifras": {
-      "satisfaccion": 85,
-      "vecinos": 1239,
+      "satisfaccion": 88,
+      "vecinos": 1242,
       "obras": 13,
-      "reputacion": 246,
+      "reputacion": 247,
       "mandatos": 3,
       "comarca": "1.º"
     }
@@ -209,7 +209,7 @@
     "lat": 40.3577409,
     "lon": -5.5231241,
     "cifras": {
-      "satisfaccion": 78,
+      "satisfaccion": 79,
       "vecinos": 3916,
       "obras": 13,
       "reputacion": 234,
@@ -228,9 +228,9 @@
     "lon": -4.4651595,
     "cifras": {
       "satisfaccion": 94,
-      "vecinos": 5755,
+      "vecinos": 5784,
       "obras": 14,
-      "reputacion": 307,
+      "reputacion": 310,
       "mandatos": 3,
       "comarca": "1.º"
     }
@@ -248,12 +248,12 @@
   {
     "nombre": "Mesi",
     "cargo": "Afiliado/a",
-    "pueblo": "Sotillo de la Adrada",
+    "pueblo": "El Barraco",
     "estado": "oposicion",
     "etiqueta": "En la oposición",
-    "provincia": "Ávila",
-    "lat": 40.2920324,
-    "lon": -4.5826532
+    "lat": 40.4753014,
+    "lon": -4.6406605,
+    "provincia": "Ávila"
   },
   {
     "nombre": "John",
