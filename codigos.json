@@ -95,6 +95,12 @@
    "pueblo": "Cebreros",
    "hash": "caf8836602e5f4ed671aa7267c5a41414107b67aeb52c60ba05dd907665a5743",
    "restantes": 50
+  },
+  {
+   "nombre": "Sergio",
+   "pueblo": "La Adrada",
+   "hash": "02ec72a4310dcc4257b091a40df73c7e2ce2ffb01f56b61aace1ec9d0e4b590e",
+   "restantes": 50
   }
  ]
 }
