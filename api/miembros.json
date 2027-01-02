@@ -226,6 +226,24 @@
     }
   },
   {
+    "nombre": "Sergio",
+    "cargo": "Afiliado/a",
+    "pueblo": "La Adrada",
+    "estado": "alcaldia",
+    "etiqueta": "Alcalde de La Adrada",
+    "lat": 40.301291,
+    "lon": -4.6359535,
+    "provincia": "Ávila",
+    "cifras": {
+      "satisfaccion": 90,
+      "vecinos": 4459,
+      "obras": 9,
+      "reputacion": 251,
+      "mandatos": 2,
+      "comarca": "1.º"
+    }
+  },
+  {
     "nombre": "Arca",
     "cargo": "Afiliado/a",
     "pueblo": "San Pedro del Arroyo",
