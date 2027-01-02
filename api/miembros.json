@@ -9,10 +9,10 @@
     "lat": 40.9305,
     "lon": -4.96447,
     "cifras": {
-      "satisfaccion": 98,
-      "vecinos": 1098,
-      "obras": 12,
-      "reputacion": 189,
+      "satisfaccion": 95,
+      "vecinos": 1108,
+      "obras": 13,
+      "reputacion": 191,
       "mandatos": 2,
       "comarca": "1.º"
     }
@@ -92,9 +92,9 @@
     "lon": -4.5541531,
     "cifras": {
       "satisfaccion": 100,
-      "vecinos": 708,
+      "vecinos": 714,
       "obras": 9,
-      "reputacion": 120,
+      "reputacion": 121,
       "mandatos": 1,
       "comarca": "1.º"
     }
@@ -127,10 +127,10 @@
     "lat": 41.0632758,
     "lon": -4.7198921,
     "cifras": {
-      "satisfaccion": 80,
-      "vecinos": 11804,
-      "obras": 7,
-      "reputacion": 211,
+      "satisfaccion": 86,
+      "vecinos": 11877,
+      "obras": 8,
+      "reputacion": 220,
       "mandatos": 1,
       "comarca": "1.º"
     }
@@ -145,10 +145,10 @@
     "lat": 40.3799296,
     "lon": -4.8211749,
     "cifras": {
-      "satisfaccion": 79,
-      "vecinos": 298,
-      "obras": 5,
-      "reputacion": 103,
+      "satisfaccion": 90,
+      "vecinos": 301,
+      "obras": 7,
+      "reputacion": 112,
       "mandatos": 1,
       "comarca": "1.º"
     }
@@ -163,10 +163,10 @@
     "lat": 42.7405467,
     "lon": -3.7151121,
     "cifras": {
-      "satisfaccion": 99,
-      "vecinos": 486,
+      "satisfaccion": 100,
+      "vecinos": 490,
       "obras": 9,
-      "reputacion": 114,
+      "reputacion": 115,
       "mandatos": 1,
       "comarca": "1.º"
     }
@@ -217,10 +217,10 @@
     "lat": 40.4551504,
     "lon": -4.4651595,
     "cifras": {
-      "satisfaccion": 97,
-      "vecinos": 5813,
+      "satisfaccion": 96,
+      "vecinos": 5843,
       "obras": 14,
-      "reputacion": 310,
+      "reputacion": 312,
       "mandatos": 3,
       "comarca": "1.º"
     }
@@ -231,14 +231,14 @@
     "pueblo": "La Adrada",
     "estado": "alcaldia",
     "etiqueta": "Alcalde de La Adrada",
+    "provincia": "Ávila",
     "lat": 40.301291,
     "lon": -4.6359535,
-    "provincia": "Ávila",
     "cifras": {
       "satisfaccion": 90,
-      "vecinos": 4459,
-      "obras": 9,
-      "reputacion": 251,
+      "vecinos": 4473,
+      "obras": 10,
+      "reputacion": 253,
       "mandatos": 2,
       "comarca": "1.º"
     }
